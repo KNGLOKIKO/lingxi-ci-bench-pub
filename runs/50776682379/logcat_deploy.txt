@@ -1,0 +1,100 @@
+12-21 10:18:09.862 11898 11928 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_flypy.prism.bin
+12-21 10:18:09.862 11898 11928 I rime.trime: found double array image of size 1024.
+12-21 10:18:09.862 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-21 10:18:09.862 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_flypy.schema.yaml (4058351746)
+12-21 10:18:09.862 11898 11928 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-21 10:18:09.862 11898 11928 I rime.trime: unit 'double_pinyin_flypy' is ready.
+12-21 10:18:09.863 11898 11928 I rime.trime: compiling unit 'double_pinyin_mspy'.
+12-21 10:18:09.863 11898 11928 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.schema.yaml
+12-21 10:18:09.927 11898 11928 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 10:18:09.928 11898 11928 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.prism.bin
+12-21 10:18:09.928 11898 11928 I rime.trime: found double array image of size 1024.
+12-21 10:18:09.928 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-21 10:18:09.928 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.schema.yaml (126989152)
+12-21 10:18:09.928 11898 11928 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-21 10:18:09.928 11898 11928 I rime.trime: unit 'double_pinyin_mspy' is ready.
+12-21 10:18:09.928 11898 11928 I rime.trime: compiling unit 'double_pinyin_pyjj'.
+12-21 10:18:09.928 11898 11928 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.schema.yaml
+12-21 10:18:09.973 11898 11928 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 10:18:09.976 11898 11928 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.prism.bin
+12-21 10:18:09.976 11898 11928 I rime.trime: found double array image of size 1024.
+12-21 10:18:09.978 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-21 10:18:09.978 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.schema.yaml (2895876648)
+12-21 10:18:09.978 11898 11928 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-21 10:18:09.979 11898 11928 I rime.trime: unit 'double_pinyin_pyjj' is ready.
+12-21 10:18:09.979 11898 11928 I rime.trime: compiling unit 't9_pinyin'.
+12-21 10:18:09.979 11898 11928 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.schema.yaml
+12-21 10:18:10.088 11898 11928 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 10:18:10.091 11898 11928 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.prism.bin
+12-21 10:18:10.091 11898 11928 I rime.trime: found double array image of size 512.
+12-21 10:18:10.091 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-21 10:18:10.091 11898 11928 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.schema.yaml (2158093639)
+12-21 10:18:10.091 11898 11928 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-21 10:18:10.091 11898 11928 I rime.trime: unit 't9_pinyin' is ready.
+12-21 10:18:10.094 11898 11928 I rime.trime: finished updating schemas: 11 success, 0 failure.
+12-21 10:18:10.094 11898 11928 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-21 10:18:10.095 11898 11928 I rime.trime: write: var/last_build_time
+12-21 10:18:10.095 11898 11928 I rime.trime: saving config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-21 10:18:10.096 11898 11928 I rime.trime: clean up trash.
+12-21 10:18:10.096 11898 11928 I rime.trime: 3 tasks ran: 3 success, 0 failure.
+12-21 10:18:11.608 11898 11925 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/default.yaml'.
+12-21 10:18:11.610 11898 11925 I rime.trime: starting engine.
+12-21 10:18:11.610 11898 11925 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-21 10:18:11.610 11898 11925 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.schema.yaml'.
+12-21 10:18:11.670 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='lua_processor@*calc_keys' class='lua_processor' namespace='*calc_keys' cost_us=474 cost_ms=0.474 success=1
+12-21 10:18:11.670 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='ascii_composer' class='ascii_composer' namespace='processor' cost_us=211 cost_ms=0.211 success=1
+12-21 10:18:11.674 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='recognizer' class='recognizer' namespace='processor' cost_us=4163 cost_ms=4.163 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='key_binder' class='key_binder' namespace='processor' cost_us=376 cost_ms=0.376 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='speller' class='speller' namespace='processor' cost_us=23 cost_ms=0.023 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='punctuator' class='punctuator' namespace='processor' cost_us=18 cost_ms=0.018 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='selector' class='selector' namespace='processor' cost_us=39 cost_ms=0.039 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='navigator' class='navigator' namespace='processor' cost_us=37 cost_ms=0.037 success=1
+12-21 10:18:11.675 11898 11925 I rime.trime: updated option: _auto_commit
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=processor prescription='express_editor' class='express_editor' namespace='processor' cost_us=109 cost_ms=0.109 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=segmentor prescription='ascii_segmentor' class='ascii_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=segmentor prescription='matcher' class='matcher' namespace='segmentor' cost_us=157 cost_ms=0.157 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=segmentor prescription='abc_segmentor' class='abc_segmentor' namespace='segmentor' cost_us=6 cost_ms=0.006 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=segmentor prescription='punct_segmentor' class='punct_segmentor' namespace='segmentor' cost_us=5 cost_ms=0.005 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=segmentor prescription='fallback_segmentor' class='fallback_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-21 10:18:11.676 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='punct_translator' class='punct_translator' namespace='translator' cost_us=4 cost_ms=0.004 success=1
+12-21 10:18:11.678 11898 11925 I rime.trime: reading tsv file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/custom_phrase.txt
+12-21 10:18:11.678 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@custom_phrase' class='table_translator' namespace='custom_phrase' cost_us=1840 cost_ms=1.84 success=1
+12-21 10:18:11.678 11898 11925 I rime.trime: loading dictionary 'pinyin_simp'.
+12-21 10:18:11.679 11898 11925 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 10:18:11.679 11898 11925 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.prism.bin
+12-21 10:18:11.679 11898 11925 I rime.trime: found double array image of size 1792.
+12-21 10:18:11.687 11898 11925 I rime.trime: user dict cache rebuilt: 16 entries, 307 bytes
+12-21 10:18:11.687 11898 11925 I rime.trime: use grammar: zh-hans-t-essay-bgw
+12-21 10:18:11.739 11898 11925 I rime.trime: loading gram db: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram
+12-21 10:18:11.739 11898 11925 E rime.trime: attempt to open non-existent file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-21 10:18:11.739 11898 11925 E rime.trime: error opening gram db '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-21 10:18:11.739 11898 11925 E rime.trime: failed to load grammar database: zh-hans-t-essay-bgw
+12-21 10:18:11.739 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=61183 cost_ms=61.183 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: loading dictionary 'english'.
+12-21 10:18:11.740 11898 11925 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-21 10:18:11.740 11898 11925 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-21 10:18:11.740 11898 11925 I rime.trime: found double array image of size 235008.
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=213 cost_ms=0.213 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=3 cost_ms=0.003 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=18 cost_ms=0.018 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=3 cost_ms=0.003 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=44 cost_ms=0.044 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=24 cost_ms=0.024 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=6 cost_ms=0.006 success=1
+12-21 10:18:11.740 11898 11925 I rime.trime: ConcreteEngine::InitializeOptions
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: ascii_mode, reset: 0
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: ascii_mode
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: full_shape, reset: -1
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: ascii_punct, reset: -1
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: prediction, reset: 1
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: prediction
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: kaomoji_suggestion
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: simplification, reset: 0
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: simplification
+12-21 10:18:11.740 11898 11925 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: emoji_suggestion
+12-21 10:18:11.740 11898 11925 I rime.trime: updated option: soft_cursor
+12-21 10:18:24.886 11898 11925 I rime.trime: updated option: soft_cursor
+12-21 10:20:35.995 11898 11925 I rime.trime: updated option: soft_cursor
+12-21 10:20:41.864 11898 11925 I rime.trime: updated option: soft_cursor
