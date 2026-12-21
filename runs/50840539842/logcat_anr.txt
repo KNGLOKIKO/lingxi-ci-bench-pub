@@ -1,0 +1,38 @@
+12-21 16:01:31.458     0     0 I init    : Encryption policy of /data/anr set to f8770eaaa4b53a133b2105030e06bc88 v2 modes 1/4 flags 0x2
+12-21 16:01:49.232   547   832 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 16:01:49.233   547   832 I WifiScanRequestProxy: Scanning is enabled
+12-21 16:01:49.233   547   832 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 16:01:50.273   910   910 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@3426dad, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@18198e2
+12-21 16:01:51.182  1108  1432 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-21 16:01:51.484   547   832 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 16:01:51.484   547   832 I WifiScanRequestProxy: Scanning is enabled
+12-21 16:01:51.484   547   832 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 16:02:03.689  2955  3269 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-21 16:02:23.627  1783  1887 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 16:02:25.638  1783  1888 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 16:02:41.738   547  2030 W ScanResultUtil: Empty or null ScanResult list
+12-21 16:02:41.738   547  2030 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-21 16:02:41.877   547  2030 W ScanResultUtil: Empty or null ScanResult list
+12-21 16:02:41.877   547  2030 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-21 16:02:41.878   547  1992 W ScanResultUtil: Empty or null ScanResult list
+12-21 16:02:41.878   547  1992 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-21 16:02:41.881   547  2030 W ScanResultUtil: Empty or null ScanResult list
+12-21 16:02:41.881   547  2030 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-21 16:02:42.627  3924  5331 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-21 16:02:42.629  3924  5331 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-21 16:02:42.629  3924  5331 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 16:02:42.630  3924  5331 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 16:02:42.640  3924  5331 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-21 16:02:42.640  3924  5331 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-21 16:02:42.668  3924  5331 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-21 16:02:42.668  3924  5331 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-21 16:02:42.668  3924  5331 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-21 16:02:42.668  3924  5331 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-21 16:02:42.668  3924  5331 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-21 16:02:42.802  3924  5331 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-21 16:02:42.803  3924  5331 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-21 16:02:42.803  3924  5331 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-21 16:02:42.803  3924  5331 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-21 16:02:42.813  3924  5331 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-21 16:02:42.921  3924  5331 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-21 16:02:42.930  3924  5331 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].

@@ -1,0 +1,140 @@
+=== lingxi-ci-bench ===
+run_id: 50840539842  checks: typo,typing
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typo starting (timeout 900s)
+
+=== CHECK typo (spike111 typo tolerance probe) ===
+expected version: 3.32.111 (20270200)
+host page marker seen (typo_off pass 3)
+keyboard ready (typo_off): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_default_off.png bytes=692141 sha256=839763a8eb6e6881144d1d6eb465f594510527d256944f495b5f54616da53129
+default-off typo diag before=0 after=0
+virtual keyboard page opened (typo_on nav pass 1)
+typo switch row found (typo_on pass 6) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_before.png bytes=304979 sha256=8a08931f89a08e567dfb98948c2d24319b277522a79a0617e8e1a129e2b1a5a3
+typo switch after tap (typo_on) checked=true want=true
+TYPO_SHOT typo_switch_typo_on_after.png bytes=306048 sha256=24a318b7fd29411a6cfac14df0634d33684bf517d283b489978a692243fc477f
+host page marker seen (typo_on pass 1)
+keyboard ready (typo_on): frame=[0 1436 1080 2400] h=964
+typo appended NOT proven (adjacent) after 30s count=0
+TYPO_DIAG_DUMP begin (adjacent)
+TYPO_DIAG_DUMP end (adjacent)
+TYPO_SHOT typo_nihap.png bytes=692424 sha256=ae4854f8c86b95ba141444a87d4c70560b26244042144e2be8eebd8054d37978
+typo appended NOT proven (transposition) after 30s count=0
+TYPO_DIAG_DUMP begin (transposition)
+TYPO_DIAG 2026-12-21 16:05:05.508  typo: probe variants=1 appended=0 error=1
+TYPO_DIAG_DUMP end (transposition)
+TYPO_SHOT typo_zhogn.png bytes=691516 sha256=4364c0dc840ff967ff62acc564b154300ace5bfa77302f63667b56838eb3f6ee
+typo appended NOT proven (missing) after 30s count=0
+TYPO_DIAG_DUMP begin (missing)
+TYPO_DIAG 2026-12-21 16:05:05.508  typo: probe variants=1 appended=0 error=1
+TYPO_DIAG_DUMP end (missing)
+TYPO_SHOT typo_niho.png bytes=690059 sha256=cceb23ae44fffb320467dda00206718db65f5274a58e7e4a2817dd1b30b70009
+host page marker seen (typo_exact pass 1)
+keyboard ready (typo_exact): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_exact.png bytes=692507 sha256=0de0ce522de441070fc338911c2bc2231c5aeb2c185ee579a7fcba40d5e6a682
+exact typo probe diag before=1 after=1
+host page marker seen (typo_pw pass 1)
+keyboard ready (typo_pw): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_password.png bytes=651046 sha256=c7b72fe74c71dc31abd2b68207710a2ff68beb52de453b4c646397959c98c7f1
+password typo diag before=1 after=1
+typo switch row visible (typo_restore nav pass 1)
+typo switch row found (typo_restore pass 1) checked=true want=false
+TYPO_SHOT typo_switch_typo_restore_before.png bytes=306495 sha256=5547f1d5fcff8125f78d37e5e0b19df5d78d674f3b59365a0a8f437426e2b70a
+typo switch after tap (typo_restore) checked=false want=false
+TYPO_SHOT typo_switch_typo_restore_after.png bytes=305295 sha256=3937df2c24c3d99e6404bcf064f94734f7c6956dc1edad6490590d9fabf9a0a0
+TYPO_DIAG_DUMP begin (final)
+TYPO_DIAG 2026-12-21 16:05:05.508  typo: probe variants=1 appended=0 error=1
+TYPO_DIAG_DUMP end (final)
+TYPO_FLAGS sentinel=1 kb=1 default_off=1 on=1 adjacent=0 transposition=0 missing=0 exact=1 pw_zero=1 restore=1 privacy=1
+VERDICT typo: FAIL (sentinel=1 kb=1 default_off=1 on=1 adjacent=0 transposition=0 missing=0 exact=1 pw_zero=1 restore=1 privacy=1 - see TYPO_FLAGS and shots)
+check typing starting (timeout 900s)
+
+=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ===
+expected version: 3.32.111 (20270200)
+url bar tapped at 514 209
+keyboard ready (typing_initial): frame=[0 1436 1080 2400] h=964
+TYPING_SHOT typing_keyboard_idle.png bytes=635655 sha256=bc87b6946160d8f303ebd60500cae469e26de237afd7ad0fefd150f139c446e7
+clear_field before_nihao: field=[about:blank]
+TYPING_SHOT typing_pinyin_bar.png bytes=662459 sha256=3bbae61cb9ae0de3bac559b907ee9b53f8b05a8af28d981c9019592e7d54573a
+candidate-bar close-up shot mid-composition (niha) for pinyin-strip adjudication
+ROUND nihao OK field=[啊你好] ms=6636
+clear_field before_zhongguo: field=[Search or type web address]
+ROUND zhongguo OK field=[啊中国] ms=5888
+clear_field before_xiexie: field=[Search or type web address]
+ROUND xiexie OK field=[啊谢谢] ms=6215
+clear_field before_women: field=[Search or type web address]
+ROUND women OK field=[啊我们] ms=5958
+clear_field before_jintian: field=[Search or type web address]
+ROUND jintian OK field=[啊今天] ms=5914
+clear_field before_pengyou: field=[Search or type web address]
+ROUND pengyou OK field=[啊朋友] ms=6003
+keyboard ready (typing_refocus): frame=[0 1436 1080 2400] h=964
+clear_field before_refocus: field=[Search or type web address]
+ROUND refocus OK field=[啊你好]
+clear_field before_english: field=[啊你好a]
+ROUND english OK field=[啊你好ahello]
+clear_field before_number: field=[啊你好ahello]
+TYPING_SHOT typing_number_face.png bytes=610983 sha256=7134c9bae4d779ea5cf30cc02a5ba5753611ce976b93770333ce0a2c1b87ee4b
+TYPING_SHOT typing_number_calc.png bytes=604026 sha256=ecca70426992b19261bfcb5157e942b92809de5659556355bc218e31c4d0b03a
+numeric field after 123+4 taps: [啊你好ahello 啊123+4]
+ROUND number OK
+TYPING_SHOT typing_back_to_letters.png bytes=675402 sha256=eb1e13ee3ba5b2cbd3da4d3fac2dd6a0dbe59237558ecb52adfda2c03c5681e2
+diag typing/stall lines:
+  2026-12-21 16:07:34.091  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:07:39.905  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:07:44.933  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:07:50.562  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:07:55.726  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:01.146  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:06.328  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:16.154  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:21.119  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:25.452  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:26.071  typing: stall mainDriftMs=568 typing: touch=98 press=98 rel=98 comp=275 bulk=267 commit=7 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=2177 mainStalls=9 jevlogDropped=0
+  2026-12-21 16:08:26.462  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:36.765  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:37.779  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:38.696  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:42.262  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:42.267  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:43.262  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-21 16:08:50.151  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-21 16:08:51.150  PY_STRIP visible=false heightDp=16 barDp=46
+SENTINEL_OK=0 rounds=9/9 pinyin_shot=1 number_shot=1 py_strip_on=1 py_strip_off=1
+VERDICT typing: PASS (all 9 rounds committed, pinyin row above candidates shown+collapsed per PY_STRIP, typing_pinyin_bar shot for region adjudication: pinyin small row above candidate row, candidate area pinyin-free, sentinel_ok=0)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
