@@ -1,0 +1,120 @@
+2026-12-21 06:32:55.401  translate: stage=infer-start pair=en-ja inLen=23
+2026-12-21 06:32:55.738  translate: stage=infer-done pair=en-ja inferMs=336 outLen=22
+2026-12-21 06:32:55.739  translate: done gen=1000011 pair=en-ja outLen=22 loadMs=0 inferMs=336
+2026-12-21 06:32:55.739  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=1080 attempts=1 budgetMs=36000 loadMs=0 inferMs=727
+2026-12-21 06:33:01.573  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-21 06:33:01.574  translate: stage=warmup-queued pair=en-zh
+2026-12-21 06:33:01.575  translate: stage=warmup-start pair=en-zh
+2026-12-21 06:33:01.576  translate: stage=load-start pair=en-zh config=/data/user/0/com.lingxi.inputmethod/files/translate/en-zh/config.yml modelBytes=49914514
+2026-12-21 06:33:01.775  translate: stage=load-done pair=en-zh loadMs=198
+2026-12-21 06:33:01.805  translate: evicted pair=zh-en resident=[en-ja, en-zh]
+2026-12-21 06:33:01.805  translate: model loaded pair=en-zh loadMs=198 resident=[en-ja, en-zh]
+2026-12-21 06:33:01.806  translate: stage=warmup-proven pair=en-zh loadMs=198
+2026-12-21 06:33:01.806  translate: warmup done pair=en-zh loadMs=198
+2026-12-21 06:33:01.927  [Translator] TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED
+2026-12-21 06:33:07.953  translate: model state -> DOWNLOADING pair=ja-en size=38143661
+2026-12-21 06:33:07.962  [Translator] TB_LOCAL_DL pair=ja-en percent=0
+2026-12-21 06:33:08.736  [Translator] TB_LOCAL_DL pair=ja-en percent=5
+2026-12-21 06:33:09.094  [Translator] TB_LOCAL_DL pair=ja-en percent=10
+2026-12-21 06:33:09.936  [Translator] TB_LOCAL_DL pair=ja-en percent=15
+2026-12-21 06:33:10.365  [Translator] TB_LOCAL_DL pair=ja-en percent=20
+2026-12-21 06:33:10.707  [Translator] TB_LOCAL_DL pair=ja-en percent=25
+2026-12-21 06:33:11.125  [Translator] TB_LOCAL_DL pair=ja-en percent=30
+2026-12-21 06:33:11.501  [Translator] TB_LOCAL_DL pair=ja-en percent=35
+2026-12-21 06:33:11.880  [Translator] TB_LOCAL_DL pair=ja-en percent=40
+2026-12-21 06:33:12.237  [Translator] TB_LOCAL_DL pair=ja-en percent=45
+2026-12-21 06:33:12.677  [Translator] TB_LOCAL_DL pair=ja-en percent=50
+2026-12-21 06:33:13.133  [Translator] TB_LOCAL_DL pair=ja-en percent=55
+2026-12-21 06:33:13.542  [Translator] TB_LOCAL_DL pair=ja-en percent=60
+2026-12-21 06:33:13.951  [Translator] TB_LOCAL_DL pair=ja-en percent=65
+2026-12-21 06:33:14.252  [Translator] TB_LOCAL_DL pair=ja-en percent=70
+2026-12-21 06:33:14.670  [Translator] TB_LOCAL_DL pair=ja-en percent=75
+2026-12-21 06:33:15.061  [Translator] TB_LOCAL_DL pair=ja-en percent=80
+2026-12-21 06:33:15.435  [Translator] TB_LOCAL_DL pair=ja-en percent=85
+2026-12-21 06:33:15.857  [Translator] TB_LOCAL_DL pair=ja-en percent=90
+2026-12-21 06:33:16.284  [Translator] TB_LOCAL_DL pair=ja-en percent=95
+2026-12-21 06:33:17.188  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+2026-12-21 06:33:17.925  translate: download ok pair=ja-en sha256 verified; model state -> READY
+2026-12-21 06:33:17.926  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+2026-12-21 06:33:17.927  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+2026-12-21 06:33:17.927  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+2026-12-21 06:33:17.929  translate: stage=warmup-queued pair=ja-en
+2026-12-21 06:33:17.930  translate: stage=warmup-start pair=ja-en
+2026-12-21 06:33:17.928  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-21 06:33:17.928  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+2026-12-21 06:33:17.930  translate: stage=warmup-queued pair=ja-en
+2026-12-21 06:33:17.930  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+2026-12-21 06:33:17.929  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+2026-12-21 06:33:17.930  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-21 06:33:18.099  translate: stage=load-done pair=ja-en loadMs=167
+2026-12-21 06:33:18.127  translate: evicted pair=en-ja resident=[en-zh, ja-en]
+2026-12-21 06:33:18.128  translate: model loaded pair=ja-en loadMs=167 resident=[en-zh, ja-en]
+2026-12-21 06:33:18.129  translate: warmup done pair=ja-en loadMs=167
+2026-12-21 06:33:18.130  translate: stage=warmup-start pair=ja-en
+2026-12-21 06:33:18.130  translate: stage=warmup-proven pair=ja-en loadMs=167
+2026-12-21 06:33:18.130  translate: warmup done pair=ja-en loadMs=0
+2026-12-21 06:33:18.131  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-21 06:33:18.284  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-21 06:33:18.285  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-21 06:33:18.286  translate: stage=warmup-queued pair=ja-en
+2026-12-21 06:33:18.286  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-21 06:33:18.286  translate: stage=warmup-queued pair=en-zh
+2026-12-21 06:33:18.286  translate: stage=dispatch gen=1000012 pair=ja-en
+2026-12-21 06:33:18.287  translate: stage=warmup-start pair=ja-en
+2026-12-21 06:33:18.288  translate: stage=infer-queued gen=1000012 pair=ja-en
+2026-12-21 06:33:18.288  translate: warmup done pair=ja-en loadMs=0
+2026-12-21 06:33:18.288  translate: stage=warmup-start pair=en-zh
+2026-12-21 06:33:18.289  translate: warmup done pair=en-zh loadMs=0
+2026-12-21 06:33:18.290  translate: stage=infer-start pair=ja-en inLen=6
+2026-12-21 06:33:18.298  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-21 06:33:18.303  translate: stage=warmup-proven pair=en-zh loadMs=0
+2026-12-21 06:33:18.732  translate: stage=infer-done pair=ja-en inferMs=442 outLen=12
+2026-12-21 06:33:18.733  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=442
+2026-12-21 06:33:18.734  translate: stage=dispatch gen=1000013 pair=en-zh
+2026-12-21 06:33:18.735  translate: stage=infer-queued gen=1000013 pair=en-zh
+2026-12-21 06:33:18.736  translate: stage=infer-start pair=en-zh inLen=12
+2026-12-21 06:33:19.169  translate: stage=infer-done pair=en-zh inferMs=432 outLen=20
+2026-12-21 06:33:19.171  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=432
+2026-12-21 06:33:19.172  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=886 attempts=1 budgetMs=36000 loadMs=0 inferMs=874
+2026-12-21 06:34:18.795  translate: idle release after 60s
+2026-12-21 06:34:18.905  translate: engine released pairs=[ja-en, en-zh]
+2026-12-21 06:35:32.743  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-21 06:35:32.744  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-21 06:35:32.744  translate: stage=warmup-queued pair=ja-en
+2026-12-21 06:35:32.745  translate: stage=warmup-queued pair=en-zh
+2026-12-21 06:35:32.747  [Translator] TB_REQ gen=16 engine=pivot sourceLen=8 composing=false sensitive=false hash=-1027720371 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-21 06:35:32.745  translate: stage=warmup-start pair=ja-en
+2026-12-21 06:35:32.748  translate: stage=dispatch gen=1000014 pair=ja-en
+2026-12-21 06:35:32.746  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+2026-12-21 06:35:32.749  translate: stage=infer-queued gen=1000014 pair=ja-en
+2026-12-21 06:35:32.943  translate: stage=load-done pair=ja-en loadMs=193
+2026-12-21 06:35:32.943  translate: model loaded pair=ja-en loadMs=193 resident=[ja-en]
+2026-12-21 06:35:32.944  translate: warmup done pair=ja-en loadMs=193
+2026-12-21 06:35:32.944  translate: stage=warmup-start pair=en-zh
+2026-12-21 06:35:32.946  translate: stage=load-start pair=en-zh config=/data/user/0/com.lingxi.inputmethod/files/translate/en-zh/config.yml modelBytes=49914514
+2026-12-21 06:35:32.945  translate: stage=warmup-proven pair=ja-en loadMs=193
+2026-12-21 06:35:33.077  translate: stage=load-done pair=en-zh loadMs=130
+2026-12-21 06:35:33.077  translate: model loaded pair=en-zh loadMs=130 resident=[ja-en, en-zh]
+2026-12-21 06:35:33.079  translate: stage=warmup-proven pair=en-zh loadMs=130
+2026-12-21 06:35:33.078  translate: warmup done pair=en-zh loadMs=130
+2026-12-21 06:35:33.078  translate: stage=infer-start pair=ja-en inLen=8
+2026-12-21 06:35:33.520  translate: stage=infer-done pair=ja-en inferMs=441 outLen=16
+2026-12-21 06:35:33.521  translate: done gen=1000014 pair=ja-en outLen=16 loadMs=0 inferMs=441
+2026-12-21 06:35:33.522  translate: stage=dispatch gen=1000015 pair=en-zh
+2026-12-21 06:35:33.523  translate: stage=infer-queued gen=1000015 pair=en-zh
+2026-12-21 06:35:33.523  translate: stage=infer-start pair=en-zh inLen=16
+2026-12-21 06:35:33.885  translate: stage=infer-done pair=en-zh inferMs=361 outLen=19
+2026-12-21 06:35:33.885  translate: done gen=1000015 pair=en-zh outLen=19 loadMs=0 inferMs=361
+2026-12-21 06:35:33.886  [Translator] TB_RESULT gen=16 status=ok engine=pivot outLen=19 elapsedMs=1142 attempts=1 budgetMs=36000 loadMs=0 inferMs=802
+2026-12-21 06:35:37.767  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-21 06:35:54.088  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-21 06:35:54.089  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-21 06:35:54.090  translate: stage=warmup-queued pair=ja-en
+2026-12-21 06:35:54.090  translate: stage=warmup-start pair=ja-en
+2026-12-21 06:35:54.091  translate: warmup done pair=ja-en loadMs=0
+2026-12-21 06:35:54.272  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-21 06:35:54.443  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-21 06:35:54.444  [Translator] TB_BLOCK reason=sensitive
+2026-12-21 06:35:54.445  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-21 06:35:56.628  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-21 06:35:56.629  [Translator] TB_BLOCK reason=sensitive

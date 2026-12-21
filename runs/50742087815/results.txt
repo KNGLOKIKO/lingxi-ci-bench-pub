@@ -1,0 +1,615 @@
+=== lingxi-ci-bench ===
+run_id: 50742087815  checks: translate,visual
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check translate starting (timeout 900s)
+
+=== CHECK translate (spike100 local Bergamot strip) ===
+expected sentinel: logging enabled version=3.32.104 (20270193)
+screen 1080x2400
+ime process reset (translate_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:translate_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+translate fixture launch attempt 1
+translate fixture marker seen (launch 1 pass 3)
+FIXTURE_OK=1 foreground=com.android.chrome
+TRANSLATE_SHOT translate_fixture_loaded.png bytes=185913 sha256=41e094fb978e85d7b0ad04cac66ee2c56cfd2940b7c32444de5a2278c794b5ec
+assert_default_ime (translate_before_fixture_tap): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+fixture input tap at 453,2267 (send-button row, try1)
+assert_default_ime (translate_kb:translate_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2154 blue_bot=2312 dark_n=902 pos=down kb_top_est=1500 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard ready (fixture try 1): pos=down top_est=1500
+schema toggle to English tapped at 869 2180
+assert_default_ime (translate_kb:translate_toolbar_fixture): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_toolbar_fixture: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+activate_strip (fixture try 1): tapping translate icon x=450 y=1495
+activate_strip (fixture): TB_SLOT visible=true delta proven: 2026-12-21 06:24:35.108  TB_SLOT visible=true mode=COMPACT heightDp=40
+TRANSLATE_SHOT translate_strip_idle.png bytes=793391 sha256=277e8efb7a749bdb2a65d9a59533370167ed23e6c1d359b6def548af3b9d9bfd
+typed English sentence into fixture field, waiting model-missing state
+model-missing zh-en proven=1: 2026-12-21 06:24:39.706  [Translator] TB_LOCAL_MODEL pair=zh-en state=NOT_DOWNLOADED
+TB_REQ delta before download (want 0): 0
+TRANSLATE_SHOT translate_strip_download.png bytes=806058 sha256=e177d00d207a1e4dd292d5d7a1d152f20cbb1fc80c109cd1ea96dfe078a77420
+download-state screenshot taken (strip shows download copy - region adjudication)
+assert_default_ime (translate_kb:translate_strip_pretap_dl_a_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_a_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_a_1) x=594 y=1385 (toolbar_y=1495)
+zh-en download started (try 1)
+  download progress: 2026-12-21 06:24:47.817  [Translator] TB_LOCAL_DL pair=zh-en percent=35
+  download progress: 2026-12-21 06:24:53.019  [Translator] TB_LOCAL_DL pair=zh-en percent=100
+TB_LOCAL_DL_DONE proven after 15s: 2026-12-21 06:24:53.773  [Translator] TB_LOCAL_DL_DONE pair=zh-en sha=ok
+TB_LOCAL_MODEL ready line: 2026-12-21 06:24:53.774  [Translator] TB_LOCAL_MODEL pair=zh-en state=READY
+TRANSLATE_SHOT translate_strip_dl_done_a.png bytes=801179 sha256=31cf4fe85666679ea4f1a113541848fae870efdc728882d46ae91a1bb87736cc
+warmup proven pair=zh-en after 2s: 2026-12-21 06:24:54.130  translate: stage=warmup-proven pair=zh-en loadMs=0
+stage lines: 2026-12-21 06:24:53.851  translate: stage=warmup-start pair=zh-en|2026-12-21 06:24:53.880  translate: stage=load-start pair=zh-en config=/data/user/0/com.lingxi.inputmethod/files/translate/zh-en/config.yml modelBytes=54557257|2026-12-21 06:24:54.052  translate: stage=load-done pair=zh-en loadMs=172|2026-12-21 06:24:54.054  translate: stage=warmup-proven pair=zh-en loadMs=172|2026-12-21 06:24:54.128  translate: stage=warmup-request pair=zh-en bound=true|2026-12-21 06:24:54.128  translate: stage=warmup-queued pair=zh-en|2026-12-21 06:24:54.128  translate: stage=warmup-start pair=zh-en|2026-12-21 06:24:54.130  translate: stage=dispatch gen=1000000 pair=zh-en|2026-12-21 06:24:54.130  translate: stage=warmup-proven pair=zh-en loadMs=0|2026-12-21 06:24:54.130  translate: stage=infer-queued gen=1000000 pair=zh-en|2026-12-21 06:24:54.131  translate: stage=infer-start pair=zh-en inLen=27|2026-12-21 06:24:54.727  translate: stage=infer-done pair=zh-en inferMs=592 outLen=27|
+TB_RESULT (phase_a) not seen within 120s
+capture_translate_stack (result-phase_a): :translate pid=7730
+first local result not ok (phase_a): none; editing source, warm retry
+TB_RESULT (phase_a_warm_retry) after 2s: 2026-12-21 06:27:08.067  [Translator] TB_RESULT gen=3 status=ok engine=local outLen=6 elapsedMs=585 attempts=1 budgetMs=18000 loadMs=0 inferMs=402
+TB_REQ local proven: 2026-12-21 06:27:07.483  [Translator] TB_REQ gen=3 engine=local sourceLen=6 composing=false sensitive=false hash=-1419822898 budgetMs=18000 cold=true loadBudgetMs=15000
+TRANSLATE_SHOT translate_strip_result_a.png bytes=800134 sha256=5776352ce0be7b2ade27a5e3787605b4915550d1351421c6f7582790f198263a
+stale bonus: TB_CANCEL reason=stale seen=0 (not a hard gate)
+TB_RESULT (phase_a_edit) after 2s: 2026-12-21 06:27:13.453  [Translator] TB_RESULT gen=5 status=ok engine=local outLen=12 elapsedMs=17 attempts=1 budgetMs=3000 loadMs=0 inferMs=10
+TRANSLATE_SHOT translate_strip_result.png bytes=802451 sha256=9ea7d37ea1be23e6a7d8e6d2123b0b240238720e5d801933858b16e25d445b31
+assert_default_ime (translate_kb:translate_strip_pretap): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+commit tap try dy=0 at x=594 y=1385 (toolbar_y=1495)
+TB_COMMIT proven: 2026-12-21 06:27:23.899  [Translator] TB_COMMIT verified=true rangeLen=12 tap=true
+TRANSLATE_SHOT translate_after_commit.png bytes=804301 sha256=141db03dab02efb7bc7009429535d8291d9625fc3d5656cdff91cea1c069eba7
+assert_default_ime (translate_kb:translate_strip_preswap_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_preswap_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang long-press swap try 1 at x=248 y=1385
+model-missing en-zh proven=1: 2026-12-21 06:27:36.502  [Translator] TB_LOCAL_MODEL pair=en-zh state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_b.png bytes=810087 sha256=c4df8f94e9d0ff75eca7abd8a2da38c7d0d7b47d792b8e8a4e63737aa3048108
+assert_default_ime (translate_kb:translate_strip_pretap_dl_b_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_b_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_b_1) x=594 y=1385 (toolbar_y=1495)
+en-zh download started (try 1)
+  download progress: 2026-12-21 06:27:46.487  [Translator] TB_LOCAL_DL pair=en-zh percent=40
+  download progress: 2026-12-21 06:27:51.620  [Translator] TB_LOCAL_DL pair=en-zh percent=100
+TB_LOCAL_DL_DONE proven after 15s: 2026-12-21 06:27:52.299  [Translator] TB_LOCAL_DL_DONE pair=en-zh sha=ok
+TB_LOCAL_MODEL ready line: 2026-12-21 06:27:52.299  [Translator] TB_LOCAL_MODEL pair=en-zh state=READY
+warmup proven pair=en-zh after 2s: 2026-12-21 06:27:52.662  translate: stage=warmup-proven pair=en-zh loadMs=0
+stage lines: 2026-12-21 06:27:52.499  translate: stage=load-done pair=en-zh loadMs=198|2026-12-21 06:27:52.501  translate: stage=warmup-proven pair=en-zh loadMs=198|2026-12-21 06:27:52.501  translate: stage=warmup-proven pair=en-zh loadMs=0|2026-12-21 06:27:52.500  translate: stage=warmup-start pair=en-zh|2026-12-21 06:27:52.653  translate: stage=warmup-request pair=en-zh bound=true|2026-12-21 06:27:52.654  translate: stage=warmup-queued pair=en-zh|2026-12-21 06:27:52.654  translate: stage=warmup-start pair=en-zh|2026-12-21 06:27:52.655  translate: stage=dispatch gen=1000004 pair=en-zh|2026-12-21 06:27:52.656  translate: stage=infer-queued gen=1000004 pair=en-zh|2026-12-21 06:27:52.656  translate: stage=infer-start pair=en-zh inLen=12|2026-12-21 06:27:52.662  translate: stage=warmup-proven pair=en-zh loadMs=0|2026-12-21 06:27:53.054  translate: stage=infer-done pair=en-zh inferMs=397 outLen=6|
+TB_RESULT (phase_b) not seen within 120s
+capture_translate_stack (result-phase_b): :translate pid=7730
+first local result not ok (phase_b): 2026-12-21 06:27:13.453  [Translator] TB_RESULT gen=5 status=ok engine=local outLen=12 elapsedMs=17 attempts=1 budgetMs=3000 loadMs=0 inferMs=10; editing source, warm retry
+TB_RESULT (phase_b_warm_retry) after 2s: 2026-12-21 06:30:06.186  [Translator] TB_RESULT gen=8 status=ok engine=local outLen=4 elapsedMs=589 attempts=1 budgetMs=18000 loadMs=0 inferMs=346
+TRANSLATE_SHOT translate_strip_result_b.png bytes=801429 sha256=cd76b0c57852d0fe9d80413b9bbd2b811747d87bf919de2da05517b624cffb01
+schema toggle back to Chinese tapped at 869 2180 (phase C)
+TRANSLATE_SHOT translate_strip_han_c.png bytes=801385 sha256=682255e8f4c64a9f216b3597f8b6694673e8dbd68d2d058965ddeeaaf69913b8
+assert_default_ime (translate_kb:translate_strip_prelang_pivot_c_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_prelang_pivot_c_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang label tap (pivot_c_1) x=248 y=1385
+model-missing en-ja proven=1: 2026-12-21 06:30:24.171  [Translator] TB_LOCAL_MODEL pair=en-ja state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_c.png bytes=811962 sha256=bea50554ad26dc38ef5c23f2d86ca810ee76544e269c4937e346e4dd432459cd
+assert_default_ime (translate_kb:translate_strip_pretap_dl_c_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_c_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_c_1) x=594 y=1385 (toolbar_y=1495)
+en-ja download started (try 1)
+  download progress: 2026-12-21 06:30:33.654  [Translator] TB_LOCAL_DL pair=en-ja percent=45
+  download progress: 2026-12-21 06:30:38.713  [Translator] TB_LOCAL_DL pair=en-ja percent=100
+TB_LOCAL_DL_DONE proven after 15s: 2026-12-21 06:30:39.382  [Translator] TB_LOCAL_DL_DONE pair=en-ja sha=ok
+TB_LOCAL_MODEL ready line: 2026-12-21 06:30:39.383  [Translator] TB_LOCAL_MODEL pair=en-ja state=READY
+warmup proven pair=en-ja after 2s: 2026-12-21 06:30:40.016  translate: warmup done pair=en-ja loadMs=0
+stage lines: 2026-12-21 06:30:39.740  translate: stage=dispatch gen=1000008 pair=zh-en|2026-12-21 06:30:39.742  translate: stage=load-start pair=zh-en config=/data/user/0/com.lingxi.inputmethod/files/translate/zh-en/config.yml modelBytes=54557257|2026-12-21 06:30:39.962  translate: stage=load-done pair=zh-en loadMs=220|2026-12-21 06:30:40.016  translate: stage=warmup-proven pair=zh-en loadMs=220|2026-12-21 06:30:40.017  translate: stage=warmup-proven pair=en-ja loadMs=0|2026-12-21 06:30:40.016  translate: stage=warmup-start pair=en-ja|2026-12-21 06:30:40.017  translate: stage=infer-start pair=zh-en inLen=4|2026-12-21 06:30:40.369  translate: stage=infer-done pair=zh-en inferMs=351 outLen=17|2026-12-21 06:30:40.370  translate: stage=dispatch gen=1000009 pair=en-ja|2026-12-21 06:30:40.371  translate: stage=infer-queued gen=1000009 pair=en-ja|2026-12-21 06:30:40.373  translate: stage=infer-start pair=en-ja inLen=17|2026-12-21 06:30:40.739  translate: stage=infer-done pair=en-ja inferMs=365 outLen=10|
+TB_RESULT (phase_c) not seen within 120s
+capture_translate_stack (result-phase_c): :translate pid=7730
+first local result not ok (phase_c): 2026-12-21 06:30:06.186  [Translator] TB_RESULT gen=8 status=ok engine=local outLen=4 elapsedMs=589 attempts=1 budgetMs=18000 loadMs=0 inferMs=346; editing source, warm retry
+TB_RESULT (phase_c_warm_retry) after 2s: 2026-12-21 06:32:55.739  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=1080 attempts=1 budgetMs=36000 loadMs=0 inferMs=727
+TRANSLATE_SHOT translate_strip_result_c.png bytes=810100 sha256=2c9bbe950325f4c880b34eb05447c6d8e08559750379b24e7047dfee424eb974
+assert_default_ime (translate_kb:translate_strip_prelang_pivot_d_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_prelang_pivot_d_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang label long-press swap (pivot_d_1) x=248 y=1385
+model-missing ja-en proven=1: 2026-12-21 06:33:01.927  [Translator] TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_d.png bytes=811217 sha256=240fe03b33331f716679143f24a974423ea89e539451b3e28e8dcfcfe4323985
+assert_default_ime (translate_kb:translate_strip_pretap_dl_d_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_d_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_d_1) x=594 y=1385 (toolbar_y=1495)
+ja-en download started (try 1)
+  download progress: 2026-12-21 06:33:11.880  [Translator] TB_LOCAL_DL pair=ja-en percent=40
+  download progress: 2026-12-21 06:33:17.188  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+TB_LOCAL_DL_DONE proven after 15s: 2026-12-21 06:33:17.928  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+TB_LOCAL_MODEL ready line: 2026-12-21 06:33:17.929  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+warmup proven pair=ja-en after 2s: 2026-12-21 06:33:18.303  translate: stage=warmup-proven pair=en-zh loadMs=0
+stage lines: 2026-12-21 06:33:18.286  translate: stage=dispatch gen=1000012 pair=ja-en|2026-12-21 06:33:18.287  translate: stage=warmup-start pair=ja-en|2026-12-21 06:33:18.288  translate: stage=infer-queued gen=1000012 pair=ja-en|2026-12-21 06:33:18.288  translate: stage=warmup-start pair=en-zh|2026-12-21 06:33:18.290  translate: stage=infer-start pair=ja-en inLen=6|2026-12-21 06:33:18.298  translate: stage=warmup-proven pair=ja-en loadMs=0|2026-12-21 06:33:18.303  translate: stage=warmup-proven pair=en-zh loadMs=0|2026-12-21 06:33:18.732  translate: stage=infer-done pair=ja-en inferMs=442 outLen=12|2026-12-21 06:33:18.734  translate: stage=dispatch gen=1000013 pair=en-zh|2026-12-21 06:33:18.735  translate: stage=infer-queued gen=1000013 pair=en-zh|2026-12-21 06:33:18.736  translate: stage=infer-start pair=en-zh inLen=12|2026-12-21 06:33:19.169  translate: stage=infer-done pair=en-zh inferMs=432 outLen=20|
+TB_RESULT (phase_d) not seen within 120s
+capture_translate_stack (result-phase_d): :translate pid=7730
+first local result not ok (phase_d): 2026-12-21 06:32:55.739  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=1080 attempts=1 budgetMs=36000 loadMs=0 inferMs=727; editing source, warm retry
+TB_RESULT (phase_d_warm_retry) after 2s: 2026-12-21 06:35:33.886  [Translator] TB_RESULT gen=16 status=ok engine=pivot outLen=19 elapsedMs=1142 attempts=1 budgetMs=36000 loadMs=0 inferMs=802
+TRANSLATE_SHOT translate_strip_result_d.png bytes=809843 sha256=015c019be5c2fe49b71cea960cd9244083f22d934eab86986a94b78eed278a47
+cloud fallback assertion: engine=cloud delta=0 (want 0, default off)
+password host page loaded (data: URL)
+password tap point 514 209 rejected (omnibox band y<=288), geometry tap instead
+password input geometry tap x=540 y=600
+assert_default_ime (translate_kb:translate_kbwait_password): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbwait_password: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard ready (password): pos=down top_est=1436
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>TBHOST</h1><input type=password placeholder=TB_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+TRANSLATE_SHOT translate_pw_focus_shot.png bytes=652353 sha256=ee55471f0c43223abb634b08fff795ae22b0bf99de5f11411282b14ecaec5f1b
+password focus proven: focused EditText below omnibox, sentinel masked
+assert_default_ime (translate_kb:translate_pw_toolbar): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_pw_toolbar: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+password: tapping translate icon x=450 y=1495
+password gate: TB_BLOCK delta proven=1 TB_REQ delta=0 (must be 0)
+TRANSLATE_SHOT translate_password.png bytes=651548 sha256=73a48167b8d07aa95482a954356da7f35a515cda3b6d49b6ee994646a148cd6a
+--- TB diag lines (verbatim tail) ---
+  2026-12-21 06:32:55.401  translate: stage=infer-start pair=en-ja inLen=23
+  2026-12-21 06:32:55.738  translate: stage=infer-done pair=en-ja inferMs=336 outLen=22
+  2026-12-21 06:32:55.739  translate: done gen=1000011 pair=en-ja outLen=22 loadMs=0 inferMs=336
+  2026-12-21 06:32:55.739  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=1080 attempts=1 budgetMs=36000 loadMs=0 inferMs=727
+  2026-12-21 06:33:01.573  translate: stage=warmup-request pair=en-zh bound=true
+  2026-12-21 06:33:01.574  translate: stage=warmup-queued pair=en-zh
+  2026-12-21 06:33:01.575  translate: stage=warmup-start pair=en-zh
+  2026-12-21 06:33:01.576  translate: stage=load-start pair=en-zh config=/data/user/0/com.lingxi.inputmethod/files/translate/en-zh/config.yml modelBytes=49914514
+  2026-12-21 06:33:01.775  translate: stage=load-done pair=en-zh loadMs=198
+  2026-12-21 06:33:01.805  translate: evicted pair=zh-en resident=[en-ja, en-zh]
+  2026-12-21 06:33:01.805  translate: model loaded pair=en-zh loadMs=198 resident=[en-ja, en-zh]
+  2026-12-21 06:33:01.806  translate: stage=warmup-proven pair=en-zh loadMs=198
+  2026-12-21 06:33:01.806  translate: warmup done pair=en-zh loadMs=198
+  2026-12-21 06:33:01.927  [Translator] TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED
+  2026-12-21 06:33:07.953  translate: model state -> DOWNLOADING pair=ja-en size=38143661
+  2026-12-21 06:33:07.962  [Translator] TB_LOCAL_DL pair=ja-en percent=0
+  2026-12-21 06:33:08.736  [Translator] TB_LOCAL_DL pair=ja-en percent=5
+  2026-12-21 06:33:09.094  [Translator] TB_LOCAL_DL pair=ja-en percent=10
+  2026-12-21 06:33:09.936  [Translator] TB_LOCAL_DL pair=ja-en percent=15
+  2026-12-21 06:33:10.365  [Translator] TB_LOCAL_DL pair=ja-en percent=20
+  2026-12-21 06:33:10.707  [Translator] TB_LOCAL_DL pair=ja-en percent=25
+  2026-12-21 06:33:11.125  [Translator] TB_LOCAL_DL pair=ja-en percent=30
+  2026-12-21 06:33:11.501  [Translator] TB_LOCAL_DL pair=ja-en percent=35
+  2026-12-21 06:33:11.880  [Translator] TB_LOCAL_DL pair=ja-en percent=40
+  2026-12-21 06:33:12.237  [Translator] TB_LOCAL_DL pair=ja-en percent=45
+  2026-12-21 06:33:12.677  [Translator] TB_LOCAL_DL pair=ja-en percent=50
+  2026-12-21 06:33:13.133  [Translator] TB_LOCAL_DL pair=ja-en percent=55
+  2026-12-21 06:33:13.542  [Translator] TB_LOCAL_DL pair=ja-en percent=60
+  2026-12-21 06:33:13.951  [Translator] TB_LOCAL_DL pair=ja-en percent=65
+  2026-12-21 06:33:14.252  [Translator] TB_LOCAL_DL pair=ja-en percent=70
+  2026-12-21 06:33:14.670  [Translator] TB_LOCAL_DL pair=ja-en percent=75
+  2026-12-21 06:33:15.061  [Translator] TB_LOCAL_DL pair=ja-en percent=80
+  2026-12-21 06:33:15.435  [Translator] TB_LOCAL_DL pair=ja-en percent=85
+  2026-12-21 06:33:15.857  [Translator] TB_LOCAL_DL pair=ja-en percent=90
+  2026-12-21 06:33:16.284  [Translator] TB_LOCAL_DL pair=ja-en percent=95
+  2026-12-21 06:33:17.188  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+  2026-12-21 06:33:17.925  translate: download ok pair=ja-en sha256 verified; model state -> READY
+  2026-12-21 06:33:17.926  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+  2026-12-21 06:33:17.927  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+  2026-12-21 06:33:17.927  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+  2026-12-21 06:33:17.929  translate: stage=warmup-queued pair=ja-en
+  2026-12-21 06:33:17.930  translate: stage=warmup-start pair=ja-en
+  2026-12-21 06:33:17.928  translate: stage=warmup-request pair=ja-en bound=true
+  2026-12-21 06:33:17.928  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+  2026-12-21 06:33:17.930  translate: stage=warmup-queued pair=ja-en
+  2026-12-21 06:33:17.930  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+  2026-12-21 06:33:17.929  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+  2026-12-21 06:33:17.930  translate: stage=warmup-request pair=ja-en bound=true
+  2026-12-21 06:33:18.099  translate: stage=load-done pair=ja-en loadMs=167
+  2026-12-21 06:33:18.127  translate: evicted pair=en-ja resident=[en-zh, ja-en]
+  2026-12-21 06:33:18.128  translate: model loaded pair=ja-en loadMs=167 resident=[en-zh, ja-en]
+  2026-12-21 06:33:18.129  translate: warmup done pair=ja-en loadMs=167
+  2026-12-21 06:33:18.130  translate: stage=warmup-start pair=ja-en
+  2026-12-21 06:33:18.130  translate: stage=warmup-proven pair=ja-en loadMs=167
+  2026-12-21 06:33:18.130  translate: warmup done pair=ja-en loadMs=0
+  2026-12-21 06:33:18.131  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2026-12-21 06:33:18.284  translate: stage=warmup-request pair=ja-en bound=true
+  2026-12-21 06:33:18.285  translate: stage=warmup-request pair=en-zh bound=true
+  2026-12-21 06:33:18.286  translate: stage=warmup-queued pair=ja-en
+  2026-12-21 06:33:18.286  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+  2026-12-21 06:33:18.286  translate: stage=warmup-queued pair=en-zh
+  2026-12-21 06:33:18.286  translate: stage=dispatch gen=1000012 pair=ja-en
+  2026-12-21 06:33:18.287  translate: stage=warmup-start pair=ja-en
+  2026-12-21 06:33:18.288  translate: stage=infer-queued gen=1000012 pair=ja-en
+  2026-12-21 06:33:18.288  translate: warmup done pair=ja-en loadMs=0
+  2026-12-21 06:33:18.288  translate: stage=warmup-start pair=en-zh
+  2026-12-21 06:33:18.289  translate: warmup done pair=en-zh loadMs=0
+  2026-12-21 06:33:18.290  translate: stage=infer-start pair=ja-en inLen=6
+  2026-12-21 06:33:18.298  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2026-12-21 06:33:18.303  translate: stage=warmup-proven pair=en-zh loadMs=0
+  2026-12-21 06:33:18.732  translate: stage=infer-done pair=ja-en inferMs=442 outLen=12
+  2026-12-21 06:33:18.733  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=442
+  2026-12-21 06:33:18.734  translate: stage=dispatch gen=1000013 pair=en-zh
+  2026-12-21 06:33:18.735  translate: stage=infer-queued gen=1000013 pair=en-zh
+  2026-12-21 06:33:18.736  translate: stage=infer-start pair=en-zh inLen=12
+  2026-12-21 06:33:19.169  translate: stage=infer-done pair=en-zh inferMs=432 outLen=20
+  2026-12-21 06:33:19.171  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=432
+  2026-12-21 06:33:19.172  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=886 attempts=1 budgetMs=36000 loadMs=0 inferMs=874
+  2026-12-21 06:34:18.795  translate: idle release after 60s
+  2026-12-21 06:34:18.905  translate: engine released pairs=[ja-en, en-zh]
+  2026-12-21 06:35:32.743  translate: stage=warmup-request pair=ja-en bound=true
+  2026-12-21 06:35:32.744  translate: stage=warmup-request pair=en-zh bound=true
+  2026-12-21 06:35:32.744  translate: stage=warmup-queued pair=ja-en
+  2026-12-21 06:35:32.745  translate: stage=warmup-queued pair=en-zh
+  2026-12-21 06:35:32.747  [Translator] TB_REQ gen=16 engine=pivot sourceLen=8 composing=false sensitive=false hash=-1027720371 budgetMs=36000 cold=true loadBudgetMs=30000
+  2026-12-21 06:35:32.745  translate: stage=warmup-start pair=ja-en
+  2026-12-21 06:35:32.748  translate: stage=dispatch gen=1000014 pair=ja-en
+  2026-12-21 06:35:32.746  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+  2026-12-21 06:35:32.749  translate: stage=infer-queued gen=1000014 pair=ja-en
+  2026-12-21 06:35:32.943  translate: stage=load-done pair=ja-en loadMs=193
+  2026-12-21 06:35:32.943  translate: model loaded pair=ja-en loadMs=193 resident=[ja-en]
+  2026-12-21 06:35:32.944  translate: warmup done pair=ja-en loadMs=193
+  2026-12-21 06:35:32.944  translate: stage=warmup-start pair=en-zh
+  2026-12-21 06:35:32.946  translate: stage=load-start pair=en-zh config=/data/user/0/com.lingxi.inputmethod/files/translate/en-zh/config.yml modelBytes=49914514
+  2026-12-21 06:35:32.945  translate: stage=warmup-proven pair=ja-en loadMs=193
+  2026-12-21 06:35:33.077  translate: stage=load-done pair=en-zh loadMs=130
+  2026-12-21 06:35:33.077  translate: model loaded pair=en-zh loadMs=130 resident=[ja-en, en-zh]
+  2026-12-21 06:35:33.079  translate: stage=warmup-proven pair=en-zh loadMs=130
+  2026-12-21 06:35:33.078  translate: warmup done pair=en-zh loadMs=130
+  2026-12-21 06:35:33.078  translate: stage=infer-start pair=ja-en inLen=8
+  2026-12-21 06:35:33.520  translate: stage=infer-done pair=ja-en inferMs=441 outLen=16
+  2026-12-21 06:35:33.521  translate: done gen=1000014 pair=ja-en outLen=16 loadMs=0 inferMs=441
+  2026-12-21 06:35:33.522  translate: stage=dispatch gen=1000015 pair=en-zh
+  2026-12-21 06:35:33.523  translate: stage=infer-queued gen=1000015 pair=en-zh
+  2026-12-21 06:35:33.523  translate: stage=infer-start pair=en-zh inLen=16
+  2026-12-21 06:35:33.885  translate: stage=infer-done pair=en-zh inferMs=361 outLen=19
+  2026-12-21 06:35:33.885  translate: done gen=1000015 pair=en-zh outLen=19 loadMs=0 inferMs=361
+  2026-12-21 06:35:33.886  [Translator] TB_RESULT gen=16 status=ok engine=pivot outLen=19 elapsedMs=1142 attempts=1 budgetMs=36000 loadMs=0 inferMs=802
+  2026-12-21 06:35:37.767  TB_SLOT visible=false mode=HIDDEN heightDp=0
+  2026-12-21 06:35:54.088  TB_SLOT visible=true mode=COMPACT heightDp=40
+  2026-12-21 06:35:54.089  translate: stage=warmup-request pair=ja-en bound=true
+  2026-12-21 06:35:54.090  translate: stage=warmup-queued pair=ja-en
+  2026-12-21 06:35:54.090  translate: stage=warmup-start pair=ja-en
+  2026-12-21 06:35:54.091  translate: warmup done pair=ja-en loadMs=0
+  2026-12-21 06:35:54.272  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2026-12-21 06:35:54.443  TB_BLOCK reason=sensitive inputType=0xe1
+  2026-12-21 06:35:54.444  [Translator] TB_BLOCK reason=sensitive
+  2026-12-21 06:35:54.445  TB_SLOT visible=false mode=HIDDEN heightDp=0
+  2026-12-21 06:35:56.628  TB_BLOCK reason=sensitive inputType=0xe1
+  2026-12-21 06:35:56.629  [Translator] TB_BLOCK reason=sensitive
+cpu diag: 2026-12-21 06:24:53.848  translate: cpu cores=4 avx=true avx2=false ssse3=true sse41=true neon=false fp16=false dotprod=false
+stage segmentation ok=1 warmup_a=1 warmup_b=1
+TRANSLATE_FLAGS sentinel=1 fixture=1 kb=1 strip=1 req=1 result_ok=1 commit=1 commit_tried=1 stale=0 shot=1 pw_covered=1 pw_block=1 pw_req_delta=0 missing_a=1 dl_a=1 local_a=1 missing_b=1 dl_b=1 local_b=1 cloud_seen=0 loadinfer=1 warmup_a=1 warmup_b=1 stage=1 missing_c=1 dl_c=1 pivot_c=1 warmup_c=1 missing_d=1 dl_d=1 pivot_d=1 warmup_d=1
+VERDICT translate: PASS (sentinel + zh-en/en-zh TB_LOCAL_DL_DONE sha=ok + TB_RESULT status=ok engine=local both directions + en-ja/ja-en TB_LOCAL_DL_DONE sha=ok + TB_RESULT engine=pivot ZH->JA and JA->ZH + TB_COMMIT + password TB_BLOCK zero TB_REQ + zero engine=cloud + strip shot; stale_bonus=0)
+check visual starting (timeout 840s)
+
+=== CHECK visual (spike71 visual gate part=all: no shots, no delivery) ===
+expected version: 3.32.104 (20270193) (sentinel itself is judged by the diag checks; visual does not fake it)
+screen 1080x2400
+visual segment settings elapsed=0s/780s fg=com.android.chrome
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+fg verified com.lingxi.inputmethod (home_try1, pass 1)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings scrolled toward top (home)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings home marker seen on try 1 (fg=settings, Appearance + home rows, overlay/keyboard down)
+VISUAL_SHOT visual_settings_home.png bytes=151074 sha256=5bd2ca957dfe34fc26462a0761e83b2ae60c13581281a68785fbaa4ef2a5cf59
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (glass_try1)
+settings row 'kbstyle' tapped on pass 1 (pattern: Keyboard style|键盘样式)
+settings row 'glass' tapped on pass 1 (pattern: Glass texture|玻璃质感|玻璃纹理)
+glass page marker seen on try 1 (title + transparency/blur/frost controls)
+GLASS_NAV_OK=1
+VISUAL_SHOT visual_settings_glass.png bytes=164458 sha256=fb30eb26e97aa636e1c5fd98add483e5f4bb49dd1bac001af9d7c2173fe04349
+visual segment overlay elapsed=44s/780s fg=com.lingxi.inputmethod
+settings root pass 1 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root pass 2 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 3 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (overlay)
+overlay try 1: tapped overflow at 1020,204
+overlay menu text: Developer
+overlay menu text: About
+overlay entry not in overflow menu; dismissing menu, trying keyboard icon entry
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+overlay try 1: tapped keyboard icon at 898,204
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay try 1: keyboard covers sheet - hiding with guarded back
+back sent (overlay_hide_kb, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=435 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay marker seen (fg=settings, title + type pills, keyboard down, sheet visible)
+OVERLAY_NAV_OK=1
+VISUAL_SHOT visual_test_overlay.png bytes=142763 sha256=bcaa7634056b4393954a245e546606a5b9062cd8e42fc554ee8771765401a757
+kb_locate visual_reset_after_overlay: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=435 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (after_overlay): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (after_overlay): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+background pages served on runner 127.0.0.1:18765 via adb reverse (http pid 9814 curl_ok=1)
+visual segment kb_white elapsed=105s/780s fg=com.lingxi.inputmethod
+kb_locate visual_reset_before_bg_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=435 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (before_bg_white): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (before_bg_white): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_white try 1)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_white, try 2, pos=down)
+VISUAL_KB_OK visual_kb_white keyboard verified before shot
+VISUAL_SHOT visual_kb_white.png bytes=654952 sha256=ef8c1c955a8577c8865cf8180e640648a6a2cd321e35d9766684d76e46671794
+tapped 123 numeric face (white) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_number_white.png bytes=581275 sha256=d203a67a7ea32dcc3034a856512d0a8aa4c24d6fb8d20f406f67a3ddca95292c
+tapped ABC back to letters (white) at 108 2180 (per-mille 100,772 bottom-anchored, live frame [0 1436 1080 2400])
+visual segment kb_color elapsed=130s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_color, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_color): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_color, pass 1)
+background page color visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=59699 blue_cx=943 blue_top=1070 blue_bot=2226 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_color try 1)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_color, try 2, pos=down)
+VISUAL_KB_OK visual_kb_color keyboard verified before shot
+VISUAL_SHOT visual_kb_color.png bytes=661335 sha256=a03b5bdc3febf141e1e6cb9bd2919a28eed4bc727fe73ca56806d42631bff637
+tapped 123 numeric face (color) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1394 1080 2358])
+VISUAL_SHOT visual_number_color.png bytes=587613 sha256=aaa6e1db43af670270168a4408a65e9350eea6fc3f5c54843e096f0689dfe478
+tapped ABC back to letters (color) at 108 2180 (per-mille 100,772 bottom-anchored, live frame [0 1436 1080 2400])
+visual segment kb_dark elapsed=156s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_dark, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_dark): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_dark, pass 1)
+background page dark visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_dark try 1)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_dark, try 2, pos=down)
+VISUAL_KB_OK visual_kb_dark keyboard verified before shot
+VISUAL_SHOT visual_kb_dark.png bytes=654979 sha256=ee111b7486e66c6b8c7b376ea11f851f5f995a86b60d07467d76644bf35aea10
+visual segment panels elapsed=179s/780s fg=com.android.chrome
+consent pregrant (before_panels): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+ime process reset (before_panels): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:before_panels): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate visual_reset_before_panels: frame=[0 1394 1080 2358] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (before_panels): keyboard surface not up, no back (fg=com.android.chrome)
+ime state reset (before_panels): fg=com.android.chrome frame=[0 1394 1080 2358]
+kb_locate visual_host_kbcheck1: frame=[0 1394 1080 2358] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_host_1: frame=[0 1394 1080 2358] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, host_1 try 1)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (host_1, try 2, pos=down)
+panels host ready: Chrome white page + keyboard up (fg=com.android.chrome)
+visual segment visual_panel_grid elapsed=210s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_grid, try 1, pos=down)
+DIAG_SEQ grid pre-tap fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_pre_visual_panel_grid.png
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ grid +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_1s.png
+kb_locate visual_diag_grid_1s: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+DIAG_SEQ grid +1s keyboard surface NOT visible
+probe visual_diag_grid_1s gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=244 stdev=28 white=0.93 blue=0.007
+grid_visible visual_diag_grid_1s: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+DIAG_SEQ grid +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_3s.png
+DIAG_SEQ logcat: 12-21 06:39:21.367 10859 10859 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=125534893
+DIAG_SEQ logcat: 12-21 06:39:21.486 10859 10859 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-21 06:39:21.486 10859 10859 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=125534893
+DIAG_SEQ logcat: 12-21 06:39:21.492 10859 10859 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-21 06:39:21.494 10859 10859 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=125534893
+VISUAL_SHOT visual_panel_grid.png bytes=789481 sha256=82810fb6daa342c0f8faf0325fe196ecd897638c5eac98f1d29b4bd8b0b9bc3b
+probe visual_panel_grid gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=244 stdev=28 white=0.93 blue=0.007
+grid_visible visual_panel_grid: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+VISUAL_PANEL_OK visual_panel_grid marker=grid try=1 sha256=82810fb6daa342c0f8faf0325fe196ecd897638c5eac98f1d29b4bd8b0b9bc3b
+visual segment visual_panel_handwriting elapsed=233s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=244 stdev=28 white=0.93 blue=0.007
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid already open (try 1, fg=Chrome)
+tapped grid handwriting card centre at 158 1784 (per-mille 147,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_handwriting.png bytes=843160 sha256=7e2f49ce79ccab53214d9a88b40ecbacde9ef7be83311cd38fef2dd2121a934d
+probe visual_panel_handwriting canvas: mean=243 stdev=1 white=1.00 blue=0.000 gridband: mean=228 stdev=34 white=0.63 blue=0.111 bottom: mean=240 stdev=34 white=0.63 blue=0.000
+hw_panel_visible visual_panel_handwriting: canvas stdev=1 white=1.00 grid-band stdev=34 blue=0.111 bottom stdev=34 (need canvas<8 + bottom>=20 + (grid-band<8 or not-downloaded white>=0.95+blue>=0.05))
+VISUAL_PANEL_OK visual_panel_handwriting marker=hw try=1 sha256=7e2f49ce79ccab53214d9a88b40ecbacde9ef7be83311cd38fef2dd2121a934d
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_handwriting: frame-band mean=228 stdev=34 (panel/grid mean<=250; bare white page mean=255)
+panel close (handwriting): panel surface up - guarded back closes panel
+back sent (close_panel_handwriting, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (handwriting), keyboard back
+visual segment visual_panel_ocr elapsed=250s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=219 stdev=40 white=0.16 blue=0.000 cardband: mean=230 stdev=22 white=0.16 blue=0.000
+grid_visible visual_grid_open_probe: empty-band stdev=40 mean=219 card-band stdev=22 (need stdev<8, 235<=mean<=250, card stdev>=25)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (grid_open_1, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=244 stdev=28 white=0.93 blue=0.007
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid opened (try 1)
+tapped grid OCR card centre at 411 1784 (per-mille 381,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_ocr.png bytes=832029 sha256=99bd367dd7c46e216b26d530645dbf6a8ae325bbccb8e625e6d7996ae1b5a285
+kb_locate visual_panel_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_ocr marker=generic try=1 sha256=99bd367dd7c46e216b26d530645dbf6a8ae325bbccb8e625e6d7996ae1b5a285
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_ocr: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (ocr): panel surface up - guarded back closes panel
+back sent (close_panel_ocr, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (ocr), keyboard back
+visual segment visual_panel_emoji elapsed=287s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_emoji, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar emoji try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar emoji try1 at 270 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 250, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar emoji try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_emoji.png bytes=866167 sha256=02f332d5e91651af8679b49747eaeef74bffa2b6ec62d05eff41d2dca3d8d615
+kb_locate visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_emoji marker=generic try=1 sha256=02f332d5e91651af8679b49747eaeef74bffa2b6ec62d05eff41d2dca3d8d615
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_emoji: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (emoji): panel surface up - guarded back closes panel
+back sent (close_panel_emoji, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (emoji), keyboard back
+visual segment visual_panel_translate elapsed=317s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_translate, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar translate single tap try1 x=450 y=1495
+VISUAL_SHOT visual_panel_translate.png bytes=736536 sha256=f04d4b301e2996dca822b888578a4147fa786af5421a3a8e7c70f06813a798cc
+kb_locate visual_panel_translate: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel marker visual_panel_translate: strip proven (TB_SLOT visible=true delta, keyboard visible)
+VISUAL_PANEL_OK visual_panel_translate marker=strip try=1 sha256=f04d4b301e2996dca822b888578a4147fa786af5421a3a8e7c70f06813a798cc
+kb_locate visual_close_translate_strip: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+closing translate strip: single tap x=450 y=1495
+kb_locate visual_close_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel already closed (translate), keyboard visible, no back
+visual segment visual_panel_voice elapsed=336s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_voice, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar voice try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar voice try1 at 629 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 583, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar voice try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_voice.png bytes=577377 sha256=f6787a71ebf5e035215013916d2ba450d0e84ef66a9e2abb2b04a60d5de1eb48
+kb_locate visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_voice marker=generic try=1 sha256=f6787a71ebf5e035215013916d2ba450d0e84ef66a9e2abb2b04a60d5de1eb48
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_voice: frame-band mean=248 stdev=30 (panel/grid mean<=250; bare white page mean=255)
+panel close (voice): panel surface up - guarded back closes panel
+back sent (close_panel_voice, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (voice), keyboard back
+visual segment visual_panel_jev elapsed=364s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_jev, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar AI (JEV) try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar AI (JEV) try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_NO_TRANSITION toolbar AI (JEV) try1 attempt 1 tapped_y=1495 blue_top 2090->2090 - next prefer=B
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 1: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 2: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 3: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 4: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 5: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 6: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 7: y=none band=72-1680 fg=com.android.chrome
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar AI (JEV) try1 attempt 2 measure 8: y=none band=72-1680 fg=com.android.chrome
+TOOLBAR_TAP_SKIPPED toolbar AI (JEV) try1 (no same-state recurrence in 8 measures, A=1495 B=none prefer=B)
+JEV consent dialog gone on pass 1
+VISUAL_SHOT visual_panel_jev.png bytes=185268 sha256=ac491ed6f60c98cdaa421bed1694f175b5c1442c6fa968d4527fbc2114293788
+kb_locate visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_jev marker=jev try=1 sha256=ac491ed6f60c98cdaa421bed1694f175b5c1442c6fa968d4527fbc2114293788
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_jev: frame-band mean=217 stdev=6 (panel/grid mean<=250; bare white page mean=255)
+panel close (jev): panel surface up - guarded back closes panel
+back sent (close_panel_jev, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (jev), keyboard back
+kb_locate visual_reset_after_visual: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_after_visual, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (after_visual): fg=com.android.chrome frame=[0 1436 1080 2400]
+ime re-selected after visual: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+visual state isolation done: fg=com.google.android.apps.nexuslauncher frame=[0 1436 1080 2400]
+--- visual gate validation (required shots, min 15000B, PNG, mutually distinct) ---
+VISUAL_SHOT visual_kb_white.png bytes=654952 sha256=ef8c1c955a8577c8865cf8180e640648a6a2cd321e35d9766684d76e46671794 png_magic=89504e47
+VISUAL_SHOT visual_kb_color.png bytes=661335 sha256=a03b5bdc3febf141e1e6cb9bd2919a28eed4bc727fe73ca56806d42631bff637 png_magic=89504e47
+VISUAL_SHOT visual_kb_dark.png bytes=654979 sha256=ee111b7486e66c6b8c7b376ea11f851f5f995a86b60d07467d76644bf35aea10 png_magic=89504e47
+VISUAL_SHOT visual_number_white.png bytes=581275 sha256=d203a67a7ea32dcc3034a856512d0a8aa4c24d6fb8d20f406f67a3ddca95292c png_magic=89504e47
+VISUAL_SHOT visual_number_color.png bytes=587613 sha256=aaa6e1db43af670270168a4408a65e9350eea6fc3f5c54843e096f0689dfe478 png_magic=89504e47
+VISUAL_SHOT visual_settings_home.png bytes=151074 sha256=5bd2ca957dfe34fc26462a0761e83b2ae60c13581281a68785fbaa4ef2a5cf59 png_magic=89504e47
+VISUAL_SHOT visual_settings_glass.png bytes=164458 sha256=fb30eb26e97aa636e1c5fd98add483e5f4bb49dd1bac001af9d7c2173fe04349 png_magic=89504e47
+VISUAL_SHOT visual_test_overlay.png bytes=142763 sha256=bcaa7634056b4393954a245e546606a5b9062cd8e42fc554ee8771765401a757 png_magic=89504e47
+VISUAL_SHOT visual_panel_grid.png bytes=789481 sha256=82810fb6daa342c0f8faf0325fe196ecd897638c5eac98f1d29b4bd8b0b9bc3b png_magic=89504e47
+VISUAL_SHOT visual_panel_jev.png bytes=185268 sha256=ac491ed6f60c98cdaa421bed1694f175b5c1442c6fa968d4527fbc2114293788 png_magic=89504e47
+VISUAL_SHOT visual_panel_handwriting.png bytes=843160 sha256=7e2f49ce79ccab53214d9a88b40ecbacde9ef7be83311cd38fef2dd2121a934d png_magic=89504e47
+VISUAL_SHOT visual_panel_ocr.png bytes=832029 sha256=99bd367dd7c46e216b26d530645dbf6a8ae325bbccb8e625e6d7996ae1b5a285 png_magic=89504e47
+VISUAL_SHOT visual_panel_emoji.png bytes=866167 sha256=02f332d5e91651af8679b49747eaeef74bffa2b6ec62d05eff41d2dca3d8d615 png_magic=89504e47
+VISUAL_SHOT visual_panel_translate.png bytes=736536 sha256=f04d4b301e2996dca822b888578a4147fa786af5421a3a8e7c70f06813a798cc png_magic=89504e47
+VISUAL_SHOT visual_panel_voice.png bytes=577377 sha256=f6787a71ebf5e035215013916d2ba450d0e84ef66a9e2abb2b04a60d5de1eb48 png_magic=89504e47
+VISUAL_NAV_FAIL_LIST: none
+VISUAL_SHOTS ok=15/15 bad: none
+DIAG 2026-12-21 06:38:09.837  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-21 06:38:10.839  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-21 06:38:33.859  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-21 06:38:34.858  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-21 06:38:36.508  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-21 06:38:37.509  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-21 06:39:05.651  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+DIAG 2026-12-21 06:39:08.736  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-21 06:39:09.008  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-21 06:39:41.710  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+--- region-by-region review placeholders (adjudicator fills every line, compares v4 card + design tokens, attaches shots to the report) ---
+VISUAL_REVIEW [ ] visual_kb_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_dark.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_home.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_glass.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_test_overlay.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_grid.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_jev.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_handwriting.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_ocr.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_emoji.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_translate.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_voice.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VERDICT visual: PASS (shots complete 15/15 and distinct; layering NOT judged here - delivery still requires the filled VISUAL_REVIEW lines and the shots attached to the report)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
