@@ -1,0 +1,119 @@
+=== lingxi-ci-bench ===
+run_id: 50865247439  checks: typo
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typo starting (timeout 900s)
+
+=== CHECK typo (spike111 typo tolerance probe) ===
+expected version: 3.32.113 (20270202)
+host page marker seen (typo_off pass 3)
+keyboard ready (typo_off): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_default_off.png bytes=691943 sha256=e06fba1e0215576c93001a2426c1399d4b5763172a7ce1e09cbfeb8eafb07813
+default-off typo diag before=0 after=0
+virtual keyboard page opened (typo_on nav pass 1)
+typo row center (typo_on pass 1): cy=2066 delta=866 - small swipe
+typo row center (typo_on pass 2): cy=2066 delta=866 - small swipe
+typo row center (typo_on pass 3): cy=2066 delta=866 - small swipe
+typo row center (typo_on pass 4): cy=2066 delta=866 - small swipe
+typo row center (typo_on pass 5): cy=2066 delta=866 - small swipe
+typo row center (typo_on pass 6): cy=2066 delta=866 - small swipe
+typo row center (typo_on): still outside band after 6 swipes cy=2066
+typo switch row found (typo_on pass 7) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_before.png bytes=304824 sha256=3612844643b78dc98756139efa57e27c825604d9ee4495004ea6d7d85fc22477
+typo row center (typo_on_after pass 1): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after pass 2): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after pass 3): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after pass 4): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after pass 5): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after pass 6): cy=2066 delta=866 - small swipe
+typo row center (typo_on_after): still outside band after 6 swipes cy=2066
+typo switch after tap (typo_on readback 1) checked=true want=true
+TYPO_SHOT typo_switch_typo_on_after.png bytes=305883 sha256=aa24672bf5ccee4b995fbf8473af6242fe5de748dff36f913b9ed8d633bd6b10
+host page marker seen (typo_on pass 1)
+keyboard ready (typo_on): frame=[0 1436 1080 2400] h=964
+typo appended proven (adjacent): count=1 baseline=0
+TYPO_SHOT typo_nihap.png bytes=691636 sha256=b28b88623166f1668572f74df50b7b9e0e0e7d70ef8b06817c39c4c5284052a5
+typo appended proven (transposition): count=3 baseline=1
+TYPO_SHOT typo_xieixe.png bytes=692060 sha256=52cc96078e3e0eae0136ae180afdad8fe40790e066b66a2b5cd59d54f839a6ae
+typo appended proven (missing): count=4 baseline=3
+TYPO_SHOT typo_niho.png bytes=689913 sha256=7ff4fabff0d595bb7f5e2336e824baafe27a94839cf71b7a3fe7067b6087da2b
+host page marker seen (typo_exact pass 1)
+keyboard ready (typo_exact): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_exact.png bytes=692296 sha256=3de565d3de34c38f58971f54998aaf5d8ddc4f3ca7b96a034cdb78b1bd0fb847
+exact typo probe diag before=4 after=4
+host page marker seen (typo_pw pass 1)
+keyboard ready (typo_pw): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_password.png bytes=650637 sha256=6c993b87be65d48c00e1383eccc63d729dcd60aa95718482a48cbb82e836f124
+password typo diag before=4 after=4
+typo switch row visible (typo_restore nav pass 1)
+typo row center (typo_restore pass 1): cy=2066 delta=866 - small swipe
+typo row center (typo_restore pass 2): cy=2066 delta=866 - small swipe
+typo row center (typo_restore pass 3): cy=2066 delta=866 - small swipe
+typo row center (typo_restore pass 4): cy=2066 delta=866 - small swipe
+typo row center (typo_restore pass 5): cy=2066 delta=866 - small swipe
+typo row center (typo_restore pass 6): cy=2066 delta=866 - small swipe
+typo row center (typo_restore): still outside band after 6 swipes cy=2066
+typo switch row found (typo_restore pass 1) checked=true want=false
+TYPO_SHOT typo_switch_typo_restore_before.png bytes=306374 sha256=69eb3d16a023ff6bb16989279ea7f63698d440f260f1543eb5201f8c570fc952
+typo row center (typo_restore_after pass 1): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after pass 2): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after pass 3): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after pass 4): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after pass 5): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after pass 6): cy=2066 delta=866 - small swipe
+typo row center (typo_restore_after): still outside band after 6 swipes cy=2066
+typo switch after tap (typo_restore readback 1) checked=false want=false
+TYPO_SHOT typo_switch_typo_restore_after.png bytes=305119 sha256=560701f3af82dc692674f62208e81c2cf278a82bd722b67b48cfa77edd51753c
+TYPO_DIAG_DUMP begin (final)
+TYPO_DIAG 2026-12-21 18:11:55.564  typo: probe variants=6 appended=4 switchMs=26 maxVariantMs=6 suppressed=5 rawPreserved=1 pool=2 activate=2 restore=1
+TYPO_DIAG 2026-12-21 18:12:03.545  typo: probe variants=4 appended=4 switchMs=8 maxVariantMs=3 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-21 18:12:03.910  typo: probe variants=7 appended=4 switchMs=12 maxVariantMs=2 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-21 18:12:11.466  typo: probe variants=7 appended=4 switchMs=8 maxVariantMs=1 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG_DUMP end (final)
+TYPO_FLAGS sentinel=1 kb=1 default_off=1 on=1 adjacent=1 transposition=1 missing=1 exact=1 pw_zero=1 restore=1 privacy=1
+VERDICT typo: PASS (default off zero, adjacent/transposition/missing appended>=1 rawPreserved, exact zero, password zero, privacy; shots for appended-candidate adjudication)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
