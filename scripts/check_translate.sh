@@ -11,7 +11,15 @@
 # on the current source: TB_REQ engine=local, TB_RESULT
 # status=ok engine=local with loadMs/inferMs. Phase A is the
 # default ZH->EN route (pair zh-en); phase B long-presses the
-# strip language label to swap EN->ZH (pair en-zh). Download
+# strip language label to swap EN->ZH (pair en-zh). Phase C
+# (spike103 follow-up): Han text committed via pinyin makes
+# detection pick ZH, a lang-label tap cycles target to JA so
+# the route becomes the ZH->JA pivot (pairs zh-en+en-ja,
+# en-ja downloads), then a long-press swap gives the JA->ZH
+# pivot (pairs ja-en+en-zh, ja-en downloads); both results
+# must carry engine=pivot. English-only text can never prove
+# a pivot: detection rewrites src to EN whenever EN is
+# neither src nor tgt. Download
 # waits are capped at 720s per direction (workflow budget
 # 50min). Password gate scenario unchanged.
 # Check: spike99 translation strip (spike98 v1 + run96 fixes) (pluginStripSlot 40dp above
@@ -223,6 +231,64 @@ strip_tap_result() { # $1 = label; taps once at dy=0 geometry
   return 1
 }
 
+# Phase C helpers: strip language label tap (cycle target) /
+# long-press (swap), same geometry as the phase B swap.
+strip_lang_tap() { # $1 = label
+  snap "translate_strip_prelang_$1"
+  if kb_visible "translate_strip_prelang_$1"; then
+    local toolbar_y strip_y
+    toolbar_y=$((KB_LOC_TOP - 595 * SH / 2400))
+    strip_y=$((toolbar_y - 110 * SH / 2400))
+    log "lang label tap ($1) x=$((SW * 230 / 1000)) y=$strip_y"
+    tap_xy $((SW * 230 / 1000)) "$strip_y"
+    return 0
+  fi
+  log "lang label tap ($1): keyboard not located, no blind tap"
+  return 1
+}
+strip_lang_longpress() { # $1 = label
+  snap "translate_strip_prelang_$1"
+  if kb_visible "translate_strip_prelang_$1"; then
+    local toolbar_y strip_y lang_x
+    toolbar_y=$((KB_LOC_TOP - 595 * SH / 2400))
+    strip_y=$((toolbar_y - 110 * SH / 2400))
+    lang_x=$((SW * 230 / 1000))
+    log "lang label long-press swap ($1) x=$lang_x y=$strip_y"
+    adb shell input swipe "$lang_x" "$strip_y" "$lang_x" "$strip_y" 900 >/dev/null 2>&1
+    return 0
+  fi
+  log "lang label long-press ($1): keyboard not located, no blind tap"
+  return 1
+}
+
+# Phase C: commit Han text by real pinyin taps (geometry from
+# check_typing, bottom-anchored bench_pt; strip sits above the
+# candidate bar and does not move the key rows). Space commits
+# the top candidate. Caller toggles schema back to Chinese.
+type_han_word() { # $1 = pinyin word
+  local word="$1" i ch pm xy
+  for i in $(seq 1 ${#word}); do
+    ch=$(printf '%s' "$word" | cut -c"$i")
+    case "$ch" in
+      q) pm="50 211" ;; w) pm="150 211" ;; e) pm="250 211" ;;
+      r) pm="350 211" ;; t) pm="450 211" ;; y) pm="550 211" ;;
+      u) pm="650 211" ;; i) pm="750 211" ;; o) pm="850 211" ;;
+      p) pm="950 211" ;;
+      a) pm="100 398" ;; s) pm="200 398" ;; d) pm="300 398" ;;
+      f) pm="400 398" ;; g) pm="500 398" ;; h) pm="600 398" ;;
+      j) pm="700 398" ;; k) pm="800 398" ;; l) pm="900 398" ;;
+      z) pm="200 585" ;; x) pm="300 585" ;; c) pm="400 585" ;;
+      v) pm="500 585" ;; b) pm="600 585" ;; n) pm="700 585" ;;
+      m) pm="800 585" ;;
+      *) return 1 ;;
+    esac
+    xy=$(bench_pt "$SW" "$SH" $pm); tap_xy $xy
+  done
+  sleep 1
+  xy=$(bench_pt "$SW" "$SH" 500 772); tap_xy $xy
+  sleep 2
+}
+
 # Wait for one direction download to finish: TB_LOCAL_DL_DONE
 # pair=$1 sha=ok. Polls 5s, cap 720s (two directions worst
 # 24min inside the 50min workflow budget). Logs percent lines
@@ -300,8 +366,8 @@ wait_warmup_proof() { # $1 = pair; 0 iff proven within 90s
 
 # Wait for a local result after download auto-continue (or a
 # fresh request): TB_RESULT status=ok engine=local delta.
-wait_local_result() { # $1 = label; sets RESULT_LINE
-  local res_before i
+wait_local_result() { # $1 = label, $2 = engine (default local); sets RESULT_LINE
+  local res_before i engine="${2:-local}"
   # spike102 run50635020769: auto-continue result lands during
   # warmup wait, before a snapshot here; callers set RESULT_BASELINE
   # before warmup so the delta includes that early result.
@@ -312,9 +378,9 @@ wait_local_result() { # $1 = label; sets RESULT_LINE
       RESULT_LINE=$(tb_last "TB_RESULT")
       log "TB_RESULT ($1) after $((i * 2))s: $RESULT_LINE"
       case "$RESULT_LINE" in
-        *"status=ok"*"engine=local"*"loadMs="*"inferMs="*)
+        *"status=ok"*"engine=$engine"*"loadMs="*"inferMs="*)
           LOADINFER_OK=1; return 0 ;;
-        *"status=ok"*"engine=local"*)
+        *"status=ok"*"engine=$engine"*)
           log "TB_RESULT ok but loadMs/inferMs missing (spike101 gate)"; return 1 ;;
         *) return 1 ;;
       esac
@@ -329,18 +395,27 @@ wait_local_result() { # $1 = label; sets RESULT_LINE
 # loads; edit the source and retry once to prove the warm path
 # before judging. Cold budget separation should make the first
 # result ok already; the retry is the belt-and-braces proof.
-wait_local_result_retry() { # $1 = label
-  if wait_local_result "$1"; then return 0; fi
+wait_local_result_retry() { # $1 = label, $2 = engine (default local)
+  if wait_local_result "$1" "${2:-local}"; then return 0; fi
   log "first local result not ok ($1): ${RESULT_LINE:-none}; editing source, warm retry"
   RESULT_BASELINE=$(tb_count "TB_RESULT")
-  adb shell input text "%sagain." >/dev/null 2>&1
-  sleep 2
-  wait_local_result "${1}_warm_retry"
+  if [ "${2:-local}" = "pivot" ]; then
+    # Chinese schema is up in phase C/D: an adb Latin edit would
+    # sit in composition and never schedule; commit Han instead
+    # (keeps detection on ZH, pivot route unchanged).
+    type_han_word xiexie
+  else
+    adb shell input text "%sagain." >/dev/null 2>&1
+    sleep 2
+  fi
+  wait_local_result "${1}_warm_retry" "${2:-local}"
 }
 
 LOCAL_A_OK=0; LOCAL_B_OK=0; DL_A_OK=0; DL_B_OK=0; LOADINFER_OK=0
 WARMUP_A_OK=0; WARMUP_B_OK=0; STAGE_OK=0
 MISSING_A_OK=0; MISSING_B_OK=0; CLOUD_SEEN=0; LOCAL_ERR_LINE=""
+DL_C_OK=0; DL_D_OK=0; PIVOT_C_OK=0; PIVOT_D_OK=0
+WARMUP_C_OK=0; WARMUP_D_OK=0; MISSING_C_OK=0; MISSING_D_OK=0
 if [ "$KB_OK" = "1" ]; then
   # English schema so the sentence commits without composition
   # (composing text is read-only for the strip by BarArbiter).
@@ -508,6 +583,105 @@ if [ "$KB_OK" = "1" ]; then
         fi
       fi
     fi
+    # ---- Phase C: JA pivots ZH->JA then JA->ZH ----
+    # State after phase B: src=EN tgt=ZH, English schema,
+    # English field text. Commit Han text first (detected ZH
+    # equals tgt, src stays EN), then tap the lang label:
+    # tgt ZH->EN equals src so it skips to JA, detection then
+    # rewrites src EN->ZH (ZH is neither src nor tgt), route
+    # ZH->JA pivot, only en-ja missing. Long-press swap then
+    # gives JA->ZH pivot (Han detected = tgt, src stays JA),
+    # only ja-en missing. Both results engine=pivot.
+    if [ "$LOCAL_B_OK" = "1" ]; then
+      xy=$(bench_pt "$SW" "$SH" 805 772); tap_xy $xy
+      log "schema toggle back to Chinese tapped at $xy (phase C)"
+      sleep 2
+      type_han_word nihao
+      type_han_word zhongguo
+      snap translate_strip_han_c; shot_log translate_strip_han_c
+      for try in 1 2; do
+        strip_lang_tap "pivot_c_$try" || { sleep 2; continue; }
+        sleep 3
+        if [ "$(tb_count "TB_LOCAL_MODEL pair=en-ja state=NOT_DOWNLOADED")" -ge 1 ]; then
+          MISSING_C_OK=1; break
+        fi
+        log "en-ja missing state not seen yet (try $try, last TB_LOCAL: $(tb_last "TB_LOCAL"))"
+      done
+      log "model-missing en-ja proven=$MISSING_C_OK: $(tb_last "TB_LOCAL_MODEL pair=en-ja")"
+      snap translate_strip_download_c; shot_log translate_strip_download_c
+      if [ "$MISSING_C_OK" = "1" ]; then
+        dl_started=0
+        for try in 1 2 3; do
+          strip_tap_result "dl_c_$try" || { sleep 2; continue; }
+          sleep 4
+          if [ "$(tb_count "TB_LOCAL_DL pair=en-ja")" -ge 1 ] || \
+             [ "$(tb_count "TB_LOCAL_DL_DONE pair=en-ja")" -ge 1 ]; then
+            dl_started=1; log "en-ja download started (try $try)"; break
+          fi
+          if [ "$(tb_count "TB_LOCAL_ERR reason=metered")" -ge 1 ]; then
+            log "metered confirm armed (en-ja), tapping again"
+            strip_tap_result "dl_c_confirm" && sleep 4
+            if [ "$(tb_count "TB_LOCAL_DL pair=en-ja")" -ge 1 ] || \
+               [ "$(tb_count "TB_LOCAL_DL_DONE pair=en-ja")" -ge 1 ]; then
+              dl_started=1; log "en-ja download started after metered confirm"; break
+            fi
+          fi
+          log "en-ja download not started yet (try $try)"
+        done
+        if [ "$dl_started" = "1" ] && wait_local_download en-ja; then
+          DL_C_OK=1
+          RESULT_BASELINE=$(tb_count "TB_RESULT")
+          if wait_warmup_proof en-ja; then WARMUP_C_OK=1; fi
+          if wait_local_result_retry phase_c pivot; then PIVOT_C_OK=1; fi
+          snap translate_strip_result_c; shot_log translate_strip_result_c
+        else
+          LOCAL_ERR_LINE=$(tb_last "TB_LOCAL_ERR")
+          log "phase C download failed/unproven (started=$dl_started err=${LOCAL_ERR_LINE:-none})"
+        fi
+      fi
+    fi
+    if [ "$PIVOT_C_OK" = "1" ]; then
+      for try in 1 2; do
+        strip_lang_longpress "pivot_d_$try" || { sleep 2; continue; }
+        sleep 3
+        if [ "$(tb_count "TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED")" -ge 1 ]; then
+          MISSING_D_OK=1; break
+        fi
+        log "ja-en missing state not seen yet (try $try, last TB_LOCAL: $(tb_last "TB_LOCAL"))"
+      done
+      log "model-missing ja-en proven=$MISSING_D_OK: $(tb_last "TB_LOCAL_MODEL pair=ja-en")"
+      snap translate_strip_download_d; shot_log translate_strip_download_d
+      if [ "$MISSING_D_OK" = "1" ]; then
+        dl_started=0
+        for try in 1 2 3; do
+          strip_tap_result "dl_d_$try" || { sleep 2; continue; }
+          sleep 4
+          if [ "$(tb_count "TB_LOCAL_DL pair=ja-en")" -ge 1 ] || \
+             [ "$(tb_count "TB_LOCAL_DL_DONE pair=ja-en")" -ge 1 ]; then
+            dl_started=1; log "ja-en download started (try $try)"; break
+          fi
+          if [ "$(tb_count "TB_LOCAL_ERR reason=metered")" -ge 1 ]; then
+            log "metered confirm armed (ja-en), tapping again"
+            strip_tap_result "dl_d_confirm" && sleep 4
+            if [ "$(tb_count "TB_LOCAL_DL pair=ja-en")" -ge 1 ] || \
+               [ "$(tb_count "TB_LOCAL_DL_DONE pair=ja-en")" -ge 1 ]; then
+              dl_started=1; log "ja-en download started after metered confirm"; break
+            fi
+          fi
+          log "ja-en download not started yet (try $try)"
+        done
+        if [ "$dl_started" = "1" ] && wait_local_download ja-en; then
+          DL_D_OK=1
+          RESULT_BASELINE=$(tb_count "TB_RESULT")
+          if wait_warmup_proof ja-en; then WARMUP_D_OK=1; fi
+          if wait_local_result_retry phase_d pivot; then PIVOT_D_OK=1; fi
+          snap translate_strip_result_d; shot_log translate_strip_result_d
+        else
+          LOCAL_ERR_LINE=$(tb_last "TB_LOCAL_ERR")
+          log "phase D download failed/unproven (started=$dl_started err=${LOCAL_ERR_LINE:-none})"
+        fi
+      fi
+    fi
     [ "$(tb_count "engine=cloud")" -gt "$cloud_before" ] && CLOUD_SEEN=1
     log "cloud fallback assertion: engine=cloud delta=$(( $(tb_count "engine=cloud") - cloud_before )) (want 0, default off)"
   fi
@@ -664,7 +838,7 @@ if [ "$(tb_count "stage=bind-connected")" -ge 1 ] && \
    [ "$(tb_count "translate: cpu ")" -ge 1 ]; then STAGE_OK=1; fi
 log "cpu diag: $(tb_last "translate: cpu ")"
 log "stage segmentation ok=$STAGE_OK warmup_a=$WARMUP_A_OK warmup_b=$WARMUP_B_OK"
-log "TRANSLATE_FLAGS sentinel=$SENTINEL_OK fixture=$FIXTURE_OK kb=$KB_OK strip=$STRIP_OK req=$REQ_OK result_ok=$RESULT_OK commit=$COMMIT_OK commit_tried=$COMMIT_TRIED stale=$STALE_SEEN shot=$STRIP_SHOT pw_covered=$PW_COVERED pw_block=$PW_BLOCK_OK pw_req_delta=$PW_REQ_DELTA missing_a=$MISSING_A_OK dl_a=$DL_A_OK local_a=$LOCAL_A_OK missing_b=$MISSING_B_OK dl_b=$DL_B_OK local_b=$LOCAL_B_OK cloud_seen=$CLOUD_SEEN loadinfer=$LOADINFER_OK warmup_a=$WARMUP_A_OK warmup_b=$WARMUP_B_OK stage=$STAGE_OK"
+log "TRANSLATE_FLAGS sentinel=$SENTINEL_OK fixture=$FIXTURE_OK kb=$KB_OK strip=$STRIP_OK req=$REQ_OK result_ok=$RESULT_OK commit=$COMMIT_OK commit_tried=$COMMIT_TRIED stale=$STALE_SEEN shot=$STRIP_SHOT pw_covered=$PW_COVERED pw_block=$PW_BLOCK_OK pw_req_delta=$PW_REQ_DELTA missing_a=$MISSING_A_OK dl_a=$DL_A_OK local_a=$LOCAL_A_OK missing_b=$MISSING_B_OK dl_b=$DL_B_OK local_b=$LOCAL_B_OK cloud_seen=$CLOUD_SEEN loadinfer=$LOADINFER_OK warmup_a=$WARMUP_A_OK warmup_b=$WARMUP_B_OK stage=$STAGE_OK missing_c=$MISSING_C_OK dl_c=$DL_C_OK pivot_c=$PIVOT_C_OK warmup_c=$WARMUP_C_OK missing_d=$MISSING_D_OK dl_d=$DL_D_OK pivot_d=$PIVOT_D_OK warmup_d=$WARMUP_D_OK"
 
 VERDICT_DONE=1
 if [ "$KB_OK" != "1" ] || [ "$STRIP_OK" != "1" ]; then
@@ -682,12 +856,13 @@ elif [ "$PW_COVERED" = "1" ] && { [ "$PW_BLOCK_OK" != "1" ] || [ "$PW_REQ_DELTA"
 elif [ "$SENTINEL_OK" = "1" ] && [ "$STRIP_SHOT" = "1" ]; then
   partial=""
   [ "$LOCAL_B_OK" != "1" ] && partial="$partial en-zh-unproven"
+  { [ "$PIVOT_C_OK" != "1" ] || [ "$PIVOT_D_OK" != "1" ]; } && partial="$partial ja-pivot-unproven"
   [ "$PW_COVERED" != "1" ] && partial="$partial password-uncovered"
   [ "$COMMIT_OK" != "1" ] && partial="$partial commit-unproven"
   if [ -n "$partial" ]; then
     log "VERDICT translate: PASS (partial:$partial) (core: sentinel + TB_LOCAL_MODEL NOT_DOWNLOADED + TB_LOCAL_DL_DONE sha=ok + TB_RESULT status=ok engine=local loadMs/inferMs + zero engine=cloud + strip shot; stale_bonus=$STALE_SEEN)"
   else
-    log "VERDICT translate: PASS (sentinel + zh-en/en-zh TB_LOCAL_DL_DONE sha=ok + TB_RESULT status=ok engine=local both directions + TB_COMMIT + password TB_BLOCK zero TB_REQ + zero engine=cloud + strip shot; stale_bonus=$STALE_SEEN)"
+    log "VERDICT translate: PASS (sentinel + zh-en/en-zh TB_LOCAL_DL_DONE sha=ok + TB_RESULT status=ok engine=local both directions + en-ja/ja-en TB_LOCAL_DL_DONE sha=ok + TB_RESULT engine=pivot ZH->JA and JA->ZH + TB_COMMIT + password TB_BLOCK zero TB_REQ + zero engine=cloud + strip shot; stale_bonus=$STALE_SEEN)"
   fi
 else
   log "VERDICT translate: INCONCLUSIVE (local core diag ok but sentinel=$SENTINEL_OK shot=$STRIP_SHOT incomplete)"
