@@ -1,0 +1,27 @@
+12-21 04:33:00.017  9645  9645 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-21 04:33:00.017  9645  9679 I [jev-http]: [JevPlugin] mlkit warmup ok
+12-21 04:35:28.043  9645  9645 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-21 04:35:28.043  9645  9645 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1797827788043 stage=正在捕获 captureArrived=false
+12-21 04:35:28.044  9645  9645 I [main]  : [JevPlugin] panel attach gen=1 viewHash=52176379
+12-21 04:35:28.044  9645 10517 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1
+12-21 04:35:28.044  9645 10517 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=1ms
+12-21 04:35:28.051  9645  9645 I [main]  : [JevPlugin] panel-added gen=1
+12-21 04:35:30.577  9645 10518 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2533ms
+12-21 04:35:30.577  9645 10518 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=37825
+12-21 04:35:30.583  9645 10518 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-21 04:35:30.586  9645 10518 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1797827790586 stage=正在读取聊天 captureArrived=true
+12-21 04:35:30.592  9645  9645 I [main]  : [JevPlugin] panel attach gen=1 viewHash=52176379
+12-21 04:35:30.691  9645 10517 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=0.0% dark=0.0% mean=255.0 stddev=0.0 blank=true
+12-21 04:35:30.692  9645 10517 I [jev-flow]: [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2649ms
+12-21 04:35:30.727  9645  9645 I [main]  : [JevPlugin] panel-added gen=1
+12-21 04:35:30.791  9645  9645 I [main]  : [JevPlugin] panel-added gen=1
+12-21 04:35:30.798  9645  9645 I [main]  : [JevPlugin] panel-added gen=1
+12-21 04:35:31.897  9645 10517 I [jev-flow]: [JevPlugin] capture: closing screen before capture gen=1
+12-21 04:35:33.681  9645 10517 I [jev-flow]: [JevPlugin] stage: re-capture ok gen=1 bytes=39451 t=5638ms
+12-21 04:35:36.681  9645 10517 I [jev-flow]: [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+12-21 04:35:36.682  9645 10517 I [jev-flow]: [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=8639ms
+12-21 04:35:36.682  9645  9645 I [main]  : [JevPlugin] panel attach gen=1 viewHash=52176379
+12-21 04:35:36.685  9645  9645 I [main]  : [JevPlugin] stage: terminal gen=1 fail t=8642ms uptimeMs=547188 thread=main
+12-21 04:35:36.685  9645  9645 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=8642ms
+12-21 04:35:36.689  9645  9645 I [main]  : [JevPlugin] panel-added gen=1
+12-21 04:35:52.594  9645  9645 I [main]  : [JevPlugin] panel teardown gen=1

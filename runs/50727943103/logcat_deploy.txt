@@ -1,0 +1,100 @@
+12-21 04:33:02.353  9645  9671 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=27 cost_ms=0.027 success=1
+12-21 04:33:02.353  9645  9671 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=6 cost_ms=0.006 success=1
+12-21 04:33:02.353  9645  9671 I rime.trime: ConcreteEngine::InitializeOptions
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: ascii_mode, reset: 0
+12-21 04:33:02.353  9645  9671 I rime.trime: updated option: ascii_mode
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: full_shape, reset: -1
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: ascii_punct, reset: -1
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: prediction, reset: 1
+12-21 04:33:02.353  9645  9671 I rime.trime: updated option: prediction
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-21 04:33:02.353  9645  9671 I rime.trime: updated option: kaomoji_suggestion
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: simplification, reset: 0
+12-21 04:33:02.353  9645  9671 I rime.trime: updated option: simplification
+12-21 04:33:02.353  9645  9671 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-21 04:33:02.353  9645  9671 I rime.trime: updated option: emoji_suggestion
+12-21 04:33:02.372  9645  9671 I rime.trime: updated option: ascii_mode
+12-21 04:33:02.958  9645  9671 I rime.trime: updated option: soft_cursor
+12-21 04:33:16.690  9645  9671 I rime.trime: updated option: soft_cursor
+12-21 04:35:30.716  9645  9671 I rime.trime: updated option: soft_cursor
+12-21 04:35:36.732  9645  9671 I rime.trime: updated option: soft_cursor
+12-21 04:36:05.386 10778 10804 I rime.trime: registering core components.
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: config_builder
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: config
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: schema
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: user_config
+12-21 04:36:05.386 10778 10804 I rime.trime: registering components from module 'dict'.
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: tabledb
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: stabledb
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: plain_userdb
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: userdb
+12-21 04:36:05.386 10778 10804 I rime.trime: registering component: corrector
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: dictionary
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: reverse_lookup_dictionary
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: user_dictionary
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: userdb_recovery_task
+12-21 04:36:05.387 10778 10804 I rime.trime: registering components from module 'gears'.
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: ascii_composer
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: chord_composer
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: express_editor
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: fluid_editor
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: fluency_editor
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: key_binder
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: navigator
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: punctuator
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: recognizer
+12-21 04:36:05.387 10778 10804 I rime.trime: registering component: selector
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: speller
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: shape_processor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: streaming_chord_processor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: abc_segmentor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: affix_segmentor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: ascii_segmentor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: matcher
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: punct_segmentor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: fallback_segmentor
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: echo_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: punct_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: table_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: script_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: r10n_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: reverse_lookup_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: schema_list_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: switch_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: history_translator
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: simplifier
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: uniquifier
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: charset_filter
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: cjk_minifier
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: reverse_lookup_filter
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: single_char_filter
+12-21 04:36:05.388 10778 10804 I rime.trime: registering component: shape_formatter
+12-21 04:36:05.388 10778 10804 I rime.trime: registering components from module 'lua'.
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: lua_translator
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: lua_filter
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: lua_segmentor
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: lua_processor
+12-21 04:36:05.396 10778 10804 I rime.trime: registering components from module 'grammar'.
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: grammar
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: predictor
+12-21 04:36:05.396 10778 10804 I rime.trime: registering component: predict_translator
+12-21 04:36:05.396 10778 10804 I rime.trime: registering components from module 'levers'.
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: detect_modifications
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: installation_update
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: workspace_update
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: schema_update
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: config_file_update
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: prebuild_all_schemas
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: user_dict_upgrade
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: cleanup_trash
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: user_dict_sync
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: backup_config_files
+12-21 04:36:05.397 10778 10804 I rime.trime: registering component: clean_old_log_files
+12-21 04:36:05.397 10778 10804 I rime.trime: updating rime installation info.
+12-21 04:36:05.397 10778 10804 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/installation.yaml'.
+12-21 04:36:05.398 10778 10804 I rime.trime: installation info exists. installation id: fc796ea9-22a2-4fe7-95a1-423f0622f09c
+12-21 04:36:05.399 10778 10804 I rime.trime: sync dir: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/sync
+12-21 04:36:05.399 10778 10804 I rime.trime: previous distribution: trime
+12-21 04:36:05.399 10778 10804 I rime.trime: previous distribution version: 09c2161
+12-21 04:36:05.399 10778 10804 I rime.trime: previous Rime version: 1.18.0
+12-21 04:36:05.400 10778 10804 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
