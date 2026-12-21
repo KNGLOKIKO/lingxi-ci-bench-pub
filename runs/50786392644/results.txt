@@ -1,0 +1,126 @@
+=== lingxi-ci-bench ===
+run_id: 50786392644  checks: grammar
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check grammar starting (timeout 900s)
+
+=== CHECK grammar (spike107 octagram sentence grammar) ===
+expected version: 3.32.107 (20270196)
+host page marker seen (baseline pass 3)
+keyboard ready (grammar_baseline): frame=[0 1436 1080 2400] h=964
+GRAMMAR_SHOT grammar_baseline.png bytes=703384 sha256=91f236cd2105b3d3fe2997abf5325929697c492afb00945ff98812d61cb75dcd
+settings row (model_phase2_1): top reached after 1 toward-top pass(es) - searching downward
+settings row (model_phase2_1): bottom reached (dump unchanged) - row absent
+settings row NOT found (model_phase2_1)
+metered confirm (phase2 attempt 1): model row NOT located
+settings row (model_phase2_2): top reached after 1 toward-top pass(es) - searching downward
+settings row (model_phase2_2): bottom reached (dump unchanged) - row absent
+settings row NOT found (model_phase2_2)
+metered confirm (phase2 attempt 2): model row NOT located
+grammar download NOT proven (phase2): no READY after confirm attempts
+virtual keyboard page opened (switch_on nav pass 1)
+grammar switch row found (switch_on pass 6) checked=false want=true
+GRAMMAR_SHOT grammar_switch_switch_on_before.png bytes=275309 sha256=2739700f7257e86317e56608faee85a4ed2af804d87d987dd856f38e9686175e
+grammar switch after tap (switch_on) checked=true want=true
+GRAMMAR_SHOT grammar_switch_switch_on_after.png bytes=276344 sha256=b710fc095cef5d65a53c6ea11b825027e5647d994c12b4a65f5f68016e17680f
+diag proven (switch_on): grammar: switch enabled=true count 0->1
+grammar model READY already proven (switch_on)
+diag proven (deploy_on): grammar: deploy ok=true count 0->1
+host page marker seen (sentence pass 1)
+keyboard ready (grammar_sentence): frame=[0 1436 1080 2400] h=964
+GRAMMAR_SHOT grammar_sentence.png bytes=703737 sha256=04cdc08c6fdc7f3b279636797ede4a23e237398125e4788b87466a99d4409ee8
+field after first-candidate tap 1: []
+field after first-candidate tap 2: []
+GRAMMAR_SHOT grammar_committed.png bytes=830478 sha256=09c625c960f80924478fc07dc5d0629ea85842bc2de127804b9265229b46cf10
+settings row (selftest pass 1): subpage marker=virtual-keyboard - Back to root (1/4)
+settings row (selftest pass 2): subpage marker=virtual-keyboard - Back to root (2/4)
+settings row (selftest): top reached after 1 toward-top pass(es) - searching downward
+settings row (selftest pass 7): subpage marker=clipboard - Back to root (3/4)
+settings row (selftest): bottom reached (dump unchanged) - row absent
+settings row NOT found (selftest)
+virtual keyboard page opened (switch_off nav pass 1)
+grammar switch row found (switch_off pass 7) checked=true want=false
+GRAMMAR_SHOT grammar_switch_switch_off_before.png bytes=274738 sha256=3851dc794699bf00fd1c8c393091d98c756f267190f2448837b47d46891fccdd
+grammar switch after tap (switch_off) checked=false want=false
+GRAMMAR_SHOT grammar_switch_switch_off_after.png bytes=273739 sha256=779ad2adabf695530a24b629bd1e3d2fc31d77bd01a30b34b883b4f0be490ff8
+diag proven (switch_off): grammar: switch enabled=false count 1->2
+grammar switch row visible (switch_reon nav pass 1)
+grammar switch row found (switch_reon pass 1) checked=false want=true
+GRAMMAR_SHOT grammar_switch_switch_reon_before.png bytes=273739 sha256=779ad2adabf695530a24b629bd1e3d2fc31d77bd01a30b34b883b4f0be490ff8
+grammar switch after tap (switch_reon) checked=true want=true
+GRAMMAR_SHOT grammar_switch_switch_reon_after.png bytes=274698 sha256=754518e4e9a8a892fde3e5e2c539f53a62cedfc5fab37c85a9608fafe4b979e8
+diag proven (switch_reon): grammar: switch enabled=true count 1->2
+host page marker seen (sensitive pass 1)
+keyboard ready (grammar_password): frame=[0 1436 1080 2400] h=964
+grammar diag lines before/after password typing: 21/21
+GRAMMAR_SHOT grammar_password.png bytes=652791 sha256=481e1ee70d1891e0a7f776a12080303d0c3d662ca6de3d26127f245d936aa06b
+diag grammar lines:
+  2026-12-21 11:09:08.619  grammar: switch enabled=false state=NOT_DOWNLOADED
+  2026-12-21 11:09:31.620  grammar: switch enabled=true state=NOT_DOWNLOADED
+  2026-12-21 11:09:31.624  grammar: model state=DOWNLOADING size=40925228
+  2026-12-21 11:09:33.031  grammar: model state=DOWNLOADING percent=10
+  2026-12-21 11:09:33.471  grammar: model state=DOWNLOADING percent=20
+  2026-12-21 11:09:33.938  grammar: model state=DOWNLOADING percent=30
+  2026-12-21 11:09:34.336  grammar: model state=DOWNLOADING percent=40
+  2026-12-21 11:09:34.621  grammar: model state=DOWNLOADING percent=50
+  2026-12-21 11:09:34.875  grammar: model state=DOWNLOADING percent=60
+  2026-12-21 11:09:35.156  grammar: model state=DOWNLOADING percent=70
+  2026-12-21 11:09:35.522  grammar: model state=DOWNLOADING percent=80
+  2026-12-21 11:09:35.792  grammar: model state=DOWNLOADING percent=90
+  2026-12-21 11:09:36.050  grammar: model state=DOWNLOADING percent=100
+  2026-12-21 11:09:36.196  grammar: model state=READY sha256=verified bytes=40925228
+  2026-12-21 11:09:36.224  grammar: deploy ok=true ms=26 state=READY
+  2026-12-21 11:11:14.537  grammar: switch enabled=false state=READY
+  2026-12-21 11:11:14.538  grammar: model state=OFF renamed=true
+  2026-12-21 11:11:14.673  grammar: deploy ok=true ms=134 state=OFF
+  2026-12-21 11:11:27.737  grammar: switch enabled=true state=OFF
+  2026-12-21 11:11:27.738  grammar: model state=READY renamed=true
+  2026-12-21 11:11:27.769  grammar: deploy ok=true ms=31 state=READY
+selftest line: 
+GRAMMAR_FLAGS sentinel=1 kb=1 baseline=1 download=1 switch_on=1 sentence=0 selftest=0 roundtrip=1 pw_zero=1 pystrip=1 privacy=1
+VERDICT grammar: FAIL (sentinel=1 baseline=1 download=1 switch_on=1 sentence=0 selftest=0 roundtrip=1 pw_zero=1 privacy=1 - see GRAMMAR_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

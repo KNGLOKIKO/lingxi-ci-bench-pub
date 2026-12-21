@@ -1,0 +1,20 @@
+12-21 11:05:22.227     0     0 I init    : Encryption policy of /data/anr set to c247fc31bafd8d184dbcf7a86b5ef7bd v2 modes 1/4 flags 0x2
+12-21 11:05:44.475   549   840 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 11:05:44.475   549   840 I WifiScanRequestProxy: Scanning is enabled
+12-21 11:05:44.475   549   840 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 11:05:45.990   916   916 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@94e8bbc, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@46cf745
+12-21 11:05:46.832  1120  1359 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-21 11:05:47.674   549   840 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 11:05:47.674   549   840 I WifiScanRequestProxy: Scanning is enabled
+12-21 11:05:47.674   549   840 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 11:05:57.543  2936  3087 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-21 11:05:58.889   549   657 I WindowManager: ANR in ActivityRecord{5e1dd95 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-21 11:05:59.008   549  3315 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_5658153434412764530.txt
+12-21 11:05:59.008   549  3315 I ActivityManager: Collecting stacks for pid 1196 into temporary file temp_anr_5658153434412764530.txt
+12-21 11:05:59.061   549  3316 I ActivityManager: Dumping to /data/anr/anr_2026-12-21-11-05-59-060
+12-21 11:06:06.617   549  3316 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-21 11:06:06.617   549  3316 E ActivityManager:     9% 3320/AnrAuxiliaryTas: 3% user + 6% kernel
+12-21 11:06:06.676   549  3897 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-21 11:06:06.703   549  3316 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 7745ms, latency 68ms
+12-21 11:06:22.581  1803  1852 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 11:06:22.581  1803  1852 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
