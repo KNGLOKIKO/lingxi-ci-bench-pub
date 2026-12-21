@@ -3,7 +3,9 @@
 # Criteria (typo-probe-plan-2026-12-21):
 #   (1) default OFF: switch unchecked, typing nihap adds zero
 #       typo: diag lines;
-#   (2) ON: nihap (adjacent key) / zhogn (transposition) /
+#   (2) ON: nihap (adjacent key) / xieixe (transposition;
+#       zhogn retired run14 - native fuzzy already covers the
+#       zhong family, appended suppressed; laohsi fallback) /
 #       niho (missing letter) each produce a typo: probe line
 #       with appended>=1 and rawPreserved=1, shots for candidate
 #       adjudication (appended after native, top unchanged);
@@ -129,29 +131,86 @@ open_host_page() { # $1 = input type $2 = label
 TYPO_RE='Typo tolerance|打错容错|打錯容錯'
 
 switch_checked() { # $1 dump basename $2 title substring (en)
+  # run14: the row sat half-exposed at the screen bottom, its own
+  # Switch was absent from the dump, and the ancestor climb read
+  # the PREVIOUS row's switch (r/l, default off) - checked=false
+  # while the probe proved the pref was on. Read the Switch whose
+  # bounds center-y is nearest the title's, and only within one
+  # row height; otherwise unknown (caller centers the row first).
   python3 - "$EV/$1.xml" "$2" <<'PY' 2>/dev/null || echo unknown
-import sys, xml.etree.ElementTree as ET
+import re, sys, xml.etree.ElementTree as ET
 try:
     root = ET.parse(sys.argv[1]).getroot()
 except Exception:
     print("unknown"); raise SystemExit
 needle = sys.argv[2]
-nodes = list(root.iter())
-parents = {c: p for p in nodes for c in p}
-for n in nodes:
-    t = n.get("text") or ""
-    if needle in t:
-        cur = n
-        for _ in range(5):
-            if cur is None:
-                break
-            for d in cur.iter():
-                if (d.get("class") or "").endswith(("Switch", "CheckBox")):
-                    print(d.get("checked") or "unknown")
-                    raise SystemExit
-            cur = parents.get(cur)
-print("unknown")
+def center_y(n):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+    return (int(m.group(2)) + int(m.group(4))) // 2 if m else None
+title_y = None
+for n in root.iter():
+    if needle in (n.get("text") or ""):
+        title_y = center_y(n)
+        break
+if title_y is None:
+    print("unknown"); raise SystemExit
+best = None
+for n in root.iter():
+    if (n.get("class") or "").endswith(("Switch", "CheckBox")):
+        y = center_y(n)
+        if y is None:
+            continue
+        d = abs(y - title_y)
+        if best is None or d < best[0]:
+            best = (d, n.get("checked") or "unknown")
+print(best[1] if best and best[0] <= 160 else "unknown")
 PY
+}
+
+row_center_y() { # $1 dump basename $2 title substring -> center y or -1
+  python3 - "$EV/$1.xml" "$2" <<'PY' 2>/dev/null || echo -1
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    print(-1); raise SystemExit
+for n in root.iter():
+    if sys.argv[2] in (n.get("text") or ""):
+        m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+        print((int(m.group(2)) + int(m.group(4))) // 2 if m else -1)
+        raise SystemExit
+print(-1)
+PY
+}
+
+center_typo_row() { # $1 dump basename $2 needle $3 label
+  # Scroll just enough to bring the switch row into the middle
+  # band [SH/4, 3SH/4] before reading checked or tapping, so the
+  # row's own Switch node is composed in the dump (run14 on=0).
+  local base="$1" needle="$2" label="$3" c cy delta
+  for c in 1 2 3 4 5 6; do
+    cy=$(row_center_y "$base" "$needle")
+    case "$cy" in ''|*[!0-9-]*) cy=-1 ;; esac
+    if [ "$cy" -lt 0 ]; then
+      log "typo row center ($label pass $c): title not in dump"
+      return 1
+    fi
+    if [ "$cy" -ge $((SH / 4)) ] && [ "$cy" -le $((SH * 3 / 4)) ]; then
+      log "typo row centered ($label pass $c): cy=$cy band=[$((SH / 4)),$((SH * 3 / 4))]"
+      return 0
+    fi
+    delta=$((cy - SH / 2))
+    log "typo row center ($label pass $c): cy=$cy delta=$delta - small swipe"
+    if [ "$delta" -gt 0 ]; then
+      adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH * 3 / 4 - delta)) 400 >/dev/null 2>&1
+    else
+      adb shell input swipe "$CX" $((SH / 4)) "$CX" $((SH / 4 - delta)) 400 >/dev/null 2>&1
+    fi
+    sleep 1
+    dump_ui "$base"
+  done
+  log "typo row center ($label): still outside band after 6 swipes cy=$(row_center_y "$base" "$needle")"
+  return 1
 }
 
 FS_CHECKED_AFTER="unknown"
@@ -193,6 +252,11 @@ set_typo_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   for i in $(seq 1 30); do
     dump_ui "typo_vk_row_${label}_$i"
     if $UI find-text "$EV/typo_vk_row_${label}_$i.xml" "$re" >/dev/null 2>&1; then
+      center_typo_row "typo_vk_row_${label}_$i" "$needle" "$label" || true
+      if ! $UI find-text "$EV/typo_vk_row_${label}_$i.xml" "$re" >/dev/null 2>&1; then
+        log "typo switch row lost while centering ($label pass $i) - keep searching"
+        continue
+      fi
       checked=$(switch_checked "typo_vk_row_${label}_$i" "$needle")
       log "typo switch row found ($label pass $i) checked=$checked want=$want"
       snap "typo_switch_${label}_before"; shot_log "typo_switch_${label}_before"
@@ -203,9 +267,15 @@ set_typo_switch() { # $1 title regex $2 en substring $3 true/false $4 label
       fi
       if find_tap "$EV/typo_vk_row_${label}_$i.xml" "$re"; then
         sleep 2
-        dump_ui "typo_switch_${label}_after"
-        FS_CHECKED_AFTER=$(switch_checked "typo_switch_${label}_after" "$needle")
-        log "typo switch after tap ($label) checked=$FS_CHECKED_AFTER want=$want"
+        local r
+        for r in 1 2 3; do
+          dump_ui "typo_switch_${label}_after"
+          center_typo_row "typo_switch_${label}_after" "$needle" "${label}_after" || true
+          FS_CHECKED_AFTER=$(switch_checked "typo_switch_${label}_after" "$needle")
+          log "typo switch after tap ($label readback $r) checked=$FS_CHECKED_AFTER want=$want"
+          [ "$FS_CHECKED_AFTER" = "$want" ] && break
+          sleep 1
+        done
         snap "typo_switch_${label}_after"; shot_log "typo_switch_${label}_after"
         return 0
       fi
@@ -272,11 +342,24 @@ if wait_kb typo_on; then
   if wait_appended_gt "$BASE" adjacent; then ADJ_OK=1; fi
   snap typo_nihap; shot_log typo_nihap
   clear_comp
+  # Transposition: xieixe -> xiexie. zhogn retired (run14:
+  # native fuzzy covers zhong family, appended suppressed=5).
+  # xieixe/laohsi are invalid segmentations whose transposed
+  # variant ranks first in TypoTolerance.variants (simulated
+  # against the syllable table); laohsi is the fallback if the
+  # native engine happens to cover xieixe too.
   BASE=$(probe_appended_count)
-  type_pinyin "zhogn"
+  type_pinyin "xieixe"
   if wait_appended_gt "$BASE" transposition; then TRANS_OK=1; fi
-  snap typo_zhogn; shot_log typo_zhogn
+  snap typo_xieixe; shot_log typo_xieixe
   clear_comp
+  if [ "$TRANS_OK" != "1" ]; then
+    BASE=$(probe_appended_count)
+    type_pinyin "laohsi"
+    if wait_appended_gt "$BASE" transposition_fallback; then TRANS_OK=1; fi
+    snap typo_laohsi; shot_log typo_laohsi
+    clear_comp
+  fi
   BASE=$(probe_appended_count)
   type_pinyin "niho"
   if wait_appended_gt "$BASE" missing; then MISS_OK=1; fi
@@ -314,7 +397,7 @@ if set_typo_switch "$TYPO_RE" "Typo tolerance" false typo_restore; then
 fi
 PRIVACY_OK=1
 TYPO_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "typo:" || true)
-for needle in nihap zhogn nihao niho; do
+for needle in nihap xieixe laohsi nihao niho; do
   case "$TYPO_LINES" in *"$needle"*) PRIVACY_OK=0; log "privacy leak in typo diag: $needle" ;; esac
 done
 SENTINEL_OK=0
