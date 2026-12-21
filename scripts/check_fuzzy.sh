@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spike108: fuzzy-pinyin group switches.
+# spike109: fuzzy-pinyin group switches.
 # Criteria (consult 2026-12-21, T1-T10 trimmed):
 #   (1) defaults: legacy four groups on, r/l off, proven by the
 #       startup fuzzy: diag line (groups=retroflex:1,nl:1,fh:1,
@@ -23,8 +23,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/lib.sh"
 
 log ""
-log "=== CHECK fuzzy (spike108 fuzzy-pinyin groups) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.108 (20270197)}"
+log "=== CHECK fuzzy (spike109 fuzzy-pinyin groups) ==="
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.109 (20270198)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -51,15 +51,25 @@ diag_count() {
   echo "$n"
 }
 
+dump_fuzzy_diag() { # $1 label: status fuzzy: lines for adjudication
+  log "FUZZY_DIAG_DUMP begin ($1)"
+  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "fuzzy:" | tail -40 | \
+    while IFS= read -r line; do log "FUZZY_DIAG $line"; done
+  log "FUZZY_DIAG_DUMP end ($1)"
+}
+
 wait_diag_count_gt() { # $1 fixed string $2 baseline $3 timeout $4 label
   local waited=0
+  log "diag wait ($4): $1 baseline=$2 timeout=${3}s"
   while [ "$waited" -lt "$3" ]; do
     if [ "$(diag_count "$1")" -gt "$2" ]; then
       log "diag proven ($4): $1"; return 0
     fi
     sleep 5; waited=$((waited + 5))
   done
-  log "diag NOT proven ($4): $1 after ${3}s"; return 1
+  log "diag NOT proven ($4): $1 after ${3}s count=$(diag_count "$1")"
+  dump_fuzzy_diag "$4"
+  return 1
 }
 
 wait_kb() {
@@ -297,6 +307,7 @@ if [ "$DEFAULTS_OK" != "1" ] && [ "$(diag_count "groups=retroflex:1,nl:1,fh:1,nn
   DEFAULTS_OK=1; log "defaults proven after restore cycle"
 fi
 
+dump_fuzzy_diag final
 log "FUZZY_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK defaults=$DEFAULTS_OK exact=$EXACT_OK off=$OFF_OK rl=$RL_OK restore=$RESTORE_OK pw_zero=$PW_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$DEFAULTS_OK" = "1" ] && \
