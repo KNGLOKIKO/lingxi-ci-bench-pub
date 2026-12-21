@@ -1,0 +1,100 @@
+12-21 12:31:58.780 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='lua_processor@*calc_keys' class='lua_processor' namespace='*calc_keys' cost_us=14 cost_ms=0.014 success=1
+12-21 12:31:58.780 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='ascii_composer' class='ascii_composer' namespace='processor' cost_us=67 cost_ms=0.067 success=1
+12-21 12:31:58.780 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='recognizer' class='recognizer' namespace='processor' cost_us=73 cost_ms=0.073 success=1
+12-21 12:31:58.781 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='key_binder' class='key_binder' namespace='processor' cost_us=259 cost_ms=0.259 success=1
+12-21 12:31:58.781 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='speller' class='speller' namespace='processor' cost_us=14 cost_ms=0.014 success=1
+12-21 12:31:58.781 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='punctuator' class='punctuator' namespace='processor' cost_us=9 cost_ms=0.009 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='selector' class='selector' namespace='processor' cost_us=25 cost_ms=0.025 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='navigator' class='navigator' namespace='processor' cost_us=16 cost_ms=0.016 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: updated option: _auto_commit
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=processor prescription='express_editor' class='express_editor' namespace='processor' cost_us=640 cost_ms=0.64 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=segmentor prescription='ascii_segmentor' class='ascii_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=segmentor prescription='matcher' class='matcher' namespace='segmentor' cost_us=71 cost_ms=0.071 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=segmentor prescription='abc_segmentor' class='abc_segmentor' namespace='segmentor' cost_us=9 cost_ms=0.009 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=segmentor prescription='punct_segmentor' class='punct_segmentor' namespace='segmentor' cost_us=7 cost_ms=0.007 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=segmentor prescription='fallback_segmentor' class='fallback_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-21 12:31:58.785 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='punct_translator' class='punct_translator' namespace='translator' cost_us=7 cost_ms=0.007 success=1
+12-21 12:31:58.786 11710 11739 I rime.trime: reading tsv file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/custom_phrase.txt
+12-21 12:31:58.786 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@custom_phrase' class='table_translator' namespace='custom_phrase' cost_us=399 cost_ms=0.399 success=1
+12-21 12:31:58.786 11710 11739 I rime.trime: loading dictionary 'pinyin_simp'.
+12-21 12:31:58.786 11710 11739 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 12:31:58.786 11710 11739 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.prism.bin
+12-21 12:31:58.786 11710 11739 I rime.trime: found double array image of size 2048.
+12-21 12:31:58.789 11710 11739 I rime.trime: user dict cache rebuilt: 13 entries, 207 bytes
+12-21 12:31:58.789 11710 11739 I rime.trime: use grammar: zh-hans-t-essay-bgw
+12-21 12:31:58.789 11710 11739 I rime.trime: loading gram db: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram
+12-21 12:31:58.789 11710 11739 E rime.trime: attempt to open non-existent file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-21 12:31:58.789 11710 11739 E rime.trime: error opening gram db '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-21 12:31:58.789 11710 11739 E rime.trime: failed to load grammar database: zh-hans-t-essay-bgw
+12-21 12:31:58.789 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=3555 cost_ms=3.555 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: loading dictionary 'english'.
+12-21 12:31:58.790 11710 11739 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-21 12:31:58.790 11710 11739 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-21 12:31:58.790 11710 11739 I rime.trime: found double array image of size 235008.
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=278 cost_ms=0.278 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=3 cost_ms=0.003 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=12 cost_ms=0.012 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=3 cost_ms=0.003 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=63 cost_ms=0.063 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=101 cost_ms=0.101 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=7 cost_ms=0.007 success=1
+12-21 12:31:58.790 11710 11739 I rime.trime: ConcreteEngine::InitializeOptions
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: ascii_mode, reset: 0
+12-21 12:31:58.790 11710 11739 I rime.trime: updated option: ascii_mode
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: full_shape, reset: -1
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: ascii_punct, reset: -1
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: prediction, reset: 1
+12-21 12:31:58.790 11710 11739 I rime.trime: updated option: prediction
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-21 12:31:58.790 11710 11739 I rime.trime: updated option: kaomoji_suggestion
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: simplification, reset: 0
+12-21 12:31:58.790 11710 11739 I rime.trime: updated option: simplification
+12-21 12:31:58.790 11710 11739 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-21 12:31:58.791 11710 11739 I rime.trime: updated option: emoji_suggestion
+12-21 12:31:58.791 11710 11739 I rime.trime: write: var/previously_selected_schema
+12-21 12:31:58.791 11710 11739 I rime.trime: write: var/schema_access_time/pinyin_simp
+12-21 12:31:58.791 11710 11739 I rime.trime: saving config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-21 12:31:58.807 11710 11739 I rime.trime: simulate key sequence: nihao
+12-21 12:31:58.807 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.918 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.923 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.924 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.925 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.949 11710 11739 I rime.trime: simulate key sequence: zongguo
+12-21 12:31:58.949 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.949 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.950 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.953 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.954 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.958 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.958 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.970 11710 11739 I rime.trime: simulate key sequence: lanfang
+12-21 12:31:58.971 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.974 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.974 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.975 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.979 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.981 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.982 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.990 11710 11739 I rime.trime: simulate key sequence: heiji
+12-21 12:31:58.990 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.997 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.997 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.998 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:58.999 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.018 11710 11739 I rime.trime: simulate key sequence: beijin
+12-21 12:31:59.019 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.021 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.021 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.024 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.025 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.027 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.080 11710 11739 I rime.trime: simulate key sequence: len
+12-21 12:31:59.082 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.082 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:31:59.083 11710 11739 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-21 12:32:01.725 11710 11739 I rime.trime: updated option: ascii_mode
+12-21 12:32:02.631 11710 11739 I rime.trime: updated option: soft_cursor
+12-21 12:32:18.754 11710 11739 I rime.trime: updated option: soft_cursor
+12-21 12:35:18.550 11710 11739 I rime.trime: updated option: soft_cursor
+12-21 12:35:26.889 11710 11739 I rime.trime: updated option: soft_cursor
