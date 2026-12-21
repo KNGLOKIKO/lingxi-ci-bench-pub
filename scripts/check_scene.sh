@@ -141,13 +141,13 @@ try:
     root = ET.parse(sys.argv[1]).getroot()
 except Exception:
     print("unknown"); raise SystemExit
-needle = sys.argv[2]
+needle = re.compile(sys.argv[2], re.IGNORECASE)
 def center_y(n):
     m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
     return (int(m.group(2)) + int(m.group(4))) // 2 if m else None
 title_y = None
 for n in root.iter():
-    if needle in (n.get("text") or ""):
+    if needle.fullmatch((n.get("text") or "").strip()):
         title_y = center_y(n)
         break
 if title_y is None:
@@ -172,8 +172,9 @@ try:
     root = ET.parse(sys.argv[1]).getroot()
 except Exception:
     print(-1); raise SystemExit
+rx = re.compile(sys.argv[2], re.IGNORECASE)
 for n in root.iter():
-    if sys.argv[2] in (n.get("text") or ""):
+    if rx.fullmatch((n.get("text") or "").strip()):
         m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
         print((int(m.group(2)) + int(m.group(4))) // 2 if m else -1)
         raise SystemExit
@@ -250,12 +251,25 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   for i in $(seq 1 30); do
     dump_ui "scene_vk_row_${label}_$i"
     if $UI find-text "$EV/scene_vk_row_${label}_$i.xml" "$re" >/dev/null 2>&1; then
-      center_row "scene_vk_row_${label}_$i" "$needle" "$label" || true
+      if ! center_row "scene_vk_row_${label}_$i" "$needle" "$label"; then
+        # run18: collection title above viewport, only the Apply
+        # row summary ("Let scene categories nudge...") matched
+        # the unanchored regex; tapping hit Apply. Never tap on
+        # unknown - scroll toward top and keep searching.
+        log "scene switch row not centerable ($label pass $i) - not tapping, search upward"
+        scroll_settings_toward_top "$CX" "$SH"
+        continue
+      fi
       if ! $UI find-text "$EV/scene_vk_row_${label}_$i.xml" "$re" >/dev/null 2>&1; then
         log "scene switch row lost while centering ($label pass $i) - keep searching"
         continue
       fi
       checked=$(switch_checked "scene_vk_row_${label}_$i" "$needle")
+      if [ "$checked" = "unknown" ]; then
+        log "scene switch checked unknown ($label pass $i) - not tapping, keep searching"
+        scroll_settings_toward_top "$CX" "$SH"
+        continue
+      fi
       log "scene switch row found ($label pass $i) checked=$checked want=$want"
       snap "scene_switch_${label}_before"; shot_log "scene_switch_${label}_before"
       if [ "$checked" = "$want" ]; then
@@ -354,15 +368,15 @@ fi
 
 # ---------- phase 2: switches ON (stats + scene, apply stays off) ----------
 ON_OK=0
-set_switch "Input statistics|输入统计|輸入統計" "Input statistics" true stats_on
+set_switch "^Input statistics$|^输入统计$|^輸入統計$" "Input statistics|输入统计|輸入統計" true stats_on
 [ "$FS_CHECKED_AFTER" = "true" ] && ON_OK=1
-set_switch "Scene categories|场景类别|場景類別" "Scene categories" true scene_on
+set_switch "^Scene categories$|^场景类别$|^場景類別$" "Scene categories|场景类别|場景類別" true scene_on
 [ "$FS_CHECKED_AFTER" = "true" ] || ON_OK=0
 log "switches on readback on_ok=$ON_OK (apply switch left off: shadow)"
 
 # ---------- phase 3: self-test synthetic + seed ----------
 CLASSIFY_OK=0; COLD_OK=0; ALPHA_OK=0; DECAY_OK=0; EXACT_SELF_OK=0
-if tap_settings_row "Statistics self-test|统计自检|統計自檢" "Statistics self-test" selftest; then
+if tap_settings_row "^Statistics self-test$|^统计自检$|^統計自檢$" "Statistics self-test|统计自检|統計自檢" selftest; then
   if wait_diag_count_gt "scene: selftest seeded=1" 0 15 seed; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "scene: selftest classifyOk" | tail -1)
     log "scene selftest line: $SELF_LINE"
@@ -419,7 +433,7 @@ fi
 # ---------- phase 6: clear scene only ----------
 CLEAR_OK=0
 CLEARED_BEFORE=$(diag_count "scene: cleared")
-if tap_settings_row "Clear scene category data|清空场景类别数据|清空場景類別資料" "Clear scene" clear; then
+if tap_settings_row "^Clear scene category data$|^清空场景类别数据$|^清空場景類別資料$" "Clear scene category data|清空场景类别数据|清空場景類別資料" clear; then
   if wait_diag_count_gt "scene: cleared" "$CLEARED_BEFORE" 15 clear; then
     CLEAR_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "scene: cleared" | tail -1)
     log "clear line: $CLEAR_LINE"
@@ -441,9 +455,9 @@ fi
 
 # ---------- phase 7: restore OFF, zero again ----------
 RESTORE_OK=0
-set_switch "Scene categories|场景类别|場景類別" "Scene categories" false scene_restore
+set_switch "^Scene categories$|^场景类别$|^場景類別$" "Scene categories|场景类别|場景類別" false scene_restore
 [ "$FS_CHECKED_AFTER" = "false" ] && RESTORE_OK=1
-set_switch "Input statistics|输入统计|輸入統計" "Input statistics" false stats_restore
+set_switch "^Input statistics$|^输入统计$|^輸入統計$" "Input statistics|输入统计|輸入統計" false stats_restore
 [ "$FS_CHECKED_AFTER" = "false" ] || RESTORE_OK=0
 SCENE_BEFORE=$(diag_count "scene:")
 open_host_page text scene_restore
