@@ -105,7 +105,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK voice (spike61 offline voice full chain + selftest) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.104 (20270193)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.105 (20270194)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then
