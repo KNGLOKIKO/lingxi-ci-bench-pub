@@ -1,0 +1,89 @@
+12-21 08:16:14.088   177   177 I keystore2: system/security/keystore2/src/maintenance.rs:206 - In early_boot_ended.
+12-21 08:16:14.102   177   177 I keystore2: system/security/keystore2/src/maintenance.rs:187 - Call to earlyBootEnded succeeded for security level TRUSTED_ENVIRONMENT.
+12-21 08:16:14.102   177   177 E keystore2: system/security/keystore2/src/maintenance.rs:192 - Call to earlyBootEnded failed for security level STRONGBOX: system/security/keystore2/src/maintenance.rs:167: getting keymint device.
+12-21 08:16:14.102   177   177 E keystore2: system/security/keystore2/src/error.rs:180 - system/security/keystore2/src/maintenance.rs:167: getting keymint device
+12-21 08:16:35.557   547   547 W PackageManager: No disk maintenance in 1797840995557; running immediately
+12-21 08:16:35.558   547   667 I StorageManagerService: Running fstrim idle maintenance
+12-21 08:16:43.945  1676  1841 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: TRAINING_CACHE_STORAGE_MAINTENANCE_TASK (id=380288759). Success.
+12-21 08:16:47.859  1793  2054 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=aadeafea-b659-4b26-a18b-b716247900ca, tags={ com.google.android.apps.miphone.aiai.chronicle.integration.BlobStoreMaintenanceWorker, BlobStoreMaintenanceWorker } ]
+12-21 08:16:48.773  2600  2786 D MDDTikTokTaskScheduler: Scheduling periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+12-21 08:16:48.986  1793  2054 I WM-WorkerWrapper: Worker result SUCCESS for Work [ id=4ebabffb-3ac9-49c7-9d03-868eac7eee9b, tags={ com.google.android.apps.miphone.aiai.chronicle.data.storage.simplestorage.impl.SimpleStorageMaintenanceWorker } ]
+12-21 08:16:49.049  2600  2786 D MDDTikTokTaskScheduler: Successfully updated periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK 86400
+12-21 08:16:49.102  1793  1981 I LanguagePackMaintenance: Background downloading 0 packs, for an ideal set of 0 total packs
+12-21 08:16:49.102  1793  1981 I LanguagePackMaintenance: Background downloading packs []
+12-21 08:16:49.102  1793  1981 I LanguagePackMaintenance: Ideal set: []
+12-21 08:16:49.109  1793  1981 I LanguagePackMaintenance: Background deleting 0 stale packs: 
+12-21 08:16:49.110  1793  1981 I LanguagePackMaintenance: Background LanguagePack updates finished successfully
+12-21 08:16:49.404  2600  2771 D MDDTikTokTaskScheduler: Successfully scheduled periodic tasks for MDD lib MDD.MAINTENANCE.PERIODIC.GCM.TASK period 86400 UUID 859acb9a-968c-439c-9979-bfbbb9963b9c
+12-21 08:17:15.797  1578  3885 I Icing   : MaintenanceDriver: Registering all GCM Tasks.
+12-21 08:17:16.113  1531  2167 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-21 08:17:36.949  1676  2192 I JobSchedulerImpl: JobSchedulerImpl.schedule():91 Schedule task: mdd_periodical_task_MDD.MAINTENANCE.PERIODIC.GCM.TASK (id=-1115903610). Success.
+12-21 08:17:48.181  5868  5926 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:17:48.197  5868  5926 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:17:48.200  5868  5948 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:17:48.216  5868  5948 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:17:53.050  5802  5862 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-21 08:17:54.060  5868  5945 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:17:54.069  5868  5945 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:18:09.552  1975  1975 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
+12-21 08:18:10.985  1975  2580 I A       : NGA Sync: MDD Task: MDD.MAINTENANCE.PERIODIC.GCM.TASK done.
+12-21 08:18:48.753  5868  5976 I Icing   : MaintenanceDriver: Registering all GCM Tasks.
+12-21 08:18:48.839  5802  5862 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-21 08:18:49.341  5868  6896 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:18:49.346  5868  6896 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-21 08:23:39.417  9385  9412 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/default.yaml'.
+12-21 08:23:39.428  9385  9412 I rime.trime: starting engine.
+12-21 08:23:39.438  9385  9412 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-21 08:23:39.439  9385  9412 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.schema.yaml'.
+12-21 08:23:39.847  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='lua_processor@*calc_keys' class='lua_processor' namespace='*calc_keys' cost_us=16159 cost_ms=16.159 success=1
+12-21 08:23:39.863  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='ascii_composer' class='ascii_composer' namespace='processor' cost_us=79 cost_ms=0.079 success=1
+12-21 08:23:39.904  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='recognizer' class='recognizer' namespace='processor' cost_us=34337 cost_ms=34.337 success=1
+12-21 08:23:39.909  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='key_binder' class='key_binder' namespace='processor' cost_us=294 cost_ms=0.294 success=1
+12-21 08:23:39.911  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='speller' class='speller' namespace='processor' cost_us=21 cost_ms=0.021 success=1
+12-21 08:23:39.911  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='punctuator' class='punctuator' namespace='processor' cost_us=13 cost_ms=0.013 success=1
+12-21 08:23:39.911  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='selector' class='selector' namespace='processor' cost_us=48 cost_ms=0.048 success=1
+12-21 08:23:39.913  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='navigator' class='navigator' namespace='processor' cost_us=24 cost_ms=0.024 success=1
+12-21 08:23:39.915  9385  9412 I rime.trime: updated option: _auto_commit
+12-21 08:23:39.915  9385  9412 I rime.trime: [ComponentTiming] type=processor prescription='express_editor' class='express_editor' namespace='processor' cost_us=147 cost_ms=0.147 success=1
+12-21 08:23:39.915  9385  9412 I rime.trime: [ComponentTiming] type=segmentor prescription='ascii_segmentor' class='ascii_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-21 08:23:39.915  9385  9412 I rime.trime: [ComponentTiming] type=segmentor prescription='matcher' class='matcher' namespace='segmentor' cost_us=120 cost_ms=0.12 success=1
+12-21 08:23:39.918  9385  9412 I rime.trime: [ComponentTiming] type=segmentor prescription='abc_segmentor' class='abc_segmentor' namespace='segmentor' cost_us=12 cost_ms=0.012 success=1
+12-21 08:23:39.918  9385  9412 I rime.trime: [ComponentTiming] type=segmentor prescription='punct_segmentor' class='punct_segmentor' namespace='segmentor' cost_us=11 cost_ms=0.011 success=1
+12-21 08:23:39.959  9385  9412 I rime.trime: [ComponentTiming] type=segmentor prescription='fallback_segmentor' class='fallback_segmentor' namespace='segmentor' cost_us=1 cost_ms=0.001 success=1
+12-21 08:23:39.965  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='punct_translator' class='punct_translator' namespace='translator' cost_us=10 cost_ms=0.01 success=1
+12-21 08:23:40.196  9385  9412 I rime.trime: reading tsv file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/custom_phrase.txt
+12-21 08:23:40.204  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@custom_phrase' class='table_translator' namespace='custom_phrase' cost_us=238121 cost_ms=238.121 success=1
+12-21 08:23:40.204  9385  9412 I rime.trime: loading dictionary 'pinyin_simp'.
+12-21 08:23:40.204  9385  9412 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-21 08:23:40.220  9385  9412 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.prism.bin
+12-21 08:23:40.226  9385  9412 I rime.trime: found double array image of size 1792.
+12-21 08:23:40.414  9385  9412 I rime.trime: user dict cache rebuilt: 0 entries, 0 bytes
+12-21 08:23:40.415  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=211066 cost_ms=211.066 success=1
+12-21 08:23:40.415  9385  9412 I rime.trime: loading dictionary 'english'.
+12-21 08:23:40.415  9385  9412 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-21 08:23:40.415  9385  9412 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-21 08:23:40.416  9385  9412 I rime.trime: found double array image of size 235008.
+12-21 08:23:40.416  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=792 cost_ms=0.792 success=1
+12-21 08:23:40.416  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=5 cost_ms=0.005 success=1
+12-21 08:23:40.416  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=18 cost_ms=0.018 success=1
+12-21 08:23:40.416  9385  9412 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=8 cost_ms=0.008 success=1
+12-21 08:23:40.419  9385  9412 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=84 cost_ms=0.084 success=1
+12-21 08:23:40.419  9385  9412 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=60 cost_ms=0.06 success=1
+12-21 08:23:40.419  9385  9412 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=14 cost_ms=0.014 success=1
+12-21 08:23:40.420  9385  9412 I rime.trime: ConcreteEngine::InitializeOptions
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: ascii_mode, reset: 0
+12-21 08:23:40.420  9385  9412 I rime.trime: updated option: ascii_mode
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: full_shape, reset: -1
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: ascii_punct, reset: -1
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: prediction, reset: 1
+12-21 08:23:40.420  9385  9412 I rime.trime: updated option: prediction
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-21 08:23:40.420  9385  9412 I rime.trime: updated option: kaomoji_suggestion
+12-21 08:23:40.420  9385  9412 I rime.trime: found switch option: simplification, reset: 0
+12-21 08:23:40.420  9385  9412 I rime.trime: updated option: simplification
+12-21 08:23:40.421  9385  9412 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-21 08:23:40.425  9385  9412 I rime.trime: updated option: emoji_suggestion
+12-21 08:23:40.520  9385  9412 I rime.trime: updated option: ascii_mode
+12-21 08:23:54.250  9385  9412 I rime.trime: updated option: soft_cursor
+12-21 08:26:53.471  9385  9412 I rime.trime: updated option: soft_cursor
+12-21 08:27:00.084  9385  9412 I rime.trime: updated option: soft_cursor
