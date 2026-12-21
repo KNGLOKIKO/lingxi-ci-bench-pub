@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spike109: fuzzy-pinyin group switches.
+# spike110: fuzzy-pinyin group switches.
 # Criteria (consult 2026-12-21, T1-T10 trimmed):
 #   (1) defaults: legacy four groups on, r/l off, proven by the
 #       startup fuzzy: diag line (groups=retroflex:1,nl:1,fh:1,
@@ -23,8 +23,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/lib.sh"
 
 log ""
-log "=== CHECK fuzzy (spike109 fuzzy-pinyin groups) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.109 (20270198)}"
+log "=== CHECK fuzzy (spike110 fuzzy-pinyin groups) ==="
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.110 (20270199)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -49,6 +49,27 @@ diag_count() {
   n=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -cF "$1" || true)
   case "$n" in ''|*[!0-9]*) n=0 ;; esac
   echo "$n"
+}
+
+diag_probe_cand_count() { # $1 group $2 expect $3 hit: lines with candidates>0
+  local n
+  n=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -Ec "fuzzy: probe group=$1 expect=$2 hit=$3 candidates=[1-9][0-9]*" || true)
+  case "$n" in ''|*[!0-9]*) n=0 ;; esac
+  echo "$n"
+}
+
+wait_probe_cand_gt() { # $1 group $2 expect $3 hit $4 baseline $5 timeout $6 label
+  local waited=0
+  log "probe wait ($6): group=$1 expect=$2 hit=$3 candidates>0 baseline=$4 timeout=${5}s"
+  while [ "$waited" -lt "$5" ]; do
+    if [ "$(diag_probe_cand_count "$1" "$2" "$3")" -gt "$4" ]; then
+      log "probe proven ($6): group=$1 expect=$2 hit=$3 candidates>0"; return 0
+    fi
+    sleep 5; waited=$((waited + 5))
+  done
+  log "probe NOT proven ($6): group=$1 expect=$2 hit=$3 candidates>0 after ${5}s"
+  dump_fuzzy_diag "$6"
+  return 1
 }
 
 dump_fuzzy_diag() { # $1 label: status fuzzy: lines for adjudication
@@ -248,10 +269,10 @@ fi
 # ---------- phase 2: retroflex OFF counterexample ----------
 OFF_OK=0
 APPLY_BEFORE=$(diag_count "fuzzy: apply commit_ok=1")
-PROBE_OFF_BEFORE=$(diag_count "fuzzy: probe group=retroflex expect=0 hit=0")
+PROBE_OFF_BEFORE=$(diag_probe_cand_count retroflex 0 0)
 if set_fuzzy_switch "$RETRO_RE" "Fuzzy pinyin: zh/ch/sh" false retro_off; then
   if wait_diag_count_gt "fuzzy: apply commit_ok=1" "$APPLY_BEFORE" 60 retro_off_apply && \
-     wait_diag_count_gt "fuzzy: probe group=retroflex expect=0 hit=0" "$PROBE_OFF_BEFORE" 60 retro_off_probe; then
+     wait_probe_cand_gt retroflex 0 0 "$PROBE_OFF_BEFORE" 60 retro_off_probe; then
     OFF_OK=1
   fi
 fi
@@ -263,21 +284,25 @@ fi
 
 # ---------- phase 3: r/l ON (new group) ----------
 RL_OK=0
-PROBE_RL_BEFORE=$(diag_count "fuzzy: probe group=rl expect=1 hit=1")
+APPLY_RL_BEFORE=$(diag_count "fuzzy: apply commit_ok=1")
+PROBE_RL_BEFORE=$(diag_probe_cand_count rl 1 1)
 if set_fuzzy_switch "$RL_RE" "Fuzzy pinyin: r/l" true rl_on; then
-  if wait_diag_count_gt "fuzzy: probe group=rl expect=1 hit=1" "$PROBE_RL_BEFORE" 60 rl_on_probe; then
+  if wait_diag_count_gt "fuzzy: apply commit_ok=1" "$APPLY_RL_BEFORE" 60 rl_on_apply && \
+     wait_probe_cand_gt rl 1 1 "$PROBE_RL_BEFORE" 60 rl_on_probe; then
     RL_OK=1
   fi
 fi
 
 # ---------- phase 4: restore defaults ----------
 RESTORE_OK=0
-PROBE_ON_BEFORE=$(diag_count "fuzzy: probe group=retroflex expect=1 hit=1")
-PROBE_RLOFF_BEFORE=$(diag_count "fuzzy: probe group=rl expect=0 hit=0")
+APPLY_RESTORE_BEFORE=$(diag_count "fuzzy: apply commit_ok=1")
+PROBE_ON_BEFORE=$(diag_probe_cand_count retroflex 1 1)
+PROBE_RLOFF_BEFORE=$(diag_probe_cand_count rl 0 0)
 if set_fuzzy_switch "$RETRO_RE" "Fuzzy pinyin: zh/ch/sh" true retro_reon; then
-  if wait_diag_count_gt "fuzzy: probe group=retroflex expect=1 hit=1" "$PROBE_ON_BEFORE" 60 retro_reon_probe; then
+  if wait_diag_count_gt "fuzzy: apply commit_ok=1" "$APPLY_RESTORE_BEFORE" 60 retro_reon_apply && \
+     wait_probe_cand_gt retroflex 1 1 "$PROBE_ON_BEFORE" 60 retro_reon_probe; then
     if set_fuzzy_switch "$RL_RE" "Fuzzy pinyin: r/l" false rl_reoff; then
-      if wait_diag_count_gt "fuzzy: probe group=rl expect=0 hit=0" "$PROBE_RLOFF_BEFORE" 60 rl_reoff_probe; then
+      if wait_probe_cand_gt rl 0 0 "$PROBE_RLOFF_BEFORE" 60 rl_reoff_probe; then
         RESTORE_OK=1
       fi
     fi
