@@ -116,39 +116,62 @@ open_host_page() { # $1 = input type $2 = label
   tap_xy "$CX" $((SH / 4)); sleep 2
 }
 
-# Scroll the settings home until a row whose title matches $1/$2 is
-# tapped. Diagnostics rows (model/self-test/delete) live on the
-# settings home tree (run6 proved both). The grammar SWITCH does
-# not: AppPrefs.Keyboard.sentenceGrammar sits on the "Virtual
-# keyboard" subpage, last row after glide/OCR/polish — run6
-# scrolled the home 20x and never saw it (switch_on=0). Switch
-# handling is set_grammar_switch below (glide-proven nav).
-tap_settings_row() { # $1 = en title $2 = zh title $3 = label
-  adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+# Diagnostics rows (model/self-test/delete) live in the diag
+# category on the settings home tree (run6 proved model+selftest
+# there). Run7 lost both rows for two full scroll rounds: plain
+# "am start" resumed whatever subpage stack was left (clipboard,
+# then virtual-keyboard x2, then clipboard again), the marker
+# detector only knows those two subpages, and down-only scrolling
+# on an unrecognised page never reaches the diag category.
+# Fix mirrors the OCR-proven nav (check_ocr settings_to_root +
+# up-first search): --activity-clear-top launch, Back only on a
+# known subpage marker (bounded), search toward the top first
+# (row checked every pass, so a bottom-parked list still hits on
+# pass 1), switch downward on dump-hash stall or 12 passes, ANR
+# cleared in-flow. Title patterns are anchored with an optional
+# state-suffix tolerance: the unanchored "Sentence grammar model"
+# substring also matches the DELETE row below it, so a partially
+# off-screen model row could tap delete instead.
+MODEL_ROW_RE='^Sentence grammar model([ :：—-]|$)|^整句语法模型([ :：—-]|$)|^整句語法模型([ :：—-]|$)'
+SELFTEST_ROW_RE='^Sentence grammar self-test([ :：—-]|$)|^整句语法自测([ :：—-]|$)|^整句語法自測([ :：—-]|$)'
+
+tap_settings_row() { # $1 = anchored title regex $2 = label
+  adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
-  # MainActivity may resume on the Virtual keyboard subpage left
-  # by set_grammar_switch (phase 4 self-test follows phase 3):
-  # Back to the settings root first (bounded), then scroll-search
-  # downward; if that fails, return to top and search once more.
-  local i round marker backs=0
-  for round in 1 2; do
-    for i in $(seq 1 20); do
-      dump_ui "grammar_settings_$3_r${round}_$i"
-      if find_tap "$EV/grammar_settings_$3_r${round}_$i.xml" "$1" || \
-         find_tap "$EV/grammar_settings_$3_r${round}_$i.xml" "$2"; then
-        log "settings row tapped ($3 round $round pass $i)"; sleep 2; return 0
-      fi
-      marker="$(settings_subpage_marker "$EV/grammar_settings_$3_r${round}_$i.xml")"
-      if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
-        backs=$((backs + 1))
-        log "settings row ($3): subpage marker=$marker - Back to root ($backs/4)"
-        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
-      fi
+  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash=""
+  for i in $(seq 1 40); do
+    dump_ui "grammar_settings_$2_$i"
+    if anr_present "$EV/grammar_settings_$2_$i.xml"; then
+      log "LAUNCHER_ANR (grammar row $2 pass $i)"
+      save_anr_evidence "$EV/grammar_settings_$2_$i.xml" "grammar_settings_$2_$i"
+      clear_anr "$EV/grammar_settings_$2_$i.xml" "grammar_settings_$2_$i" || true
+      sleep 1; continue
+    fi
+    if find_tap "$EV/grammar_settings_$2_$i.xml" "$1"; then
+      log "settings row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
+    fi
+    marker="$(settings_subpage_marker "$EV/grammar_settings_$2_$i.xml")"
+    if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+      backs=$((backs + 1))
+      log "settings row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+    fi
+    hash="$(sha256sum "$EV/grammar_settings_$2_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
+      dir="down"; prev_hash=""
+      log "settings row ($2): top reached after $top_passes toward-top pass(es) - searching downward"
+    elif [ "$dir" = "down" ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then
+      log "settings row ($2): bottom reached (dump unchanged) - row absent"
+      break
+    fi
+    prev_hash="$hash"
+    if [ "$dir" = "up" ]; then
+      top_passes=$((top_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+    else
       scroll_settings_toward_bottom "$CX" "$SH"
-    done
-    [ "$round" = "1" ] && settings_scroll_to_top "$CX" "$SH" "grammar_$3"
+    fi
   done
-  log "settings row NOT found ($3)"
+  log "settings row NOT found ($2)"
   return 1
 }
 
@@ -271,7 +294,6 @@ wait_diag_count_gt() { # $1 = fixed string $2 = baseline count $3 = timeout $4 =
 }
 
 # ---------- phase 1: no-model baseline (switch off) ----------
-DL_BEFORE=$(diag_count "grammar: model state=DOWNLOADING")
 open_host_page text baseline
 KB_OK=0; wait_kb grammar_baseline && KB_OK=1
 BASE_OK=0
@@ -284,23 +306,64 @@ if [ "$KB_OK" = "1" ]; then
 fi
 
 # ---------- phase 2: download via diagnostics model row ----------
+# Metered flow (product semantics, GrammarModelManager): first
+# download attempt on a metered network only arms
+# meteredConfirmPending + diag "reason=metered confirm=pending";
+# tapping the model row again is the explicit confirmation and
+# starts the download. The same pending state is armed by
+# switching grammar on with no model (run7: switch_on triggered
+# metered, nobody confirmed, download/sentence/selftest all 0).
+# Confirm helper therefore runs after BOTH triggers, judges by
+# diag count growth (never stale lines), taps the model row at
+# most twice more, and only waits the long READY budget once a
+# DOWNLOADING line proves the transfer actually started.
+READY_BEFORE=$(diag_count "grammar: model state=READY sha256=verified")
 DL_OK=0
-if tap_settings_row "Sentence grammar model" "整句语法模型" model; then
-  # Metered confirm: a second tap is the explicit confirmation.
-  sleep 3
-  if [ "$(diag_count "reason=metered")" -ge 1 ] && \
-     [ "$(diag_count "grammar: model state=READY")" = "0" ]; then
-    log "metered confirm pending; tapping model row again"
-    tap_settings_row "Sentence grammar model" "整句语法模型" model_confirm || true
+confirm_metered_download() { # $1 = label
+  local attempt dl_before metered_before noop_before noop_now
+  if [ "$(diag_count "grammar: model state=READY sha256=verified")" -gt "$READY_BEFORE" ]; then
+    DL_OK=1; log "grammar model READY already proven ($1)"; return 0
   fi
-  if wait_diag "grammar: model state=READY sha256=verified" 600 download; then
-    DL_OK=1
-  fi
-fi
+  for attempt in 1 2; do
+    dl_before=$(diag_count "grammar: model state=DOWNLOADING")
+    metered_before=$(diag_count "reason=metered")
+    noop_before=$(( $(diag_count "grammar: model state=READY tap=noop") + $(diag_count "grammar: model state=OFF tap=noop") ))
+    if ! tap_settings_row "$MODEL_ROW_RE" "model_$1_$attempt"; then
+      log "metered confirm ($1 attempt $attempt): model row NOT located"
+      continue
+    fi
+    sleep 3
+    if [ "$(diag_count "grammar: model state=READY sha256=verified")" -gt "$READY_BEFORE" ]; then
+      DL_OK=1; log "grammar model READY proven ($1 attempt $attempt)"; return 0
+    fi
+    # Warm install: model already on disk, row tap is a noop
+    # reporting READY/OFF - that proves the download too.
+    noop_now=$(( $(diag_count "grammar: model state=READY tap=noop") + $(diag_count "grammar: model state=OFF tap=noop") ))
+    if [ "$noop_now" -gt "$noop_before" ]; then
+      DL_OK=1; log "grammar model already on disk ($1 attempt $attempt, tap=noop)"; return 0
+    fi
+    if [ "$(diag_count "grammar: model state=DOWNLOADING")" -gt "$dl_before" ]; then
+      log "grammar download started ($1 attempt $attempt) - waiting READY"
+      if wait_diag_count_gt "grammar: model state=READY sha256=verified" "$READY_BEFORE" 600 "download_$1"; then
+        DL_OK=1; return 0
+      fi
+      return 1
+    fi
+    if [ "$(diag_count "reason=metered")" -gt "$metered_before" ]; then
+      log "metered confirm armed ($1 attempt $attempt) - tapping model row again to confirm"
+      continue
+    fi
+    log "metered confirm ($1 attempt $attempt): no DOWNLOADING/metered diag growth - retrying row tap"
+  done
+  log "grammar download NOT proven ($1): no READY after confirm attempts"
+  return 1
+}
+confirm_metered_download phase2 || true
 
 # ---------- phase 3: switch on, long sentence, commit ----------
 SWITCH_ON_OK=0; SENTENCE_OK=0
 TRUE_BEFORE=$(diag_count "grammar: switch enabled=true")
+DEPLOY_BEFORE=$(diag_count "grammar: deploy ok=true")
 if set_grammar_switch true switch_on; then
   if wait_diag_count_gt "grammar: switch enabled=true" "$TRUE_BEFORE" 30 switch_on; then
     SWITCH_ON_OK=1
@@ -308,7 +371,13 @@ if set_grammar_switch true switch_on; then
     # Warm install: switch was already on, no new diag line.
     SWITCH_ON_OK=1; log "switch_on proven by checked=true (already on)"
   fi
-  wait_diag "grammar: deploy ok=true" 60 deploy_on || true
+  # Switch-on with no model arms metered-pending instead of
+  # deploying (run7). Confirm via the model row, then judge
+  # deploy by count growth; READY here also proves download.
+  if [ "$DL_OK" != "1" ]; then
+    confirm_metered_download switch_on || true
+  fi
+  wait_diag_count_gt "grammar: deploy ok=true" "$DEPLOY_BEFORE" 60 deploy_on || true
 fi
 open_host_page text sentence
 if wait_kb grammar_sentence; then
@@ -330,8 +399,9 @@ fi
 
 # ---------- phase 4: self-test (numbers only) ----------
 SELFTEST_OK=0
-if tap_settings_row "Sentence grammar self-test" "整句语法自测" selftest; then
-  if wait_diag "grammar: selftest top1=" 120 selftest; then SELFTEST_OK=1; fi
+SELFTEST_BEFORE=$(diag_count "grammar: selftest top1=")
+if tap_settings_row "$SELFTEST_ROW_RE" selftest; then
+  if wait_diag_count_gt "grammar: selftest top1=" "$SELFTEST_BEFORE" 120 selftest; then SELFTEST_OK=1; fi
 fi
 
 # ---------- phase 5: switch off/on roundtrip ----------
