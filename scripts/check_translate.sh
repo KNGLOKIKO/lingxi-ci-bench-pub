@@ -65,7 +65,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK translate (spike100 local Bergamot strip) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.111 (20270200)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.112 (20270201)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
