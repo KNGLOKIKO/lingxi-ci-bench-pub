@@ -1,0 +1,12 @@
+12-21 14:55:15.434     0     0 I init    : Encryption policy of /data/anr set to 5827430b0a4ed555d3d7eb65893ec7dc v2 modes 1/4 flags 0x2
+12-21 14:55:36.385   548   837 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 14:55:36.385   548   837 I WifiScanRequestProxy: Scanning is enabled
+12-21 14:55:36.385   548   837 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 14:55:37.777   913   913 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@28b072e, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@cf642cf
+12-21 14:55:38.716  1116  1363 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-21 14:55:39.605   548   837 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 14:55:39.605   548   837 I WifiScanRequestProxy: Scanning is enabled
+12-21 14:55:39.605   548   837 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 14:55:50.929  3240  3371 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-21 14:56:05.622  1784  1822 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 14:56:08.985  1784  2764 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr

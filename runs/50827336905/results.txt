@@ -1,0 +1,133 @@
+=== lingxi-ci-bench ===
+run_id: 50827336905  checks: fuzzy
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check fuzzy starting (timeout 900s)
+
+=== CHECK fuzzy (spike110 fuzzy-pinyin groups) ===
+expected version: 3.32.110 (20270199)
+defaults proven: legacy four on, rl off
+host page marker seen (fuzzy_on pass 3)
+keyboard ready (fuzzy_on): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_retro_on.png bytes=689817 sha256=9eb230e8667d47e37adc7fc645400364a0953275847df52d243d1ef6df23c1e7
+FUZZY_SHOT fuzzy_exact.png bytes=692291 sha256=5c647591454046769eb876b69779120257a03ef6ca8e546df514b13e8a8ea19b
+virtual keyboard page opened (retro_off nav pass 1)
+fuzzy switch row found (retro_off pass 7) checked=true want=false
+FUZZY_SHOT fuzzy_switch_retro_off_before.png bytes=308042 sha256=912c99acf35857bcbc18760ca76d42517ecdf518dcbda483d403824f6af7e233
+fuzzy switch after tap (retro_off) checked=false want=false
+FUZZY_SHOT fuzzy_switch_retro_off_after.png bytes=306989 sha256=7a33b80784ad280b85d23b929e4671f5fa2c6545b34872437304f88addf6396c
+diag wait (retro_off_apply): fuzzy: apply commit_ok=1 baseline=1 timeout=60s
+diag proven (retro_off_apply): fuzzy: apply commit_ok=1
+probe wait (retro_off_probe): group=retroflex expect=0 hit=0 candidates>0 baseline=0 timeout=60s
+probe proven (retro_off_probe): group=retroflex expect=0 hit=0 candidates>0
+host page marker seen (fuzzy_off pass 1)
+keyboard ready (fuzzy_off): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_retro_off.png bytes=695702 sha256=3ed84efdca1feae9e6b19dc53a473f690c1299742682930a71f065bdc19371cd
+fuzzy nav (rl_on): settings top reached - searching downward
+fuzzy switch row visible (rl_on nav pass 13)
+fuzzy switch row found (rl_on pass 1) checked=false want=true
+FUZZY_SHOT fuzzy_switch_rl_on_before.png bytes=333565 sha256=3e8e602dee4543e7d21693062c384295010fc51888a8037111a659f52f546b06
+fuzzy switch after tap (rl_on) checked=true want=true
+FUZZY_SHOT fuzzy_switch_rl_on_after.png bytes=334664 sha256=03ca0c6745dd69875cfac54eccc7d72e4a8b24b8972dc455dfc74a5bc634354b
+diag wait (rl_on_apply): fuzzy: apply commit_ok=1 baseline=3 timeout=60s
+diag proven (rl_on_apply): fuzzy: apply commit_ok=1
+probe wait (rl_on_probe): group=rl expect=1 hit=1 candidates>0 baseline=0 timeout=60s
+probe proven (rl_on_probe): group=rl expect=1 hit=1 candidates>0
+fuzzy switch row visible (retro_reon nav pass 1)
+fuzzy switch row found (retro_reon pass 1) checked=false want=true
+FUZZY_SHOT fuzzy_switch_retro_reon_before.png bytes=334664 sha256=03ca0c6745dd69875cfac54eccc7d72e4a8b24b8972dc455dfc74a5bc634354b
+fuzzy switch after tap (retro_reon) checked=true want=true
+FUZZY_SHOT fuzzy_switch_retro_reon_after.png bytes=335753 sha256=be6102a31843df1c2ebef86ce644293516d9876272b9965fe32909a2e5cf2640
+diag wait (retro_reon_apply): fuzzy: apply commit_ok=1 baseline=4 timeout=60s
+diag proven (retro_reon_apply): fuzzy: apply commit_ok=1
+probe wait (retro_reon_probe): group=retroflex expect=1 hit=1 candidates>0 baseline=2 timeout=60s
+probe proven (retro_reon_probe): group=retroflex expect=1 hit=1 candidates>0
+fuzzy switch row visible (rl_reoff nav pass 1)
+fuzzy switch row found (rl_reoff pass 1) checked=true want=false
+FUZZY_SHOT fuzzy_switch_rl_reoff_before.png bytes=335753 sha256=be6102a31843df1c2ebef86ce644293516d9876272b9965fe32909a2e5cf2640
+fuzzy switch after tap (rl_reoff) checked=false want=false
+FUZZY_SHOT fuzzy_switch_rl_reoff_after.png bytes=334545 sha256=17f4ed61a171fbe8578b31d6bcfcb85b9ad8cfbc9e096a8138fb5070b9d2b588
+probe wait (rl_reoff_probe): group=rl expect=0 hit=0 candidates>0 baseline=3 timeout=60s
+probe proven (rl_reoff_probe): group=rl expect=0 hit=0 candidates>0
+host page marker seen (fuzzy_pw pass 1)
+keyboard ready (fuzzy_pw): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_password.png bytes=653572 sha256=5fc0b16205db8a845031c2a8bbaef783b2806ab1bfe0a15cef84a2a28e91c12a
+password fuzzy diag before=132 after=132
+FUZZY_DIAG_DUMP begin (final)
+FUZZY_DIAG 2026-12-21 14:59:43.147  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:43.150  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:43.155  fuzzy: probe group=rl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:43.158  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-21 14:59:43.844  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:43.853  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:43.859  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:43.866  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:43.869  fuzzy: probe group=rl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:43.870  fuzzy: apply stage=probed reason=switch exact=1 attempts=3 probeMs=1176
+FUZZY_DIAG 2026-12-21 14:59:43.871  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=1244 rules=10 hash=ed134fc5 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:1
+FUZZY_DIAG 2026-12-21 14:59:55.281  fuzzy: apply stage=written reason=switch rules=8 hash=52377150 groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+FUZZY_DIAG 2026-12-21 14:59:55.283  fuzzy: apply stage=callback reason=switch waitMs=6
+FUZZY_DIAG 2026-12-21 14:59:55.372  fuzzy: apply stage=updated reason=switch updateMs=88
+FUZZY_DIAG 2026-12-21 14:59:55.401  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.402  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.404  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.411  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.415  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.416  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+FUZZY_DIAG 2026-12-21 14:59:55.745  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.760  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.768  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.774  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.778  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:55.791  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-21 14:59:56.394  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:56.395  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:56.397  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:56.399  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:56.400  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-21 14:59:56.401  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+FUZZY_DIAG 2026-12-21 14:59:57.630  fuzzy: apply stage=reapplied reason=switch attempt=3
+FUZZY_DIAG 2026-12-21 14:59:57.720  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:57.735  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:57.744  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:57.756  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-21 14:59:57.761  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+FUZZY_DIAG 2026-12-21 14:59:57.762  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2389
+FUZZY_DIAG 2026-12-21 14:59:57.779  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2501 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+FUZZY_DIAG_DUMP end (final)
+FUZZY_FLAGS sentinel=1 kb=1 defaults=1 exact=1 off=1 rl=1 restore=1 pw_zero=1 privacy=1
+VERDICT fuzzy: PASS (defaults legacy-on rl-off, retroflex off counterexample probe hit=0, rl on probe hit=1, restore, password zero, privacy; shots for exact/fuzzy candidate adjudication)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
