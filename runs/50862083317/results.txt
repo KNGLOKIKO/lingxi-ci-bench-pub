@@ -1,0 +1,84 @@
+=== lingxi-ci-bench ===
+run_id: 50862083317  checks: typo
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 6s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typo starting (timeout 900s)
+
+=== CHECK typo (spike111 typo tolerance probe) ===
+expected version: 3.32.113 (20270202)
+host page marker seen (typo_off pass 3)
+keyboard ready (typo_off): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_default_off.png bytes=691560 sha256=8f780edc98ed037317319d96030bafdd08a8e7bbf996ab2a2f1a9301eed5e98b
+default-off typo diag before=0 after=0
+virtual keyboard page opened (typo_on nav pass 1)
+typo switch row found (typo_on pass 8) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_before.png bytes=259011 sha256=112f2c744db76c565e1f4d36c133532b7850fad099688b45953bc58dd7b2d3c3
+typo switch after tap (typo_on) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_after.png bytes=302352 sha256=797f8fed0147b241ef9c3054f343b6ad949ca7e71d4b7afd8e2cdcba5538aba9
+host page marker seen (typo_on pass 1)
+keyboard ready (typo_on): frame=[0 1436 1080 2400] h=964
+typo appended proven (adjacent): count=1 baseline=0
+TYPO_SHOT typo_nihap.png bytes=692174 sha256=f2f3a7cdf8abd901cc71121fd18cdd75ab1920b8fed67cab7fd3e7037fb4d9ef
+typo appended NOT proven (transposition) after 30s count=1
+TYPO_DIAG_DUMP begin (transposition)
+TYPO_DIAG 2026-12-21 17:53:49.730  typo: probe variants=6 appended=4 switchMs=37 maxVariantMs=6 suppressed=5 rawPreserved=1 pool=2 activate=2 restore=1
+TYPO_DIAG 2026-12-21 17:53:57.199  typo: probe variants=1 appended=0 switchMs=5 maxVariantMs=3 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-21 17:53:57.527  typo: probe variants=1 appended=0 switchMs=6 maxVariantMs=3 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG_DUMP end (transposition)
+TYPO_SHOT typo_zhogn.png bytes=691083 sha256=8e6da37eb40e18ffd5d13be69cdb509d82033ce4d3b8dd1708e2205c391abe15
+typo appended proven (missing): count=2 baseline=1
+TYPO_SHOT typo_niho.png bytes=689674 sha256=8747bc06016057a7fd582737a03268361163fec7005b670fcd07c3fd27e83194
+host page marker seen (typo_exact pass 1)
+keyboard ready (typo_exact): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_exact.png bytes=691964 sha256=555b848a3448eed2957e5a541f4141fbd0ea1fa3cb4afeef7567344a99bfed3d
+exact typo probe diag before=4 after=4
+host page marker seen (typo_pw pass 1)
+keyboard ready (typo_pw): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_password.png bytes=649569 sha256=afcc0121ac402fea773219b76dd48626f96a79ba406aaea7ce434c76406ff935
+password typo diag before=4 after=4
+typo switch row visible (typo_restore nav pass 1)
+typo switch row found (typo_restore pass 1) checked=false want=false
+TYPO_SHOT typo_switch_typo_restore_before.png bytes=301742 sha256=62763c73a5a78d28cd6bf58c2919080b148972923fc4097887920be2fd09aff1
+typo switch already false (typo_restore) - not tapping
+TYPO_DIAG_DUMP begin (final)
+TYPO_DIAG 2026-12-21 17:53:49.730  typo: probe variants=6 appended=4 switchMs=37 maxVariantMs=6 suppressed=5 rawPreserved=1 pool=2 activate=2 restore=1
+TYPO_DIAG 2026-12-21 17:53:57.199  typo: probe variants=1 appended=0 switchMs=5 maxVariantMs=3 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-21 17:53:57.527  typo: probe variants=1 appended=0 switchMs=6 maxVariantMs=3 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-21 17:54:35.232  typo: probe variants=7 appended=4 switchMs=9 maxVariantMs=2 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG_DUMP end (final)
+TYPO_FLAGS sentinel=1 kb=1 default_off=1 on=0 adjacent=1 transposition=0 missing=1 exact=1 pw_zero=1 restore=1 privacy=1
+VERDICT typo: FAIL (sentinel=1 kb=1 default_off=1 on=0 adjacent=1 transposition=0 missing=1 exact=1 pw_zero=1 restore=1 privacy=1 - see TYPO_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
