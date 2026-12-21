@@ -117,22 +117,133 @@ open_host_page() { # $1 = input type $2 = label
 }
 
 # Scroll the settings home until a row whose title matches $1/$2 is
-# tapped. Rows: diagnostics category (model/self-test/delete) and
-# the keyboard switch both live on the settings home tree.
+# tapped. Diagnostics rows (model/self-test/delete) live on the
+# settings home tree (run6 proved both). The grammar SWITCH does
+# not: AppPrefs.Keyboard.sentenceGrammar sits on the "Virtual
+# keyboard" subpage, last row after glide/OCR/polish — run6
+# scrolled the home 20x and never saw it (switch_on=0). Switch
+# handling is set_grammar_switch below (glide-proven nav).
 tap_settings_row() { # $1 = en title $2 = zh title $3 = label
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
-  local i
-  for i in $(seq 1 20); do
-    dump_ui "grammar_settings_$3_$i"
-    if find_tap "$EV/grammar_settings_$3_$i.xml" "$1" || \
-       find_tap "$EV/grammar_settings_$3_$i.xml" "$2"; then
-      log "settings row tapped ($3 pass $i)"; sleep 2; return 0
-    fi
-    adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH / 3)) 300 >/dev/null 2>&1
-    sleep 1
+  # MainActivity may resume on the Virtual keyboard subpage left
+  # by set_grammar_switch (phase 4 self-test follows phase 3):
+  # Back to the settings root first (bounded), then scroll-search
+  # downward; if that fails, return to top and search once more.
+  local i round marker backs=0
+  for round in 1 2; do
+    for i in $(seq 1 20); do
+      dump_ui "grammar_settings_$3_r${round}_$i"
+      if find_tap "$EV/grammar_settings_$3_r${round}_$i.xml" "$1" || \
+         find_tap "$EV/grammar_settings_$3_r${round}_$i.xml" "$2"; then
+        log "settings row tapped ($3 round $round pass $i)"; sleep 2; return 0
+      fi
+      marker="$(settings_subpage_marker "$EV/grammar_settings_$3_r${round}_$i.xml")"
+      if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+        backs=$((backs + 1))
+        log "settings row ($3): subpage marker=$marker - Back to root ($backs/4)"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+      fi
+      scroll_settings_toward_bottom "$CX" "$SH"
+    done
+    [ "$round" = "1" ] && settings_scroll_to_top "$CX" "$SH" "grammar_$3"
   done
   log "settings row NOT found ($3)"
+  return 1
+}
+
+GS_CHECKED_AFTER="unknown"
+grammar_switch_checked() { # $1 = dump basename; echoes true/false/unknown
+  python3 - "$EV/$1.xml" <<'PY' 2>/dev/null || echo unknown
+import sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    print("unknown"); raise SystemExit
+nodes = list(root.iter())
+parents = {c: p for p in nodes for c in p}
+for n in nodes:
+    t = n.get("text") or ""
+    if "Sentence grammar (experimental)" in t or "整句语法（实验）" in t or "整句語法（實驗）" in t:
+        cur = n
+        for _ in range(5):
+            if cur is None:
+                break
+            for d in cur.iter():
+                if (d.get("class") or "").endswith(("Switch", "CheckBox")):
+                    print(d.get("checked") or "unknown")
+                    raise SystemExit
+            cur = parents.get(cur)
+print("unknown")
+PY
+}
+
+# Drive the grammar switch to $1 (true/false) on the Virtual
+# keyboard subpage. Nav mirrors check_glide section 5 (run35/37
+# lessons): MainActivity may resume on another subpage (Back to
+# root, bounded) or at the home bottom (search toward top first,
+# then downward). Row tap toggles; only tap on state mismatch so
+# a warm install is never flipped the wrong way. Sets
+# GS_CHECKED_AFTER; diag lines adjudicate in the caller.
+set_grammar_switch() { # $1 = true/false $2 = label
+  local want="$1" label="$2" i marker dir="up" top_passes=0 prev_hash="" hash checked
+  GS_CHECKED_AFTER="unknown"
+  adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+  sleep 3
+  local vk_open=0 backs=0
+  for i in $(seq 1 40); do
+    dump_ui "grammar_vk_nav_${label}_$i"
+    if $UI find-text "$EV/grammar_vk_nav_${label}_$i.xml" "Sentence grammar \(experimental\)|整句语法（实验）|整句語法（實驗）" >/dev/null 2>&1; then
+      vk_open=1; log "grammar switch row visible ($label nav pass $i)"; break
+    fi
+    if find_tap "$EV/grammar_vk_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
+      vk_open=1; log "virtual keyboard page opened ($label nav pass $i)"; sleep 2; break
+    fi
+    marker="$(settings_subpage_marker "$EV/grammar_vk_nav_${label}_$i.xml")"
+    if [ -n "$marker" ] && [ "$marker" != "virtual-keyboard" ] && [ "$backs" -lt 4 ]; then
+      backs=$((backs + 1))
+      log "grammar nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+    fi
+    hash="$(sha256sum "$EV/grammar_vk_nav_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
+      dir="down"; log "grammar nav ($label): settings top reached - searching downward"
+    fi
+    prev_hash="$hash"
+    if [ "$dir" = "up" ]; then
+      top_passes=$((top_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+    else
+      scroll_settings_toward_bottom "$CX" "$SH"
+    fi
+  done
+  if [ "$vk_open" != "1" ]; then
+    log "virtual keyboard page NOT opened ($label)"; return 1
+  fi
+  # Grammar row is the last Keyboard row: scroll the subpage down.
+  for i in $(seq 1 25); do
+    dump_ui "grammar_vk_row_${label}_$i"
+    if $UI find-text "$EV/grammar_vk_row_${label}_$i.xml" "Sentence grammar \(experimental\)|整句语法（实验）|整句語法（實驗）" >/dev/null 2>&1; then
+      checked=$(grammar_switch_checked "grammar_vk_row_${label}_$i")
+      log "grammar switch row found ($label pass $i) checked=$checked want=$want"
+      snap "grammar_switch_${label}_before"; shot_log "grammar_switch_${label}_before"
+      if [ "$checked" = "$want" ]; then
+        GS_CHECKED_AFTER="$checked"
+        log "grammar switch already $want ($label) - not tapping"
+        return 0
+      fi
+      if find_tap "$EV/grammar_vk_row_${label}_$i.xml" "Sentence grammar \(experimental\)|整句语法（实验）|整句語法（實驗）"; then
+        sleep 2
+        dump_ui "grammar_switch_${label}_after"
+        GS_CHECKED_AFTER=$(grammar_switch_checked "grammar_switch_${label}_after")
+        log "grammar switch after tap ($label) checked=$GS_CHECKED_AFTER want=$want"
+        snap "grammar_switch_${label}_after"; shot_log "grammar_switch_${label}_after"
+        return 0
+      fi
+      log "grammar switch row tap failed ($label pass $i)"; return 1
+    fi
+    scroll_settings_toward_bottom "$CX" "$SH"
+  done
+  log "grammar switch row NOT found on virtual keyboard page ($label)"
   return 1
 }
 
@@ -145,6 +256,18 @@ wait_diag() { # $1 = fixed string $2 = timeout seconds $3 = label
     sleep 5; waited=$((waited + 5))
   done
   log "diag NOT proven ($3): $1 after ${2}s"; return 1
+}
+
+wait_diag_count_gt() { # $1 = fixed string $2 = baseline count $3 = timeout $4 = label
+  local waited=0 n
+  while [ "$waited" -lt "$3" ]; do
+    n=$(diag_count "$1")
+    if [ "$n" -gt "$2" ]; then
+      log "diag proven ($4): $1 count $2->$n"; return 0
+    fi
+    sleep 3; waited=$((waited + 3))
+  done
+  log "diag NOT proven ($4): $1 count stayed $2 after ${3}s"; return 1
 }
 
 # ---------- phase 1: no-model baseline (switch off) ----------
@@ -177,8 +300,14 @@ fi
 
 # ---------- phase 3: switch on, long sentence, commit ----------
 SWITCH_ON_OK=0; SENTENCE_OK=0
-if tap_settings_row "Sentence grammar (experimental)" "整句语法（实验）" switch_on; then
-  if wait_diag "grammar: switch enabled=true" 30 switch_on; then SWITCH_ON_OK=1; fi
+TRUE_BEFORE=$(diag_count "grammar: switch enabled=true")
+if set_grammar_switch true switch_on; then
+  if wait_diag_count_gt "grammar: switch enabled=true" "$TRUE_BEFORE" 30 switch_on; then
+    SWITCH_ON_OK=1
+  elif [ "$GS_CHECKED_AFTER" = "true" ]; then
+    # Warm install: switch was already on, no new diag line.
+    SWITCH_ON_OK=1; log "switch_on proven by checked=true (already on)"
+  fi
   wait_diag "grammar: deploy ok=true" 60 deploy_on || true
 fi
 open_host_page text sentence
@@ -186,12 +315,16 @@ if wait_kb grammar_sentence; then
   type_pinyin "$LONG_PINYIN"
   snap grammar_sentence; shot_log grammar_sentence
   # Tap the first (leftmost) candidate: whole-sentence commit.
-  tap_pm 150 65 "first candidate"
-  sleep 2
-  dump_ui grammar_sentence_field
-  FIELD=$(field_text "$EV/grammar_sentence_field.xml" 2>/dev/null || true)
-  log "field after first-candidate tap: [$FIELD]"
-  case "$FIELD" in *中国人*) SENTENCE_OK=1 ;; esac
+  # Run6 sentence=0 was knock-on of switch_on=0 (field empty);
+  # retry the tap once before judging, log the field each time.
+  for attempt in 1 2; do
+    tap_pm 150 65 "first candidate"
+    sleep 2
+    dump_ui grammar_sentence_field
+    FIELD=$(field_text "$EV/grammar_sentence_field.xml" 2>/dev/null || true)
+    log "field after first-candidate tap $attempt: [$FIELD]"
+    case "$FIELD" in *中国人*) SENTENCE_OK=1; break ;; esac
+  done
   snap grammar_committed; shot_log grammar_committed
 fi
 
@@ -203,12 +336,12 @@ fi
 
 # ---------- phase 5: switch off/on roundtrip ----------
 ROUNDTRIP_OK=0
-if tap_settings_row "Sentence grammar (experimental)" "整句语法（实验）" switch_off; then
-  if wait_diag "grammar: switch enabled=false" 30 switch_off; then
-    if tap_settings_row "Sentence grammar (experimental)" "整句语法（实验）" switch_reon; then
-      # enabled=true must now appear at least twice in total.
-      sleep 3
-      if [ "$(diag_count "grammar: switch enabled=true")" -ge 2 ]; then
+FALSE_BEFORE=$(diag_count "grammar: switch enabled=false")
+if set_grammar_switch false switch_off; then
+  if wait_diag_count_gt "grammar: switch enabled=false" "$FALSE_BEFORE" 30 switch_off; then
+    TRUE_BEFORE=$(diag_count "grammar: switch enabled=true")
+    if set_grammar_switch true switch_reon; then
+      if wait_diag_count_gt "grammar: switch enabled=true" "$TRUE_BEFORE" 30 switch_reon; then
         ROUNDTRIP_OK=1
       fi
     fi
@@ -232,14 +365,17 @@ else
 fi
 
 # ---------- diag adjudication ----------
-DIAG_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "grammar:|PY_STRIP|logging enabled" | tail -40 || true)
+# Run6 sentinel=0: PY_STRIP toggles flood any tail window and
+# push the service-start sentinel line out. Judge sentinel and
+# PY_STRIP over the whole status file; tail only grammar lines.
+DIAG_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "grammar:" | tail -40 || true)
 log "diag grammar lines:"
 printf '%s\n' "$DIAG_LINES" | while IFS= read -r ln; do [ -n "$ln" ] && log "  $ln"; done
 
 SENTINEL_OK=0
-printf '%s' "$DIAG_LINES" | grep -q "logging enabled version=$EXPECT_VERSION" && SENTINEL_OK=1
+[ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 PYSTRIP_OK=0
-printf '%s' "$DIAG_LINES" | grep -q "PY_STRIP" && PYSTRIP_OK=1
+[ "$(diag_count "PY_STRIP")" -ge 1 ] && PYSTRIP_OK=1
 # Privacy: typed pinyin must never appear in grammar diag lines.
 PRIVACY_OK=1
 printf '%s' "$DIAG_LINES" | grep "grammar:" | grep -q "$LONG_PINYIN" && PRIVACY_OK=0
