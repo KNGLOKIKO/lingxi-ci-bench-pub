@@ -1,0 +1,149 @@
+=== lingxi-ci-bench ===
+run_id: 50729904993  checks: jev
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check jev starting (timeout 900s)
+
+=== CHECK jev (spike67 JEV full-chain self-test) ===
+expected sentinel: logging enabled version=3.32.104 (20270193)
+screen 1080x2400
+ime process reset (jev_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:jev_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jev fixture launch attempt 1 (url=https://test.5202014.xyz/fixture/jev-chat/view#preset=types-mixed)
+jev fixture launch 1 pass 1: chrome FRE tapped 'Use without an account'
+jev fixture launch 1 pass 2: chrome FRE tapped 'No thanks'
+jev fixture chat marker seen (launch 1 pass 4)
+FIXTURE_OK=1 foreground=com.android.chrome
+assert_default_ime (jev_kb:jev_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev input tap at 453,2267 (send-button row, try1)
+assert_default_ime (jev_kb:jev_kbprobe_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard verified visible (try 2)
+consent pregrant (jev_before_ai): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+KB_OK=1
+jev AI toolbar tap (measured toolbar-y, live frame [0 1436 1080 2400])
+DIAG_SEQ jev pre-tap try 1 fg=com.android.chrome frame=[0 1436 1080 2400]
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard stable-enough (pre_ai_try1, pos down->down, fg=Chrome; two-state handled in tap_toolbar_pm run62)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar icon try1 (attempt 1 measure 1)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar icon try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jev_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar icon try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ jev +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_1s.png
+DIAG_SEQ jev +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_3s.png
+DIAG_SEQ logcat: 12-21 04:45:55.921  6584  6584 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-21 04:45:55.924  6584  6584 I [main]  : onWindowShown [none]: gen=9 icNull=false
+DIAG_SEQ logcat: 12-21 04:45:55.924  6584  6584 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=123407975
+DIAG_SEQ logcat: 12-21 04:45:56.134  6584  6584 I [main]  : onWindowShown [none]: gen=9 icNull=false
+DIAG_SEQ logcat: 12-21 04:45:56.134  6584  6584 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=123407975
+jev AI tapped=1
+jev poll 1 (2s) last: 12-21 04:45:56.233  6584  7172 I [jev-http]: [JevPlugin] stage: vision request sent t=5549ms
+jev poll 2 (4s) last: 12-21 04:46:05.685  6584  7316 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在分析 total=15000ms panelUp=true t=15000ms
+jev poll 3 (6s) last: 12-21 04:46:11.405  6584  7463 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5462 group=strategist
+jev poll 4 (8s) last: 12-21 04:46:13.407  6584  6584 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=22723ms uptimeMs=182790 thread=main
+jev terminal after 8s: 12-21 04:46:13.407  6584  6584 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=22723ms uptimeMs=182790 thread=main
+jev wait total 8s consent_tapped=0
+--- jev lines (verbatim) ---
+12-21 04:45:50.687  6584  7317 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=3ms
+12-21 04:45:55.879  6584  7318 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=5195ms
+12-21 04:45:55.881  6584  7318 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=188538
+12-21 04:45:55.962  6584  7317 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=5278ms
+12-21 04:45:56.232  6584  7172 I [jev-http]: vision upload: bytes=104180 dims=1080x2400 q=80 src=1080x2400
+12-21 04:45:56.232  6584  7172 I [jev-http]: [JevPlugin] vision upload: bytes=104180 dims=1080x2400 q=80 src=1080x2400
+12-21 04:45:56.233  6584  7172 I [jev-http]: [JevPlugin] stage: vision request sent t=5549ms
+12-21 04:46:05.205  6584  7172 I [jev-http]: vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=1 folded=1 (spike97) quote_recheck=1 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-21 04:46:05.205  6584  7172 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=1 folded=1 (spike97) quote_recheck=1 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-21 04:46:05.205  6584  7172 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=8972
+12-21 04:46:05.205  6584  7172 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=8972
+12-21 04:46:05.206  6584  7172 I [jev-http]: vision completeness: declared=9 parsed=9 marker=1 head=0 action=accept
+12-21 04:46:05.206  6584  7172 I [jev-http]: [JevPlugin] vision completeness: declared=9 parsed=9 marker=1 head=0 action=accept
+12-21 04:46:05.226  6584  7172 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8993
+12-21 04:46:05.226  6584  7172 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8993
+12-21 04:46:05.227  6584  7317 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=97 msgs=9 other=7 latest=other
+12-21 04:46:05.228  6584  7317 I [jev-flow]: dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent
+12-21 04:46:05.228  6584  7317 I [jev-flow]: [JevPlugin] dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent
+12-21 04:46:05.228  6584  7317 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-21 04:46:05.228  6584  7317 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-21 04:46:05.229  6584  7317 I [jev-flow]: [JevPlugin] attribution: msgs=9 other=7 latest=other path=vision guard=accept chrome=0 gate=pass bands=6 parsed=9
+12-21 04:46:05.229  6584  7317 I [jev-flow]: [JevPlugin] stage: judge request sent t=14545ms
+12-21 04:46:05.685  6584  7316 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在分析 total=15000ms panelUp=true t=15000ms
+12-21 04:46:05.941  6584  7317 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev
+12-21 04:46:05.941  6584  7317 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev
+12-21 04:46:05.941  6584  7317 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=6 parsed=9
+12-21 04:46:11.405  6584  7463 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5462 group=strategist
+12-21 04:46:11.405  6584  7463 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5462 group=strategist
+12-21 04:46:11.744  6584  7462 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5801 group=persona
+12-21 04:46:11.744  6584  7462 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5801 group=persona
+12-21 04:46:13.407  6584  6584 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=22723ms uptimeMs=182790 thread=main
+--- end jev lines ---
+jev diagnostics row tapped on pass 5
+DIAG_OPEN=1
+--- diag pinned lines (verbatim) ---
+2026-12-21 04:45:56.232  [JevPlugin] vision upload: bytes=104180 dims=1080x2400 q=80 src=1080x2400
+2026-12-21 04:46:05.205  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=1 folded=1 (spike97) quote_recheck=1 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+2026-12-21 04:46:05.206  [JevPlugin] vision completeness: declared=9 parsed=9 marker=1 head=0 action=accept
+2026-12-21 04:46:05.226  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8993
+2026-12-21 04:46:05.228  [JevPlugin] dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent
+2026-12-21 04:46:05.228  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+2026-12-21 04:46:05.941  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev
+2026-12-21 04:46:11.405  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5462 group=strategist
+2026-12-21 04:46:11.744  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5801 group=persona
+completeness: 2026-12-21 04:46:05.206  [JevPlugin] vision completeness: declared=9 parsed=9 marker=1 head=0 action=accept
+dossier: 2026-12-21 04:46:05.228  [JevPlugin] dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent
+draft: 2026-12-21 04:46:11.744  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5801 group=persona
+judge: 2026-12-21 04:46:05.941  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev
+sentinel: 2026-12-21 04:45:02.795  ime service started: logging enabled version=3.32.104 (20270193)
+shards: (none)
+terminal: 2026-12-21 04:46:13.407  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=22723ms uptimeMs=182790 thread=main
+types: 2026-12-21 04:46:05.228  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+vision: 2026-12-21 04:46:05.226  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8993
+--- end diag pinned lines ---
+JEV_FLAGS sentinel=1 fixture=1 kb=1 consent=0 total=4
+vision line: 2026-12-21 04:46:05.226  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8993
+draft line: 2026-12-21 04:46:11.744  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5801 group=persona
+types line: 2026-12-21 04:46:05.205  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=1 folded=1 (spike97) quote_recheck=1 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+dossier line: 2026-12-21 04:46:05.228  [JevPlugin] dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent
+JEV_TYPES_FLAGS types_ok=1 dossier_ok=0
+judge line: 2026-12-21 04:46:05.941  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev
+JEV_BUDGET_FLAGS judge_ok=1 flow_ms=22723 flow_ok=1
+VERDICT jev: FAIL (candidates total=4 but types_ok=1 dossier_ok=0 judge_ok=1 flow_ok=1 flow_ms=22723; types: 2026-12-21 04:46:05.205  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=1 folded=1 (spike97) quote_recheck=1 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=3,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0; dossier: 2026-12-21 04:46:05.228  [JevPlugin] dossier: state=notitle form=- entries=0 added=0 filtered=0 title=absent; judge: 2026-12-21 04:46:05.941  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=711 provider=jev)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
