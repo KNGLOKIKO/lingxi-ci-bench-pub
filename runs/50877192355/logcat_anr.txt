@@ -1,0 +1,39 @@
+12-21 19:10:37.077     0     0 I init    : Encryption policy of /data/anr set to a83ebb122e8f66f4779be811bef11437 v2 modes 1/4 flags 0x2
+12-21 19:11:09.416  2687  2818 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-21 19:11:13.351   548   652 I WindowManager: ANR in ActivityRecord{7033ccc u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-21 19:11:13.628   548  3359 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_8320600990852508438.txt
+12-21 19:11:13.628   548  3359 I ActivityManager: Collecting stacks for pid 1192 into temporary file temp_anr_8320600990852508438.txt
+12-21 19:11:13.683   548  3360 I ActivityManager: Dumping to /data/anr/anr_2026-12-21-19-11-13-680
+12-21 19:11:13.693   548   567 W Looper  : Slow dispatch took 159ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@431183a m=0
+12-21 19:11:20.276   548  3360 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-21 19:11:20.276   548  3360 E ActivityManager:     11% 3362/AnrAuxiliaryTas: 2.8% user + 8.6% kernel
+12-21 19:11:20.346   548  3360 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 6831ms, latency 1ms
+12-21 19:11:20.419   548  4000 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-21 19:11:33.145  1799  1819 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 19:11:38.839  1799  3484 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 19:11:40.946   548  1010 W ScanResultUtil: Empty or null ScanResult list
+12-21 19:11:40.946   548  1010 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-21 19:11:40.951   548  1010 W ScanResultUtil: Empty or null ScanResult list
+12-21 19:11:40.951   548  1010 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-21 19:11:40.953   548  1010 W ScanResultUtil: Empty or null ScanResult list
+12-21 19:11:40.953   548  1010 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-21 19:11:40.953   548  1010 W ScanResultUtil: Empty or null ScanResult list
+12-21 19:11:40.953   548  1010 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-21 19:12:26.730  4686  6258 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-21 19:12:26.730  4686  6258 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-21 19:12:26.730  4686  6258 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 19:12:26.730  4686  6258 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 19:12:26.870  4686  6258 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-21 19:12:26.870  4686  6258 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-21 19:12:26.922  4686  6258 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-21 19:12:26.922  4686  6258 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-21 19:12:26.922  4686  6258 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-21 19:12:26.922  4686  6258 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-21 19:12:26.923  4686  6258 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-21 19:12:27.276  4686  6258 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-21 19:12:27.278  4686  6258 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-21 19:12:27.278  4686  6258 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-21 19:12:27.278  4686  6258 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-21 19:12:27.301  4686  6258 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-21 19:12:27.570  4686  6258 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-21 19:12:27.594  4686  6258 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].
