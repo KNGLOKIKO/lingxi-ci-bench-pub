@@ -1,0 +1,125 @@
+=== lingxi-ci-bench ===
+run_id: 50905557535  checks: scene
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check scene starting (timeout 900s)
+
+=== CHECK scene (spike116 scene-category buckets) ===
+expected version: 3.32.116 (20270205)
+host page marker seen (scene_off pass 3)
+keyboard ready (scene_off): frame=[0 1436 1080 2400] h=964
+SCENE_SHOT scene_default_off.png bytes=654508 sha256=ef066830b976656ea81b5933569124bfd60000dec98d3da50279a032d65bc1f9
+default-off scene diag 0->0
+virtual keyboard page opened (stats_on nav pass 1)
+scene row centered (stats_on pass 1): cy=1759 band=[600,1800]
+scene switch row found (stats_on pass 7) checked=false want=true
+SCENE_SHOT scene_switch_stats_on_before.png bytes=307030 sha256=c4604efaea7406d9424dd7b5eb467d4ccc2e5cb051630886d3d1f9a20628342c
+scene row centered (stats_on_after pass 1): cy=1759 band=[600,1800]
+scene switch after tap (stats_on readback 1) checked=true want=true
+SCENE_SHOT scene_switch_stats_on_after.png bytes=308015 sha256=8c5a8b2e07bc2298702c0e5225f72dff7b3463ae05915d004eed438e09713603
+phrase nav (scene_on): settings top reached - searching downward
+scene switch row visible (scene_on nav pass 16)
+scene row center (scene_on pass 1): cy=2216 delta=1016 - small swipe
+scene row centered (scene_on pass 2): cy=1357 band=[600,1800]
+scene switch row found (scene_on pass 1) checked=false want=true
+SCENE_SHOT scene_switch_scene_on_before.png bytes=277331 sha256=2f89e6c8a1f549ee547831cdc2d8d7a494b928ad5aa3311c665ef31a804da544
+scene row centered (scene_on_after pass 1): cy=1357 band=[600,1800]
+scene switch after tap (scene_on readback 1) checked=true want=true
+SCENE_SHOT scene_switch_scene_on_after.png bytes=335637 sha256=b04a314511a51fcd262328f51cf1a658721d24159d13a6e90aa76119f97d6296
+switches on readback on_ok=1 (apply switch left off: shadow)
+scene row centered (selftest pass 1): cy=1693 band=[600,1800]
+settings row tapped (selftest pass 2)
+SCENE_SHOT scene_row_selftest.png bytes=307341 sha256=227108047efb2ef48a0c8381e8ea8d502be0bccee54dc65b718014fdfb95e29d
+diag wait (seed): scene: selftest seeded=1 baseline=0 timeout=15s
+diag proven (seed): scene: selftest seeded=1
+scene selftest line: 2026-12-21 21:45:41.951  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+host page marker seen (scene_on pass 1)
+keyboard ready (scene_on): frame=[0 1436 1080 2400] h=964
+bucket diag 0->1 line: 2026-12-21 21:45:45.696  scene: bucket=work categoryKnown=1
+SCENE_SHOT scene_exact.png bytes=693664 sha256=90888e5ecc99683fe210e7c14a92c60d1a64b7dc567aa7b8a5d6f51e875c1272
+collect diag 0->1
+scene applied=1 lines: 0 (shadow only)
+host page marker seen (scene_pw pass 1)
+keyboard ready (scene_pw): frame=[0 1436 1080 2400] h=964
+SCENE_SHOT scene_password.png bytes=654909 sha256=1796c08015d692471a42b49f51501e39988f61110f2b6b0bdc1a960c02d306d0
+password scene diag 4->4
+scene row center (clear pass 1): cy=2066 delta=866 - small swipe
+scene row center (clear pass 2): cy=2066 delta=866 - small swipe
+scene row center (clear pass 3): cy=2066 delta=866 - small swipe
+scene row center (clear pass 4): cy=2066 delta=866 - small swipe
+scene row center (clear pass 5): cy=2066 delta=866 - small swipe
+scene row center (clear pass 6): cy=2066 delta=866 - small swipe
+scene row center (clear): still outside band after 6 swipes cy=2066
+settings row tapped (clear pass 2)
+SCENE_SHOT scene_row_clear.png bytes=273607 sha256=04857271ad8e719ab6e8e1a5c2bde85ed8fa7dfcc486a09cfdc2ef4a13914525
+diag wait (clear): scene: cleared baseline=0 timeout=15s
+diag proven (clear): scene: cleared
+clear line: 2026-12-21 21:46:56.463  scene: cleared rows=2 phrases=untouched stats=untouched rimeUserDict=untouched
+host page marker seen (scene_clear pass 1)
+keyboard ready (scene_clear): frame=[0 1436 1080 2400] h=964
+after-clear stats commit diag 1->2 (stats untouched)
+scene switch row visible (scene_restore nav pass 2)
+scene row centered (scene_restore pass 1): cy=934 band=[600,1800]
+scene switch row found (scene_restore pass 1) checked=true want=false
+SCENE_SHOT scene_switch_scene_restore_before.png bytes=316429 sha256=747cfa069bbbabbc82d7df8ea9267a1d00c3252c45c2811d04f405b493bb8f9a
+scene row centered (scene_restore_after pass 1): cy=934 band=[600,1800]
+scene switch after tap (scene_restore readback 1) checked=false want=false
+SCENE_SHOT scene_switch_scene_restore_after.png bytes=315312 sha256=0de2396b30288e036836029256f41dd0d3064eb3634b4ec999658e929bca39d8
+scene switch row visible (stats_restore nav pass 3)
+scene row centered (stats_restore pass 1): cy=746 band=[600,1800]
+scene switch row found (stats_restore pass 1) checked=true want=false
+SCENE_SHOT scene_switch_stats_restore_before.png bytes=319168 sha256=ea01909db81dc29c035c6cb50166011bfc31e4c24ace1978d21b64574f456799
+scene row centered (stats_restore_after pass 1): cy=746 band=[600,1800]
+scene switch after tap (stats_restore readback 1) checked=false want=false
+SCENE_SHOT scene_switch_stats_restore_after.png bytes=317821 sha256=002f2f8696c4cf175825b25965984bb85aef96d7d350e251e3fd52d1bc7ffaa1
+host page marker seen (scene_restore pass 1)
+keyboard ready (scene_restore): frame=[0 1436 1080 2400] h=964
+restore-off scene diag 7->7
+SCENE_DIAG_DUMP begin (final)
+SCENE_DIAG 2026-12-21 21:45:41.946  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-21 21:45:41.951  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-21 21:45:41.954  scene: selftest seeded=1
+SCENE_DIAG 2026-12-21 21:45:45.696  scene: bucket=work categoryKnown=1
+SCENE_DIAG 2026-12-21 21:46:01.043  stats: commit source=commit chars=2 totalChars=2 totalKeys=5 totalCommits=1
+SCENE_DIAG 2026-12-21 21:46:01.048  scene: collect kind=phrase bucket=work count=1 days=1 rows=2
+SCENE_DIAG 2026-12-21 21:46:56.463  scene: cleared rows=2 phrases=untouched stats=untouched rimeUserDict=untouched
+SCENE_DIAG 2026-12-21 21:46:59.599  scene: bucket=work categoryKnown=1
+SCENE_DIAG 2026-12-21 21:47:10.954  stats: commit source=commit chars=2 totalChars=2 totalKeys=31 totalCommits=1
+SCENE_DIAG 2026-12-21 21:47:10.958  scene: collect kind=phrase bucket=work count=1 days=1 rows=1
+SCENE_DIAG_DUMP end (final)
+SCENE_FLAGS sentinel=1 kb=1 default_off=1 on=1 classify=1 cold_start=1 alpha_cap=1 exact_first=1 pw_zero=1 canary_pkg=1 clear=1 decay=1 restore_off=1 privacy=1
+VERDICT scene: PASS (default off zero, switches on shadow, selftest classify/cold/alpha/decay/exact, bucket+collect diag, exact first applied=0, password zero, canary clean, clear scene only, restore off zero; shots for exact adjudication)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
