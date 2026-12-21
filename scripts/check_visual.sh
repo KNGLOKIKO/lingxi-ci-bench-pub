@@ -60,7 +60,7 @@ case "$VISUAL_PART" in
 esac
 log ""
 log "=== CHECK $CHECK_NAME (spike71 visual gate part=$VISUAL_PART: no shots, no delivery) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.106 (20270195)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.107 (20270196)}"
 log "expected version: $EXPECT_VERSION (sentinel itself is judged by the diag checks; visual does not fake it)"
 
 # Run #53: visual ate the whole 50-min job (emoji segment) -
