@@ -1,0 +1,107 @@
+=== lingxi-ci-bench ===
+run_id: 50852259480  checks: typo
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typo starting (timeout 900s)
+
+=== CHECK typo (spike111 typo tolerance probe) ===
+expected version: 3.32.112 (20270201)
+host page marker seen (typo_off pass 3)
+keyboard ready (typo_off): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_default_off.png bytes=692321 sha256=fa06e16749dfc0754ecd2d2b2de00eb940aa55b60f380b7e4e5c86855c1f21ed
+default-off typo diag before=0 after=0
+virtual keyboard page opened (typo_on nav pass 1)
+typo switch row found (typo_on pass 8) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_before.png bytes=305296 sha256=3ce92a5af67abb904060589c6c4525a76ffda911b27f470484bf98b18b5d0411
+typo switch after tap (typo_on) checked=true want=true
+TYPO_SHOT typo_switch_typo_on_after.png bytes=306374 sha256=61df58ca4fd6285c5b581c522f212507577b10e3be35046fb03cccbc452bf0a6
+host page marker seen (typo_on pass 1)
+keyboard ready (typo_on): frame=[0 1436 1080 2400] h=964
+typo appended NOT proven (adjacent) after 30s count=0
+TYPO_DIAG_DUMP begin (adjacent)
+TYPO_DIAG 2026-12-21 17:04:19.988  typo: probe variants=6 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG_DUMP end (adjacent)
+TYPO_SHOT typo_nihap.png bytes=692371 sha256=327c5eb572da429ce2cdef638367e7171734390acc0d08112535d2e471557685
+typo appended NOT proven (transposition) after 30s count=0
+TYPO_DIAG_DUMP begin (transposition)
+TYPO_DIAG 2026-12-21 17:04:19.988  typo: probe variants=6 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.328  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.679  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG_DUMP end (transposition)
+TYPO_SHOT typo_zhogn.png bytes=691315 sha256=209c483a4ff27d2c32ab0da6b403f2e275e745af370cd640a17be00d64818b60
+typo appended NOT proven (missing) after 30s count=0
+TYPO_DIAG_DUMP begin (missing)
+TYPO_DIAG 2026-12-21 17:04:19.988  typo: probe variants=6 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.328  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.679  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:05:32.157  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:05:36.925  typo: probe variants=7 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG_DUMP end (missing)
+TYPO_SHOT typo_niho.png bytes=690181 sha256=d271a1b440c19fd47af5f3d8e1ff7537421e4811e598c710d507ca12b3f39470
+host page marker seen (typo_exact pass 1)
+keyboard ready (typo_exact): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_exact.png bytes=692672 sha256=d2107e616f19362309e511e4b767e3ac1768290fd1eb73faf829a4a73a700fc7
+exact typo probe diag before=5 after=5
+host page marker seen (typo_pw pass 1)
+keyboard ready (typo_pw): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_password.png bytes=651303 sha256=cecd709745977bded627e1b9620180b5a004cdcb7d350d0e1ca0ff9d3599ca08
+password typo diag before=5 after=5
+typo switch row visible (typo_restore nav pass 1)
+typo switch row found (typo_restore pass 1) checked=true want=false
+TYPO_SHOT typo_switch_typo_restore_before.png bytes=306746 sha256=cfaac80785caf657b63785928b91f0681ba6bdc1d5a5883d529305c46cf68d9c
+typo switch after tap (typo_restore) checked=false want=false
+TYPO_SHOT typo_switch_typo_restore_after.png bytes=305537 sha256=3b761fec0105432c94cc9354ab2a5186afc2d040de840d890a973af37052373c
+TYPO_DIAG_DUMP begin (final)
+TYPO_DIAG 2026-12-21 17:04:19.988  typo: probe variants=6 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.328  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:04:58.679  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:05:32.157  typo: probe variants=1 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG 2026-12-21 17:05:36.925  typo: probe variants=7 appended=0 error=1 stage=queue class=AbstractMethodError
+TYPO_DIAG_DUMP end (final)
+TYPO_FLAGS sentinel=1 kb=1 default_off=1 on=1 adjacent=0 transposition=0 missing=0 exact=1 pw_zero=1 restore=1 privacy=1
+VERDICT typo: FAIL (sentinel=1 kb=1 default_off=1 on=1 adjacent=0 transposition=0 missing=0 exact=1 pw_zero=1 restore=1 privacy=1 - see TYPO_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

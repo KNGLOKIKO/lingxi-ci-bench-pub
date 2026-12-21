@@ -1,0 +1,38 @@
+12-21 16:59:53.422     0     0 I init    : Encryption policy of /data/anr set to d8ffd54b33cd638ae7963769994eefbb v2 modes 1/4 flags 0x2
+12-21 17:00:19.347   549   843 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 17:00:19.350   549   843 I WifiScanRequestProxy: Scanning is enabled
+12-21 17:00:19.350   549   843 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 17:00:21.399   917   917 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@4a6483d, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@fd8832
+12-21 17:00:22.820  1119  1340 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-21 17:00:23.390   549   843 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-21 17:00:23.390   549   843 I WifiScanRequestProxy: Scanning is enabled
+12-21 17:00:23.390   549   843 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-21 17:00:34.573   549   659 I WindowManager: ANR in ActivityRecord{ab39684 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-21 17:00:34.588   549  3107 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_7530263201705998880.txt
+12-21 17:00:34.588   549  3107 I ActivityManager: Collecting stacks for pid 1195 into temporary file temp_anr_7530263201705998880.txt
+12-21 17:00:34.728   549  3109 I ActivityManager: Dumping to /data/anr/anr_2026-12-21-17-00-34-727
+12-21 17:00:37.757  3140  3260 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-21 17:00:42.484   549  3109 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-21 17:00:42.484   549  3109 E ActivityManager:     21% 3110/AnrAuxiliaryTas: 7% user + 14% kernel
+12-21 17:00:42.577   549  3109 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 7990ms, latency 1ms
+12-21 17:00:42.580   549  3640 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-21 17:01:05.616  1837  3316 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 17:01:10.310  1837  3316 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-21 17:02:03.294  4611  6190 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-21 17:02:03.295  4611  6190 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-21 17:02:03.295  4611  6190 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 17:02:03.295  4611  6190 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-21 17:02:03.370  4611  6190 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-21 17:02:03.371  4611  6190 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-21 17:02:03.471  4611  6190 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-21 17:02:03.471  4611  6190 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-21 17:02:03.471  4611  6190 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-21 17:02:03.471  4611  6190 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-21 17:02:03.471  4611  6190 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-21 17:02:03.728  4611  6190 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-21 17:02:03.730  4611  6190 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-21 17:02:03.730  4611  6190 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-21 17:02:03.730  4611  6190 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-21 17:02:03.772  4611  6190 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-21 17:02:04.031  4611  6190 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-21 17:02:04.053  4611  6190 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].
