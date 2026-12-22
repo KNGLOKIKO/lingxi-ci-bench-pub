@@ -92,13 +92,29 @@ has_cjk() {
 }
 
 clear_field() {
-  adb shell input keyevent 113 >/dev/null 2>&1
-  adb shell input keyevent --longpress 29 >/dev/null 2>&1 || true
-  adb shell input keyevent 67 >/dev/null 2>&1
+  # run43: Ctrl+A attempt inserted a literal 'a' before every probe
+  # (keyevent 29 without held ctrl), polluting composition. Clear by
+  # backspace count from the field length instead (check_glide shape).
+  local cur len cmd i f
+  cur=$(field_now "engdict_clear_$1")
+  case "$cur" in
+    ""|"Search or type web address"|"Search or type") len=0 ;;
+    *) len=${#cur} ;;
+  esac
+  cmd=""
+  for i in $(seq 1 $((len + 8))); do cmd="${cmd}input keyevent 67; "; done
+  adb shell "$cmd" >/dev/null 2>&1
   sleep 1
-  local f
   f=$(field_now "engdict_clear_$1")
   log "clear_field $1: field=[$f]"
+}
+
+space_swipe() { # $1 = +1 right (English schema) / -1 left (Chinese home)
+  local xy sx sy
+  xy=$(bench_pt "$SW" "$SH" 500 772)
+  read -r sx sy <<<"$xy"
+  adb shell input swipe "$sx" "$sy" $((sx + $1 * 220)) "$sy" 200 >/dev/null 2>&1
+  sleep 2
 }
 
 wait_kb() {
@@ -151,7 +167,7 @@ done
 COMMIT_OK=0; COMMIT_TOTAL=0; PREFIX_OK=0; MIXED_OK=0; RESTORE_OK=0
 if [ "$KB_OK" = "1" ]; then
   # ---------- English schema fixed words ----------
-  tap_pm 805 772 "schema toggle to English"
+  space_swipe 1; log "space swipe right to English schema"
   sleep 2
   snap engdict_english_face; shot_log engdict_english_face
   for word in hello world computer email; do
@@ -184,7 +200,7 @@ if [ "$KB_OK" = "1" ]; then
   esac
 
   # ---------- mixed: back to pinyin, hello shot + nihao CJK ----------
-  tap_pm 805 772 "schema toggle back to Chinese"
+  space_swipe -1; log "space swipe left back to Chinese schema"
   sleep 2
   clear_field before_mixed_hello
   type_word_fast hello
