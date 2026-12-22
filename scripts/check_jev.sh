@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK jev (spike67 JEV full-chain self-test) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.125 (20270214)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.126 (20270215)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
