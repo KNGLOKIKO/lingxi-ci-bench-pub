@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK physkb (spike118 candidate physkbmark) ==="
-EXPECT_VERSION="${PHYSKB_EXPECT_VERSION:-3.32.129 (20270218)}"
+EXPECT_VERSION="${PHYSKB_EXPECT_VERSION:-3.32.130 (20270219)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _physkb_on_exit() {

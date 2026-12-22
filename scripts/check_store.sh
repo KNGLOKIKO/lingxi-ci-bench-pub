@@ -16,7 +16,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK store (spike117 plugin-store framework) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.129 (20270218)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.130 (20270219)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {

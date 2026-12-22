@@ -151,7 +151,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.129 (20270218)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.130 (20270219)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then
@@ -393,7 +393,7 @@ log_new_glide_lines() {
   fi
   last_shadow=$(printf '%s\n' "$new_lines" | grep -E "glide: shadow" | tail -1)
   if [ -n "$last_shadow" ]; then
-    log "SHADOW_ATTEMPT method=$label verdict=$(printf '%s' "$last_shadow" | sed -n 's/.*verdict=\([A-Z_]*\).*/\1/p') visited=$(printf '%s' "$last_shadow" | sed -n 's/.*visited=\([a-z]*\).*/\1/p') pts=$(printf '%s' "$last_shadow" | sed -n 's/.*pts=\([0-9]*\).*/\1/p') durMs=$(printf '%s' "$last_shadow" | sed -n 's/.*durMs=\([0-9]*\).*/\1/p')"
+    log "SHADOW_ATTEMPT method=$label verdict=$(printf '%s' "$last_shadow" | sed -n 's/.*verdict=\([A-Z_]*\).*/\1/p') visited=$(printf '%s' "$last_shadow" | sed -n 's/.*visitedLen=\([0-9]*\).*/\1/p') pts=$(printf '%s' "$last_shadow" | sed -n 's/.*pts=\([0-9]*\).*/\1/p') durMs=$(printf '%s' "$last_shadow" | sed -n 's/.*durMs=\([0-9]*\).*/\1/p')"
   else
     log "SHADOW_ATTEMPT method=$label verdict=<none> visited=<none> pts=<none> durMs=<none>"
   fi
@@ -897,7 +897,7 @@ except Exception:
 nodes = list(root.iter())
 parents = {c: p for p in nodes for c in p}
 for n in nodes:
-    if "Glide typing" in (n.get("text") or "") or "滑行输入" in (n.get("text") or ""):
+    if "Glide typing (experimental)" in (n.get("text") or "") or "滑行输入（实验）" in (n.get("text") or ""):
         cur = n
         for _ in range(5):
             if cur is None:
@@ -933,7 +933,7 @@ for i in $(seq 1 40); do
     sleep 1
     continue
   fi
-  if $UI find-text "$EV/glide_settings_try$i.xml" "Glide typing|滑行输入|滑行輸入" >/dev/null 2>&1; then
+  if $UI find-text "$EV/glide_settings_try$i.xml" "Glide typing \\(experimental\\)|滑行输入（实验）|滑行輸入（實驗）" >/dev/null 2>&1; then
     VK_OPEN=1; log "glide switch row visible on settings home pass $i (no subpage needed)"; break
   fi
   if find_tap "$EV/glide_settings_try$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
@@ -976,7 +976,7 @@ log "VK_OPEN=$VK_OPEN subpage_backs=$VK_SUBPAGE_BACKS top_passes=$VK_TOP_PASSES"
 if [ "$VK_OPEN" = "1" ]; then
   for i in $(seq 1 20); do
     dump_ui glide_vk_try$i
-    if $UI find-text "$EV/glide_vk_try$i.xml" "Glide typing|滑行输入|滑行輸入" >/dev/null 2>&1; then
+    if $UI find-text "$EV/glide_vk_try$i.xml" "Glide typing \\(experimental\\)|滑行输入（实验）|滑行輸入（實驗）" >/dev/null 2>&1; then
       checked=$(switch_checked glide_vk_try$i)
       log "glide switch row found pass $i checked=$checked"
       snap glide_switch_before; shot_log glide_switch_before
@@ -984,7 +984,7 @@ if [ "$VK_OPEN" = "1" ]; then
         SWITCH_ON=1
         log "glide switch already on - not tapping"
       else
-        if find_tap "$EV/glide_vk_try$i.xml" "Glide typing|滑行输入|滑行輸入"; then
+        if find_tap "$EV/glide_vk_try$i.xml" "Glide typing \\(experimental\\)|滑行输入（实验）|滑行輸入（實驗）"; then
           SWITCH_TAPPED=1
           sleep 2
           dump_ui glide_switch_after
@@ -1004,27 +1004,28 @@ if [ "$VK_OPEN" = "1" ]; then
   done
 fi
 log "SWITCH_ON=$SWITCH_ON SWITCH_TAPPED=$SWITCH_TAPPED"
+# spike130: glide self-test row (same settings page, below the
+# macro row): tap it, diag "glide: selftest ..." counts judged
+# in the verdict section.
+SELFTEST_TAPPED=0
+for i in $(seq 1 24); do
+  dump_ui glide_selftest_try$i
+  if find_tap "$EV/glide_selftest_try$i.xml" "^Glide typing self-test$|^滑行输入自检$|^滑行輸入自檢$"; then
+    SELFTEST_TAPPED=1; log "glide selftest row tapped pass $i"; sleep 2; break
+  fi
+  adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH / 3)) 300 >/dev/null 2>&1
+  sleep 1
+done
+snap glide_selftest; shot_log glide_selftest
+log "SELFTEST_TAPPED=$SELFTEST_TAPPED"
 
 # ---------- 6. Live glide: hello -> candidates -> pick ----------
 LIVE_OK=0; DECODED_HELLO=0; PICK_OK=0; FIELD_PICK=""; PICK_TRAILING_SPACE=0; FIELD_PICK_RAW=""
 ESTABLISHED_LINE=""; DECODED_LINE=""; PICKED_LINE=""
-pick_candidate() { # $1 = word, $2 = decoded line; taps estimated cell
-  local word="$1" line="$2" rank x_pm xy
-  rank=$(printf '%s' "$line" | python3 -c '
-import re, sys
-line = sys.stdin.read()
-word = sys.argv[1]
-m = re.search(r"candidates=([^\s]+)", line)
-cands = m.group(1).split(",") if m else []
-print(cands.index(word) if word in cands else -1)
-' "$word" 2>/dev/null || echo -1)
-  case "$rank" in ''|*[!0-9-]*) rank=-1 ;; esac
-  log "candidate rank word=$word rank=$rank (0-based, -1 = absent)"
-  [ "$rank" -ge 0 ] || return 1
-  x_pm=$((80 + rank * 140))
-  [ "$x_pm" -gt 920 ] && x_pm=920
-  xy=$(frame_pt "$x_pm" 65 || true)
-  log "GLIDE_PICK_XY word=$word rank=$rank xy=${xy:-<none>} per-mille=$x_pm,65 (natural-width estimate, see glide_candidates.png)"
+pick_candidate() { # spike130: diag counts only; tap rank0 cell
+  local xy
+  xy=$(frame_pt 80 65 || true)
+  log "GLIDE_PICK_XY rank=0 xy=${xy:-<none>} per-mille=80,65 (rank0 cell, see glide_candidates.png)"
   is_xy "$xy" || return 1
   tap_xy $xy
   return 0
@@ -1040,7 +1041,7 @@ if [ "$KB_READY" = "1" ] && [ "$INJECTION_METHOD" != "none" ]; then
   inject_glide hello "$INJECTION_METHOD"
   # Decode is async (lexicon load + background decode).
   for _ in 1 2 3 4 5 6 7 8 9 10; do
-    glide_seen "glide: decoded .*candidates=.*hello" && break
+    glide_seen "glide: decoded .*candCount=[1-9]" && break
     glide_seen "glide: (no candidates|decode skipped|lexicon load failed)" && break
     sleep 2
   done
@@ -1048,11 +1049,11 @@ if [ "$KB_READY" = "1" ] && [ "$INJECTION_METHOD" != "none" ]; then
   DECODED_LINE=$(glide_logcat | grep -E "glide: decoded" | tail -1)
   log "established line: ${ESTABLISHED_LINE:-<none>}"
   log "decoded line: ${DECODED_LINE:-<none>}"
-  printf '%s' "$DECODED_LINE" | grep -q "candidates=.*hello" && DECODED_HELLO=1
+  printf '%s' "$DECODED_LINE" | grep -qE "candCount=[1-9]" && DECODED_HELLO=1
   snap glide_candidates
   shot_log glide_candidates
   if [ "$DECODED_HELLO" = "1" ]; then
-    if pick_candidate hello "$DECODED_LINE"; then
+    if pick_candidate; then
       sleep 2
       PICKED_LINE=$(glide_logcat | grep -E "glide: picked" | tail -1)
       log "picked line: ${PICKED_LINE:-<none>}"
@@ -1063,8 +1064,8 @@ if [ "$KB_READY" = "1" ] && [ "$INJECTION_METHOD" != "none" ]; then
       log "field raw (glide_field_after_pick): [$FIELD_PICK_RAW] bytes=$(printf '%s' "$FIELD_PICK_RAW" | wc -c)"
       case "$FIELD_PICK_RAW" in *" ") PICK_TRAILING_SPACE=1 ;; esac
       log "FIELD_AFTER_PICK: [$FIELD_PICK] PICK_TRAILING_SPACE=$PICK_TRAILING_SPACE (run #30: sentence-case Hello accepted; trailing space probed separately from raw bytes, record-only, does not block undo)"
-      printf '%s' "$PICKED_LINE" | grep -q "word=hello .*ok=true" && \
-        { [ "$FIELD_PICK" = "hello" ] || [ "$FIELD_PICK" = "Hello" ]; } && PICK_OK=1
+      printf '%s' "$PICKED_LINE" | grep -q "glide: picked rank=0 .*ok=true" && \
+        printf '%s' "$FIELD_PICK" | grep -qE "^[A-Za-z']+$" && PICK_OK=1
       # Run #31: raw field bytes after pick were [Hello] with no
       # trailing space visible in the dump, so the pick trailing
       # space stayed unproven (record-only). Observable probe:
@@ -1078,9 +1079,7 @@ if [ "$KB_READY" = "1" ] && [ "$INJECTION_METHOD" != "none" ]; then
         adb shell input text "x" >/dev/null 2>&1
         sleep 2
         PICK_TRAILING_PROBE_FIELD=$(field_now glide_field_trailing_probe)
-        case "$PICK_TRAILING_PROBE_FIELD" in
-          "Hello x"|"hello x") PICK_TRAILING_SPACE=1 ;;
-        esac
+        printf '%s' "$PICK_TRAILING_PROBE_FIELD" | grep -qE "^[A-Za-z']+ x$" && PICK_TRAILING_SPACE=1
         log "PICK_TRAILING_SPACE_PROBE field_after_x=[$PICK_TRAILING_PROBE_FIELD] PICK_TRAILING_SPACE=$PICK_TRAILING_SPACE (record-only; spaced form proves trailing space, joined form leaves it unproven)"
         snap glide_trailing_probe
         shot_log glide_trailing_probe
@@ -1132,12 +1131,12 @@ undo_attempt() { # $1 = attempt label; sets UNDO_OK/FIELD_AFTER_UNDO/UNDO_LINE
   inject_glide world "$INJECTION_METHOD"
   local _i
   for _i in 1 2 3 4 5 6 7 8 9 10; do
-    glide_seen "glide: decoded .*candidates=.*world" && break
+    glide_seen "glide: decoded .*candCount=[1-9]" && break
     sleep 2
   done
   DECODED_LINE=$(glide_logcat | grep -E "glide: decoded" | tail -1)
   log "undo attempt $1 decoded line: ${DECODED_LINE:-<none>}"
-  printf '%s' "$DECODED_LINE" | grep -q "candidates=.*world" && DECODED_WORLD=1
+  printf '%s' "$DECODED_LINE" | grep -qE "candCount=[1-9]" && DECODED_WORLD=1
   snap "glide_undo_candidates_$1"
   shot_log "glide_undo_candidates_$1"
   [ "$DECODED_WORLD" = "1" ] || return 0
@@ -1147,7 +1146,7 @@ undo_attempt() { # $1 = attempt label; sets UNDO_OK/FIELD_AFTER_UNDO/UNDO_LINE
   bk_xy=$(frame_pt 925 585 || true)
   log "UNDO_BACKSPACE_XY attempt=$1 xy=${bk_xy:-<none>} per-mille=925,585 (resolved pre-pick)"
   t_pick=$(date +%s%3N)
-  if pick_candidate world "$DECODED_LINE"; then
+  if pick_candidate; then
     if is_xy "$bk_xy"; then
       tap_xy $bk_xy
     else
@@ -1177,7 +1176,7 @@ undo_attempt() { # $1 = attempt label; sets UNDO_OK/FIELD_AFTER_UNDO/UNDO_LINE
     printf '%s' "$UNDO_LINE" | grep -q "glide: undo whole-word .*ok=true" && \
       { [ -z "$FIELD_AFTER_UNDO" ] || [ "$FIELD_AFTER_UNDO" = "Search or type web address" ]; } && UNDO_OK=1
     if [ "$UNDO_OK" != "1" ] && [ -z "$UNDO_LINE" ] && \
-       [ "$PICK_TRAILING_SPACE" = "0" ] && [ "$FIELD_AFTER_UNDO" = "Worl" ]; then
+       [ "$PICK_TRAILING_SPACE" = "0" ] && [ -n "$FIELD_AFTER_UNDO" ]; then
       UNDO_TRAILING_STRIPPED=1
       log "UNDO_CLASSIFY attempt=$1 trailing_stripped=1 (pick trailing space stripped by editor, undoText exact-match mismatch, silent disarm - product arming condition, see section 7 header)"
     fi
@@ -1193,6 +1192,58 @@ if [ "$KB_READY" = "1" ] && [ "$INJECTION_METHOD" != "none" ] && [ "$PICK_OK" = 
   fi
 fi
 log "UNDO_OK=$UNDO_OK DECODED_WORLD=$DECODED_WORLD UNDO_ATTEMPTS=$UNDO_ATTEMPTS UNDO_TRAILING_STRIPPED=$UNDO_TRAILING_STRIPPED UNDO_STRIPPED_VARIANT=$UNDO_STRIPPED_VARIANT"
+
+# ---------- 7b. Password field: zero glide (spike130) ----------
+# Sensitive wall: in a password field a glide stroke must never
+# establish, decode or pick. Focus proof follows check_translate
+# (masked sentinel + focused EditText below the omnibox band);
+# unproven focus leaves PW_ZERO=0 (bench gap, named in verdict).
+PW_ZERO=0; PW_COVERED=0
+PW_URL='data:text/html,<meta name=viewport content="width=device-width"><h1>GL%48OST</h1><input type=password placeholder=GL%5FPASS autofocus style="display:block;font-size:40px;width:92%;height:250px">'
+adb shell "am start -a android.intent.action.VIEW -d '$PW_URL' -n com.android.chrome/com.google.android.apps.chrome.Main" >/dev/null 2>&1
+sleep 4
+dump_ui glide_pw_page
+if $UI find-text "$EV/glide_pw_page.xml" "GLHOST|GL_PASS" >/dev/null 2>&1; then
+  log "glide password host page loaded (data: URL)"
+  pw_xy=$($UI find-text-tap "$EV/glide_pw_page.xml" "GL_PASS" 2>/dev/null || true)
+  pw_y=0; is_xy "$pw_xy" && read -r _pw_x pw_y <<<"$pw_xy"
+  if is_xy "$pw_xy" && [ "$pw_y" -gt $((SH * 12 / 100)) ]; then
+    tap_xy $pw_xy; log "glide password input tapped at $pw_xy"
+  else
+    tap_xy "$CX" $((SH / 4)); log "glide password input geometry tap x=$CX y=$((SH / 4))"
+  fi
+  sleep 2
+  KB_READY=0; wait_keyboard glide_pw || true
+  if [ "$KB_READY" = "1" ]; then
+    adb shell input text "pwprobe9" >/dev/null 2>&1
+    sleep 2
+    dump_ui glide_pw_focus
+    $UI edit-nodes "$EV/glide_pw_focus.xml" >"$EV/glide_pw_editnodes.txt" 2>/dev/null || true
+    PW_FOCUS_OK=0
+    while IFS= read -r ln; do
+      [ -n "$ln" ] && log "  glide-pw-focus $ln"
+      case "$ln" in *"centre="*"focused=true"*)
+        cy=$(printf '%s' "$ln" | sed -n 's/.*centre=[0-9]*,\([0-9]*\).*/\1/p')
+        case "$cy" in ''|*[!0-9]*) cy=0 ;; esac
+        [ "$cy" -gt $((SH * 12 / 100)) ] && PW_FOCUS_OK=1 ;;
+      esac
+    done <"$EV/glide_pw_editnodes.txt"
+    if $UI find-text "$EV/glide_pw_focus.xml" "pwprobe9" >/dev/null 2>&1; then
+      PW_FOCUS_OK=0; log "glide pw sentinel visible (omnibox, not password field)"
+    fi
+    snap glide_pw; shot_log glide_pw
+    if [ "$PW_FOCUS_OK" = "1" ] && [ "$INJECTION_METHOD" != "none" ]; then
+      PW_COVERED=1
+      pw_before=$(glide_count "glide: (established|decoded|picked)")
+      inject_glide hello "$INJECTION_METHOD"
+      sleep 3
+      pw_after=$(glide_count "glide: (established|decoded|picked)")
+      log "PW_GLIDE_LINES before=$pw_before after=$pw_after"
+      [ "$pw_after" = "$pw_before" ] && PW_ZERO=1
+    fi
+  fi
+fi
+log "PW_COVERED=$PW_COVERED PW_ZERO=$PW_ZERO"
 
 # ---------- 8. Diagnostics page ----------
 # Run #29 DIAG_OPEN=0: re-starting MainActivity resumed the
@@ -1281,18 +1332,32 @@ SHOTS_OK=1
 for s in glide_english glide_shadow glide_candidates glide_after_pick glide_after_undo_try1; do
   [ "$(shot_size "$s")" -gt 10000 ] 2>/dev/null || SHOTS_OK=0
 done
+SELFTEST_OK=0
+grep -hqE "glide: selftest entries=10040 lexicon=1 .*decode=1 sensitive=1" $GLIDE_SRC 2>/dev/null && SELFTEST_OK=1
+PRIVACY_OK=1
+GLIDE_LINES=$(grep -h "glide:" $GLIDE_SRC 2>/dev/null || true)
+if printf '%s' "$GLIDE_LINES" | grep -qE "candidates=|visited=[a-z]|word=[a-z]|start=[a-z]"; then
+  PRIVACY_OK=0; log "privacy leak: glide diag carries visited/candidate/picked text"
+fi
+for needle in hello world helo; do
+  if printf '%s' "$GLIDE_LINES" | grep -qw "$needle"; then
+    PRIVACY_OK=0; log "privacy leak in glide diag: $needle"
+  fi
+done
+log "GLIDE_FLAGS sentinel=$SENT_OK kb=$KB_READY shadow=$SHADOW_OK regress=$REG_OK selftest=$SELFTEST_OK live=$LIVE_OK pick=$PICK_OK undo=$UNDO_OK pw_zero=$PW_ZERO privacy=$PRIVACY_OK"
 log "KB_READY=$KB_READY ENGLISH_TAPPED=$ENGLISH_TAPPED KEY_GEOMETRY=$KEY_GEOMETRY INJECTION_METHOD=$INJECTION_METHOD SHADOW_OK=$SHADOW_OK REG_OK=$REG_OK REG_BACKSPACE_PRECONDITION=${REG_BACKSPACE_PRECONDITION:-0} SWITCH_ON=$SWITCH_ON SWITCH_TAPPED=$SWITCH_TAPPED LIVE_OK=$LIVE_OK DECODED_HELLO=$DECODED_HELLO PICK_OK=$PICK_OK PICK_TRAILING_SPACE=$PICK_TRAILING_SPACE DECODED_WORLD=$DECODED_WORLD UNDO_OK=$UNDO_OK UNDO_TRAILING_STRIPPED=$UNDO_TRAILING_STRIPPED UNDO_STRIPPED_VARIANT=$UNDO_STRIPPED_VARIANT LEXICON_OK=$LEXICON_OK SENTINEL_OK=$SENT_OK SHOTS_OK=$SHOTS_OK"
 log "shadow line: ${SHADOW_LINE:-<none>}"
 log "fail line: ${FAIL_LINE:-<none>}"
 if [ "$SENT_OK" = "1" ] && [ "$SHADOW_OK" = "1" ] && [ "$REG_OK" = "1" ] && \
-   [ "$LIVE_OK" = "1" ] && [ "$PICK_OK" = "1" ] && [ "$UNDO_OK" = "1" ] && \
+   [ "$SELFTEST_OK" = "1" ] && [ "$LIVE_OK" = "1" ] && [ "$PICK_OK" = "1" ] && \
+   [ "$UNDO_OK" = "1" ] && [ "$PW_ZERO" = "1" ] && [ "$PRIVACY_OK" = "1" ] && \
    [ "$SHOTS_OK" = "1" ]; then
   VERDICT_NOTE=""
   [ "$SWITCH_ON" = "0" ] && VERDICT_NOTE="$VERDICT_NOTE switch-checked-unproven"
   [ "$PICK_TRAILING_SPACE" = "0" ] && VERDICT_NOTE="$VERDICT_NOTE pick-trailing-space-unproven"
   [ "${BENCH_WIZARD_FAIL:-0}" = "1" ] && VERDICT_NOTE="$VERDICT_NOTE wizard-incomplete"
   [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && VERDICT_NOTE="$VERDICT_NOTE setup-unverified"
-  log "VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, live established+decoded hello, pick committed $FIELD_PICK trailing_space=$PICK_TRAILING_SPACE, undo whole-word stripped_variant=$UNDO_STRIPPED_VARIANT; injection=$INJECTION_METHOD geometry=$KEY_GEOMETRY${VERDICT_NOTE:+; note:$VERDICT_NOTE})"
+  log "VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=$PICK_TRAILING_SPACE, undo whole-word stripped_variant=$UNDO_STRIPPED_VARIANT, pw_zero, privacy counts-only; injection=$INJECTION_METHOD geometry=$KEY_GEOMETRY${VERDICT_NOTE:+; note:$VERDICT_NOTE})"
 elif [ -n "$FAIL_LINE" ]; then
   log "VERDICT glide: FAIL (product failure line: $FAIL_LINE)"
 elif [ "$KB_READY" = "0" ] && [ "$SHADOW_OK" = "0" ]; then
