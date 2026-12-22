@@ -1,0 +1,74 @@
+=== lingxi-ci-bench ===
+run_id: 51151912996  checks: engdict
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check engdict starting (timeout 900s)
+
+=== CHECK engdict (spike132 english dict clean table) ===
+expected version: 3.32.132 (20270221)
+url bar tapped at 514 209
+keyboard ready (engdict_initial_1): frame=[0 136 1080 1100] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=32350 sha256=e459169372ad6f66f7a0038a6788a81de4451367914eeb51ccd0a21f000e6083
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+engdict kb frame ok but shot keyboardless (try 1), retapping url bar
+url bar retapped at 524 209
+keyboard ready (engdict_initial_2): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=636691 sha256=fb90f01881fed25b49210e11d5f735b418e5de0dce5fd0a0a5df5e01cd8ae323
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ENGDICT_SHOT engdict_english_face.png bytes=636804 sha256=a28ec0ae4a83633f367a08c1c95b82f8d38033c6aa1304f395776acd36e1a300
+clear_field before_hello: field=[about:blanka]
+ENGDICT_SHOT engdict_cand_hello.png bytes=658607 sha256=8ed3cefd5cb2caa86c3e3c1d20e4d79efc130df1effbecf155e5fd621707b4cf
+COMMIT hello OK field=[about:blankahello]
+clear_field before_world: field=[about:blankahello a]
+ENGDICT_SHOT engdict_cand_world.png bytes=667989 sha256=52aa8bed3b24bc17c033dee16b3418b851b0f01012bd51714d2d4f0093aa2b3c
+COMMIT world OK field=[about:blankahello aworld]
+clear_field before_computer: field=[about:blankahello aworld a]
+ENGDICT_SHOT engdict_cand_computer.png bytes=676243 sha256=90fb9142f5fce7f28a15b3dd9f795e9977338d1b751318e03bbdf486ad467208
+COMMIT computer OK field=[about:blankahello aworld acomputer]
+clear_field before_email: field=[about:blankahello aworld acomputer a]
+ENGDICT_SHOT engdict_cand_email.png bytes=676866 sha256=c0dec899921d819915b458e99009e5674f6ff4d3ee4cba993b0b160771adba4e
+COMMIT email OK field=[about:blankahello aworld acomputer aemail]
+clear_field before_th: field=[about:blankahello aworld acomputer aemail a]
+ENGDICT_SHOT engdict_cand_th.png bytes=676686 sha256=6a1e027f241c8ab2237ed8cce4bc6f4823ddd06631c4830c87282cbb54b6068a
+PREFIX th FAIL field=[about:blankahello aworld acomputer aemail ath] (adjudicate engdict_cand_th.png)
+clear_field before_mixed_hello: field=[about:blankahello aworld acomputer aemail ath]
+ENGDICT_SHOT engdict_mixed_hello.png bytes=707769 sha256=cf452a26c02d1be973ff3ca75cea0dc21dd9e14145df8445d3a38d7b484522bf
+mixed hello candidate shot taken (English present, not head: shot adjudication)
+clear_field before_nihao: field=[about:blankahello aworld acomputer aemail ath]
+MIXED nihao OK field=[about:blankahello aworld acomputer aemail ath 爱喝奶酪你好]; Chinese schema restored
+ENGDICT_FLAGS sentinel=1 kb=1 commit=4/4 prefix=0 mixed=1 restore=1 privacy=1
+VERDICT engdict: FAIL (sentinel=1 commit=4/4 prefix=0 mixed=1 restore=1 privacy=1 - see shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

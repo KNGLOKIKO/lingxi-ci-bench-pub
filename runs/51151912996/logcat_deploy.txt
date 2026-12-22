@@ -1,0 +1,100 @@
+12-22 19:44:59.233  5965  6010 I Icing   : MaintenanceDriver: Registering all GCM Tasks.
+12-22 19:44:59.349  5906  6138 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-22 19:44:59.626  5965  7240 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-22 19:44:59.632  5965  7240 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-22 19:45:35.955  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/default.yaml'.
+12-22 19:45:35.958  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/default.custom.yaml'.
+12-22 19:45:35.958  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/double_pinyin.schema.yaml'.
+12-22 19:45:35.959  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/double_pinyin_abc.schema.yaml'.
+12-22 19:45:35.960  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/double_pinyin_flypy.schema.yaml'.
+12-22 19:45:35.961  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/double_pinyin_mspy.schema.yaml'.
+12-22 19:45:35.962  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/double_pinyin_pyjj.schema.yaml'.
+12-22 19:45:35.962  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/english.schema.yaml'.
+12-22 19:45:35.963  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/japanese.schema.yaml'.
+12-22 19:45:35.966  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.schema.yaml'.
+12-22 19:45:35.967  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/stroke.schema.yaml'.
+12-22 19:45:35.968  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/t9_pinyin.schema.yaml'.
+12-22 19:45:35.969  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/wubi86.schema.yaml'.
+12-22 19:45:35.976  4008  5124 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.schema.yaml'.
+12-22 19:45:36.000  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='lua_processor@*calc_keys' class='lua_processor' namespace='*calc_keys' cost_us=18 cost_ms=0.018 success=1
+12-22 19:45:36.000  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='ascii_composer' class='ascii_composer' namespace='processor' cost_us=66 cost_ms=0.066 success=1
+12-22 19:45:36.000  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='recognizer' class='recognizer' namespace='processor' cost_us=67 cost_ms=0.067 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='key_binder' class='key_binder' namespace='processor' cost_us=469 cost_ms=0.469 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='speller' class='speller' namespace='processor' cost_us=12 cost_ms=0.012 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='punctuator' class='punctuator' namespace='processor' cost_us=9 cost_ms=0.009 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='selector' class='selector' namespace='processor' cost_us=15 cost_ms=0.015 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='navigator' class='navigator' namespace='processor' cost_us=11 cost_ms=0.011 success=1
+12-22 19:45:36.001  4008  5124 I rime.trime: updated option: _auto_commit
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=processor prescription='express_editor' class='express_editor' namespace='processor' cost_us=514 cost_ms=0.514 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=segmentor prescription='ascii_segmentor' class='ascii_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=segmentor prescription='matcher' class='matcher' namespace='segmentor' cost_us=98 cost_ms=0.098 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=segmentor prescription='abc_segmentor' class='abc_segmentor' namespace='segmentor' cost_us=10 cost_ms=0.01 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=segmentor prescription='punct_segmentor' class='punct_segmentor' namespace='segmentor' cost_us=6 cost_ms=0.006 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=segmentor prescription='fallback_segmentor' class='fallback_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='punct_translator' class='punct_translator' namespace='translator' cost_us=6 cost_ms=0.006 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: reading tsv file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/custom_phrase.txt
+12-22 19:45:36.002  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@custom_phrase' class='table_translator' namespace='custom_phrase' cost_us=404 cost_ms=0.404 success=1
+12-22 19:45:36.002  4008  5124 I rime.trime: loading dictionary 'pinyin_simp'.
+12-22 19:45:36.002  4008  5124 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-22 19:45:36.003  4008  5124 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.prism.bin
+12-22 19:45:36.003  4008  5124 I rime.trime: found double array image of size 1792.
+12-22 19:45:36.008  4008  5124 I rime.trime: user dict cache rebuilt: 0 entries, 0 bytes
+12-22 19:45:36.008  4008  5124 I rime.trime: use grammar: zh-hans-t-essay-bgw
+12-22 19:45:36.008  4008  5124 I rime.trime: loading gram db: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram
+12-22 19:45:36.008  4008  5124 E rime.trime: attempt to open non-existent file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-22 19:45:36.008  4008  5124 E rime.trime: error opening gram db '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-22 19:45:36.008  4008  5124 E rime.trime: failed to load grammar database: zh-hans-t-essay-bgw
+12-22 19:45:36.008  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=5697 cost_ms=5.697 success=1
+12-22 19:45:36.008  4008  5124 I rime.trime: loading dictionary 'english'.
+12-22 19:45:36.008  4008  5124 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-22 19:45:36.008  4008  5124 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-22 19:45:36.008  4008  5124 I rime.trime: found double array image of size 210688.
+12-22 19:45:36.008  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=199 cost_ms=0.199 success=1
+12-22 19:45:36.008  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=2 cost_ms=0.002 success=1
+12-22 19:45:36.008  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=9 cost_ms=0.009 success=1
+12-22 19:45:36.008  4008  5124 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=2 cost_ms=0.002 success=1
+12-22 19:45:36.009  4008  5124 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=740 cost_ms=0.74 success=1
+12-22 19:45:36.009  4008  5124 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=69 cost_ms=0.069 success=1
+12-22 19:45:36.009  4008  5124 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=11 cost_ms=0.011 success=1
+12-22 19:45:36.009  4008  5124 I rime.trime: ConcreteEngine::InitializeOptions
+12-22 19:45:36.009  4008  5124 I rime.trime: found switch option: ascii_mode, reset: 0
+12-22 19:45:36.009  4008  5124 I rime.trime: updated option: ascii_mode
+12-22 19:45:36.009  4008  5124 I rime.trime: found switch option: full_shape, reset: -1
+12-22 19:45:36.009  4008  5124 I rime.trime: found switch option: ascii_punct, reset: -1
+12-22 19:45:36.009  4008  5124 I rime.trime: found switch option: prediction, reset: 1
+12-22 19:45:36.009  4008  5124 I rime.trime: updated option: prediction
+12-22 19:45:36.010  4008  5124 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-22 19:45:36.010  4008  5124 I rime.trime: updated option: kaomoji_suggestion
+12-22 19:45:36.010  4008  5124 I rime.trime: found switch option: simplification, reset: 0
+12-22 19:45:36.010  4008  5124 I rime.trime: updated option: simplification
+12-22 19:45:36.010  4008  5124 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-22 19:45:36.010  4008  5124 I rime.trime: updated option: emoji_suggestion
+12-22 19:45:36.010  4008  5124 I rime.trime: write: var/previously_selected_schema
+12-22 19:45:36.010  4008  5124 I rime.trime: write: var/schema_access_time/pinyin_simp
+12-22 19:45:36.011  4008  5124 I rime.trime: saving config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-22 19:45:36.015  4008  5124 I rime.trime: updated option: ascii_mode
+12-22 19:45:37.980  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:37.983  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:38.002  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:38.644  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:38.657  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:38.773  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:38.779  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:42.127  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:42.211  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:42.363  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:42.494  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:42.577  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.198  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.201  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.295  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.692  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.698  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.714  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:44.728  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:47.895  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:48.022  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:48.179  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:48.281  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:48.512  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
+12-22 19:45:49.569  4008  5124 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:49: attempt to call a number value (method 'keycode')
