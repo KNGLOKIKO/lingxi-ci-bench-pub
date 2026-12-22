@@ -1280,6 +1280,13 @@ for i in $(seq 1 40); do
   # Run39: MainActivity resumed on the Virtual keyboard subpage;
   # find_tap matched its title every pass and never scrolled.
   VK_SUBPAGE="$(settings_subpage_marker "$EV/glide_restore_try$i.xml")"
+  # Run40: subpage contains "User dictionary and clipboard
+  # self-test", so is_settings_home misfires and the marker is
+  # empty. Detect the subpage directly by its title + self-test
+  # rows (home list never carries both).
+  if [ -z "$VK_SUBPAGE" ] && $UI find-text "$EV/glide_restore_try$i.xml" "^Virtual keyboard$" >/dev/null 2>&1 && $UI find-text "$EV/glide_restore_try$i.xml" "self-test|Floating keyboard" >/dev/null 2>&1; then
+    VK_SUBPAGE="virtual-keyboard"
+  fi
   if [ "$VK_SUBPAGE" = "virtual-keyboard" ]; then
     if [ "$i" -le 20 ]; then scroll_settings_toward_bottom "$CX" "$SH"; else scroll_settings_toward_top "$CX" "$SH"; fi
     continue
