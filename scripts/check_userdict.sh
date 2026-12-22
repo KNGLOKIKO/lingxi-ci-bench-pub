@@ -377,7 +377,8 @@ snap userdict_run; shot_log userdict_run
 PRIVACY_OK=1
 USERDICT_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "userdict:" || true)
 for needle in Alpha NoCode; do
-  case "$USERDICT_LINES" in *"$needle"*) PRIVACY_OK=0; log "privacy leak in userdict diag: $needle" ;; esac
+  # whole-word only: field name tsvSkipNoCode contains NoCode (pubrun23 false positive)
+  if printf '%s' "$USERDICT_LINES" | grep -qw "$needle"; then PRIVACY_OK=0; log "privacy leak in userdict diag: $needle"; fi
 done
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
