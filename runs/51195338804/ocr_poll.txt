@@ -1,0 +1,17 @@
+12-22 23:18:09.222  5893  6611 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:09.223  5893  6611 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:17.864  5893  6612 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:17.866  5893  6612 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:20.283  5893  6395 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:20.284  5893  6395 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:38.102  5893  6913 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:18:38.119  5893  6913 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 23:19:24.849  4646  4646 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-22 23:19:29.342  7334  7334 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-22 23:19:29.343  7334  7334 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-22 23:19:29.343  7334  7334 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 23:19:29.345  7334  7334 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-22 23:19:29.415  7334  7352 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-22 23:19:29.751  7334  7352 I [ocr-engine]: ocr: det done ms=113 boxes=2 img=642x206
+12-22 23:19:29.839  7334  7352 I [ocr-engine]: ocr: rec done ms=87 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-22 23:19:29.841  7334  7352 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=113 recMs=87
