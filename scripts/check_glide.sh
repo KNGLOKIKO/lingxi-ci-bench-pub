@@ -151,7 +151,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.132 (20270221)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.133 (20270222)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then

@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK jev (spike67 JEV full-chain self-test) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.132 (20270221)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.133 (20270222)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
@@ -323,7 +323,7 @@ sleep 2
 snap jev_panel
 jev_logcat >"$EV/logcat_jev.txt" || true
 log "--- jev lines (verbatim) ---"
-grep -E "stage:|vision: provider=|draft: provider=|judge: outcome=|ocr summary|attribution:|types: |dossier: |vision upload: |vision shards:|vision completeness:|model call route=vision" \
+grep -E "stage:|vision: provider=|draft: provider=|judge: outcome=|ocr summary|ocr\(ppocr\)|ocr timing: path=ppocr|ppocr warmup|attribution:|types: |dossier: |vision upload: |vision shards:|vision completeness:|model call route=vision" \
   "$EV/logcat_jev.txt" 2>/dev/null | tail -60 | tee -a "$EV/results.txt" || true
 log "--- end jev lines ---"
 
@@ -357,7 +357,7 @@ if [ "$DIAG_OPEN" = "1" ]; then
     adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH / 3)) 300 >/dev/null 2>&1
   done
   log "--- diag pinned lines (verbatim) ---"
-  grep -hE "logging enabled|vision:|vision shards:|vision completeness:|shards:|completeness:|draft:|judge:|terminal:|types:|dossier:|vision upload:" "$EV/jev_diag_text.txt" 2>/dev/null \
+  grep -hE "logging enabled|vision:|vision shards:|vision completeness:|shards:|completeness:|draft:|judge:|terminal:|types:|dossier:|vision upload:|ocr summary|ocr\(ppocr\)|ppocr warmup" "$EV/jev_diag_text.txt" 2>/dev/null \
     | sort -u | tee -a "$EV/results.txt" || true
   log "--- end diag pinned lines ---"
 fi
@@ -372,7 +372,7 @@ log "JEV_FLAGS sentinel=$SENTINEL_OK fixture=$FIXTURE_OK kb=$KB_OK consent=$CONS
 log "vision line: ${VISION_LINE:-<none>}"
 log "draft line: ${DRAFT_LINE:-<none>}"
 # spike70 product criteria: typed counts must show the redpacket
-# (ML Kit subset) and the dossier must have keyed on the title.
+# (local-OCR subset) and the dossier must have keyed on the title.
 TYPES_LINE=$(grep -h "types: " "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 DOSSIER_LINE=$(grep -h "dossier: state=" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 TYPES_OK=0; printf '%s' "$TYPES_LINE" | grep -q "redpacket=" && TYPES_OK=1
@@ -390,12 +390,25 @@ FLOW_OK=1
 if [ -n "$FLOW_MS" ] && [ "$FLOW_MS" -gt 30000 ]; then FLOW_OK=0; fi
 log "judge line: ${JUDGE_LINE:-<none>}"
 log "JEV_BUDGET_FLAGS judge_ok=$JUDGE_OK flow_ms=${FLOW_MS:-none} flow_ok=$FLOW_OK"
+# spike133: local OCR must be the PP-OCR bridge path (run check_ocr
+# first so the model is READY; unavailable->vision is the degraded
+# segment and does NOT satisfy path_ppocr). No legacy path strings.
+OCR_PPOCR_LINE=$(grep -hE "ocr\(ppocr\): lines=|ocr summary: path=ppocr" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
+PATH_PPOCR_OK=0; [ -n "$OCR_PPOCR_LINE" ] && PATH_PPOCR_OK=1
+NO_LEGACY_OK=1
+grep -hqE "path=mlkit|ocr\(mlkit\)|mlkit warmup" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null && NO_LEGACY_OK=0
+OCR_LINES=$(printf '%s' "$OCR_PPOCR_LINE" | sed -n 's/.*lines=\([0-9]*\).*/\1/p')
+LINES_OK=0; [ -n "$OCR_LINES" ] && [ "$OCR_LINES" -ge 1 ] && LINES_OK=1
+UNAVAILABLE_SEEN=0
+grep -hq "ocr(ppocr): unavailable" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null && UNAVAILABLE_SEEN=1
+log "ocr ppocr line: ${OCR_PPOCR_LINE:-<none>}"
+log "JEV_OCR_FLAGS path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK unavailable_seen=$UNAVAILABLE_SEEN"
 
 VERDICT_DONE=1
-if [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ] && [ "$TYPES_OK" = "1" ] && [ "$DOSSIER_OK" = "1" ] && [ "$JUDGE_OK" = "1" ] && [ "$FLOW_OK" = "1" ]; then
-  log "VERDICT jev: PASS (candidates total=$TOTAL types+dossier+judge ok flow_ms=${FLOW_MS:-none}; terminal: $TERMINAL)"
+if [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ] && [ "$TYPES_OK" = "1" ] && [ "$DOSSIER_OK" = "1" ] && [ "$JUDGE_OK" = "1" ] && [ "$FLOW_OK" = "1" ] && [ "$PATH_PPOCR_OK" = "1" ] && [ "$NO_LEGACY_OK" = "1" ] && [ "$LINES_OK" = "1" ]; then
+  log "VERDICT jev: PASS (candidates total=$TOTAL types+dossier+judge+ppocr ok flow_ms=${FLOW_MS:-none}; terminal: $TERMINAL)"
 elif [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ]; then
-  log "VERDICT jev: FAIL (candidates total=$TOTAL but types_ok=$TYPES_OK dossier_ok=$DOSSIER_OK judge_ok=$JUDGE_OK flow_ok=$FLOW_OK flow_ms=${FLOW_MS:-none}; types: ${TYPES_LINE:-none}; dossier: ${DOSSIER_LINE:-none}; judge: ${JUDGE_LINE:-none})"
+  log "VERDICT jev: FAIL (candidates total=$TOTAL but types_ok=$TYPES_OK dossier_ok=$DOSSIER_OK judge_ok=$JUDGE_OK flow_ok=$FLOW_OK path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK flow_ms=${FLOW_MS:-none}; types: ${TYPES_LINE:-none}; dossier: ${DOSSIER_LINE:-none}; judge: ${JUDGE_LINE:-none})"
 elif printf '%s' "$TERMINAL" | grep -qE "draft-empty|fail"; then
   log "VERDICT jev: FAIL (terminal without candidates: $TERMINAL; vision: ${VISION_LINE:-none}; draft: ${DRAFT_LINE:-none})"
 elif [ "$FIXTURE_OK" != "1" ]; then
