@@ -1,0 +1,30 @@
+12-22 15:53:15.310     0     0 I init    : Encryption policy of /data/anr set to 46ddd29ead8e6cc43ad943f8ee4bacc7 v2 modes 1/4 flags 0x2
+12-22 15:53:51.237   544   654 I WindowManager: ANR in ActivityRecord{8281618 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-22 15:53:51.539   544  3178 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_4845442090281754463.txt
+12-22 15:53:51.539   544  3178 I ActivityManager: Collecting stacks for pid 1204 into temporary file temp_anr_4845442090281754463.txt
+12-22 15:53:51.539   544   564 W Looper  : Slow dispatch took 287ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@c4bd0ea m=0
+12-22 15:53:51.747   544  3179 I ActivityManager: Dumping to /data/anr/anr_2026-12-22-15-53-51-735
+12-22 15:53:58.865   544  3179 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-22 15:53:58.865   544  3179 E ActivityManager:     2.8% 3234/AnrAuxiliaryTas: 1.1% user + 1.7% kernel
+12-22 15:53:58.885   544  3179 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 7386ms, latency 257ms
+12-22 15:53:58.891   544  3824 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-22 15:54:15.425  1808  1854 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 15:54:19.634  1808  1854 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 15:55:07.715  4559  6217 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-22 15:55:07.715  4559  6217 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-22 15:55:07.715  4559  6217 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 15:55:07.716  4559  6217 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 15:55:07.899  4559  6217 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-22 15:55:07.899  4559  6217 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-22 15:55:08.473  4559  6217 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-22 15:55:08.473  4559  6217 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-22 15:55:08.473  4559  6217 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-22 15:55:08.473  4559  6217 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-22 15:55:08.473  4559  6217 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-22 15:55:08.873  4559  6217 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-22 15:55:08.885  4559  6217 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-22 15:55:08.885  4559  6217 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-22 15:55:08.885  4559  6217 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-22 15:55:08.939  4559  6217 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-22 15:55:09.366  4559  6217 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-22 15:55:09.381  4559  6217 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].

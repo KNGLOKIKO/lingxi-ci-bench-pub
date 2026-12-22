@@ -1,0 +1,936 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=15 press=15 rel=15 comp=206 bulk=192 commit=1 rimeKeyPeakMs=13 rimeKeySlow=0 mainDriftPeakMs=1744 mainStalls=11 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 15:54:10.060  ime service started: logging enabled version=3.32.130 (20270219)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 15:59:58.899  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.901  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.903  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.904  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.904  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.907  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.910  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.910  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.911  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.913  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.913  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.914  calc key: value=0x70 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.915  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.916  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.917  calc key: value=0x70 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.918  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.919  calc key: value=0x70 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.921  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.924  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.926  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.927  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.933  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.935  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-22 15:59:58.974  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:58.983  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:58.985  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.006  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.011  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.020  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-22 15:59:59.022  calc key: value=0x62 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.026  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.032  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.035  calc key: value=0x62 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.036  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.037  calc key: value=0x62 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.039  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.040  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.049  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.063  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.067  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.071  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.072  calc key: value=0x39 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.072  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.075  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.077  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 15:59:59.079  calc key: value=0x39 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.082  calc check: value=0x39 armed=false active=false rawLenBefore=0
+2026-12-22 15:59:59.083  CALC_DIGIT: cid=none modeHash=220909261 key=0x39 flagSeenBeforeDigit=false active=false engineSessionHash=168077435
+2026-12-22 15:59:59.084  calc arm: rawLen=0 armed=false
+2026-12-22 15:59:59.085  calc key: value=0x39 rawLenAfter=0 armed=false
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:03.996  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.095  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:04.201  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 16:00:04.677  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 16:00:34.407  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 15:58:27.822  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.824  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:27.826  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:27.828  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+2026-12-22 15:58:28.137  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.163  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.165  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.172  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.174  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.176  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+2026-12-22 15:58:28.780  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.781  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.783  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.784  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+2026-12-22 15:58:28.786  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+2026-12-22 15:58:28.787  fuzzy: apply stage=probe_retry reason=switch attempt=3 waitMs=1200
+2026-12-22 15:58:30.024  fuzzy: apply stage=reapplied reason=switch attempt=3
+2026-12-22 15:58:30.248  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.263  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.330  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.340  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.344  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.345  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.346  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.348  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.349  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.363  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.365  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:30.374  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.422  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 15:58:30.448  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 15:58:30.530  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2738
+2026-12-22 15:58:30.531  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2899 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 15:58:30.534  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 15:58:30.584  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:58:30.588  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:58:31.540  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 15:59:33.586  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1
+2026-12-22 15:59:37.825  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 15:59:37.831  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.511  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 15:59:38.519  stage: first-start-input proc=com.lingxi.inputmethod pid=4559
+2026-12-22 15:59:38.532  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:38.532  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:41.652  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 15:59:41.653  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=67124018
+2026-12-22 15:59:47.626  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 15:59:47.633  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.734  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=20 icNull=false
+2026-12-22 15:59:47.938  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 15:59:48.652  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.862  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=22 icNull=false
+2026-12-22 15:59:53.869  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 15:59:53.870  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=175593949
+2026-12-22 15:59:54.014  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 15:59:54.979  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 16:00:03.988  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 16:00:04.094  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 16:00:04.676  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 16:00:04.677  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false

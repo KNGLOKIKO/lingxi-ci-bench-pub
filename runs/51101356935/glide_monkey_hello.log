@@ -1,0 +1,10 @@
+  bash arg: -f
+  bash arg: /sdcard/glide_monkey_hello.txt
+  bash arg: 1
+args: [-f, /sdcard/glide_monkey_hello.txt, 1]
+ arg: "-f"
+ arg: "/sdcard/glide_monkey_hello.txt"
+ arg: "1"
+data="/sdcard/glide_monkey_hello.txt"
+Events injected: 39
+## Network stats: elapsed time=351ms (0ms mobile, 0ms wifi, 351ms not connected)
