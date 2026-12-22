@@ -151,7 +151,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.130 (20270219)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.131 (20270220)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then
@@ -1245,6 +1245,53 @@ if $UI find-text "$EV/glide_pw_page.xml" "GLHOST|GL_PASS" >/dev/null 2>&1; then
 fi
 log "PW_COVERED=$PW_COVERED PW_ZERO=$PW_ZERO"
 
+
+# ---------- 7c. Restore Chinese + glide switch off (spike131) ----------
+# Run38: glide left English schema + switch on, polluting the
+# typing check that followed. Restore both before diagnostics so
+# check order no longer matters.
+RESTORE_ZH=0; RESTORE_OFF=0
+open_chrome_url_bar glide_restore || true
+KB_READY=0; wait_keyboard glide_restore || true
+if [ "$KB_READY" = "1" ]; then
+  if tap_pm 805 772 "schema toggle back to Chinese"; then RESTORE_ZH=1; fi
+  sleep 2
+  snap glide_restored_zh; shot_log glide_restored_zh
+fi
+adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+sleep 3
+for i in $(seq 1 40); do
+  dump_ui glide_restore_try$i
+  if $UI find-text "$EV/glide_restore_try$i.xml" "Glide typing \(experimental\)|滑行输入（实验）|滑行輸入（實驗）" >/dev/null 2>&1; then
+    checked=$(switch_checked glide_restore_try$i)
+    log "glide restore row found pass $i checked=$checked"
+    if [ "$checked" = "true" ]; then
+      if find_tap "$EV/glide_restore_try$i.xml" "Glide typing \(experimental\)|滑行输入（实验）|滑行輸入（實驗）"; then
+        sleep 2; dump_ui glide_restore_after
+        checked=$(switch_checked glide_restore_after)
+        log "glide restore after tap checked=$checked"
+        [ "$checked" = "false" ] && RESTORE_OFF=1
+      fi
+    elif [ "$checked" = "false" ]; then
+      RESTORE_OFF=1
+    fi
+    break
+  fi
+  if find_tap "$EV/glide_restore_try$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
+    sleep 2; continue
+  fi
+  VK_SUBPAGE="$(settings_subpage_marker "$EV/glide_restore_try$i.xml")"
+  if [ -n "$VK_SUBPAGE" ] && [ "$VK_SUBPAGE" != "virtual-keyboard" ]; then
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+  fi
+  adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH / 3)) 300 >/dev/null 2>&1
+  sleep 1
+done
+snap glide_restored_off; shot_log glide_restored_off
+RESTORE_OK=0
+[ "$RESTORE_ZH" = "1" ] && [ "$RESTORE_OFF" = "1" ] && RESTORE_OK=1
+log "RESTORE_ZH=$RESTORE_ZH RESTORE_OFF=$RESTORE_OFF RESTORE_OK=$RESTORE_OK"
+
 # ---------- 8. Diagnostics page ----------
 # Run #29 DIAG_OPEN=0: re-starting MainActivity resumed the
 # Virtual keyboard subpage left over from section 5, and the
@@ -1333,7 +1380,7 @@ for s in glide_english glide_shadow glide_candidates glide_after_pick glide_afte
   [ "$(shot_size "$s")" -gt 10000 ] 2>/dev/null || SHOTS_OK=0
 done
 SELFTEST_OK=0
-grep -hqE "glide: selftest entries=10040 lexicon=1 .*decode=1 sensitive=1" $GLIDE_SRC 2>/dev/null && SELFTEST_OK=1
+grep -hqE "glide: selftest entries=10040 lexicon=1 .*decode=1 sensitive=1 uriEmail=1" $GLIDE_SRC 2>/dev/null && SELFTEST_OK=1
 PRIVACY_OK=1
 GLIDE_LINES=$(grep -h "glide:" $GLIDE_SRC 2>/dev/null || true)
 if printf '%s' "$GLIDE_LINES" | grep -qE "candidates=|visited=[a-z]|word=[a-z]|start=[a-z]"; then
@@ -1344,20 +1391,20 @@ for needle in hello world helo; do
     PRIVACY_OK=0; log "privacy leak in glide diag: $needle"
   fi
 done
-log "GLIDE_FLAGS sentinel=$SENT_OK kb=$KB_READY shadow=$SHADOW_OK regress=$REG_OK selftest=$SELFTEST_OK live=$LIVE_OK pick=$PICK_OK undo=$UNDO_OK pw_zero=$PW_ZERO privacy=$PRIVACY_OK"
+log "GLIDE_FLAGS sentinel=$SENT_OK kb=$KB_READY shadow=$SHADOW_OK regress=$REG_OK selftest=$SELFTEST_OK live=$LIVE_OK pick=$PICK_OK undo=$UNDO_OK pw_zero=$PW_ZERO privacy=$PRIVACY_OK restore=$RESTORE_OK"
 log "KB_READY=$KB_READY ENGLISH_TAPPED=$ENGLISH_TAPPED KEY_GEOMETRY=$KEY_GEOMETRY INJECTION_METHOD=$INJECTION_METHOD SHADOW_OK=$SHADOW_OK REG_OK=$REG_OK REG_BACKSPACE_PRECONDITION=${REG_BACKSPACE_PRECONDITION:-0} SWITCH_ON=$SWITCH_ON SWITCH_TAPPED=$SWITCH_TAPPED LIVE_OK=$LIVE_OK DECODED_HELLO=$DECODED_HELLO PICK_OK=$PICK_OK PICK_TRAILING_SPACE=$PICK_TRAILING_SPACE DECODED_WORLD=$DECODED_WORLD UNDO_OK=$UNDO_OK UNDO_TRAILING_STRIPPED=$UNDO_TRAILING_STRIPPED UNDO_STRIPPED_VARIANT=$UNDO_STRIPPED_VARIANT LEXICON_OK=$LEXICON_OK SENTINEL_OK=$SENT_OK SHOTS_OK=$SHOTS_OK"
 log "shadow line: ${SHADOW_LINE:-<none>}"
 log "fail line: ${FAIL_LINE:-<none>}"
 if [ "$SENT_OK" = "1" ] && [ "$SHADOW_OK" = "1" ] && [ "$REG_OK" = "1" ] && \
    [ "$SELFTEST_OK" = "1" ] && [ "$LIVE_OK" = "1" ] && [ "$PICK_OK" = "1" ] && \
-   [ "$UNDO_OK" = "1" ] && [ "$PW_ZERO" = "1" ] && [ "$PRIVACY_OK" = "1" ] && \
+   [ "$UNDO_OK" = "1" ] && [ "$PW_ZERO" = "1" ] && [ "$PRIVACY_OK" = "1" ] && [ "$RESTORE_OK" = "1" ] && \
    [ "$SHOTS_OK" = "1" ]; then
   VERDICT_NOTE=""
   [ "$SWITCH_ON" = "0" ] && VERDICT_NOTE="$VERDICT_NOTE switch-checked-unproven"
   [ "$PICK_TRAILING_SPACE" = "0" ] && VERDICT_NOTE="$VERDICT_NOTE pick-trailing-space-unproven"
   [ "${BENCH_WIZARD_FAIL:-0}" = "1" ] && VERDICT_NOTE="$VERDICT_NOTE wizard-incomplete"
   [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && VERDICT_NOTE="$VERDICT_NOTE setup-unverified"
-  log "VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=$PICK_TRAILING_SPACE, undo whole-word stripped_variant=$UNDO_STRIPPED_VARIANT, pw_zero, privacy counts-only; injection=$INJECTION_METHOD geometry=$KEY_GEOMETRY${VERDICT_NOTE:+; note:$VERDICT_NOTE})"
+  log "VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=$PICK_TRAILING_SPACE, undo whole-word stripped_variant=$UNDO_STRIPPED_VARIANT, pw_zero, privacy counts-only, restore zh+off; injection=$INJECTION_METHOD geometry=$KEY_GEOMETRY${VERDICT_NOTE:+; note:$VERDICT_NOTE})"
 elif [ -n "$FAIL_LINE" ]; then
   log "VERDICT glide: FAIL (product failure line: $FAIL_LINE)"
 elif [ "$KB_READY" = "0" ] && [ "$SHADOW_OK" = "0" ]; then
