@@ -124,7 +124,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK handwriting (spike50 flow on spike61) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.122 (20270211)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.123 (20270212)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then
