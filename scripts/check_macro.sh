@@ -417,8 +417,8 @@ if tap_settings_row "^Macro actions self-test$|^宏动作自检$|^巨集動作�
     case "$SELF_LINE" in *"abort=1"*) ABORT_OK=1 ;; esac
     case "$SELF_LINE" in *"sensitiveTable=1"*) SENSITIVE_OK=1 ;; esac
     case "$SELF_LINE" in *"clipboard=1"*) CLIPBOARD_OK=1 ;; esac
-    case "$SELF_LINE" in *"guard=1"*"limits=1"*"unknownRejected=1"*"deleteDisabled=1"*) GUARD_OK=1 ;; esac
-    case "$SELF_LINE" in *"steps8=1"*"placeholder=1"*) SELF_OK=1 ;; esac
+    case "$SELF_LINE" in *"limits=1"*"unknownRejected=1"*"deleteDisabled=1"*"guard=1"*) GUARD_OK=1 ;; esac
+    case "$SELF_LINE" in *"placeholder=1"*"steps8=1"*) SELF_OK=1 ;; esac
     [ "$ROUNDTRIP_OK" = "1" ] && [ "$GUARD_OK" = "1" ] || SELF_OK=0
   fi
 fi
