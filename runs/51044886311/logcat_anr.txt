@@ -1,0 +1,32 @@
+12-22 11:24:25.925     0     0 I init    : Encryption policy of /data/anr set to b378cf017f68792d2fad198a1654e541 v2 modes 1/4 flags 0x2
+12-22 11:25:06.253  1827  3494 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 11:25:10.129  1827  1915 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 11:25:22.407   544   558 W ScanResultUtil: Empty or null ScanResult list
+12-22 11:25:22.407   544   558 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 11:25:22.412   544   558 W ScanResultUtil: Empty or null ScanResult list
+12-22 11:25:22.413   544   558 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 11:25:22.413   544   618 W ScanResultUtil: Empty or null ScanResult list
+12-22 11:25:22.413   544   618 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-22 11:25:22.413   544   618 W ScanResultUtil: Empty or null ScanResult list
+12-22 11:25:22.413   544   618 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-22 11:25:36.141  4736  5540 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-22 11:25:36.142  4736  5540 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-22 11:25:36.142  4736  5540 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 11:25:36.142  4736  5540 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 11:25:36.170  4736  5540 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-22 11:25:36.170  4736  5540 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-22 11:25:36.398  4736  5540 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-22 11:25:36.398  4736  5540 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-22 11:25:36.398  4736  5540 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-22 11:25:36.398  4736  5540 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-22 11:25:36.398  4736  5540 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-22 11:25:36.576  4736  5540 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-22 11:25:36.577  4736  5540 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-22 11:25:36.577  4736  5540 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-22 11:25:36.577  4736  5540 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-22 11:25:36.586  4736  5540 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-22 11:25:36.636  4736  5540 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-22 11:25:36.649  4736  5540 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].
+12-22 11:25:53.219  5757  6285 I NearbyDiscovery: FastPairScanner: eventType=SERVICE_INITIALIZE, intReq=false, scanning=false, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-22 11:25:59.263  5757  6285 I NearbyDiscovery: FastPairScanner: eventType=INTERNAL_DOWNGRADE_SCAN, intReq=true, scanning=true, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-22 11:42:15.287 14140 14164 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
