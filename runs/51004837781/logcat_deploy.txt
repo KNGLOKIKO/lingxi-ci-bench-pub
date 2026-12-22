@@ -1,0 +1,100 @@
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: switch_translator
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: history_translator
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: simplifier
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: uniquifier
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: charset_filter
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: cjk_minifier
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: reverse_lookup_filter
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: single_char_filter
+12-22 08:04:37.925 10655 10681 I rime.trime: registering component: shape_formatter
+12-22 08:04:37.925 10655 10681 I rime.trime: registering components from module 'lua'.
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: lua_translator
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: lua_filter
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: lua_segmentor
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: lua_processor
+12-22 08:04:37.948 10655 10681 I rime.trime: registering components from module 'grammar'.
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: grammar
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: predictor
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: predict_translator
+12-22 08:04:37.948 10655 10681 I rime.trime: registering components from module 'levers'.
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: detect_modifications
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: installation_update
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: workspace_update
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: schema_update
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: config_file_update
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: prebuild_all_schemas
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: user_dict_upgrade
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: cleanup_trash
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: user_dict_sync
+12-22 08:04:37.948 10655 10681 I rime.trime: registering component: backup_config_files
+12-22 08:04:37.949 10655 10681 I rime.trime: registering component: clean_old_log_files
+12-22 08:04:37.949 10655 10681 I rime.trime: updating rime installation info.
+12-22 08:04:37.949 10655 10681 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/installation.yaml'.
+12-22 08:04:37.953 10655 10681 I rime.trime: installation info exists. installation id: 91cb891e-66ce-4615-afe2-77607753f518
+12-22 08:04:37.953 10655 10681 I rime.trime: sync dir: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/sync
+12-22 08:04:37.953 10655 10681 I rime.trime: previous distribution: trime
+12-22 08:04:37.953 10655 10681 I rime.trime: previous distribution version: 09c2161
+12-22 08:04:37.953 10655 10681 I rime.trime: previous Rime version: 1.18.0
+12-22 08:04:37.965 10655 10681 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-22 08:04:39.556 10655 10681 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/default.yaml'.
+12-22 08:04:39.561 10655 10681 I rime.trime: starting engine.
+12-22 08:04:39.562 10655 10681 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-22 08:04:39.562 10655 10681 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.schema.yaml'.
+12-22 08:04:39.747 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='lua_processor@*calc_keys' class='lua_processor' namespace='*calc_keys' cost_us=285 cost_ms=0.285 success=1
+12-22 08:04:39.749 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='ascii_composer' class='ascii_composer' namespace='processor' cost_us=1110 cost_ms=1.11 success=1
+12-22 08:04:39.759 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='recognizer' class='recognizer' namespace='processor' cost_us=4033 cost_ms=4.033 success=1
+12-22 08:04:39.760 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='key_binder' class='key_binder' namespace='processor' cost_us=317 cost_ms=0.317 success=1
+12-22 08:04:39.760 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='speller' class='speller' namespace='processor' cost_us=16 cost_ms=0.016 success=1
+12-22 08:04:39.760 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='punctuator' class='punctuator' namespace='processor' cost_us=11 cost_ms=0.011 success=1
+12-22 08:04:39.762 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='selector' class='selector' namespace='processor' cost_us=48 cost_ms=0.048 success=1
+12-22 08:04:39.765 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='navigator' class='navigator' namespace='processor' cost_us=3041 cost_ms=3.041 success=1
+12-22 08:04:39.765 10655 10681 I rime.trime: updated option: _auto_commit
+12-22 08:04:39.765 10655 10681 I rime.trime: [ComponentTiming] type=processor prescription='express_editor' class='express_editor' namespace='processor' cost_us=53 cost_ms=0.053 success=1
+12-22 08:04:39.765 10655 10681 I rime.trime: [ComponentTiming] type=segmentor prescription='ascii_segmentor' class='ascii_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-22 08:04:39.765 10655 10681 I rime.trime: [ComponentTiming] type=segmentor prescription='matcher' class='matcher' namespace='segmentor' cost_us=91 cost_ms=0.091 success=1
+12-22 08:04:39.765 10655 10681 I rime.trime: [ComponentTiming] type=segmentor prescription='abc_segmentor' class='abc_segmentor' namespace='segmentor' cost_us=10 cost_ms=0.01 success=1
+12-22 08:04:39.766 10655 10681 I rime.trime: [ComponentTiming] type=segmentor prescription='punct_segmentor' class='punct_segmentor' namespace='segmentor' cost_us=8 cost_ms=0.008 success=1
+12-22 08:04:39.767 10655 10681 I rime.trime: [ComponentTiming] type=segmentor prescription='fallback_segmentor' class='fallback_segmentor' namespace='segmentor' cost_us=0 cost_ms=0 success=1
+12-22 08:04:39.767 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='punct_translator' class='punct_translator' namespace='translator' cost_us=7 cost_ms=0.007 success=1
+12-22 08:04:39.768 10655 10681 I rime.trime: reading tsv file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/custom_phrase.txt
+12-22 08:04:39.787 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@custom_phrase' class='table_translator' namespace='custom_phrase' cost_us=19671 cost_ms=19.671 success=1
+12-22 08:04:39.789 10655 10681 I rime.trime: loading dictionary 'pinyin_simp'.
+12-22 08:04:39.795 10655 10681 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-22 08:04:39.795 10655 10681 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.prism.bin
+12-22 08:04:39.795 10655 10681 I rime.trime: found double array image of size 1792.
+12-22 08:04:39.897 10655 10681 I rime.trime: user dict cache rebuilt: 13 entries, 207 bytes
+12-22 08:04:39.897 10655 10681 I rime.trime: use grammar: zh-hans-t-essay-bgw
+12-22 08:04:39.897 10655 10681 I rime.trime: loading gram db: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram
+12-22 08:04:39.897 10655 10681 E rime.trime: attempt to open non-existent file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-22 08:04:39.897 10655 10681 E rime.trime: error opening gram db '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-22 08:04:39.897 10655 10681 E rime.trime: failed to load grammar database: zh-hans-t-essay-bgw
+12-22 08:04:39.897 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=107931 cost_ms=107.931 success=1
+12-22 08:04:39.897 10655 10681 I rime.trime: loading dictionary 'english'.
+12-22 08:04:39.897 10655 10681 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-22 08:04:39.897 10655 10681 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-22 08:04:39.898 10655 10681 I rime.trime: found double array image of size 235008.
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=263 cost_ms=0.263 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=3 cost_ms=0.003 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=33 cost_ms=0.033 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=3 cost_ms=0.003 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=59 cost_ms=0.059 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=42 cost_ms=0.042 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=7 cost_ms=0.007 success=1
+12-22 08:04:39.898 10655 10681 I rime.trime: ConcreteEngine::InitializeOptions
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: ascii_mode, reset: 0
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: ascii_mode
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: full_shape, reset: -1
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: ascii_punct, reset: -1
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: prediction, reset: 1
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: prediction
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: kaomoji_suggestion
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: simplification, reset: 0
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: simplification
+12-22 08:04:39.898 10655 10681 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: emoji_suggestion
+12-22 08:04:39.898 10655 10681 I rime.trime: updated option: soft_cursor
+12-22 08:04:42.934 10655 10681 I rime.trime: updated option: ascii_mode
+12-22 08:04:52.948 10655 10681 I rime.trime: updated option: soft_cursor
+12-22 08:07:50.703 10655 10681 I rime.trime: updated option: soft_cursor
+12-22 08:07:57.050 10655 10681 I rime.trime: updated option: soft_cursor
