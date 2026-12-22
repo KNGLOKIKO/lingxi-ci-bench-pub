@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# spike117 plugin-store framework + spike124 install pipeline.
+# spike117 framework + spike124 install + spike125 index.
 # STORE_FLAGS: schema1 shrink, schema2 parse, grant default-off
 # +toggle, domain/ssrf deny, hostver gate, Ed25519 sig
 # ok/tamper, consent diff, diag privacy.
@@ -16,7 +16,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK store (spike117 plugin-store framework) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.124 (20270213)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.125 (20270214)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -363,6 +363,10 @@ DOMAIN_OK=0; SSRF_OK=0; HOSTVER_OK=0; SIG_OK=0; SIG_TAMPER_OK=0; DIFF_OK=0
 PARSE_NOLAND_OK=0; CONFIRM_OFF_OK=0; SIG_REJECT_OK=0; DOWNGRADE_OK=0
 LOCAL_DOWN_OK=0; DIFF_RECONFIRM_OK=0; ATOMIC_OK=0; SMOKE_RB_OK=0
 LEGACY_OK=0; RETAIN_OK=0; TOFU_OK=0; RESTORE_OK=0
+IDX_SIG_OK=0; IDX_TAMPER_OK=0; IDX_KID_OK=0; IDX_ROLLBACK_OK=0
+IDX_EQUAL_OK=0; IDX_EXPIRED_OK=0; IDX_304_OK=0; IDX_200_OK=0
+IDX_SUBFILE_OK=0; IDX_ENTRY_OK=0; IDX_DL_OK=0; IDX_REVOKE_BLOCK_OK=0
+IDX_REVOKE_WARN_OK=0; IDX_HOST_OK=0; IDX_OFFLINE_OK=0; IDX_RESTORE_OK=0
 if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店自檢$" "Plugin store self-test|插件商店自检|插件商店自檢" selftest; then
   if wait_diag_count_gt "store: selftest" "$STORE_BEFORE" 20 selftest; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: selftest" | tail -1)
@@ -395,12 +399,33 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$INSTALL_LINE" in *"tofuMismatch=1"*) TOFU_OK=1 ;; esac
     case "$INSTALL_LINE" in *"restoreOff=1"*) RESTORE_OK=1 ;; esac
   fi
+  # spike125: index self-test line follows.
+  if wait_diag_count_gt "store: index selftest" 0 20 index; then
+    INDEX_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: index selftest" | tail -1)
+    log "store index selftest line: $INDEX_LINE"
+    case "$INDEX_LINE" in *"sigOk=1"*) IDX_SIG_OK=1 ;; esac
+    case "$INDEX_LINE" in *"sigTamper=1"*) IDX_TAMPER_OK=1 ;; esac
+    case "$INDEX_LINE" in *"kidUnknown=1"*) IDX_KID_OK=1 ;; esac
+    case "$INDEX_LINE" in *"seqRollback=1"*) IDX_ROLLBACK_OK=1 ;; esac
+    case "$INDEX_LINE" in *"seqEqualOk=1"*) IDX_EQUAL_OK=1 ;; esac
+    case "$INDEX_LINE" in *"expired=1"*) IDX_EXPIRED_OK=1 ;; esac
+    case "$INDEX_LINE" in *"etag304=1"*) IDX_304_OK=1 ;; esac
+    case "$INDEX_LINE" in *"etag200=1"*) IDX_200_OK=1 ;; esac
+    case "$INDEX_LINE" in *"subfileSha=1"*) IDX_SUBFILE_OK=1 ;; esac
+    case "$INDEX_LINE" in *"entryMismatch=1"*) IDX_ENTRY_OK=1 ;; esac
+    case "$INDEX_LINE" in *"downloadSha=1"*) IDX_DL_OK=1 ;; esac
+    case "$INDEX_LINE" in *"revokeBlock=1"*) IDX_REVOKE_BLOCK_OK=1 ;; esac
+    case "$INDEX_LINE" in *"revokeWarn=1"*) IDX_REVOKE_WARN_OK=1 ;; esac
+    case "$INDEX_LINE" in *"hostAllowlist=1"*) IDX_HOST_OK=1 ;; esac
+    case "$INDEX_LINE" in *"offlineFallback=1"*) IDX_OFFLINE_OK=1 ;; esac
+    case "$INDEX_LINE" in *"restoreOff=1"*) IDX_RESTORE_OK=1 ;; esac
+  fi
 fi
 snap store_selftest; shot_log store_selftest
 
 PRIVACY_OK=1
 STORE_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store:" || true)
-for needle in example.com evil.example nihao; do
+for needle in example.com evil.example nihao https:// dl.5202014; do
   case "$STORE_LINES" in *"$needle"*) PRIVACY_OK=0; log "privacy leak in store diag: $needle" ;; esac
 done
 SENTINEL_OK=0
@@ -408,6 +433,7 @@ SENTINEL_OK=0
 
 dump_stats_diag final
 log "INSTALL_FLAGS parse_no_land=$PARSE_NOLAND_OK confirm_default_off=$CONFIRM_OFF_OK sig_tamper_reject=$SIG_REJECT_OK downgrade_reject=$DOWNGRADE_OK local_downgrade_confirm=$LOCAL_DOWN_OK diff_reconfirm=$DIFF_RECONFIRM_OK atomic_switch=$ATOMIC_OK smoke_rollback=$SMOKE_RB_OK legacy_migrate=$LEGACY_OK uninstall_retain=$RETAIN_OK tofu_mismatch=$TOFU_OK privacy=$PRIVACY_OK restore_off=$RESTORE_OK"
+log "INDEX_FLAGS index_sig_ok=$IDX_SIG_OK index_sig_tamper=$IDX_TAMPER_OK index_kid_unknown=$IDX_KID_OK seq_rollback=$IDX_ROLLBACK_OK seq_equal_ok=$IDX_EQUAL_OK index_expired=$IDX_EXPIRED_OK etag_304=$IDX_304_OK etag_200=$IDX_200_OK subfile_sha_mismatch=$IDX_SUBFILE_OK entry_manifest_mismatch=$IDX_ENTRY_OK download_sha_mismatch=$IDX_DL_OK revoke_block=$IDX_REVOKE_BLOCK_OK revoke_warn=$IDX_REVOKE_WARN_OK host_allowlist=$IDX_HOST_OK offline_fallback=$IDX_OFFLINE_OK privacy=$PRIVACY_OK restore_off=$IDX_RESTORE_OK"
 log "STORE_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK schema1_old_pkg=$SCHEMA1_OK schema2_parse=$SCHEMA2_OK default_off=$DEFAULT_OFF_OK grant_toggle=$GRANT_OK domain_deny=$DOMAIN_OK ssrf_deny=$SSRF_OK hostver_gate=$HOSTVER_OK sig_ok=$SIG_OK sig_tamper=$SIG_TAMPER_OK diff_nonempty=$DIFF_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && \
@@ -420,8 +446,16 @@ if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && 
    [ "$DIFF_RECONFIRM_OK" = "1" ] && [ "$ATOMIC_OK" = "1" ] && \
    [ "$SMOKE_RB_OK" = "1" ] && [ "$LEGACY_OK" = "1" ] && \
    [ "$RETAIN_OK" = "1" ] && [ "$TOFU_OK" = "1" ] && \
-   [ "$RESTORE_OK" = "1" ]; then
-  log "VERDICT store: PASS (framework + install pipeline: parse/consent/atomic/smoke-rollback/legacy/uninstall-retain/tofu, diag privacy)"
+   [ "$RESTORE_OK" = "1" ] && [ "$IDX_SIG_OK" = "1" ] && \
+   [ "$IDX_TAMPER_OK" = "1" ] && [ "$IDX_KID_OK" = "1" ] && \
+   [ "$IDX_ROLLBACK_OK" = "1" ] && [ "$IDX_EQUAL_OK" = "1" ] && \
+   [ "$IDX_EXPIRED_OK" = "1" ] && [ "$IDX_304_OK" = "1" ] && \
+   [ "$IDX_200_OK" = "1" ] && [ "$IDX_SUBFILE_OK" = "1" ] && \
+   [ "$IDX_ENTRY_OK" = "1" ] && [ "$IDX_DL_OK" = "1" ] && \
+   [ "$IDX_REVOKE_BLOCK_OK" = "1" ] && [ "$IDX_REVOKE_WARN_OK" = "1" ] && \
+   [ "$IDX_HOST_OK" = "1" ] && [ "$IDX_OFFLINE_OK" = "1" ] && \
+   [ "$IDX_RESTORE_OK" = "1" ]; then
+  log "VERDICT store: PASS (framework + install + index v1, diag privacy)"
 else
   log "VERDICT store: FAIL (see STORE_FLAGS and shots)"
 fi
