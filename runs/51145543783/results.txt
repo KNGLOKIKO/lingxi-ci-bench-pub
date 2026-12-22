@@ -1,0 +1,607 @@
+=== lingxi-ci-bench ===
+run_id: 51145543783  checks: engdict,typing,visual,swipe,glide
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check engdict starting (timeout 900s)
+
+=== CHECK engdict (spike132 english dict clean table) ===
+expected version: 3.32.132 (20270221)
+url bar tapped at 514 209
+keyboard ready (engdict_initial): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_english_face.png bytes=35294 sha256=5a3bba1a910a29f74e633512b3378acf7619241761c5939e94383e1b246c687c
+clear_field before_hello: field=[about:blank]
+ENGDICT_SHOT engdict_cand_hello.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+COMMIT hello FAIL field=[about:blank]
+ENGDICT_SHOT engdict_fail_hello.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+clear_field before_world: field=[about:blank]
+ENGDICT_SHOT engdict_cand_world.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+COMMIT world FAIL field=[about:blank]
+ENGDICT_SHOT engdict_fail_world.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+clear_field before_computer: field=[about:blank]
+ENGDICT_SHOT engdict_cand_computer.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+COMMIT computer FAIL field=[about:blank]
+ENGDICT_SHOT engdict_fail_computer.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+clear_field before_email: field=[about:blank]
+ENGDICT_SHOT engdict_cand_email.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+COMMIT email FAIL field=[about:blank]
+ENGDICT_SHOT engdict_fail_email.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+clear_field before_th: field=[about:blank]
+ENGDICT_SHOT engdict_cand_th.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+PREFIX th FAIL field=[about:blank] (adjudicate engdict_cand_th.png)
+clear_field before_mixed_hello: field=[about:blank]
+ENGDICT_SHOT engdict_mixed_hello.png bytes=35501 sha256=f2d777806362f9c03eb516da5899fb3988b71d1a4df3e45f3af1549a0d969b6c
+mixed hello candidate shot taken (English present, not head: shot adjudication)
+clear_field before_nihao: field=[about:blank]
+MIXED nihao FAIL field=[about:blank]
+ENGDICT_FLAGS sentinel=1 kb=1 commit=0/4 prefix=0 mixed=0 restore=0 privacy=1
+VERDICT engdict: FAIL (sentinel=1 commit=0/4 prefix=0 mixed=0 restore=0 privacy=1 - see shots)
+check typing starting (timeout 900s)
+
+=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ===
+expected version: 3.32.132 (20270221)
+url bar tapped at 514 209
+keyboard ready (typing_initial): frame=[0 1436 1080 2442] h=1006
+TYPING_SHOT typing_keyboard_idle.png bytes=32942 sha256=75c92f2e7ef779ff778be634f7b1d6ffecc91938e129a729aa8904f92e5cf8bd
+clear_field before_nihao: field=[about:blank]
+TYPING_SHOT typing_pinyin_bar.png bytes=662277 sha256=e59530141018c9c432927448e05857040b36b9ac52482bb4a9944d5a54787a92
+candidate-bar close-up shot mid-composition (niha) for pinyin-strip adjudication
+ROUND nihao OK field=[啊你好] ms=7046
+clear_field before_zhongguo: field=[Search or type web address]
+ROUND zhongguo OK field=[啊中国] ms=6258
+clear_field before_xiexie: field=[Search or type web address]
+ROUND xiexie OK field=[啊谢谢] ms=5840
+clear_field before_women: field=[Search or type web address]
+ROUND women OK field=[啊我们] ms=5803
+clear_field before_jintian: field=[Search or type web address]
+ROUND jintian OK field=[啊今天] ms=5931
+clear_field before_pengyou: field=[Search or type web address]
+ROUND pengyou OK field=[啊朋友] ms=6033
+keyboard ready (typing_refocus): frame=[0 1436 1080 2400] h=964
+clear_field before_refocus: field=[Search or type web address]
+ROUND refocus OK field=[啊你好]
+clear_field before_english: field=[啊你好a]
+ROUND english OK field=[啊你好ahello]
+clear_field before_number: field=[啊你好ahello]
+TYPING_SHOT typing_number_face.png bytes=617698 sha256=3b4f66b105aab3548d4e69330295478daac8ee79f1be85c2cccc9e0d1f544b01
+TYPING_SHOT typing_number_calc.png bytes=599066 sha256=6b977374876942319bbe6bd071a16400f3d0c8dc512472e10e8fa65d56f08a46
+numeric field after 123+4 taps: [啊你好ahello 啊123+4]
+ROUND number OK
+TYPING_SHOT typing_back_to_letters.png bytes=664763 sha256=bc0108511ed1525dae03e17f9d941184f397ec907586de11b0b33606644fa89a
+diag typing/stall lines:
+  2026-12-22 19:16:37.036  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:16:42.498  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:16:47.613  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:16:53.122  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:16:58.368  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:03.882  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:09.066  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:19.084  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:24.089  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:28.443  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:28.995  typing: stall mainDriftMs=433 typing: touch=69 press=69 rel=69 comp=174 bulk=172 commit=7 rimeKeyPeakMs=21 rimeKeySlow=0 mainDriftPeakMs=2068 mainStalls=4 jevlogDropped=0
+  2026-12-22 19:17:29.451  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:39.625  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:40.628  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:41.625  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:45.165  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:45.167  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:46.166  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-22 19:17:53.060  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-22 19:17:54.061  PY_STRIP visible=false heightDp=16 barDp=46
+SENTINEL_OK=0 rounds=9/9 pinyin_shot=1 number_shot=1 py_strip_on=1 py_strip_off=1
+VERDICT typing: PASS (all 9 rounds committed, pinyin row above candidates shown+collapsed per PY_STRIP, typing_pinyin_bar shot for region adjudication: pinyin small row above candidate row, candidate area pinyin-free, sentinel_ok=0)
+check visual starting (timeout 840s)
+
+=== CHECK visual (spike71 visual gate part=all: no shots, no delivery) ===
+expected version: 3.32.132 (20270221) (sentinel itself is judged by the diag checks; visual does not fake it)
+screen 1080x2400
+visual segment settings elapsed=0s/780s fg=com.android.chrome
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+fg verified com.lingxi.inputmethod (home_try1, pass 1)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings scrolled toward top (home)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings home marker seen on try 1 (fg=settings, Appearance + home rows, overlay/keyboard down)
+VISUAL_SHOT visual_settings_home.png bytes=110108 sha256=2e1a778dac168c62431baf2586006eda0b840115f2621e3edd8cf0a7c764a670
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (glass_try1)
+settings row 'kbstyle' tapped on pass 1 (pattern: Keyboard style|键盘样式)
+settings row 'glass' tapped on pass 1 (pattern: Glass texture|玻璃质感|玻璃纹理)
+glass page marker seen on try 1 (title + transparency/blur/frost controls)
+GLASS_NAV_OK=1
+VISUAL_SHOT visual_settings_glass.png bytes=164351 sha256=529644b0614e736a1aeaa143381444b0307cd6fbd86d3ef4d7e70115a3eeab14
+visual segment overlay elapsed=43s/780s fg=com.lingxi.inputmethod
+settings root pass 1 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root pass 2 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 3 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (overlay)
+overlay try 1: tapped overflow at 1020,204
+overlay menu text: Developer
+overlay menu text: About
+overlay entry not in overflow menu; dismissing menu, trying keyboard icon entry
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+overlay try 1: tapped keyboard icon at 898,204
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay try 1: keyboard covers sheet - hiding with guarded back
+back sent (overlay_hide_kb, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay marker seen (fg=settings, title + type pills, keyboard down, sheet visible)
+OVERLAY_NAV_OK=1
+VISUAL_SHOT visual_test_overlay.png bytes=142610 sha256=f3e1abc559142d8f79e8328565ee0806a91b181277d36abb4c45d9d405341160
+kb_locate visual_reset_after_overlay: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (after_overlay): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (after_overlay): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+background pages served on runner 127.0.0.1:18765 via adb reverse (http pid 6561 curl_ok=1)
+visual segment kb_white elapsed=103s/780s fg=com.lingxi.inputmethod
+kb_locate visual_reset_before_bg_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (before_bg_white): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (before_bg_white): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_white try 1)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_white, try 2, pos=down)
+VISUAL_KB_OK visual_kb_white keyboard verified before shot
+VISUAL_SHOT visual_kb_white.png bytes=653664 sha256=d86fcd999ff094275c5ab7016b8537d5708fc6afc3d6c128ce3abe5ee37ad036
+tapped 123 numeric face (white) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_number_white.png bytes=586405 sha256=db221ff395750057056c2cb0a9d7df3dbb2d636f1970bab0eb06bd623667fe5e
+tapped ABC back to letters (white) at 86 2180 (per-mille 80,772 bottom-anchored, live frame [0 1436 1080 2400])
+visual segment kb_color elapsed=125s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_color, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_color): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_color, pass 1)
+background page color visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=59699 blue_cx=943 blue_top=1070 blue_bot=2226 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_color try 1)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_color, try 2, pos=down)
+VISUAL_KB_OK visual_kb_color keyboard verified before shot
+VISUAL_SHOT visual_kb_color.png bytes=660489 sha256=a65c19e502a26cd794dd5007329c5538ec8c3ccd2dad8bc479468ef43f254963
+tapped 123 numeric face (color) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1394 1080 2358])
+VISUAL_SHOT visual_number_color.png bytes=593250 sha256=23a955f57183f1c5db69378a4e9ed4144d3e44f38e276ce7ca314f3567560709
+tapped ABC back to letters (color) at 86 2180 (per-mille 80,772 bottom-anchored, live frame [0 1436 1080 2400])
+visual segment kb_dark elapsed=150s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_dark, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_dark): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_dark, pass 1)
+background page dark visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_dark try 1)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_dark, try 2, pos=down)
+VISUAL_KB_OK visual_kb_dark keyboard verified before shot
+VISUAL_SHOT visual_kb_dark.png bytes=654276 sha256=1d163d0dda4571ce1c2a1645632b6ed105df3fef732b05ab90f725db27c497e0
+visual segment panels elapsed=172s/780s fg=com.android.chrome
+consent pregrant (before_panels): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+ime process reset (before_panels): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:before_panels): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate visual_reset_before_panels: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2154 blue_bot=2312 dark_n=902 pos=down kb_top_est=1500 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_panels, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_panels): fg=com.android.chrome frame=[0 1436 1080 2400]
+kb_locate visual_host_kbcheck1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1500 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1500 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, host_1 try 1)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (host_1, try 2, pos=down)
+panels host ready: Chrome white page + keyboard up (fg=com.android.chrome)
+visual segment visual_panel_grid elapsed=204s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_grid, try 1, pos=down)
+DIAG_SEQ grid pre-tap fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_pre_visual_panel_grid.png
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ grid +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_1s.png
+kb_locate visual_diag_grid_1s: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+DIAG_SEQ grid +1s keyboard surface NOT visible
+probe visual_diag_grid_1s gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=242 stdev=28 white=0.92 blue=0.007
+grid_visible visual_diag_grid_1s: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+DIAG_SEQ grid +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_3s.png
+DIAG_SEQ logcat: 12-22 19:21:10.617 10560 10560 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=174703758
+DIAG_SEQ logcat: 12-22 19:21:10.619 10560 10560 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-22 19:21:10.622 10560 10560 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=174703758
+DIAG_SEQ logcat: 12-22 19:21:10.623 10560 10560 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-22 19:21:10.623 10560 10560 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=174703758
+VISUAL_SHOT visual_panel_grid.png bytes=814156 sha256=46455e5e1dc09cb998d5cd63e682577d53c7b76b13826b37c551513dc448e8ac
+probe visual_panel_grid gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=242 stdev=28 white=0.92 blue=0.007
+grid_visible visual_panel_grid: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+VISUAL_PANEL_OK visual_panel_grid marker=grid try=1 sha256=46455e5e1dc09cb998d5cd63e682577d53c7b76b13826b37c551513dc448e8ac
+visual segment visual_panel_handwriting elapsed=225s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=242 stdev=28 white=0.92 blue=0.007
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid already open (try 1, fg=Chrome)
+tapped grid handwriting card centre at 158 1784 (per-mille 147,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_handwriting.png bytes=843908 sha256=29862828a81fb84ac34d345dcdbb4f6b96f92c8623d5cad8d2acc1342cf82b71
+probe visual_panel_handwriting canvas: mean=243 stdev=1 white=1.00 blue=0.000 gridband: mean=228 stdev=34 white=0.63 blue=0.111 bottom: mean=240 stdev=34 white=0.63 blue=0.000
+hw_panel_visible visual_panel_handwriting: canvas stdev=1 white=1.00 grid-band stdev=34 blue=0.111 bottom stdev=34 (need canvas<8 + bottom>=20 + (grid-band<8 or not-downloaded white>=0.95+blue>=0.05))
+VISUAL_PANEL_OK visual_panel_handwriting marker=hw try=1 sha256=29862828a81fb84ac34d345dcdbb4f6b96f92c8623d5cad8d2acc1342cf82b71
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_handwriting: frame-band mean=228 stdev=34 (panel/grid mean<=250; bare white page mean=255)
+panel close (handwriting): panel surface up - guarded back closes panel
+back sent (close_panel_handwriting, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (handwriting), keyboard back
+visual segment visual_panel_ocr elapsed=240s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=219 stdev=40 white=0.16 blue=0.000 cardband: mean=230 stdev=22 white=0.16 blue=0.000
+grid_visible visual_grid_open_probe: empty-band stdev=40 mean=219 card-band stdev=22 (need stdev<8, 235<=mean<=250, card stdev>=25)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (grid_open_1, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=242 stdev=28 white=0.92 blue=0.007
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=28 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid opened (try 1)
+tapped grid OCR card centre at 411 1784 (per-mille 381,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_ocr.png bytes=832652 sha256=1fe6e1a9465d1140176ad61792c3d3065eecb1a48df356ef62601403338bd965
+kb_locate visual_panel_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_ocr marker=generic try=1 sha256=1fe6e1a9465d1140176ad61792c3d3065eecb1a48df356ef62601403338bd965
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_ocr: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (ocr): panel surface up - guarded back closes panel
+back sent (close_panel_ocr, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (ocr), keyboard back
+visual segment visual_panel_emoji elapsed=273s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_emoji, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar emoji try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar emoji try1 at 270 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 250, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar emoji try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_emoji.png bytes=867146 sha256=f2ca179623fe4cb6094d394adf324b01a88137818ddcb6bbf6a77f6aaa9e8846
+kb_locate visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_emoji marker=generic try=1 sha256=f2ca179623fe4cb6094d394adf324b01a88137818ddcb6bbf6a77f6aaa9e8846
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_emoji: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (emoji): panel surface up - guarded back closes panel
+back sent (close_panel_emoji, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (emoji), keyboard back
+visual segment visual_panel_translate elapsed=299s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_translate, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar translate single tap try1 x=450 y=1495
+VISUAL_SHOT visual_panel_translate.png bytes=734152 sha256=f6a76b30d115bd32841eeff36aa8bfd4beeb0fcdbf9a7bf4288c5ecf7bb64cc1
+kb_locate visual_panel_translate: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel marker visual_panel_translate: strip proven (TB_SLOT visible=true delta, keyboard visible)
+VISUAL_PANEL_OK visual_panel_translate marker=strip try=1 sha256=f6a76b30d115bd32841eeff36aa8bfd4beeb0fcdbf9a7bf4288c5ecf7bb64cc1
+kb_locate visual_close_translate_strip: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+closing translate strip: single tap x=450 y=1495
+kb_locate visual_close_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel already closed (translate), keyboard visible, no back
+visual segment visual_panel_voice elapsed=316s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_voice, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar voice try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar voice try1 at 629 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 583, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar voice try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_voice.png bytes=579409 sha256=58ff5eca4675a9635a48297428992b0dd7f043b12f2d1b80bfcbd7da7b8b28fc
+kb_locate visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_voice marker=generic try=1 sha256=58ff5eca4675a9635a48297428992b0dd7f043b12f2d1b80bfcbd7da7b8b28fc
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_voice: frame-band mean=248 stdev=30 (panel/grid mean<=250; bare white page mean=255)
+panel close (voice): panel surface up - guarded back closes panel
+back sent (close_panel_voice, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (voice), keyboard back
+visual segment visual_panel_jev elapsed=341s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_jev, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar AI (JEV) try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar AI (JEV) try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar AI (JEV) try1 attempt 1: blue key gone after tap (panel transition)
+JEV consent dialog gone on pass 1
+VISUAL_SHOT visual_panel_jev.png bytes=182514 sha256=a9192aed9f586f0b91cccaf5d97f72d46028a129f7a589851e4b84517677f4ed
+kb_locate visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_jev marker=jev try=1 sha256=a9192aed9f586f0b91cccaf5d97f72d46028a129f7a589851e4b84517677f4ed
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_jev: frame-band mean=217 stdev=6 (panel/grid mean<=250; bare white page mean=255)
+panel close (jev): panel surface up - guarded back closes panel
+back sent (close_panel_jev, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (jev), keyboard back
+kb_locate visual_reset_after_visual: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_after_visual, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (after_visual): fg=com.android.chrome frame=[0 1436 1080 2400]
+ime re-selected after visual: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+visual state isolation done: fg=com.google.android.apps.nexuslauncher frame=[0 1436 1080 2400]
+--- visual gate validation (required shots, min 15000B, PNG, mutually distinct) ---
+VISUAL_SHOT visual_kb_white.png bytes=653664 sha256=d86fcd999ff094275c5ab7016b8537d5708fc6afc3d6c128ce3abe5ee37ad036 png_magic=89504e47
+VISUAL_SHOT visual_kb_color.png bytes=660489 sha256=a65c19e502a26cd794dd5007329c5538ec8c3ccd2dad8bc479468ef43f254963 png_magic=89504e47
+VISUAL_SHOT visual_kb_dark.png bytes=654276 sha256=1d163d0dda4571ce1c2a1645632b6ed105df3fef732b05ab90f725db27c497e0 png_magic=89504e47
+VISUAL_SHOT visual_number_white.png bytes=586405 sha256=db221ff395750057056c2cb0a9d7df3dbb2d636f1970bab0eb06bd623667fe5e png_magic=89504e47
+VISUAL_SHOT visual_number_color.png bytes=593250 sha256=23a955f57183f1c5db69378a4e9ed4144d3e44f38e276ce7ca314f3567560709 png_magic=89504e47
+VISUAL_SHOT visual_settings_home.png bytes=110108 sha256=2e1a778dac168c62431baf2586006eda0b840115f2621e3edd8cf0a7c764a670 png_magic=89504e47
+VISUAL_SHOT visual_settings_glass.png bytes=164351 sha256=529644b0614e736a1aeaa143381444b0307cd6fbd86d3ef4d7e70115a3eeab14 png_magic=89504e47
+VISUAL_SHOT visual_test_overlay.png bytes=142610 sha256=f3e1abc559142d8f79e8328565ee0806a91b181277d36abb4c45d9d405341160 png_magic=89504e47
+VISUAL_SHOT visual_panel_grid.png bytes=814156 sha256=46455e5e1dc09cb998d5cd63e682577d53c7b76b13826b37c551513dc448e8ac png_magic=89504e47
+VISUAL_SHOT visual_panel_jev.png bytes=182514 sha256=a9192aed9f586f0b91cccaf5d97f72d46028a129f7a589851e4b84517677f4ed png_magic=89504e47
+VISUAL_SHOT visual_panel_handwriting.png bytes=843908 sha256=29862828a81fb84ac34d345dcdbb4f6b96f92c8623d5cad8d2acc1342cf82b71 png_magic=89504e47
+VISUAL_SHOT visual_panel_ocr.png bytes=832652 sha256=1fe6e1a9465d1140176ad61792c3d3065eecb1a48df356ef62601403338bd965 png_magic=89504e47
+VISUAL_SHOT visual_panel_emoji.png bytes=867146 sha256=f2ca179623fe4cb6094d394adf324b01a88137818ddcb6bbf6a77f6aaa9e8846 png_magic=89504e47
+VISUAL_SHOT visual_panel_translate.png bytes=734152 sha256=f6a76b30d115bd32841eeff36aa8bfd4beeb0fcdbf9a7bf4288c5ecf7bb64cc1 png_magic=89504e47
+VISUAL_SHOT visual_panel_voice.png bytes=579409 sha256=58ff5eca4675a9635a48297428992b0dd7f043b12f2d1b80bfcbd7da7b8b28fc png_magic=89504e47
+VISUAL_NAV_FAIL_LIST: none
+VISUAL_SHOTS ok=15/15 bad: none
+DIAG 2026-12-22 19:20:21.923  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-22 19:20:22.924  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-22 19:20:24.492  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-22 19:20:25.492  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-22 19:20:50.212  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+DIAG 2026-12-22 19:20:51.062  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+DIAG 2026-12-22 19:20:55.551  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-22 19:20:55.552  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-22 19:20:56.123  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-22 19:20:56.611  PY_STRIP visible=false heightDp=16 barDp=46
+--- region-by-region review placeholders (adjudicator fills every line, compares v4 card + design tokens, attaches shots to the report) ---
+VISUAL_REVIEW [ ] visual_kb_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_dark.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_home.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_glass.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_test_overlay.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_grid.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_jev.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_handwriting.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_ocr.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_emoji.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_translate.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_voice.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VERDICT visual: PASS (shots complete 15/15 and distinct; layering NOT judged here - delivery still requires the filled VISUAL_REVIEW lines and the shots attached to the report)
+check swipe starting (timeout 900s)
+
+=== CHECK swipe (spike118 candidate swipemark) ===
+expected version: 3.32.132 (20270221)
+host page marker seen (swipe_off pass 1)
+keyboard ready (swipe_off): frame=[0 1436 1080 2400] h=964
+swipe diag before selftest: 0
+virtual keyboard page opened (swipe nav pass 1)
+scene row centered (swipe pass 1): cy=1714 band=[600,1800]
+settings row tapped (swipe pass 12)
+SWIPE_SHOT swipe_row_swipe.png bytes=238466 sha256=15763bac15b6b5548b91a03f0ed6dc3ff12a5a5144506985d516421580376137
+diag wait (swipe): swipe: selftest baseline=0 timeout=60s
+diag proven (swipe): swipe: selftest
+swipe selftest line: 2026-12-22 19:25:19.751  swipe: selftest sixSlots=1 parseDownRight=1 priority=1 spaceRestore=1 factorySeed=1 glideGuard=1
+SWIPE_SHOT swipe_run.png bytes=238466 sha256=15763bac15b6b5548b91a03f0ed6dc3ff12a5a5144506985d516421580376137
+SWIPE_DIAG_DUMP begin (final)
+SWIPE_DIAG 2026-12-22 19:25:19.751  swipe: selftest sixSlots=1 parseDownRight=1 priority=1 spaceRestore=1 factorySeed=1 glideGuard=1
+SWIPE_DIAG_DUMP end (final)
+SWIPE_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 six=1 priority=1 guard=1 privacy=1
+VERDICT swipe: PASS (six slots, priority, space restore, glide guard)
+check glide starting (timeout 900s)
+
+=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ===
+expected sentinel: logging enabled version=3.32.132 (20270221)
+chrome ready after 1 pass(es)
+glide_chrome_ready screenshot: glide_chrome_ready.png 61263 bytes sha256=2f8602dae68f1c3db4c318f40328fa679ff8d7b556016efaf5c17809c5509286
+chrome foreground (glide): ok=1 package=com.android.chrome
+keyboard ready (glide_initial): frame [0 1436 1080 2400] height=964 after 0s
+glide_keyboard_idle screenshot: glide_keyboard_idle.png 668009 bytes sha256=6c8ccb346be77d95c9192bc62c8e59598e9faf5148dc6b1451c8af2f0d9a9263
+key rows probe (glide_keyboard_idle): []
+FALLBACK key geometry: no usable KeyView rows in dump (IME window excluded, run #6) - using IME frame per-mille proportions
+tapped schema toggle to English at 869 2180 (per-mille 805,772)
+glide_english screenshot: glide_english.png 670801 bytes sha256=61fafb3ec2367aef03e44401736856de24af7a93384c0b06b9486fcffa53e324
+ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback
+clear_field (shadow_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+glide diag new line (shadow-motionevent): 12-22 19:25:43.880 10560 10560 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=5 pts=6 durMs=100 pathKw=15.59
+SHADOW_ATTEMPT method=shadow-motionevent verdict=GLIDE visited=5 pts=6 durMs=100
+shadow attempt method=motionevent glide_lines_before=0 after=1 line: 12-22 19:25:43.880 10560 10560 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=5 pts=6 durMs=100 pathKw=15.59
+glide_shadow screenshot: glide_shadow.png 667723 bytes sha256=75d1856a37e215243113064cee0705ede5c7fff63850ffe40a14fde22360f67c
+field raw (glide_field_after_shadow): [Search or type web address] bytes=26
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_SHADOW: [Search or type web address] (shadow must not consume; underlying key behaviour recorded, then cleared)
+clear_field (shadow_done): field now [Search or type web address]
+SHADOW_OK=1 INJECTION_METHOD=motionevent
+regression tap a try 1 at 108 1819
+glide_tap_a screenshot: glide_tap_a.png 755139 bytes sha256=2a24d95da7656ba3e4f5713bbb48a066ac82651c77982cf516625c2f5a953c6a
+field raw (glide_field_tap_composing): [a] bytes=1
+REG_TAP try 1 composing field=[a] (candidate bar in glide_tap_a.png)
+tapped space to commit tap-a composition at 540 2180 (per-mille 500,772)
+field raw (glide_field_tap): [a ] bytes=2
+REG_TAP try 1 field_after_space=[a]
+REG_TAP tap_xy=[108 1819] field_after_space=[a] glide_lines 1->1 ok=1 (ok requires a-initial predictive commit a/am/an/as/at and no glide line)
+clear_field (reg_tap): field now [Search or type web address]
+regression swipe-up e attempt 1: 270,1639 -> 270,1499 180ms
+field raw (glide_field_swipe_up): [3] bytes=1
+REG_SWIPE_UP attempt 1 poll 1/3 field=[3]
+glide_swipe_up screenshot: glide_swipe_up.png 751709 bytes sha256=b337b85803dba4c4c4d9c40b5bf943cf0bc6c1de1bee82d6ca07d9ac1910a129
+REG_SWIPE_UP field=[3] attempts=1 glide_lines 1->1 ok=1
+clear_field (reg_swipe_up): field now [Search or type web address]
+regression space swipe right: 540,2180 -> 760,2180 200ms
+glide_space_right screenshot: glide_space_right.png 671604 bytes sha256=50e832dccf447941a918a0b9e4da69e53c6fe43dd743a1f3ed1096a41cb0c221
+regression space swipe left: 540,2180 -> 320,2180 200ms
+glide_space_left screenshot: glide_space_left.png 698192 bytes sha256=4aa568537c3c42d6da4b0f5c8cf567c849119d22ba5144e18470afdf313a0bb6
+tapped schema toggle back to English after space swipe at 869 2180 (per-mille 805,772)
+glide_space_restored screenshot: glide_space_restored.png 671762 bytes sha256=513890e48be8f25453045351f6bcb7deed705015f6db473ac89c7ac24835e2c1
+REG_SPACE glide_lines 1->1 ok=1 (schema faces in glide_space_*.png)
+clear_field (reg_space): field now [Search or type web address]
+field raw (glide_field_typed_seg1): [hello] bytes=5
+REG_BACKSPACE type try 1 segment1 field=[hello]
+tapped space key #1 commits hello (typed precondition) at 540 2180 (per-mille 500,772)
+REG_BACKSPACE type try 1 after-commit-space raw=[hello ]
+REG_BACKSPACE type try 1 separator already present (raw ends with space) - skipping separator space
+tapped space key commits world (typed precondition) at 540 2180 (per-mille 500,772)
+regression backspace typing try 1 method=adaptive-space-tap
+field raw (glide_field_typed): [hello world ] bytes=12
+poll_field (glide_field_typed) try 1/8 field=[hello world] expect=[hello world]
+REG_BACKSPACE_PRECONDITION=1 type_method=adaptive-space-tap typed_field=[hello world]
+regression backspace flick: 999,1999 -> 679,1999 120ms
+glide_backspace screenshot: glide_backspace.png 760832 bytes sha256=0dba02148bf88ea27d1beaec88ae3bab8a6046ef66a622c1da86b6921e8ba20e
+field raw (glide_field_backspace): [hello ] bytes=6
+poll_field (glide_field_backspace) try 1/6 field=[hello] expect=[hello]
+del gesture new line: 12-22 19:26:42.701 10560 10560 I [main]  : del gesture: host delete_word fired
+del gesture new line: 12-22 19:26:42.703 10560 10560 I [main]  : del gesture: delete_word result=ok deleted=6
+del gesture new line: 12-22 19:26:42.704 10560 10560 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=309 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+REG_BACKSPACE precondition=1 typed=[hello world] after_flick=[hello] glide_lines 1->1 ok=1 (ok requires precondition held and after=hello exactly)
+clear_field (reg_backspace): field now [Search or type web address]
+REG_OK=1 tap=1 swipe_up=1 space=1 backspace=1
+glide switch row visible on settings home pass 6 (no subpage needed)
+VK_OPEN=1 subpage_backs=0 top_passes=5
+glide switch row found pass 1 checked=false
+glide_switch_before screenshot: glide_switch_before.png 321162 bytes sha256=42fbcdeb14c83035466071559dd8fd40730a128a86225ce22e86ba85bc7012b1
+glide switch after tap checked=true
+glide_switch_after screenshot: glide_switch_after.png 322372 bytes sha256=1fa4e1559085b4b1a5b713f899dc1499c3d51ea8c3a5810d2d8861bbce6fc54a
+SWITCH_ON=1 SWITCH_TAPPED=1
+glide selftest row tapped pass 7
+glide_selftest screenshot: glide_selftest.png 258501 bytes sha256=3cb2b95a8ea11bc5fc274d3ef543a1ea6c0f13dac481eb48142c08e5de08a3f8
+SELFTEST_TAPPED=1
+chrome foreground (glide_live): ok=1 package=com.android.chrome
+keyboard ready (glide_live): frame [0 1436 1080 2400] height=964 after 0s
+glide_live_keyboard screenshot: glide_live_keyboard.png 670999 bytes sha256=b694cc2fea65171df2a5f8c393fb4ca880a482e48e8f78cde4679dff8862c242
+clear_field (live_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+established line: 12-22 19:28:05.051 10560 10560 I [main]  : glide: established visitedLen=4 pts=4
+decoded line: 12-22 19:28:05.131 10560 13702 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=1 candCount=8 candLens=5,4,4,4,4,4,4,5
+glide_candidates screenshot: glide_candidates.png 667390 bytes sha256=335999cf5ee14723f1c7977e3a743c77649583053ca796b33e71e535df65ba6d
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+picked line: 12-22 19:28:06.545 10560 10560 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+glide_after_pick screenshot: glide_after_pick.png 756531 bytes sha256=6c189651df3b9e618ad0e5be3077de896709b070b4a7fe9f927c8089c2bf48c2
+field raw (glide_field_after_pick): [Hello] bytes=5
+FIELD_AFTER_PICK: [Hello] PICK_TRAILING_SPACE=0 (run #30: sentence-case Hello accepted; trailing space probed separately from raw bytes, record-only, does not block undo)
+field raw (glide_field_trailing_probe): [Hellox] bytes=6
+PICK_TRAILING_SPACE_PROBE field_after_x=[Hellox] PICK_TRAILING_SPACE=0 (record-only; spaced form proves trailing space, joined form leaves it unproven)
+glide_trailing_probe screenshot: glide_trailing_probe.png 706638 bytes sha256=1350ba2e8bfebc2338d5a73a9264eb7f431b84892562752fc310ebc09942e7e0
+LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0
+clear_field (undo_start_try1): field now [Search or type web address]
+inject glide word=world method=motionevent points=5 first=162,1639 last=324,1819
+undo attempt try1 decoded line: 12-22 19:28:22.784 10560 13702 I [glide-decode]: glide: decoded visitedLen=5 pts=7 ms=2 candCount=8 candLens=5,5,6,6,5,7,7,5
+glide_undo_candidates_try1 screenshot: glide_undo_candidates_try1.png 669982 bytes sha256=b6518464405cfd71891a14e63f20bee4f17ca8455ff3857c8bd70f1e52ffd447
+UNDO_BACKSPACE_XY attempt=try1 xy=999 1999 per-mille=925,585 (resolved pre-pick)
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+UNDO_TIMING attempt=try1 pick_tap_to_backspace_tap_ms=-390 (undo window 3000ms from pick commit; includes candidate tap round trip)
+--- glide picked/undo lines attempt try1 (verbatim) ---
+12-22 19:28:06.545 10560 10560 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 19:28:23.864 10560 10560 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 19:28:24.092 10560 10560 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end glide picked/undo lines attempt try1 ---
+undo line attempt try1: 12-22 19:28:24.092 10560 10560 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+UNDO_CLASSIFY attempt=try1 stripped_variant=1 (spike61 trimEnd variant fired)
+glide_after_undo_try1 screenshot: glide_after_undo_try1.png 669982 bytes sha256=b6518464405cfd71891a14e63f20bee4f17ca8455ff3857c8bd70f1e52ffd447
+field raw (glide_field_after_undo_try1): [Search or type web address] bytes=26
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_UNDO attempt=try1: [Search or type web address] (expect empty; candidate bar restored in glide_after_undo_try1.png; one-char delete = undo not armed or window missed, see UNDO_TIMING/UNDO_BACKSPACE_XY)
+UNDO_OK=1 DECODED_WORLD=1 UNDO_ATTEMPTS=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1
+glide password host page loaded (data: URL)
+glide password input geometry tap x=540 y=600
+keyboard ready (glide_pw): frame [0 1436 1080 2400] height=964 after 0s
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>GLHOST</h1><input type=password placeholder=GL_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+glide_pw screenshot: glide_pw.png 657512 bytes sha256=e4755c56ab8a69dec8490dccce26ff35ca0d10940fbc3bee3364d1f47e68d157
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+PW_GLIDE_LINES before=6 after=6
+PW_COVERED=1 PW_ZERO=1
+chrome foreground (glide_restore): ok=1 package=com.android.chrome
+keyboard ready (glide_restore): frame [0 1436 1080 2400] height=964 after 0s
+tapped schema toggle back to Chinese at 869 2180 (per-mille 805,772)
+glide_restored_zh screenshot: glide_restored_zh.png 668156 bytes sha256=0ee0e121dd37a5b6a8da83fe2e576a59511ac1e64dfbe1688c1a7083f773a070
+glide restore row found pass 28 checked=true
+glide restore after tap checked=false
+glide_restored_off screenshot: glide_restored_off.png 321954 bytes sha256=7524270306b3b3b160fa7c386bf1a9710c01186bd2042d57c9734642270da84c
+RESTORE_ZH=1 RESTORE_OFF=1 RESTORE_OK=1
+settings nav pass 1: Virtual keyboard subpage marker seen - pressing Back to root
+settings nav pass 2: settings root marker seen
+diagnostics row tapped on pass 5
+DIAG_OPEN=1
+--- diag glide lines (verbatim) ---
+sentinel: 2026-12-22 19:20:49.699  ime service started: logging enabled version=3.32.132 (20270221)
+12-22 19:25:43.880 10560 10560 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=5 pts=6 durMs=100 pathKw=15.59
+12-22 19:26:10.483 10560 10560 I [main]  : glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL visitedLen=1 pts=10 durMs=182 pathKw=2.23
+12-22 19:27:48.470 10560 10560 I [main]  : glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+12-22 19:28:05.008 10560 13702 I [glide-decode]: glide: lexicon loaded entries=10040 ms=13
+12-22 19:28:05.051 10560 10560 I [main]  : glide: established visitedLen=4 pts=4
+12-22 19:28:05.131 10560 13702 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=1 candCount=8 candLens=5,4,4,4,4,4,4,5
+12-22 19:28:06.545 10560 10560 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 19:28:22.633 10560 10560 I [main]  : glide: established visitedLen=3 pts=4
+12-22 19:28:22.784 10560 13702 I [glide-decode]: glide: decoded visitedLen=5 pts=7 ms=2 candCount=8 candLens=5,5,6,6,5,7,7,5
+12-22 19:28:23.864 10560 10560 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 19:28:24.092 10560 10560 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 19:25:43.880  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=5 pts=6 durMs=100 pathKw=15.59
+2026-12-22 19:26:10.484  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL visitedLen=1 pts=10 durMs=182 pathKw=2.23
+2026-12-22 19:27:48.470  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 19:28:05.011  glide: lexicon loaded entries=10040 ms=13
+2026-12-22 19:28:05.055  glide: established visitedLen=4 pts=4
+2026-12-22 19:28:05.133  glide: decoded visitedLen=5 pts=6 ms=1 candCount=8 candLens=5,4,4,4,4,4,4,5
+2026-12-22 19:28:06.546  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 19:28:22.634  glide: established visitedLen=3 pts=4
+2026-12-22 19:28:22.785  glide: decoded visitedLen=5 pts=7 ms=2 candCount=8 candLens=5,5,6,6,5,7,7,5
+2026-12-22 19:28:23.865  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 19:28:24.092  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end diag glide lines ---
+GLIDE_FLAGS sentinel=1 kb=1 shadow=1 regress=1 selftest=1 live=1 pick=1 undo=1 pw_zero=1 privacy=1 restore=1
+KB_READY=1 ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback INJECTION_METHOD=motionevent SHADOW_OK=1 REG_OK=1 REG_BACKSPACE_PRECONDITION=1 SWITCH_ON=1 SWITCH_TAPPED=1 LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0 DECODED_WORLD=1 UNDO_OK=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1 LEXICON_OK=1 SENTINEL_OK=1 SHOTS_OK=1
+shadow line: 12-22 19:25:43.880 10560 10560 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=5 pts=6 durMs=100 pathKw=15.59
+fail line: <none>
+VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=0, undo whole-word stripped_variant=1, pw_zero, privacy counts-only, restore zh+off; injection=motionevent geometry=fallback; note: pick-trailing-space-unproven)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
