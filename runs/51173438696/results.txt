@@ -1,0 +1,181 @@
+=== lingxi-ci-bench ===
+run_id: 51173438696  checks: ocr,jev
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check ocr starting (timeout 900s)
+
+=== CHECK ocr (spike62 OCR selftest) ===
+expected sentinel: logging enabled version=3.32.133 (20270222)
+screen 1080x2400
+settings nav pass 1: settings root marker seen
+ocr hiding keyboard before row search frame=[0 1436 1080 2400] h=964
+settings nav pass 1: settings root marker seen
+ocr row pass 2: settings top reached after 1 toward-top pass(es) - searching downward
+ocr selftest row tapped on pass 6
+ROW_TAPPED: 1 top_passes=1
+ocr poll 1 (15s) last ocr line: 12-22 21:27:03.977  6872  6890 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=147 recMs=175
+ocr terminal line after 15s: 12-22 21:27:03.977  6872  6890 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=147 recMs=175
+--- ocr lines (verbatim) ---
+12-22 21:26:25.499  5898  6524 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:25.502  5898  6524 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:36.732  5898  6524 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:36.734  5898  6524 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:43.369  5898  6414 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:43.376  5898  6414 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:26:59.918  6834  6834 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@29d0c; boundsInParent: Rect(0, 0 - 996, 94); boundsInScreen: Rect(42, 1893 - 1038, 1852); boundsInWindow: Rect(42, 1893 - 1038, 1852); packageName: com.lingxi.inputmethod; className: android.widget.TextView; text: Downloads the OCR model if needed and recognizes the bundled sample image; see ocr: diag lines; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/summary; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-22 21:27:00.845  3679  3679 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-22 21:27:03.401  6872  6872 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-22 21:27:03.402  6872  6872 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-22 21:27:03.402  6872  6872 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-22 21:27:03.405  6872  6872 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-22 21:27:03.457  6872  6890 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-22 21:27:03.800  6872  6890 I [ocr-engine]: ocr: det done ms=147 boxes=2 img=642x206
+12-22 21:27:03.917  5898  6900 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:27:03.921  5898  6900 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-22 21:27:03.976  6872  6890 I [ocr-engine]: ocr: rec done ms=175 blocks=2 chars=35 lowconf=2 cls=off
+12-22 21:27:03.977  6872  6890 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=147 recMs=175
+--- end ocr lines ---
+OCR_FLAGS sentinel=0 row_tapped=1 selftest_pass=1 det=1 rec=1
+VERDICT ocr: PASS (model READY, det+rec done, selftest PASS; terminal: 12-22 21:27:03.977  6872  6890 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=147 recMs=175)
+settings scrolled back to top (ocr_end, 12 toward-top swipes)
+check jev starting (timeout 900s)
+
+=== CHECK jev (spike67 JEV full-chain self-test) ===
+expected sentinel: logging enabled version=3.32.133 (20270222)
+screen 1080x2400
+ime process reset (jev_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:jev_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jev fixture launch attempt 1 (url=https://test.5202014.xyz/fixture/jev-chat/view#preset=types-mixed)
+jev fixture launch 1 pass 1: chrome FRE tapped 'Use without an account'
+jev fixture launch 1 pass 2: chrome FRE tapped 'No thanks'
+jev fixture chat marker seen (launch 1 pass 3)
+FIXTURE_OK=1 foreground=com.android.chrome
+assert_default_ime (jev_kb:jev_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev input tap at 453,2267 (send-button row, try1)
+assert_default_ime (jev_kb:jev_kbprobe_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard verified visible (try 2)
+consent pregrant (jev_before_ai): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+KB_OK=1
+jev AI toolbar tap (measured toolbar-y, live frame [0 1436 1080 2400])
+DIAG_SEQ jev pre-tap try 1 fg=com.android.chrome frame=[0 1436 1080 2400]
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard stable-enough (pre_ai_try1, pos down->down, fg=Chrome; two-state handled in tap_toolbar_pm run62)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar icon try1 (attempt 1 measure 1)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar icon try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jev_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar icon try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ jev +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_1s.png
+DIAG_SEQ jev +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_3s.png
+DIAG_SEQ logcat: 12-22 21:28:28.719  7154  7154 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-22 21:28:32.255  7154  7154 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=15 icNull=false
+DIAG_SEQ logcat: 12-22 21:28:32.256  7154  7154 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-22 21:28:32.258  7154  7154 I [main]  : onWindowShown [none]: gen=15 icNull=false
+DIAG_SEQ logcat: 12-22 21:28:32.258  7154  7154 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=184303522
+jev AI tapped=1
+jev poll 1 (2s) last: 12-22 21:28:36.998  7154  7889 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+jev poll 2 (4s) last: 12-22 21:28:38.719  7154  7154 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=16722ms uptimeMs=254916 thread=main
+jev terminal after 4s: 12-22 21:28:38.719  7154  7154 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=16722ms uptimeMs=254916 thread=main
+jev wait total 4s consent_tapped=0
+--- jev lines (verbatim) ---
+12-22 21:28:02.375  7154  7714 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-22 21:28:22.000  7154  7890 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=3ms
+12-22 21:28:27.175  7154  7891 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=5178ms
+12-22 21:28:27.176  7154  7891 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=21405
+12-22 21:28:27.246  7154  7890 I [jev-flow]: [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=5249ms
+12-22 21:28:30.665  7154  7890 I [jev-flow]: [JevPlugin] stage: re-capture ok gen=1 bytes=52636 t=8668ms
+12-22 21:28:30.738  7154  7890 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=8740ms
+12-22 21:28:31.467  7154  7890 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=3 chars=10 msgs=2
+12-22 21:28:31.489  7154  7890 I [jev-flow]: [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=728 guardMs=21 totalMs=750
+12-22 21:28:31.489  7154  7890 I [jev-flow]: [JevPlugin] ocr summary: path=ppocr chars=10 msgs=2 other=2 latest=other
+12-22 21:28:31.824  7154  7890 I [jev-flow]: dossier: state=new form=solo entries=0 added=0 filtered=0 title=present
+12-22 21:28:31.824  7154  7890 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=0 added=0 filtered=0 title=present
+12-22 21:28:31.825  7154  7890 I [jev-flow]: types: text=2 latest=text latest_side=other msgs=2 last_kind=text tail_system=0
+12-22 21:28:31.825  7154  7890 I [jev-flow]: [JevPlugin] types: text=2 latest=text latest_side=other msgs=2 last_kind=text tail_system=0
+12-22 21:28:31.825  7154  7890 I [jev-flow]: [JevPlugin] attribution: msgs=2 other=2 latest=other path=ppocr guard=abstain chrome=0 gate=pass bands=0 parsed=2
+12-22 21:28:31.826  7154  7890 I [jev-flow]: dossier: injected entries=0 form=solo
+12-22 21:28:31.826  7154  7890 I [jev-flow]: [JevPlugin] dossier: injected entries=0 form=solo
+12-22 21:28:31.827  7154  7890 I [jev-flow]: dossier: injected entries=0 form=solo
+12-22 21:28:31.827  7154  7890 I [jev-flow]: [JevPlugin] dossier: injected entries=0 form=solo
+12-22 21:28:31.827  7154  7890 I [jev-flow]: [JevPlugin] stage: judge request sent t=9830ms
+12-22 21:28:32.155  7154  7890 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev
+12-22 21:28:32.155  7154  7890 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev
+12-22 21:28:32.155  7154  7890 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=ppocr guard=abstain chrome=0 gate=pass bands=0 parsed=2
+12-22 21:28:34.021  7154  7948 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=1863 group=persona
+12-22 21:28:34.021  7154  7948 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=1863 group=persona
+12-22 21:28:36.998  7154  7889 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+12-22 21:28:38.717  7154  7949 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6558 group=strategist
+12-22 21:28:38.717  7154  7949 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6558 group=strategist
+12-22 21:28:38.719  7154  7154 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=16722ms uptimeMs=254916 thread=main
+--- end jev lines ---
+jev diagnostics row tapped on pass 5
+DIAG_OPEN=1
+--- diag pinned lines (verbatim) ---
+2026-12-22 21:28:31.490  [JevPlugin] ocr summary: path=ppocr chars=10 msgs=2 other=2 latest=other
+2026-12-22 21:28:31.826  [JevPlugin] dossier: injected entries=0 form=solo
+2026-12-22 21:28:31.827  [JevPlugin] dossier: injected entries=0 form=solo
+2026-12-22 21:28:32.155  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev
+2026-12-22 21:28:34.022  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=1863 group=persona
+2026-12-22 21:28:38.717  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6558 group=strategist
+completeness: (none)
+dossier: 2026-12-22 21:28:31.827  [JevPlugin] dossier: injected entries=0 form=solo
+draft: 2026-12-22 21:28:38.717  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6558 group=strategist
+judge: 2026-12-22 21:28:32.155  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev
+ocr: 2026-12-22 21:28:31.490  [JevPlugin] ocr summary: path=ppocr chars=10 msgs=2 other=2 latest=other
+sentinel: 2026-12-22 21:27:38.119  ime service started: logging enabled version=3.32.133 (20270222)
+shards: (none)
+terminal: 2026-12-22 21:28:38.719  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=16722ms uptimeMs=254916 thread=main
+types: 2026-12-22 21:28:31.825  [JevPlugin] types: text=2 latest=text latest_side=other msgs=2 last_kind=text tail_system=0
+vision: (none)
+--- end diag pinned lines ---
+JEV_FLAGS sentinel=1 fixture=1 kb=1 consent=0 total=4
+vision line: <none>
+draft line: 2026-12-22 21:28:38.717  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6558 group=strategist
+types line: types: 2026-12-22 21:28:31.825  [JevPlugin] types: text=2 latest=text latest_side=other msgs=2 last_kind=text tail_system=0
+dossier line: 12-22 21:28:31.824  7154  7890 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=0 added=0 filtered=0 title=present
+JEV_TYPES_FLAGS types_ok=0 dossier_ok=1
+judge line: 2026-12-22 21:28:32.155  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev
+JEV_BUDGET_FLAGS judge_ok=1 flow_ms=16722 flow_ok=1
+ocr ppocr line: 2026-12-22 21:28:31.490  [JevPlugin] ocr summary: path=ppocr chars=10 msgs=2 other=2 latest=other
+JEV_OCR_FLAGS path_ppocr=1 no_legacy=1 lines_ok=0 unavailable_seen=0
+VERDICT jev: FAIL (candidates total=4 but types_ok=0 dossier_ok=1 judge_ok=1 flow_ok=1 path_ppocr=1 no_legacy=1 lines_ok=0 flow_ms=16722; types: types: 2026-12-22 21:28:31.825  [JevPlugin] types: text=2 latest=text latest_side=other msgs=2 last_kind=text tail_system=0; dossier: 12-22 21:28:31.824  7154  7890 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=0 added=0 filtered=0 title=present; judge: 2026-12-22 21:28:32.155  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=327 provider=jev)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
