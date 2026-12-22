@@ -1,0 +1,82 @@
+=== lingxi-ci-bench ===
+run_id: 51068855592  checks: monet
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check monet starting (timeout 900s)
+
+=== CHECK monet (spike127 Monet dynamic colour) ===
+expected version: 3.32.128 (20270217)
+host page marker seen (monet_off pass 3)
+keyboard ready (monet_off): frame=[0 1436 1080 2400] h=964
+monet diag before: selftest=0 mode_on=0
+hiding keyboard before settings interaction (monet): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet nav pass 1)
+scene row center (monet pass 1): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 2): cy=2203 delta=1003 - small swipe
+scene row center (monet): no scroll progress cy=2203 - giving up early
+settings row tapped (monet pass 11)
+MONET_SHOT monet_row_monet.png bytes=248450 sha256=345f54ce0de03ac1da4dedf97b136065d91024ce799b7331410f432fd5a167f5
+diag wait (monet): monet: selftest baseline=0 timeout=60s
+diag proven (monet): monet: selftest
+monet selftest line: 2026-12-22 13:29:24.671  monet: selftest sixSlots=1 textContrast=1 accentVisible=1 alphaKept=1 identity=1 nameMap=1 darkLight=1 available=1 enabledPref=0
+hiding keyboard before settings interaction (monet_on): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet_on nav pass 1)
+scene row centered (monet_on pass 1): cy=1968 band=[600,2100]
+scene switch row found (monet_on pass 10) checked=false want=true
+MONET_SHOT monet_switch_monet_on_before.png bytes=192784 sha256=5dc7cf57eeb6b154bc1c39c93e38ddc37fae65a16ffe70eea1f96ae6aa469762
+scene row centered (monet_on_after pass 1): cy=1968 band=[600,2100]
+scene switch after tap (monet_on readback 1) checked=true want=true
+MONET_SHOT monet_switch_monet_on_after.png bytes=226876 sha256=ef2ea829f93f6ee13c1481a6c82961942e23802c228cb3ac8fdd8f2d0bd80a78
+host page marker seen (monet_on_host pass 1)
+keyboard ready (monet_on_host): frame=[0 1436 1080 2400] h=964
+MONET_SHOT monet_on.png bytes=662787 sha256=948fa697eacbc3fe3e7a371d3735d2ad82cce457a53cf5b40f2b0237b471f8a0
+hiding keyboard before settings interaction (monet_off2): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet_off2 nav pass 1)
+scene row centered (monet_off2 pass 1): cy=1968 band=[600,2100]
+scene switch row found (monet_off2 pass 12) checked=true want=false
+MONET_SHOT monet_switch_monet_off2_before.png bytes=193091 sha256=929089e7b88bd58bfa58322b478f08fcdc5728ff5a5058ec17a966e9feb593bd
+scene row centered (monet_off2_after pass 1): cy=1968 band=[600,2100]
+scene switch after tap (monet_off2 readback 1) checked=false want=false
+MONET_SHOT monet_switch_monet_off2_after.png bytes=225363 sha256=8aaf9a27d7771601bf84c5f00b373b31a53b409ca582ee4006d740df6b19b3b4
+MONET_SHOT monet_run.png bytes=225363 sha256=8aaf9a27d7771601bf84c5f00b373b31a53b409ca582ee4006d740df6b19b3b4
+MONET_DIAG_DUMP begin (final)
+MONET_DIAG 2026-12-22 13:29:24.671  monet: selftest sixSlots=1 textContrast=1 accentVisible=1 alphaKept=1 identity=1 nameMap=1 darkLight=1 available=1 enabledPref=0
+MONET_DIAG 2026-12-22 13:30:13.459  monet: mode=on available=1 slots=6 epoch=1
+MONET_DIAG 2026-12-22 13:31:21.230  monet: mode=off available=1 slots=6 epoch=2
+MONET_DIAG_DUMP end (final)
+MONET_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 slots=1 contrast=1 alpha=1 toggle=1 mode_diag=1 restore_off=1 privacy=1
+VERDICT monet: PASS (default off, six-slot/contrast selftest, toggle, restore)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
