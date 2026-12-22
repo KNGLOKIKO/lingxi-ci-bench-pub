@@ -152,6 +152,12 @@ jev_kb_stable() { # $1 = label; same pos twice, 2s apart, fg Chrome
 jev_refocus_input() { # $1 = label
   [ "$(fg_package)" = "com.android.chrome" ] || { log "jev refocus ($1): fg=$(fg_package) not Chrome - tap SKIPPED"; return 1; }
   dump_ui "jev_input_$1"
+  # run46: Chrome translate bar covers fixture input; dismiss its X
+  if $UI find-text "$EV/jev_input_$1.xml" "Chinese \(Simplified\)" >/dev/null 2>&1; then
+    log "jev dismissing Chrome translate bar ($1)"
+    tap_xy $((SW * 93 / 100)) $((SH - 133)); sleep 2
+    dump_ui "jev_input_$1"
+  fi
   XY=$($UI find-text "$EV/jev_input_$1.xml" "发送" 2>/dev/null || true)
   if is_xy "$XY"; then
     read -r SX SY <<<"$XY"

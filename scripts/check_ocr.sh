@@ -64,6 +64,14 @@ settings_to_root() {
   return 1
 }
 settings_to_root || true
+# run46: test-input keyboard covered lower settings rows; hide+reopen
+_fr=$(ime_frame_now); _h=$(frame_height "$_fr")
+if [ "${_h:-0}" -ge 600 ] 2>/dev/null; then
+  log "ocr hiding keyboard before row search frame=[$_fr] h=$_h"
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+  adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3
+  settings_to_root || true
+fi
 snap ocr_settings_0
 ROW_TAPPED=0
 # Order independence (run #37): an earlier check may leave the
