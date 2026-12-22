@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK scene (spike116 scene-category buckets) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.126 (20270215)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.127 (20270216)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
