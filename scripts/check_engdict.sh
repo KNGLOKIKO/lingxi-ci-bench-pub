@@ -133,7 +133,20 @@ for i in 1 2 3; do
   sleep 2
 done
 KB_OK=0
-wait_kb engdict_initial && KB_OK=1
+# run42: frame height alone lied (stale overlay frame, keyboard
+# never rose in Chrome, all shots keyboardless). Require the
+# screenshot locate too; retap the url bar between tries.
+for i in 1 2 3; do
+  if wait_kb "engdict_initial_$i"; then
+    snap engdict_kbprobe; shot_log engdict_kbprobe
+    if kb_locate_shot engdict_kbprobe "$SH"; then KB_OK=1; break; fi
+    log "engdict kb frame ok but shot keyboardless (try $i), retapping url bar"
+  fi
+  dump_ui "engdict_refocus_$i"
+  xy=$($UI find-rid-tap "$EV/engdict_refocus_$i.xml" "url_bar" 2>/dev/null || true)
+  if is_xy "$xy"; then tap_xy $xy; log "url bar retapped at $xy"; fi
+  sleep 3
+done
 
 COMMIT_OK=0; COMMIT_TOTAL=0; PREFIX_OK=0; MIXED_OK=0; RESTORE_OK=0
 if [ "$KB_OK" = "1" ]; then
