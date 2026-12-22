@@ -1,16 +1,14 @@
 #!/usr/bin/env bash
-# spike117: plugin-store framework.
-# Criteria (phrase-mining-v2-build-plan-2026-12-22):
-#   default_off zero phrase: diag; on switches (stats+mining+
-#   show) readback; selftest synthetic shadow/active/session/
-#   filter/decay/dedup/append + seeded demo phrase; collect
-#   diag on pinyin commit; append_pos seeded phrase appended
-#   after native (shot, first unchanged, diag appended>=1);
-#   dedup nihao zero append; pw_zero password zero phrase diag;
-#   canary/privacy diag carries no phrase text or pinyin;
-#   clear phrase library only (stats commit still counts, Rime
-#   candidates still work, seeded phrase no longer appends);
-#   restore_off zero again.
+# spike117 plugin-store framework + spike124 install pipeline.
+# STORE_FLAGS: schema1 shrink, schema2 parse, grant default-off
+# +toggle, domain/ssrf deny, hostver gate, Ed25519 sig
+# ok/tamper, consent diff, diag privacy.
+# INSTALL_FLAGS (spike124): synthetic parse/install chain in
+# temp ids — parse_no_land, confirm_default_off,
+# sig_tamper_reject, downgrade_reject, local_downgrade_confirm,
+# diff_reconfirm, atomic_switch, smoke_rollback,
+# legacy_migrate, uninstall_retain, tofu_mismatch, privacy,
+# restore_off. Diag carries counts only.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib.sh
@@ -18,7 +16,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK store (spike117 plugin-store framework) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.123 (20270212)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.124 (20270213)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -362,6 +360,9 @@ log "store diag before selftest: $STORE_BEFORE"
 # ---------- phase 2: framework self-test row ----------
 SCHEMA1_OK=0; SCHEMA2_OK=0; DEFAULT_OFF_OK=0; GRANT_OK=0
 DOMAIN_OK=0; SSRF_OK=0; HOSTVER_OK=0; SIG_OK=0; SIG_TAMPER_OK=0; DIFF_OK=0
+PARSE_NOLAND_OK=0; CONFIRM_OFF_OK=0; SIG_REJECT_OK=0; DOWNGRADE_OK=0
+LOCAL_DOWN_OK=0; DIFF_RECONFIRM_OK=0; ATOMIC_OK=0; SMOKE_RB_OK=0
+LEGACY_OK=0; RETAIN_OK=0; TOFU_OK=0; RESTORE_OK=0
 if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店自檢$" "Plugin store self-test|插件商店自检|插件商店自檢" selftest; then
   if wait_diag_count_gt "store: selftest" "$STORE_BEFORE" 20 selftest; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: selftest" | tail -1)
@@ -377,6 +378,23 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$SELF_LINE" in *"sigTamper=1"*) SIG_TAMPER_OK=1 ;; esac
     case "$SELF_LINE" in *"diff=1"*) DIFF_OK=1 ;; esac
   fi
+  # spike124: install self-test line follows the framework one.
+  if wait_diag_count_gt "store: install selftest" 0 20 install; then
+    INSTALL_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: install selftest" | tail -1)
+    log "store install selftest line: $INSTALL_LINE"
+    case "$INSTALL_LINE" in *"parseNoLand=1"*) PARSE_NOLAND_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"confirmDefaultOff=1"*) CONFIRM_OFF_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"sigTamperReject=1"*) SIG_REJECT_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"downgradeReject=1"*) DOWNGRADE_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"localDowngradeConfirm=1"*) LOCAL_DOWN_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"diffReconfirm=1"*) DIFF_RECONFIRM_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"atomicSwitch=1"*) ATOMIC_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"smokeRollback=1"*) SMOKE_RB_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"legacyMigrate=1"*) LEGACY_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"uninstallRetain=1"*) RETAIN_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"tofuMismatch=1"*) TOFU_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"restoreOff=1"*) RESTORE_OK=1 ;; esac
+  fi
 fi
 snap store_selftest; shot_log store_selftest
 
@@ -389,14 +407,21 @@ SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 
 dump_stats_diag final
+log "INSTALL_FLAGS parse_no_land=$PARSE_NOLAND_OK confirm_default_off=$CONFIRM_OFF_OK sig_tamper_reject=$SIG_REJECT_OK downgrade_reject=$DOWNGRADE_OK local_downgrade_confirm=$LOCAL_DOWN_OK diff_reconfirm=$DIFF_RECONFIRM_OK atomic_switch=$ATOMIC_OK smoke_rollback=$SMOKE_RB_OK legacy_migrate=$LEGACY_OK uninstall_retain=$RETAIN_OK tofu_mismatch=$TOFU_OK privacy=$PRIVACY_OK restore_off=$RESTORE_OK"
 log "STORE_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK schema1_old_pkg=$SCHEMA1_OK schema2_parse=$SCHEMA2_OK default_off=$DEFAULT_OFF_OK grant_toggle=$GRANT_OK domain_deny=$DOMAIN_OK ssrf_deny=$SSRF_OK hostver_gate=$HOSTVER_OK sig_ok=$SIG_OK sig_tamper=$SIG_TAMPER_OK diff_nonempty=$DIFF_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && \
    [ "$SCHEMA2_OK" = "1" ] && [ "$DEFAULT_OFF_OK" = "1" ] && [ "$GRANT_OK" = "1" ] && \
    [ "$DOMAIN_OK" = "1" ] && [ "$SSRF_OK" = "1" ] && [ "$HOSTVER_OK" = "1" ] && \
    [ "$SIG_OK" = "1" ] && [ "$SIG_TAMPER_OK" = "1" ] && [ "$DIFF_OK" = "1" ] && \
-   [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT store: PASS (schema1 shrink, schema2 parse, grant default-off+toggle, domain/ssrf deny, hostver gate, Ed25519 sig ok/tamper, consent diff, diag privacy)"
+   [ "$PRIVACY_OK" = "1" ] && [ "$PARSE_NOLAND_OK" = "1" ] && \
+   [ "$CONFIRM_OFF_OK" = "1" ] && [ "$SIG_REJECT_OK" = "1" ] && \
+   [ "$DOWNGRADE_OK" = "1" ] && [ "$LOCAL_DOWN_OK" = "1" ] && \
+   [ "$DIFF_RECONFIRM_OK" = "1" ] && [ "$ATOMIC_OK" = "1" ] && \
+   [ "$SMOKE_RB_OK" = "1" ] && [ "$LEGACY_OK" = "1" ] && \
+   [ "$RETAIN_OK" = "1" ] && [ "$TOFU_OK" = "1" ] && \
+   [ "$RESTORE_OK" = "1" ]; then
+  log "VERDICT store: PASS (framework + install pipeline: parse/consent/atomic/smoke-rollback/legacy/uninstall-retain/tofu, diag privacy)"
 else
   log "VERDICT store: FAIL (see STORE_FLAGS and shots)"
 fi
