@@ -29,7 +29,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK engdict (spike132 english dict clean table) ==="
-EXPECT_VERSION="${ENGDICT_EXPECT_VERSION:-3.32.134 (20270223)}"
+EXPECT_VERSION="${ENGDICT_EXPECT_VERSION:-3.32.135 (20270224)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _engdict_on_exit() {
