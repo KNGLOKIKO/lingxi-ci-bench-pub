@@ -1,0 +1,936 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=14 press=14 rel=12 comp=172 bulk=161 commit=0 rimeKeyPeakMs=11 rimeKeySlow=0 mainDriftPeakMs=2698 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 03:59:31.428  ime service started: logging enabled version=3.32.121 (20270210)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+frame: 2026-12-22 04:02:27.371  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-22 04:02:27.376  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=8->8 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+hw: 2026-12-22 04:00:29.295  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-22 04:01:46.569  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-22 04:05:26.359  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.363  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.363  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.428  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.432  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.435  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.489  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.492  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.493  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.562  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.570  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.570  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.641  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.644  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.648  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.650  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.652  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.652  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.796  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.797  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.798  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.803  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.803  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.852  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.855  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.855  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.905  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.907  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.908  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.940  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.947  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.949  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.954  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.955  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.955  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.974  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.975  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.975  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:26.983  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:26.994  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:26.995  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.014  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.015  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.016  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:27.020  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-22 04:05:27.025  calc arm: rawLen=0 armed=false
+2026-12-22 04:05:27.026  calc key: value=0xff08 rawLenAfter=0 armed=false
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+2026-12-22 04:05:36.554  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 04:05:36.590  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:36.782  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 04:05:58.414  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 04:02:29.866  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.084  [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+2026-12-22 04:02:35.113  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+2026-12-22 04:02:35.115  onWindowShown [none]: gen=14 icNull=false
+2026-12-22 04:02:35.116  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+2026-12-22 04:02:35.223  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-22 04:02:35.229  screen launch requested from live IME session (BAL exception path)
+2026-12-22 04:02:35.230  screen open: IME window panel (sink)
+2026-12-22 04:02:35.230  [JevPlugin] stage: terminal gen=1 fail t=10977ms uptimeMs=729141 thread=main
+2026-12-22 04:02:35.230  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-22 04:02:57.346  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 04:03:00.747  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:00.748  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-22 04:03:03.459  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-22 04:03:03.460  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 04:03:07.938  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 04:03:07.939  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.006  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+2026-12-22 04:03:08.011  onWindowShown [none]: gen=18 icNull=false
+2026-12-22 04:03:08.012  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+2026-12-22 04:03:08.280  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:08.415  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+2026-12-22 04:03:15.626  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:03:16.643  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:03:23.922  glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+2026-12-22 04:03:23.922  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 04:03:50.613  glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+2026-12-22 04:03:50.613  swipe: behavior=SWIPE_UP src=theme
+2026-12-22 04:04:00.447  swipe: behavior=SWIPE_RIGHT src=theme
+2026-12-22 04:04:02.147  swipe: behavior=SWIPE_LEFT src=theme
+2026-12-22 04:04:02.216  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:03.303  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:03.946  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 04:04:04.957  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 04:04:22.214  swipe: behavior=SWIPE_LEFT src=default
+2026-12-22 04:04:22.214  del gesture: host delete_word fired
+2026-12-22 04:04:22.215  del gesture: delete_word result=ok deleted=6
+2026-12-22 04:04:22.215  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=312 dx=-320 dy=0 durMs=128 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-22 04:04:32.997  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:04:33.142  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:04:33.143  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 04:04:59.221  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 04:04:59.221  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.345  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 04:04:59.348  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:04:59.351  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:01.820  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 04:05:01.820  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+2026-12-22 04:05:12.597  glide: lexicon loaded entries=10040 ms=26
+2026-12-22 04:05:12.629  glide: established start=h visited=hewl pts=4
+2026-12-22 04:05:12.704  glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+2026-12-22 04:05:14.141  glide: picked rank=0 word=hello case=LOWER ok=true
+2026-12-22 04:05:30.250  glide: established start=w visited=wpr pts=3
+2026-12-22 04:05:30.345  glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+2026-12-22 04:05:31.444  glide: picked rank=0 word=world case=LOWER ok=true
+2026-12-22 04:05:31.684  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 04:05:31.688  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=164 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 04:05:36.550  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 04:05:36.552  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 04:05:36.553  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false

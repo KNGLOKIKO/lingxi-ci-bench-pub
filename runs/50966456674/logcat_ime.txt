@@ -1,0 +1,100 @@
+12-22 03:59:11.207  4571  4571 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=36 icNull=false
+12-22 03:59:11.208  4571  4571 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 03:59:11.308  4571  4571 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=37 icNull=false
+12-22 03:59:11.309  4571  4571 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 03:59:18.389  4571  4571 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=38 icNull=false
+12-22 03:59:18.390  4571  4571 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:18.449  4571  4571 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=38 icNull=false
+12-22 03:59:18.449  4571  4571 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:18.451  4571  4571 I [main]  : onWindowShown [none]: gen=38 icNull=false
+12-22 03:59:18.451  4571  4571 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=38 connHash=133668441
+12-22 03:59:18.452  4571  4571 I [main]  : onWindowShown [none]: gen=38 icNull=false
+12-22 03:59:18.453  4571  4571 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=38 connHash=133668441
+12-22 03:59:18.623  4571  4571 I [main]  : onWindowShown [none]: gen=38 icNull=false
+12-22 03:59:18.624  4571  4571 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=38 connHash=133668441
+12-22 03:59:18.625  4571  4571 I [main]  : onWindowShown [none]: gen=38 icNull=false
+12-22 03:59:18.625  4571  4571 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=38 connHash=133668441
+12-22 03:59:18.644  4571  4571 I [main]  : onWindowShown [none]: gen=38 icNull=false
+12-22 03:59:18.644  4571  4571 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=38 connHash=133668441
+12-22 03:59:29.190  1661  1661 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x880a1(WebEditText) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=-1 fieldName=null extras=null}, false)
+12-22 03:59:29.212  1661  1661 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x880a1(WebEditText) imeOptions=0x12000002 privateImeOptions=null actionName=GO actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=com.android.chrome fieldId=-1 fieldName=null extras=null}, false)
+12-22 03:59:31.427 10409 10409 I [main]  : ime service started: logging enabled version=3.32.121 (20270210)
+12-22 03:59:31.769 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=1 icNull=false
+12-22 03:59:31.770 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:31.771 10409 10409 I [main]  : stage: inputview-create proc=com.lingxi.inputmethod pid=10409
+12-22 03:59:31.901 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+12-22 03:59:31.902 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:31.906 10409 10409 I [main]  : onWindowShown [none]: gen=1 icNull=false
+12-22 03:59:31.912 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=231209361
+12-22 03:59:37.564 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+12-22 03:59:42.589 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+12-22 03:59:42.589 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 03:59:42.644 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+12-22 03:59:42.654 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 03:59:49.825 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=5 icNull=false
+12-22 03:59:49.825 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:49.930 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=5 icNull=false
+12-22 03:59:49.933 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 03:59:49.935 10409 10409 I [main]  : onWindowShown [none]: gen=5 icNull=false
+12-22 03:59:49.935 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=141239501
+12-22 03:59:49.938 10409 10409 I [main]  : onWindowShown [none]: gen=5 icNull=false
+12-22 03:59:49.939 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=141239501
+12-22 03:59:50.127 10409 10409 I [main]  : onWindowShown [none]: gen=5 icNull=false
+12-22 03:59:50.128 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=141239501
+12-22 03:59:50.131 10409 10409 I [main]  : onWindowShown [none]: gen=5 icNull=false
+12-22 03:59:50.131 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=141239501
+12-22 04:02:24.276 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+12-22 04:02:24.277 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+12-22 04:02:24.278 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:25.331 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=8 icNull=false
+12-22 04:02:25.331 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 04:02:26.470 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+12-22 04:02:26.474 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:26.680 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=10 icNull=false
+12-22 04:02:26.680 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 04:02:27.569 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=10 icNull=false
+12-22 04:02:27.570 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x880a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+12-22 04:02:27.571 10409 10409 I [main]  : onWindowShown [none]: gen=10 icNull=false
+12-22 04:02:27.572 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=228294639
+12-22 04:02:28.774 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+12-22 04:02:28.776 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+12-22 04:02:28.777 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:29.690 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+12-22 04:02:29.691 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:29.864 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+12-22 04:02:29.866 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:35.113 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+12-22 04:02:35.113 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 04:02:35.115 10409 10409 I [main]  : onWindowShown [none]: gen=14 icNull=false
+12-22 04:02:35.115 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=66029620
+12-22 04:02:57.345 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+12-22 04:03:00.747 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+12-22 04:03:00.748 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-22 04:03:03.459 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+12-22 04:03:03.460 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+12-22 04:03:07.939 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+12-22 04:03:07.939 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:03:08.006 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=18 icNull=false
+12-22 04:03:08.007 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:03:08.011 10409 10409 I [main]  : onWindowShown [none]: gen=18 icNull=false
+12-22 04:03:08.012 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=18 connHash=163903111
+12-22 04:03:08.279 10409 10409 I [main]  : onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+12-22 04:03:08.280 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:03:08.415 10409 10409 I [main]  : onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=19 icNull=false
+12-22 04:03:08.415 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:04:32.995 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+12-22 04:04:33.143 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+12-22 04:04:33.143 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-22 04:04:59.221 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+12-22 04:04:59.221 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:04:59.342 10409 10409 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+12-22 04:04:59.345 10409 10409 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+12-22 04:04:59.348 10409 10409 I [main]  : onWindowShown [none]: gen=22 icNull=false
+12-22 04:04:59.351 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+12-22 04:05:01.820 10409 10409 I [main]  : onWindowShown [none]: gen=22 icNull=false
+12-22 04:05:01.820 10409 10409 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=144555445
+12-22 04:05:36.547 10409 10409 I [main]  : onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+12-22 04:05:36.552 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=24 icNull=false
+12-22 04:05:36.553 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-22 04:05:58.766 10409 10409 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+12-22 04:05:58.766 10409 10409 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0

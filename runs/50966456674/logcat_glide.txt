@@ -1,0 +1,10 @@
+12-22 04:03:23.921 10409 10409 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED start=h visited=helo pts=6 durMs=116 pathKw=16.18
+12-22 04:03:50.612 10409 10409 I [main]  : glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL start=e visited=e pts=10 durMs=193 pathKw=2.44
+12-22 04:05:12.597 10409 12889 I [glide-decode]: glide: lexicon loaded entries=10040 ms=26
+12-22 04:05:12.629 10409 10409 I [main]  : glide: established start=h visited=hewl pts=4
+12-22 04:05:12.703 10409 12889 I [glide-decode]: glide: decoded visited=hewlo pts=6 ms=1 candidates=hello,help,hero,halo,geo,jeep,gap,grip
+12-22 04:05:14.141 10409 10409 I [main]  : glide: picked rank=0 word=hello case=LOWER ok=true
+12-22 04:05:30.249 10409 10409 I [main]  : glide: established start=w visited=wpr pts=3
+12-22 04:05:30.344 10409 12889 I [glide-decode]: glide: decoded visited=wprld pts=6 ms=3 candidates=world,works,worlds,worried,worked,would,weekend,womens
+12-22 04:05:31.443 10409 10409 I [main]  : glide: picked rank=0 word=world case=LOWER ok=true
+12-22 04:05:31.683 10409 10409 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
