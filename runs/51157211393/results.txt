@@ -1,0 +1,73 @@
+=== lingxi-ci-bench ===
+run_id: 51157211393  checks: engdict
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+dump_ui (pre_wizard): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (pre_wizard): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check engdict starting (timeout 900s)
+
+=== CHECK engdict (spike132 english dict clean table) ===
+expected version: 3.32.132 (20270221)
+url bar tapped at 514 209
+keyboard ready (engdict_initial_1): frame=[0 136 1080 1100] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=637179 sha256=f56c449739b3d1d18995c3bd5b135428a715d9f349052f6d7a91d2a08465b94e
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+space swipe right to English schema
+ENGDICT_SHOT engdict_english_face.png bytes=639681 sha256=a09d024f5e8dd15ae4b0e9338030eeabdc05b33cebc279fdc5c835cc3d20c91c
+clear_field before_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_hello.png bytes=753769 sha256=3b4b0649f8a779833948ac34107fc1b1017c2c5d2395fc1019656c25d51dfae7
+COMMIT hello OK field=[hello]
+clear_field before_world: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_world.png bytes=703375 sha256=14c54b05d1af1e3f62ed56ef3a84748d251b9ea9d9ed9a12cfe6733a48d4b3a4
+COMMIT world OK field=[world]
+clear_field before_computer: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_computer.png bytes=722042 sha256=5820d1ab1da682be4c1e60e036bed0832aee93648041cd2be32194f464bb6a62
+COMMIT computer OK field=[computer]
+clear_field before_email: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_email.png bytes=702784 sha256=df6e560a776c91c73ffd90c3d8dfb9a81c297269a1e49fa28d2a331211f4e3bb
+COMMIT email OK field=[email]
+space swipe left back to Chinese schema
+clear_field before_mixed_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_mixed_hello.png bytes=670928 sha256=0521ea97535254bddf603b15f26960e85a47a83e058aaf739c21f9613293939c
+mixed hello candidate shot taken (English present, not head: shot adjudication)
+clear_field before_the: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_the.png bytes=668974 sha256=220e42047b8a41439ec101b3f7af0e9d83bd8c3440c3a6006f6b616006dce266
+PREFIX exact the OK field=[the] (candidate order on engdict_cand_the.png)
+clear_field before_nihao: field=[Search or type web address]
+MIXED nihao OK field=[你好]; Chinese schema restored
+ENGDICT_FLAGS sentinel=1 kb=1 commit=4/4 prefix=1 mixed=1 restore=1 privacy=1
+VERDICT engdict: PASS (fixed words 4/4 committed, th prefix head word committed, mixed nihao CJK, Chinese restored, privacy clean; candidate order adjudicate engdict_cand_*.png + engdict_mixed_hello.png)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
