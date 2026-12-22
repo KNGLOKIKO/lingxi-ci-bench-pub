@@ -1,0 +1,70 @@
+=== lingxi-ci-bench ===
+run_id: 51087209415  checks: macro
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check macro starting (timeout 900s)
+
+=== CHECK macro (spike129 macro actions) ===
+expected version: 3.32.129 (20270218)
+host page marker seen (macro_off pass 3)
+keyboard ready (macro_off): frame=[0 1436 1080 2400] h=964
+macro diag before: selftest=0 start=0
+MACRO_SHOT macro_kb.png bytes=663205 sha256=cdd74c09b714ebad9dd326479acfb2179e385849dccd54c930a7f02132907e36
+hiding keyboard before settings interaction (macro): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (macro nav pass 1)
+scene row center (macro pass 1): cy=2203 delta=1003 - small swipe
+scene row center (macro pass 2): cy=2203 delta=1003 - small swipe
+scene row center (macro): no scroll progress cy=2203 - giving up early
+settings row tapped (macro pass 14)
+MACRO_SHOT macro_row_macro.png bytes=246669 sha256=d3c29334470e65a4fe985b0a531af2bde7d491a4cbe378e7ae51e5651bc3d075
+diag wait (macro): macro: selftest baseline=0 timeout=60s
+diag proven (macro): macro: selftest
+macro selftest line: 2026-12-22 14:54:21.211  macro: selftest roundtrip=1 limits=1 unknownRejected=1 deleteDisabled=1 sensitiveTable=1 placeholder=1 steps8=1 exec=1 order=1 abort=1 clipboard=1 guard=1
+hiding keyboard before settings interaction (macro_page): frame=[0 1436 1080 2400] h=964
+macro list page opened (pass 1)
+MACRO_SHOT macro_page.png bytes=98845 sha256=4a345687352e52a70a6ee2aca1beae02b44174aaf96a7c4d461267c3c0463b66
+host page marker seen (macro_pw pass 1)
+keyboard ready (macro_pw): frame=[0 1436 1080 2400] h=964
+MACRO_SHOT macro_pw.png bytes=663312 sha256=ec492a235c740d647ff551f7f9f479aaa7bd367da25655d8e918c3b4543e2569
+host page marker seen (macro_restore pass 1)
+keyboard ready (macro_restore): frame=[0 1436 1080 2400] h=964
+MACRO_SHOT macro_run.png bytes=663367 sha256=c3cdd99fb0663f467d6370367abd862be8747fc3e999ac4f7a1fa37f11b2532a
+MACRO_DIAG_DUMP begin (final)
+MACRO_DIAG 2026-12-22 14:54:21.211  macro: selftest roundtrip=1 limits=1 unknownRejected=1 deleteDisabled=1 sensitiveTable=1 placeholder=1 steps8=1 exec=1 order=1 abort=1 clipboard=1 guard=1
+MACRO_DIAG_DUMP end (final)
+MACRO_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 roundtrip=1 exec=1 order=1 abort=1 sensitive=1 clipboard=1 guard=1 privacy=1 restore_off=1
+VERDICT macro: PASS (default off, selftest codec/limits/sensitive, page, restore)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
