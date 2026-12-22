@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK jev (spike67 JEV full-chain self-test) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.133 (20270222)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.134 (20270223)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
@@ -399,7 +399,8 @@ log "JEV_BUDGET_FLAGS judge_ok=$JUDGE_OK flow_ms=${FLOW_MS:-none} flow_ok=$FLOW_
 # spike133: local OCR must be the PP-OCR bridge path (run check_ocr
 # first so the model is READY; unavailable->vision is the degraded
 # segment and does NOT satisfy path_ppocr). No legacy path strings.
-OCR_PPOCR_LINE=$(grep -hE "ocr\(ppocr\): lines=|ocr summary: path=ppocr" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
+OCR_PPOCR_LINE=$(grep -hE "ocr\(ppocr\): lines=" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
+[ -z "$OCR_PPOCR_LINE" ] && OCR_PPOCR_LINE=$(grep -h "ocr summary: path=ppocr" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 PATH_PPOCR_OK=0; [ -n "$OCR_PPOCR_LINE" ] && PATH_PPOCR_OK=1
 NO_LEGACY_OK=1
 grep -hqE "path=mlkit|ocr\(mlkit\)|mlkit warmup" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null && NO_LEGACY_OK=0
@@ -408,7 +409,9 @@ LINES_OK=0; [ -n "$OCR_LINES" ] && [ "$OCR_LINES" -ge 1 ] && LINES_OK=1
 UNAVAILABLE_SEEN=0
 grep -hq "ocr(ppocr): unavailable" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null && UNAVAILABLE_SEEN=1
 log "ocr ppocr line: ${OCR_PPOCR_LINE:-<none>}"
-log "JEV_OCR_FLAGS path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK unavailable_seen=$UNAVAILABLE_SEEN"
+FALLBACK_SEEN=0
+grep -hq "ocr(ppocr): insufficient" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null && FALLBACK_SEEN=1
+log "JEV_OCR_FLAGS path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK unavailable_seen=$UNAVAILABLE_SEEN fallback_seen=$FALLBACK_SEEN"
 
 VERDICT_DONE=1
 if [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ] && [ "$TYPES_OK" = "1" ] && [ "$DOSSIER_OK" = "1" ] && [ "$JUDGE_OK" = "1" ] && [ "$FLOW_OK" = "1" ] && [ "$PATH_PPOCR_OK" = "1" ] && [ "$NO_LEGACY_OK" = "1" ] && [ "$LINES_OK" = "1" ]; then

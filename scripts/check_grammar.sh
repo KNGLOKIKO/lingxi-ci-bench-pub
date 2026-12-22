@@ -23,7 +23,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK grammar (spike107 octagram sentence grammar) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.133 (20270222)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.134 (20270223)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {

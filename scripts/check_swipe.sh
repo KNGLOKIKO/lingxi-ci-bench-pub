@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK swipe (spike118 candidate swipemark) ==="
-EXPECT_VERSION="${SWIPE_EXPECT_VERSION:-3.32.133 (20270222)}"
+EXPECT_VERSION="${SWIPE_EXPECT_VERSION:-3.32.134 (20270223)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _swipe_on_exit() {
