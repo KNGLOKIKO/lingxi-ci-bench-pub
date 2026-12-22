@@ -188,6 +188,12 @@ hide_kb_if_up() { # $1 label: settings rows near list end sit
     log "hiding keyboard before settings interaction ($1): frame=[$fr] h=$h"
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1
     sleep 2
+    # run34: that Back exits settings back to the host overlay
+    # (kb belongs to the host window, not the settings editor),
+    # so relaunch settings; with no editor focused the IME
+    # stays hidden and end-of-list rows are tappable.
+    adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+    sleep 3
   fi
 }
 
@@ -288,7 +294,6 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
           log "scene switch row not centerable 3x ($label) - giving up"
           return 1
         fi
-        hide_kb_if_up "$label"
         scroll_settings_toward_top "$CX" "$SH"
         continue
       fi
