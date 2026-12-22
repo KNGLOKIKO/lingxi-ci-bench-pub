@@ -1,0 +1,936 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=16 press=16 rel=14 comp=214 bulk=196 commit=0 rimeKeyPeakMs=16 rimeKeySlow=0 mainDriftPeakMs=1813 mainStalls=15 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.009  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.020  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.244  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.418  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:22.426  glass square painter: none found above keyboardView
+2026-12-22 17:40:22.430  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.435  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2026-12-22 17:40:22.437  switch key: to=english from=english composing=false
+2026-12-22 17:40:22.437  switch key: already on english (no-op)
+2026-12-22 17:40:22.438  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:22.459  switch key: already on english (no-op)
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.462  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:22.464  composition resync [commit]: forwardedLen=2 cachedLen=0
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:22.465  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:27.023  schema jump cmd=schema_zh_en current=english home=pinyin_simp chosen=pinyin_simp
+2026-12-22 17:40:27.063  switch key: to=qwerty from=english composing=false
+2026-12-22 17:40:27.066  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-22 17:40:27.069  CALC_ENGINE_LIFECYCLE: cid=none modeHash=63234455 event=keyboardSwitch oldModeHash=63234455 newModeHash=63234455 target=qwerty
+2026-12-22 17:40:27.072  CALC_ARM_ATTEMPT: cid=none modeHash=63234455 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-22 17:40:27.072  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=2 compPreeditLenBeforeArm=2 windowOpen=false triggerLive=false
+2026-12-22 17:40:27.073  CALC_ARM_DECISION: cid=none modeHash=63234455 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:27.081  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.081  switch key: to=qwerty from=qwerty composing=false
+2026-12-22 17:40:27.197  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:27.199  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=1006 keyboardHeight=1006 floating=false panel=false probe=false
+2026-12-22 17:40:27.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=layout rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h1006
+2026-12-22 17:40:27.283  switch key: already on qwerty (no-op)
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:28.074  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1394 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:28.126  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-22 17:40:28.128  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-22 17:40:28.129  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false
+2026-12-22 17:40:30.388  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-22 17:40:30.501  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:40:30.684  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-22 17:42:56.216  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-22 17:37:59.183  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.185  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.190  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-22 17:37:59.195  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.199  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.203  fuzzy: probe group=rl expect=0 hit=0 candidates=28
+2026-12-22 17:37:59.206  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:37:59.207  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:37:59.253  fuzzy: apply stage=probed reason=switch exact=1 attempts=4 probeMs=2727
+2026-12-22 17:37:59.254  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=2831 rules=8 hash=52377150 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-22 17:37:59.259  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=52377150 reason=switch-queued changed=0
+2026-12-22 17:37:59.266  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:38:00.241  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:07.239  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-22 17:39:07.241  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.484  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=15 icNull=false
+2026-12-22 17:39:07.487  stage: first-start-input proc=com.lingxi.inputmethod pid=4407
+2026-12-22 17:39:07.493  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:07.493  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:10.549  onWindowShown [none]: gen=15 icNull=false
+2026-12-22 17:39:10.551  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=15 connHash=117807901
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:31.120  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:39:39.103  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:46.802  del gesture: end=up behavior=CLICK dispatch=CLICK peakPx=0 dx=0 dy=0 durMs=167 lpFired=false unlocked=false repeatTicks=0 swipeTrig=false swipeAction=n/a code=67
+2026-12-22 17:39:53.172  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:39:53.175  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.288  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=17 icNull=false
+2026-12-22 17:39:53.562  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-22 17:39:54.275  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.395  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=19 icNull=false
+2026-12-22 17:40:04.412  onWindowShown [none]: gen=19 icNull=false
+2026-12-22 17:40:04.413  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=19 connHash=31984729
+2026-12-22 17:40:04.605  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:05.581  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:15.077  swipe: behavior=SWIPE_RIGHT src=none
+2026-12-22 17:40:18.763  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-22 17:40:18.766  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=21 icNull=false
+2026-12-22 17:40:21.775  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-22 17:40:21.776  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.008  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=22 icNull=false
+2026-12-22 17:40:22.021  onWindowShown [none]: gen=22 icNull=false
+2026-12-22 17:40:22.024  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=22 connHash=4465547
+2026-12-22 17:40:22.241  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.432  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=23 icNull=false
+2026-12-22 17:40:22.461  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:22.464  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:27.080  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-22 17:40:28.073  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-22 17:40:30.320  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-22 17:40:30.348  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-22 17:40:30.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=25 icNull=false

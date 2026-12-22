@@ -1,0 +1,205 @@
+=== lingxi-ci-bench ===
+run_id: 51124102186  checks: glide
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check glide starting (timeout 900s)
+
+=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ===
+expected sentinel: logging enabled version=3.32.131 (20270220)
+chrome FRE: tapped 'Use without an account'
+chrome FRE: tapped 'No thanks'
+chrome ready after 3 pass(es)
+glide_chrome_ready screenshot: glide_chrome_ready.png 913561 bytes sha256=7f476f1979656efbb367a11317c868a5d5c1b655017a05260853d3c2510130a6
+chrome foreground (glide): ok=1 package=com.android.chrome
+keyboard ready (glide_initial): frame [0 1436 1080 2400] height=964 after 0s
+glide_keyboard_idle screenshot: glide_keyboard_idle.png 694773 bytes sha256=5ec72f2757125450931be7ea79201959b46062b63671beba090a14e14065f726
+key rows probe (glide_keyboard_idle): []
+FALLBACK key geometry: no usable KeyView rows in dump (IME window excluded, run #6) - using IME frame per-mille proportions
+tapped schema toggle to English at 869 2180 (per-mille 805,772)
+glide_english screenshot: glide_english.png 697675 bytes sha256=4f85031d0ba94ec91e833b835266d80dfff100afeaf464b202118ac6c7084099
+ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback
+clear_field (shadow_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+glide diag new line (shadow-motionevent): 12-22 17:36:29.349  4407  4407 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=5 durMs=252 pathKw=12.33
+SHADOW_ATTEMPT method=shadow-motionevent verdict=GLIDE visited=4 pts=5 durMs=252
+shadow attempt method=motionevent glide_lines_before=0 after=1 line: 12-22 17:36:29.349  4407  4407 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=5 durMs=252 pathKw=12.33
+glide_shadow screenshot: glide_shadow.png 694191 bytes sha256=bbfd008df38b3cec6baa101ab2e8a2abba9dcff1aecbf8b463c1080dbdffbf17
+field raw (glide_field_after_shadow): [Search or type web address] bytes=26
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_SHADOW: [Search or type web address] (shadow must not consume; underlying key behaviour recorded, then cleared)
+clear_field (shadow_done): field now [Search or type web address]
+SHADOW_OK=1 INJECTION_METHOD=motionevent
+regression tap a try 1 at 108 1819
+glide_tap_a screenshot: glide_tap_a.png 771726 bytes sha256=97b0c6fd9d9bbea568d79ac9fb17d5554b9b57acb13a5b367d85443781234d8b
+field raw (glide_field_tap_composing): [a] bytes=1
+REG_TAP try 1 composing field=[a] (candidate bar in glide_tap_a.png)
+tapped space to commit tap-a composition at 540 2180 (per-mille 500,772)
+field raw (glide_field_tap): [a ] bytes=2
+REG_TAP try 1 field_after_space=[a]
+REG_TAP tap_xy=[108 1819] field_after_space=[a] glide_lines 1->1 ok=1 (ok requires a-initial predictive commit a/am/an/as/at and no glide line)
+clear_field (reg_tap): field now [Search or type web address]
+regression swipe-up e attempt 1: 270,1639 -> 270,1499 180ms
+field raw (glide_field_swipe_up): [3] bytes=1
+REG_SWIPE_UP attempt 1 poll 1/3 field=[3]
+glide_swipe_up screenshot: glide_swipe_up.png 751237 bytes sha256=e98f4d2e49603fa25bc9ac3275cb744b890f102f4eae682f7e2cc8c16ccd203e
+REG_SWIPE_UP field=[3] attempts=1 glide_lines 1->1 ok=1
+clear_field (reg_swipe_up): field now [Search or type web address]
+regression space swipe right: 540,2180 -> 760,2180 200ms
+glide_space_right screenshot: glide_space_right.png 710686 bytes sha256=4adf0c94ce135ceefbf4e550d2476c772a91c1778e8d0fe9b76e917dd324cb74
+regression space swipe left: 540,2180 -> 320,2180 200ms
+glide_space_left screenshot: glide_space_left.png 736752 bytes sha256=ee307d6fe327f7b5bf40bd443a422a54ce9b487d06b6ae37d004efa4b7d99841
+tapped schema toggle back to English after space swipe at 869 2180 (per-mille 805,772)
+glide_space_restored screenshot: glide_space_restored.png 710866 bytes sha256=0af43876c5c2cc70bcca814a87860b094a5cf7b86e611fc4e474ecfd697f2fd1
+REG_SPACE glide_lines 1->1 ok=1 (schema faces in glide_space_*.png)
+clear_field (reg_space): field now [Search or type web address]
+field raw (glide_field_typed_seg1): [hello] bytes=5
+REG_BACKSPACE type try 1 segment1 field=[hello]
+tapped space key #1 commits hello (typed precondition) at 540 2180 (per-mille 500,772)
+REG_BACKSPACE type try 1 after-commit-space raw=[hello ]
+REG_BACKSPACE type try 1 separator already present (raw ends with space) - skipping separator space
+tapped space key commits world (typed precondition) at 540 2180 (per-mille 500,772)
+regression backspace typing try 1 method=adaptive-space-tap
+field raw (glide_field_typed): [hello world ] bytes=12
+poll_field (glide_field_typed) try 1/8 field=[hello world] expect=[hello world]
+REG_BACKSPACE_PRECONDITION=1 type_method=adaptive-space-tap typed_field=[hello world]
+regression backspace flick: 999,1999 -> 679,1999 120ms
+glide_backspace screenshot: glide_backspace.png 746433 bytes sha256=a9973285155c7a6b34b2c18661fcfea00f78bf18e59932d220137a58bbbb5d36
+field raw (glide_field_backspace): [hello ] bytes=6
+poll_field (glide_field_backspace) try 1/6 field=[hello] expect=[hello]
+del gesture new line: 12-22 17:37:37.851  4407  4407 I [main]  : del gesture: host delete_word fired
+del gesture new line: 12-22 17:37:37.854  4407  4407 I [main]  : del gesture: delete_word result=ok deleted=6
+del gesture new line: 12-22 17:37:37.855  4407  4407 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=266 dx=-320 dy=0 durMs=127 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+REG_BACKSPACE precondition=1 typed=[hello world] after_flick=[hello] glide_lines 1->1 ok=1 (ok requires precondition held and after=hello exactly)
+clear_field (reg_backspace): field now [Search or type web address]
+REG_OK=1 tap=1 swipe_up=1 space=1 backspace=1
+virtual keyboard page opened on pass 1
+VK_OPEN=1 subpage_backs=0 top_passes=0
+glide switch row found pass 5 checked=false
+glide_switch_before screenshot: glide_switch_before.png 237775 bytes sha256=2b46d92abf75c1b6b62fecf383f9d66407e10676c806151e184f96c413cdbd1c
+glide switch after tap checked=true
+glide_switch_after screenshot: glide_switch_after.png 238976 bytes sha256=96414153adf0a364d76bdfe0e5b2e6b248333c5f60253042930261c9fddd272c
+SWITCH_ON=1 SWITCH_TAPPED=1
+glide selftest row tapped pass 12
+glide_selftest screenshot: glide_selftest.png 245472 bytes sha256=0c6f5679f5b0ffe8c10f91d8ebda20878f8340a011b0052b30704ab16b34fd5e
+SELFTEST_TAPPED=1
+chrome foreground (glide_live): ok=1 package=com.android.chrome
+keyboard ready (glide_live): frame [0 1436 1080 2400] height=964 after 0s
+glide_live_keyboard screenshot: glide_live_keyboard.png 723264 bytes sha256=8305fed7fa1fc9e47d37189b0d1f64632d4a85a68271556fd848eaec287cead1
+clear_field (live_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+established line: 12-22 17:39:22.349  4407  4407 I [main]  : glide: established visitedLen=4 pts=4
+decoded line: 12-22 17:39:22.435  4407  9400 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+glide_candidates screenshot: glide_candidates.png 721211 bytes sha256=f577517e415268ac293a0bf11233697bcd38e443fc0c6d376bac9fcb098e45c1
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+picked line: 12-22 17:39:25.282  4407  4407 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+glide_after_pick screenshot: glide_after_pick.png 743135 bytes sha256=e87f5ba3cf7c1189edab76e92c2a26c5630dceb19340894c6a02c371214e1089
+field raw (glide_field_after_pick): [Hello] bytes=5
+FIELD_AFTER_PICK: [Hello] PICK_TRAILING_SPACE=0 (run #30: sentence-case Hello accepted; trailing space probed separately from raw bytes, record-only, does not block undo)
+field raw (glide_field_trailing_probe): [Hello] bytes=5
+PICK_TRAILING_SPACE_PROBE field_after_x=[Hello] PICK_TRAILING_SPACE=0 (record-only; spaced form proves trailing space, joined form leaves it unproven)
+glide_trailing_probe screenshot: glide_trailing_probe.png 771401 bytes sha256=1b825e219c7185c9f225fd88df605784eb45c600e7bd0d64979fb7b17a547467
+LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0
+clear_field (undo_start_try1): field now [Search or type web address]
+inject glide word=world method=motionevent points=5 first=162,1639 last=324,1819
+undo attempt try1 decoded line: 12-22 17:39:44.321  4407  9400 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+glide_undo_candidates_try1 screenshot: glide_undo_candidates_try1.png 717571 bytes sha256=1ba68757e1bb3dbbe1fe875518bed0244b5d48ff0d398a9a383bfb7e1095034f
+UNDO_BACKSPACE_XY attempt=try1 xy=999 1999 per-mille=925,585 (resolved pre-pick)
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+UNDO_TIMING attempt=try1 pick_tap_to_backspace_tap_ms=547 (undo window 3000ms from pick commit; includes candidate tap round trip)
+--- glide picked/undo lines attempt try1 (verbatim) ---
+12-22 17:39:25.282  4407  4407 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 17:39:46.602  4407  4407 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 17:39:46.800  4407  4407 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end glide picked/undo lines attempt try1 ---
+undo line attempt try1: 12-22 17:39:46.800  4407  4407 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+UNDO_CLASSIFY attempt=try1 stripped_variant=1 (spike61 trimEnd variant fired)
+glide_after_undo_try1 screenshot: glide_after_undo_try1.png 697246 bytes sha256=7d876ccde378b45ec86462bb9250e94a35ce541620490dc4ac38ed174549a729
+field raw (glide_field_after_undo_try1): [Search or type web address] bytes=26
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_UNDO attempt=try1: [Search or type web address] (expect empty; candidate bar restored in glide_after_undo_try1.png; one-char delete = undo not armed or window missed, see UNDO_TIMING/UNDO_BACKSPACE_XY)
+UNDO_OK=1 DECODED_WORLD=1 UNDO_ATTEMPTS=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1
+glide password host page loaded (data: URL)
+glide password input geometry tap x=540 y=600
+keyboard ready (glide_pw): frame [0 1436 1080 2400] height=964 after 0s
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>GLHOST</h1><input type=password placeholder=GL_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+glide_pw screenshot: glide_pw.png 654413 bytes sha256=8432313d5a1f5920852cd938d0b5bc1a89e9ac511f935aabd74b9e3a284cc975
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+PW_GLIDE_LINES before=6 after=6
+PW_COVERED=1 PW_ZERO=1
+chrome foreground (glide_restore): ok=1 package=com.android.chrome
+keyboard ready (glide_restore): frame [0 1436 1080 2400] height=964 after 0s
+tapped schema toggle back to Chinese at 869 2180 (per-mille 805,772)
+glide_restored_zh screenshot: glide_restored_zh.png 661128 bytes sha256=7fc1c1bc99936324cd9349e3af7ef1958a201b57699213f591b31d5d3417c94e
+glide restore row found pass 30 checked=true
+glide restore after tap checked=false
+glide_restored_off screenshot: glide_restored_off.png 309350 bytes sha256=fe3f2e5ac449286461236a556aba01cc2cc3d6f003bc1c38d9a0d4c40d05f8d0
+RESTORE_ZH=1 RESTORE_OFF=1 RESTORE_OK=1
+settings nav pass 1: Virtual keyboard subpage marker seen - pressing Back to root
+settings nav pass 2: settings root marker seen
+diagnostics row tapped on pass 5
+DIAG_OPEN=1
+--- diag glide lines (verbatim) ---
+sentinel: 2026-12-22 17:34:41.664  ime service started: logging enabled version=3.32.131 (20270220)
+12-22 17:36:29.349  4407  4407 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=5 durMs=252 pathKw=12.33
+12-22 17:37:00.765  4407  4407 I [main]  : glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL visitedLen=1 pts=10 durMs=181 pathKw=1.87
+12-22 17:39:02.460  4407  4407 I [main]  : glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+12-22 17:39:22.251  4407  9400 I [glide-decode]: glide: lexicon loaded entries=10040 ms=21
+12-22 17:39:22.349  4407  4407 I [main]  : glide: established visitedLen=4 pts=4
+12-22 17:39:22.435  4407  9400 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+12-22 17:39:25.282  4407  4407 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 17:39:44.184  4407  4407 I [main]  : glide: established visitedLen=3 pts=3
+12-22 17:39:44.321  4407  9400 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+12-22 17:39:46.602  4407  4407 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-22 17:39:46.800  4407  4407 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-22 17:39:02.461  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-22 17:39:22.253  glide: lexicon loaded entries=10040 ms=21
+2026-12-22 17:39:22.349  glide: established visitedLen=4 pts=4
+2026-12-22 17:39:22.436  glide: decoded visitedLen=5 pts=6 ms=6 candCount=8 candLens=5,4,4,4,4,5,4,3
+2026-12-22 17:39:25.283  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:44.186  glide: established visitedLen=3 pts=3
+2026-12-22 17:39:44.322  glide: decoded visitedLen=5 pts=6 ms=4 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-22 17:39:46.602  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-22 17:39:46.801  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end diag glide lines ---
+GLIDE_FLAGS sentinel=1 kb=1 shadow=1 regress=1 selftest=1 live=1 pick=1 undo=1 pw_zero=1 privacy=1 restore=1
+KB_READY=1 ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback INJECTION_METHOD=motionevent SHADOW_OK=1 REG_OK=1 REG_BACKSPACE_PRECONDITION=1 SWITCH_ON=1 SWITCH_TAPPED=1 LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0 DECODED_WORLD=1 UNDO_OK=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1 LEXICON_OK=1 SENTINEL_OK=1 SHOTS_OK=1
+shadow line: 12-22 17:36:29.349  4407  4407 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=5 durMs=252 pathKw=12.33
+fail line: <none>
+VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=0, undo whole-word stripped_variant=1, pw_zero, privacy counts-only, restore zh+off; injection=motionevent geometry=fallback; note: pick-trailing-space-unproven)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
