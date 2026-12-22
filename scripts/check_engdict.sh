@@ -7,8 +7,12 @@
 #     email typed + space commit lands the word in the field
 #     (4/4), candidate-bar shots for region adjudication
 #     (incl. Capitalized derive visible on the hello shot);
-#   prefix: type th, candidate shot, space commit lands a
-#     high-frequency th word (the/that/this/they/there/them);
+#   prefix: exact-word probe in pinyin mixed input (run44:
+#     English schema uses letter layout ascii_mode=1 direct
+#     typing and no translator sets enable_completion, so
+#     prefix completion does not exist by design; exact the
+#     candidate + space commit proves the clean table loads
+#     and ranks);
 #   mixed: back in pinyin schema, hello candidate shot (English
 #     candidate present, not heading the list -- shot adjudication)
 #     and nihao still commits CJK (weight/initial_quality
@@ -185,19 +189,6 @@ if [ "$KB_OK" = "1" ]; then
     esac
   done
 
-  # ---------- prefix probe: th ----------
-  clear_field before_th
-  type_word_fast th
-  sleep 1
-  snap engdict_cand_th; shot_log engdict_cand_th
-  tap_pm 500 772 "space commit th prefix"
-  sleep 2
-  f=$(field_now engdict_field_th)
-  case "$f" in
-    *the*|*that*|*this*|*they*|*there*|*them*|*The*)
-      PREFIX_OK=1; log "PREFIX th OK field=[$f] (candidate order on engdict_cand_th.png)" ;;
-    *) log "PREFIX th FAIL field=[$f] (adjudicate engdict_cand_th.png)" ;;
-  esac
 
   # ---------- mixed: back to pinyin, hello shot + nihao CJK ----------
   space_swipe -1; log "space swipe left back to Chinese schema"
@@ -207,6 +198,17 @@ if [ "$KB_OK" = "1" ]; then
   sleep 1
   snap engdict_mixed_hello; shot_log engdict_mixed_hello
   log "mixed hello candidate shot taken (English present, not head: shot adjudication)"
+  clear_field before_the
+  type_word_fast the
+  sleep 1
+  snap engdict_cand_the; shot_log engdict_cand_the
+  tap_pm 500 772 "space commit the exact"
+  sleep 2
+  f=$(field_now engdict_field_the)
+  case "$f" in
+    *the*|*The*) PREFIX_OK=1; log "PREFIX exact the OK field=[$f] (candidate order on engdict_cand_the.png)" ;;
+    *) log "PREFIX exact the FAIL field=[$f] (adjudicate engdict_cand_the.png)" ;;
+  esac
   clear_field before_nihao
   type_word_fast nihao
   sleep 1
