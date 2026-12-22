@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK fuzzy (spike110 fuzzy-pinyin groups) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.118 (20270207)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.119 (20270208)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
