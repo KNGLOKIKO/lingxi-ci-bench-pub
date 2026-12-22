@@ -13,7 +13,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 source "$ROOT/scripts/lib.sh"
 
 log ""
-log "=== CHECK monet (spike126 moneting keyboard) ==="
+log "=== CHECK monet (spike127 Monet dynamic colour) ==="
 EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.127 (20270216)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
@@ -360,7 +360,7 @@ DEFAULT_OFF_OK=0
 
 # ---------- phase 2: selftest row ----------
 SELF_OK=0; GEOM_OK=0; MODE_OK=0; BUCKET_OK=0
-if tap_settings_row "^Moneting keyboard self-test$|^悬浮键盘自检$|^懸浮鍵盤自檢$" "Moneting keyboard self-test|悬浮键盘自检|懸浮鍵盤自檢" monet; then
+if tap_settings_row "^Monet dynamic colour self-test$|^Monet 动态取色自检$|^Monet 動態取色自檢$" "Monet dynamic colour self-test|Monet 动态取色自检|Monet 動態取色自檢" monet; then
   if wait_diag_count_gt "monet: selftest" "$MONET_BEFORE" 60 monet; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "monet: selftest" | tail -1)
     log "monet selftest line: $SELF_LINE"
@@ -374,7 +374,7 @@ fi
 # ---------- phase 3: toggle on via settings switch, reset, off ----------
 TOGGLE_OK=0; RESET_OK=0; RESTORE_OK=0
 MODE_ON_MID=$(diag_count "monet: mode=on")
-if set_switch "^Moneting keyboard$|^悬浮键盘$|^懸浮鍵盤$" "Moneting keyboard|悬浮键盘|懸浮鍵盤" true monet_on; then
+if set_switch "^Monet dynamic colour$|^Monet 动态取色$|^Monet 動態取色$" "Monet dynamic colour|Monet 动态取色|Monet 動態取色" true monet_on; then
   [ "$FS_CHECKED_AFTER" = "true" ] && TOGGLE_OK=1
 fi
 # diag mode=on fires when IME next applies; reopen host to trigger
@@ -385,7 +385,7 @@ if [ "$(diag_count "monet: mode=on")" -gt "$MODE_ON_MID" ]; then TOGGLE_OK=1; fi
 snap monet_on; shot_log monet_on
 RESET_OK=1
 [ "$(diag_count "monet: mode=on")" -gt "$MODE_ON_MID" ] || RESET_OK=0
-if set_switch "^Moneting keyboard$|^悬浮键盘$|^懸浮鍵盤$" "Moneting keyboard|悬浮键盘|懸浮鍵盤" false monet_off2; then
+if set_switch "^Monet dynamic colour$|^Monet 动态取色$|^Monet 動態取色$" "Monet dynamic colour|Monet 动态取色|Monet 動態取色" false monet_off2; then
   [ "$FS_CHECKED_AFTER" = "false" ] && RESTORE_OK=1
 fi
 snap monet_run; shot_log monet_run
