@@ -1,0 +1,30 @@
+12-22 04:48:43.992     0     0 I init    : Encryption policy of /data/anr set to ea5855e70f10c89dd6bf94789b96aaef v2 modes 1/4 flags 0x2
+12-22 04:49:02.496   904   904 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@d2cd854, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@af9e3fd
+12-22 04:49:03.384  1109  1366 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-22 04:49:03.982   542   829 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-22 04:49:03.982   542   829 I WifiScanRequestProxy: Scanning is enabled
+12-22 04:49:03.982   542   829 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-22 04:49:16.648  3208  3464 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-22 04:49:30.154  1721  2629 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 04:49:33.170  1721  2629 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 04:49:42.250   542  1798 W ScanResultUtil: Empty or null ScanResult list
+12-22 04:49:42.250   542  1798 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 04:49:42.252   542  1999 W ScanResultUtil: Empty or null ScanResult list
+12-22 04:49:42.252   542  1999 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 04:49:42.253   542  1999 W ScanResultUtil: Empty or null ScanResult list
+12-22 04:49:42.253   542  1999 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-22 04:49:42.253   542  1999 W ScanResultUtil: Empty or null ScanResult list
+12-22 04:49:42.253   542  1999 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-22 04:49:52.699  3924  5338 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-22 04:49:52.699  3924  5338 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-22 04:49:52.699  3924  5338 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 04:49:52.699  3924  5338 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 04:49:52.730  3924  5338 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-22 04:49:52.730  3924  5338 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-22 04:49:52.961  3924  5338 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-22 04:49:52.962  3924  5338 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-22 04:49:52.962  3924  5338 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-22 04:49:52.962  3924  5338 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-22 04:49:52.973  3924  5338 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-22 04:49:53.073  3924  5338 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-22 04:49:53.094  3924  5338 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].
