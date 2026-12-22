@@ -196,8 +196,12 @@ center_row() { # $1 dump basename $2 needle $3 label
     fi
     delta=$((cy - SH / 2))
     log "scene row center ($label pass $c): cy=$cy delta=$delta - small swipe"
+    # run32: Monet rows sit at cy~1831 with the IME covering the
+    # lower screen; swiping from SH*3/4 starts on the keyboard and
+    # never scrolls settings. Keep both swipe endpoints in the
+    # upper settings area.
     if [ "$delta" -gt 0 ]; then
-      adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH * 3 / 4 - delta)) 400 >/dev/null 2>&1
+      adb shell input swipe "$CX" $((SH * 55 / 100)) "$CX" $((SH * 55 / 100 - delta)) 400 >/dev/null 2>&1
     else
       adb shell input swipe "$CX" $((SH / 4)) "$CX" $((SH / 4 - delta)) 400 >/dev/null 2>&1
     fi
