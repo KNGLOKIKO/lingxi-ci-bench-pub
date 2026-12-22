@@ -1,0 +1,259 @@
+=== lingxi-ci-bench ===
+run_id: 51055272021  checks: monet
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check monet starting (timeout 900s)
+
+=== CHECK monet (spike127 Monet dynamic colour) ===
+expected version: 3.32.127 (20270216)
+host page marker seen (monet_off pass 3)
+keyboard ready (monet_off): frame=[0 1436 1080 2400] h=964
+monet diag before: selftest=0 mode_on=0
+virtual keyboard page opened (monet nav pass 1)
+scene row center (monet pass 1): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 2): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 3): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 4): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 5): cy=2203 delta=1003 - small swipe
+scene row center (monet pass 6): cy=2203 delta=1003 - small swipe
+scene row center (monet): still outside band after 6 swipes cy=2203
+settings row tapped (monet pass 13)
+MONET_SHOT monet_row_monet.png bytes=250156 sha256=3e9908ef50ba9b3c025c4d96de943634a3d09341273cf36a2628d52e09b6989e
+diag wait (monet): monet: selftest baseline=0 timeout=60s
+diag proven (monet): monet: selftest
+monet selftest line: 2026-12-22 12:21:54.541  monet: selftest sixSlots=1 textContrast=1 accentVisible=1 alphaKept=1 identity=1 nameMap=1 darkLight=1 available=1 enabledPref=0
+scene switch row visible (monet_on nav pass 1)
+scene row center (monet_on pass 1): cy=1968 delta=768 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 1) - not tapping, search upward
+scene row center (monet_on pass 1): cy=2233 delta=1033 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 3) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 5) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 7) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1852 delta=652 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 9) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1950 delta=750 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 11) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1847 delta=647 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 13) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 15) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 17) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 19) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 21) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 24) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 26) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1857 delta=657 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 28) - not tapping, search upward
+scene row center (monet_on pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_on pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_on): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_on pass 30) - not tapping, search upward
+scene switch row NOT found on virtual keyboard page (monet_on)
+host page marker seen (monet_on_host pass 1)
+keyboard ready (monet_on_host): frame=[0 1436 1080 2400] h=964
+MONET_SHOT monet_on.png bytes=663881 sha256=a5b661e265483487dc638036aff97ed6c7e7fdd81dac93bb6b20c2d32a5829e9
+phrase nav (monet_off2): settings top reached - searching downward
+scene switch row visible (monet_off2 nav pass 25)
+scene row center (monet_off2 pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 1) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 3) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 5) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1943 delta=743 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 7) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1935 delta=735 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 9) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 11) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1855 delta=655 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 13) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 15) - not tapping, search upward
+scene row center (monet_off2 pass 1): cy=1850 delta=650 - small swipe
+scene row center (monet_off2 pass 2): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 3): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 4): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 5): cy=1831 delta=631 - small swipe
+scene row center (monet_off2 pass 6): cy=1831 delta=631 - small swipe
+scene row center (monet_off2): still outside band after 6 swipes cy=1831
+scene switch row not centerable (monet_off2 pass 17) - not tapping, search upward
+VERDICT monet: INCONCLUSIVE (script aborted before verdict section; see log above)
+VERDICT monet: INCONCLUSIVE (segment timeout 900s killed check; bench-side, later checks still run)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
