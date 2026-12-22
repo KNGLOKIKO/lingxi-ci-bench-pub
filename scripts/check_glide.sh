@@ -1277,12 +1277,18 @@ for i in $(seq 1 40); do
     fi
     break
   fi
+  # Run39: MainActivity resumed on the Virtual keyboard subpage;
+  # find_tap matched its title every pass and never scrolled.
+  VK_SUBPAGE="$(settings_subpage_marker "$EV/glide_restore_try$i.xml")"
+  if [ "$VK_SUBPAGE" = "virtual-keyboard" ]; then
+    if [ "$i" -le 20 ]; then scroll_settings_toward_bottom "$CX" "$SH"; else scroll_settings_toward_top "$CX" "$SH"; fi
+    continue
+  fi
+  if [ -n "$VK_SUBPAGE" ]; then
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+  fi
   if find_tap "$EV/glide_restore_try$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
     sleep 2; continue
-  fi
-  VK_SUBPAGE="$(settings_subpage_marker "$EV/glide_restore_try$i.xml")"
-  if [ -n "$VK_SUBPAGE" ] && [ "$VK_SUBPAGE" != "virtual-keyboard" ]; then
-    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
   fi
   adb shell input swipe "$CX" $((SH * 3 / 4)) "$CX" $((SH / 3)) 300 >/dev/null 2>&1
   sleep 1
