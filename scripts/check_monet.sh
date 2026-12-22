@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK monet (spike127 Monet dynamic colour) ==="
-EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.127 (20270216)}"
+EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.128 (20270217)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _monet_on_exit() {
@@ -178,11 +178,26 @@ print(-1)
 PY
 }
 
+hide_kb_if_up() { # $1 label: settings rows near list end sit
+  # under the IME window (run33 cy=1831, kb frame top=1436) and
+  # can never scroll into the middle band; hide the keyboard
+  # first so the row is visible and tappable where it rests.
+  local fr h
+  fr=$(ime_frame_now); h=$(frame_height "$fr")
+  if [ "${h:-0}" -ge 600 ] 2>/dev/null; then
+    log "hiding keyboard before settings interaction ($1): frame=[$fr] h=$h"
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1
+    sleep 2
+  fi
+}
+
 center_row() { # $1 dump basename $2 needle $3 label
-  # Scroll just enough to bring the switch row into the middle
-  # band [SH/4, 3SH/4] before reading checked or tapping, so the
+  # Scroll just enough to bring the switch row into the visible
+  # band [SH/4, 7SH/8] before reading checked or tapping, so the
   # row's own Switch node is composed in the dump (run14 on=0).
-  local base="$1" needle="$2" label="$3" c cy delta
+  # Callers hide the keyboard first; end-of-list rows rest at
+  # cy~1831 (run33) and cannot center further.
+  local base="$1" needle="$2" label="$3" c cy delta prev_cy=-2 stuck=0
   for c in 1 2 3 4 5 6; do
     cy=$(row_center_y "$base" "$needle")
     case "$cy" in ''|*[!0-9-]*) cy=-1 ;; esac
@@ -190,10 +205,20 @@ center_row() { # $1 dump basename $2 needle $3 label
       log "scene row center ($label pass $c): title not in dump"
       return 1
     fi
-    if [ "$cy" -ge $((SH / 4)) ] && [ "$cy" -le $((SH * 3 / 4)) ]; then
-      log "scene row centered ($label pass $c): cy=$cy band=[$((SH / 4)),$((SH * 3 / 4))]"
+    if [ "$cy" -ge $((SH / 4)) ] && [ "$cy" -le $((SH * 7 / 8)) ]; then
+      log "scene row centered ($label pass $c): cy=$cy band=[$((SH / 4)),$((SH * 7 / 8))]"
       return 0
     fi
+    if [ "$cy" = "$prev_cy" ]; then
+      stuck=$((stuck + 1))
+      if [ "$stuck" -ge 2 ]; then
+        log "scene row center ($label): no scroll progress cy=$cy - giving up early"
+        return 1
+      fi
+    else
+      stuck=0
+    fi
+    prev_cy=$cy
     delta=$((cy - SH / 2))
     log "scene row center ($label pass $c): cy=$cy delta=$delta - small swipe"
     # run32: Monet rows sit at cy~1831 with the IME covering the
@@ -215,10 +240,11 @@ center_row() { # $1 dump basename $2 needle $3 label
 FS_CHECKED_AFTER="unknown"
 set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   local re="$1" needle="$2" want="$3" label="$4"
-  local i marker dir="up" top_passes=0 prev_hash="" hash checked
+  local i marker dir="up" top_passes=0 prev_hash="" hash checked not_centerable=0
   FS_CHECKED_AFTER="unknown"
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
+  hide_kb_if_up "$label"
   local vk_open=0 backs=0
   for i in $(seq 1 40); do
     dump_ui "monet_vk_nav_${label}_$i"
@@ -256,7 +282,13 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
         # row summary ("Let scene categories nudge...") matched
         # the unanchored regex; tapping hit Apply. Never tap on
         # unknown - scroll toward top and keep searching.
-        log "scene switch row not centerable ($label pass $i) - not tapping, search upward"
+        not_centerable=$((not_centerable + 1))
+        log "scene switch row not centerable ($label pass $i, $not_centerable/3) - not tapping, search upward"
+        if [ "$not_centerable" -ge 3 ]; then
+          log "scene switch row not centerable 3x ($label) - giving up"
+          return 1
+        fi
+        hide_kb_if_up "$label"
         scroll_settings_toward_top "$CX" "$SH"
         continue
       fi
@@ -326,6 +358,7 @@ tap_settings_row() { # $1 title regex $2 en needle $3 label
   local re="$1" needle="$2" label="$3" i
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
+  hide_kb_if_up "$label"
   # Reuse switch navigation shape: if the row is not visible, open
   # Virtual keyboard first (same search as set_switch, condensed
   # by searching for the row while scrolling both pages).

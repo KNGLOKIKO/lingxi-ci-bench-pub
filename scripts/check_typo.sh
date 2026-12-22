@@ -20,7 +20,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK typo (spike111 typo tolerance probe) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.127 (20270216)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.128 (20270217)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {

@@ -60,7 +60,7 @@ case "$VISUAL_PART" in
 esac
 log ""
 log "=== CHECK $CHECK_NAME (spike71 visual gate part=$VISUAL_PART: no shots, no delivery) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.127 (20270216)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.128 (20270217)}"
 log "expected version: $EXPECT_VERSION (sentinel itself is judged by the diag checks; visual does not fake it)"
 
 # Run #53: visual ate the whole 50-min job (emoji segment) -
@@ -824,16 +824,18 @@ EOF
     fi
     sleep 1
     shot "visual_kb_$bg"
-    # spike79: numeric face evidence on white + colour hosts
+    # spike128: numeric face evidence on white + colour hosts
     # (123 key bottom row x=165 y=772 per-mille; ABC back at
-    # x=100 y=772). Region adjudication: plate tint, digit key
-    # shadow/rim on white, fn column, operator column, blue
-    # return, auto-calc bar, no occlusion.
+    # x=80 y=772, six-col four-row layout). Region adjudication:
+    # plate tint, centred digit block, left punct column,
+    # operator column div/mul/minus/plus glyphs, backspace op
+    # colour top-right, blue return bottom-right, 0 wide centred
+    # under 2/5/8, dot left of 0, comma left column, no occlusion.
     if [ "$bg" = "white" ] || [ "$bg" = "color" ]; then
       tap_pm 165 772 "123 numeric face ($bg)"
       sleep 2
       shot "visual_number_$bg"
-      tap_pm 100 772 "ABC back to letters ($bg)"
+      tap_pm 80 772 "ABC back to letters ($bg)"
       sleep 1
     fi
   done

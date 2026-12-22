@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK ocrver (spike118 candidate ocrvermark) ==="
-EXPECT_VERSION="${OCRVER_EXPECT_VERSION:-3.32.127 (20270216)}"
+EXPECT_VERSION="${OCRVER_EXPECT_VERSION:-3.32.128 (20270217)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _ocrver_on_exit() {

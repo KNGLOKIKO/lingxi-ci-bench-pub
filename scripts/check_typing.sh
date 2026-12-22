@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.127 (20270216)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.128 (20270217)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -219,14 +219,13 @@ if [ "$KB_OK" = "1" ]; then
   sleep 2
   snap typing_number_face; shot_log typing_number_face
   NUMBER_SHOT=1
-  # numeric grid (spike79): 5 cols x=100/300/500/700/900,
-  # rows y=211/398/585/772 is bottom; digit rows share the
-  # letter-row pitch: 1/2/3 row y=211, 4/5/6 y=398, 7/8/9
-  # y=585, %/0/./+ row shares bottom pitch above ABC row.
-  # Tap 1 2 3 + 4 then screenshot the auto-calc candidate.
-  tap_pm 100 211 "digit 1"; tap_pm 300 211 "digit 2"; tap_pm 500 211 "digit 3"
-  tap_pm 900 585 "operator plus (right column)"
-  tap_pm 100 398 "digit 4"
+  # numeric grid (spike128): 6 cols widths 16/17/17/17/16/17,
+  # centres x=80/245/415/585/750/915; 4 rows share the letter
+  # pitch y=211/398/585/772. Tap 1 2 3 + 4 (plus is the operator
+  # column bottom row x=750 y=772) then screenshot auto-calc.
+  tap_pm 245 211 "digit 1"; tap_pm 415 211 "digit 2"; tap_pm 585 211 "digit 3"
+  tap_pm 750 772 "operator plus (operator column)"
+  tap_pm 245 398 "digit 4"
   sleep 2
   snap typing_number_calc; shot_log typing_number_calc
   f=$(field_now typing_field_number)
@@ -235,9 +234,8 @@ if [ "$KB_OK" = "1" ]; then
     *123*4*|*123+4*) ROUNDS_OK=$((ROUNDS_OK + 1)); log "ROUND number OK" ;;
     *) log "ROUND number FAIL field=[$f] (digit/operator taps lost or geometry moved - adjudicate with typing_number_face.png)" ;;
   esac
-  # ABC back to letters (bottom-left, x=100 y=772 in new layout;
-  # old layout ABC also bottom-left x=100)
-  tap_pm 100 772 "ABC back to letters"
+  # ABC back to letters (bottom-left, x=80 y=772 spike128 layout)
+  tap_pm 80 772 "ABC back to letters"
   sleep 2
   snap typing_back_to_letters; shot_log typing_back_to_letters
 fi
