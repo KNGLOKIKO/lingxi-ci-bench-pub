@@ -19,7 +19,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK polish (spike105 AI polish gates, no-key bench) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.128 (20270217)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.129 (20270218)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
