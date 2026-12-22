@@ -1,0 +1,87 @@
+=== lingxi-ci-bench ===
+run_id: 51154396866  checks: engdict
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check engdict starting (timeout 900s)
+
+=== CHECK engdict (spike132 english dict clean table) ===
+expected version: 3.32.132 (20270221)
+url bar tapped at 514 209
+keyboard ready (engdict_initial_1): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=32648 sha256=6dab0484a7adf6365bc1cfae014e06cb5a7c21c85bac15eff32da642e68e58f5
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+engdict kb frame ok but shot keyboardless (try 1), retapping url bar
+url bar retapped at 524 209
+keyboard ready (engdict_initial_2): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=636945 sha256=b2d858c85467f67b26e7447e03b9aaa780a0f4ea95f717b0ab56e52939aa6750
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+space swipe right to English schema
+ENGDICT_SHOT engdict_english_face.png bytes=637084 sha256=7eafb9117e4c8f4c02e4501629a86d86134938aa815afab32b1ec95d3e22eab5
+clear_field before_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_hello.png bytes=784969 sha256=865ba24ac8ecc83804abc7480d28d7267eb28a7b2c1ff9f7cfc4c9a308a1c3cb
+COMMIT hello OK field=[hello]
+clear_field before_world: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_world.png bytes=715197 sha256=201bbd92306e2f2a1e6d836e20a362fd730bdd13d6b121d6b01bbf354ddf0299
+COMMIT world OK field=[world]
+clear_field before_computer: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_computer.png bytes=722854 sha256=40d06d2032fd746c0b554380c04de4d1c8f8c392c925fbcdbf94779fa209acba
+COMMIT computer OK field=[computer]
+clear_field before_email: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_email.png bytes=699817 sha256=2d410cdb32eb63ac85cfc7100142083b5f7a87ddae0aba819bcba83260661fc1
+COMMIT email OK field=[email]
+clear_field before_th: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_th.png bytes=803461 sha256=a33dcdd60eb6817bcb39ac7c5eef88513f5d7dfdd114d50c1e523f128c5440ad
+PREFIX th FAIL field=[th] (adjudicate engdict_cand_th.png)
+space swipe left back to Chinese schema
+clear_field before_mixed_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_mixed_hello.png bytes=671179 sha256=371bd0569bbac7f3e243fbff0374f9cd4dc2282c1ef383bce0ac71daa36761ce
+mixed hello candidate shot taken (English present, not head: shot adjudication)
+clear_field before_nihao: field=[Search or type web address]
+MIXED nihao OK field=[你好]; Chinese schema restored
+ENGDICT_FLAGS sentinel=1 kb=1 commit=4/4 prefix=0 mixed=1 restore=1 privacy=1
+VERDICT engdict: FAIL (sentinel=1 commit=4/4 prefix=0 mixed=1 restore=1 privacy=1 - see shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
