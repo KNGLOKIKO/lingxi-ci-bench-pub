@@ -1,0 +1,43 @@
+12-22 17:15:57.440     0     0 I init    : Encryption policy of /data/anr set to 7ee5e6c1ce7fbe22cd948bd098ca18cb v2 modes 1/4 flags 0x2
+12-22 17:16:06.842   547   547 I PackageManager: Decompress file; src: /product/app/WebViewGoogle/WebViewGoogle.apk.gz, dst: /data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/WebViewGoogle.apk
+12-22 17:16:08.177   547   547 I PackageManager: /data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg== changed; collecting certs
+12-22 17:16:08.451   547   547 I PackageManager: Update system package com.google.android.webview code path from /product/app/WebViewGoogle-Stub to /data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==; Retain data and using new
+12-22 17:16:26.928   547   652 I WindowManager: ANR in ActivityRecord{2389628 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-22 17:16:27.389   547  3215 I ActivityManager: Dumping to /data/anr/anr_2026-12-22-17-16-27-380
+12-22 17:16:27.684   547  3192 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_5987045371872862023.txt
+12-22 17:16:27.684   547  3192 I ActivityManager: Collecting stacks for pid 1187 into temporary file temp_anr_5987045371872862023.txt
+12-22 17:16:27.978   547   565 W Looper  : Slow dispatch took 126ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@c6bfb1 m=0
+12-22 17:16:33.604   547  3215 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-22 17:16:33.604   547  3215 E ActivityManager:     6.5% 3219/AnrAuxiliaryTas: 2.1% user + 4.3% kernel
+12-22 17:16:33.647   547  3215 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 6406ms, latency 21ms
+12-22 17:16:33.651   547  3731 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-22 17:16:47.280  1803  1884 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 17:16:51.347  1803  2488 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-22 17:16:57.614  5189  5189 D nativeloader: Configuring clns-6 for other apk /data/app/~~mL4WfmEwlF_fpoxyzJJ0cw==/com.google.android.trichromelibrary_567263637-saXvnR6lnmpEra_2tPP60w==/TrichromeLibrary.apk. target_sdk_version=34, uses_libraries=ALL, library_path=/data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/lib/x86_64:/data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~mL4WfmEwlF_fpoxyzJJ0cw==/com.google.android.trichromelibrary_567263637-saXvnR6lnmpEra_2tPP60w==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-22 17:16:57.622  5189  5189 D nativeloader: Configuring clns-7 for other apk /data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/WebViewGoogle.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/lib/x86_64:/data/app/~~lie775njL66nCtQ34WgXXw==/com.google.android.webview-Te14sJ7-MN-2_lCBTzanRg==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~mL4WfmEwlF_fpoxyzJJ0cw==/com.google.android.trichromelibrary_567263637-saXvnR6lnmpEra_2tPP60w==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-22 17:17:44.479   547   562 W ScanResultUtil: Empty or null ScanResult list
+12-22 17:17:44.480   547   562 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 17:17:44.546   547  1771 W ScanResultUtil: Empty or null ScanResult list
+12-22 17:17:44.546   547  1771 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-22 17:17:44.546   547  2227 W ScanResultUtil: Empty or null ScanResult list
+12-22 17:17:44.547   547  2227 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-22 17:17:44.547   547  2227 W ScanResultUtil: Empty or null ScanResult list
+12-22 17:17:44.547   547  2227 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-22 17:17:45.804  4807  6632 W rime.trime: duplicate word definition 'かんりょう': [kanryou].
+12-22 17:17:45.804  4807  6632 W rime.trime: duplicate word definition 'かんれい': [kanrei].
+12-22 17:17:45.833  4807  6632 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 17:17:45.833  4807  6632 W rime.trime: duplicate word definition 'かんり': [kanri].
+12-22 17:17:45.904  4807  6632 W rime.trime: duplicate word definition 'さんりん': [sanrin].
+12-22 17:17:45.904  4807  6632 W rime.trime: duplicate word definition 'さんらん': [sanran].
+12-22 17:17:46.163  4807  6632 W rime.trime: duplicate word definition 'はんらん': [hanran].
+12-22 17:17:46.163  4807  6632 W rime.trime: duplicate word definition '氾濫': [hanran].
+12-22 17:17:46.163  4807  6632 W rime.trime: duplicate word definition '汎濫': [hanran].
+12-22 17:17:46.163  4807  6632 W rime.trime: duplicate word definition 'はん濫': [hanran].
+12-22 17:17:46.163  4807  6632 W rime.trime: duplicate word definition '氾らん': [hanran].
+12-22 17:17:46.299  4807  6632 W rime.trime: duplicate word definition '緑葉甘藍': [ryokuyoukanran].
+12-22 17:17:46.301  4807  6632 W rime.trime: duplicate word definition '斑レイ岩': [hanreigan].
+12-22 17:17:46.301  4807  6632 W rime.trime: duplicate word definition 'ハンレイ岩': [hanreigan].
+12-22 17:17:46.301  4807  6632 W rime.trime: duplicate word definition '斑糲岩': [hanreigan].
+12-22 17:17:46.323  4807  6632 W rime.trime: duplicate word definition '橄欖': [kanran].
+12-22 17:17:46.667  4807  6632 W rime.trime: duplicate word definition '台湾栗鼠': [taiwanrisu].
+12-22 17:17:46.765  4807  6632 W rime.trime: duplicate word definition '羽衣甘藍': [hagoromokanran].
