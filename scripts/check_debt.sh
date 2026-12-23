@@ -346,11 +346,11 @@ log "SENTINEL_OK=$SENTINEL_OK (diag pinned section only)"
 
 # ---------- 1. Color schemes: new names visible, apply, restore ----------
 # spike138 renames (jevglass.trime.yaml preset names):
-FOREST='\\u690d\\u7269\\u56ed\\u00b7\\u68ee\\u7eff'
-CREAM='\\u5976\\u6cb9\\u7c89\\u9edb'
-AQUA='\\u6c34\\u8272\\u00b7\\u6d45\\u84dd'
-NIGHT='\\u591c\\u5e55\\u00b7\\u7d2b\\u7ea2'
-DEFAULT_SCHEME='\\u7075\\u7280\\u6db2\\u6001\\u73bb\\u7483'
+FOREST='\u690d\u7269\u56ed\u00b7\u68ee\u7eff'
+CREAM='\u5976\u6cb9\u7c89\u9edb'
+AQUA='\u6c34\u8272\u00b7\u6d45\u84dd'
+NIGHT='\u591c\u5e55\u00b7\u7d2b\u7ea2'
+DEFAULT_SCHEME='\u7075\u7280\u6db2\u6001\u73bb\u7483'
 COLORS_NEW_OK=0; COLORS_APPLY_OK=0; COLORS_RESTORE_OK=0
 COLORS_SEEN=""
 open_color_picker() { # $1 = label; home -> Keyboard style -> Color scheme row
@@ -432,6 +432,14 @@ if open_color_picker main; then
   fi
 fi
 log "COLORS flags new=$COLORS_NEW_OK apply=$COLORS_APPLY_OK restore=$COLORS_RESTORE_OK"
+# Cascade guard (run66 lesson): if the picker is still open for any
+# reason, close it before the About/plugin segments search the home
+# list - otherwise their row searches scroll the dialog instead.
+dump_ui debt_colors_guard
+if visible_has debt_colors_guard "^Cancel$"; then
+  log "debt color picker still open after colors segment; closing via Cancel"
+  visible_tap debt_colors_guard "^Cancel$" && sleep 1
+fi
 
 # ---------- 2. About -> privacy page + license full list ----------
 ABOUT_OK=0; PRIVACY_OK=0; LICENSE_OK=0; LICENSE_ROWS=0; LICENSE_BOTTOM=0
