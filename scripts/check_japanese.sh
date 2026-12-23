@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK japanese (spike107 octagram sentence japanese) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.141 (20270230)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.142 (20270231)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -407,14 +407,17 @@ log "diag jmdict lines:"
 printf '%s\n' "$DIAG_LINES" | while IFS= read -r ln; do [ -n "$ln" ] && log "  $ln"; done
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
+VERSION_OK=0
+printf '%s' "$DIAG_LINES" | grep -q "version=jmdict-20261223" && VERSION_OK=1
+printf '%s' "$DIAG_LINES" | grep -q "v0.2-20180712" && VERSION_OK=0
 PRIVACY_OK=1
 printf '%s' "$DIAG_LINES" | grep -qw "watashi" && PRIVACY_OK=0
-log "JAPANESE_FLAGS sentinel=$SENTINEL_OK stub=$STUB_OK kana=$KANA_OK download=$DL_OK switch_on=$SWITCH_ON_OK kanji=$KANJI_OK roundtrip=$ROUNDTRIP_OK restore=$RESTORE_OK privacy=$PRIVACY_OK"
+log "JAPANESE_FLAGS sentinel=$SENTINEL_OK stub=$STUB_OK kana=$KANA_OK download=$DL_OK switch_on=$SWITCH_ON_OK kanji=$KANJI_OK roundtrip=$ROUNDTRIP_OK restore=$RESTORE_OK version=$VERSION_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$STUB_OK" = "1" ] && [ "$KANA_OK" = "1" ] && \
    [ "$DL_OK" = "1" ] && [ "$SWITCH_ON_OK" = "1" ] && [ "$KANJI_OK" = "1" ] && \
-   [ "$ROUNDTRIP_OK" = "1" ] && [ "$RESTORE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
+   [ "$ROUNDTRIP_OK" = "1" ] && [ "$RESTORE_OK" = "1" ] && [ "$VERSION_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
   log "VERDICT japanese: PASS (stub kana-only, JMdict download READY verified, switch on deploy, kanji candidates via self-test, roundtrip, restore off, diag carries no probe text)"
 else
-  log "VERDICT japanese: FAIL (sentinel=$SENTINEL_OK stub=$STUB_OK kana=$KANA_OK download=$DL_OK switch_on=$SWITCH_ON_OK kanji=$KANJI_OK roundtrip=$ROUNDTRIP_OK restore=$RESTORE_OK privacy=$PRIVACY_OK - see JAPANESE_FLAGS)"
+  log "VERDICT japanese: FAIL (sentinel=$SENTINEL_OK stub=$STUB_OK kana=$KANA_OK download=$DL_OK switch_on=$SWITCH_ON_OK kanji=$KANJI_OK roundtrip=$ROUNDTRIP_OK restore=$RESTORE_OK version=$VERSION_OK privacy=$PRIVACY_OK - see JAPANESE_FLAGS)"
 fi
