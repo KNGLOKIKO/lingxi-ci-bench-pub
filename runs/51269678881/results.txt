@@ -1,0 +1,209 @@
+=== lingxi-ci-bench ===
+run_id: 51269678881  checks: jev
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check jev starting (timeout 900s)
+
+=== CHECK jev (spike67 JEV full-chain self-test) ===
+expected sentinel: logging enabled version=3.32.140 (20270229)
+screen 1080x2400
+ime process reset (jev_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:jev_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jev fixture launch attempt 1 (url=https://test.5202014.xyz/fixture/jev-chat/view#preset=types-mixed)
+jev fixture launch 1 pass 1: chrome FRE tapped 'Use without an account'
+jev fixture launch 1 pass 2: chrome FRE tapped 'No thanks'
+jev fixture chat marker seen (launch 1 pass 4)
+FIXTURE_OK=1 foreground=com.android.chrome
+assert_default_ime (jev_kb:jev_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev input tap at 453,2267 (send-button row, try1)
+assert_default_ime (jev_kb:jev_kbprobe_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard verified visible (try 2)
+consent pregrant (jev_before_ai): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+KB_OK=1
+jev AI toolbar tap (measured toolbar-y, live frame [0 1436 1080 2400])
+DIAG_SEQ jev pre-tap try 1 fg=com.android.chrome frame=[0 1436 1080 2400]
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard stable-enough (pre_ai_try1, pos down->down, fg=Chrome; two-state handled in tap_toolbar_pm run62)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar icon try1 (attempt 1 measure 1)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar icon try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jev_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar icon try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ jev +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_1s.png
+DIAG_SEQ jev +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_3s.png
+DIAG_SEQ logcat: 12-23 06:54:20.722  7324  7324 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-23 06:54:20.724  7324  7324 I [main]  : onWindowShown [none]: gen=9 icNull=false
+DIAG_SEQ logcat: 12-23 06:54:20.724  7324  7324 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=178075252
+DIAG_SEQ logcat: 12-23 06:54:20.956  7324  7324 I [main]  : onWindowShown [none]: gen=9 icNull=false
+DIAG_SEQ logcat: 12-23 06:54:20.956  7324  7324 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=178075252
+jev AI tapped=1
+jev terminal baseline=0
+jev poll 1 (2s) last: 12-23 06:54:26.767  7324  8077 I [jev-flow]: [JevPlugin] stage: judge request sent t=10597ms
+jev poll 2 (4s) last: 12-23 06:54:33.374  7324  7324 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17204ms uptimeMs=220560 thread=main
+jev terminal after 4s: 12-23 06:54:33.374  7324  7324 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17204ms uptimeMs=220560 thread=main
+jev wait total 4s consent_tapped=0
+--- jev lines (verbatim) ---
+12-23 06:54:23.176  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=71
+12-23 06:54:23.192  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=72
+12-23 06:54:23.209  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=73
+12-23 06:54:23.226  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=74
+12-23 06:54:23.247  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=75
+12-23 06:54:23.260  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=76
+12-23 06:54:23.280  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=77
+12-23 06:54:23.303  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=78
+12-23 06:54:23.328  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=79
+12-23 06:54:23.349  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=80
+12-23 06:54:23.368  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=81
+12-23 06:54:23.382  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=82
+12-23 06:54:23.399  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=83
+12-23 06:54:23.411  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=84
+12-23 06:54:23.424  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=85
+12-23 06:54:23.447  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=86
+12-23 06:54:23.468  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=87
+12-23 06:54:23.499  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=88
+12-23 06:54:23.528  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=89
+12-23 06:54:23.540  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=90
+12-23 06:54:23.555  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=91
+12-23 06:54:23.574  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=92
+12-23 06:54:23.594  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=93
+12-23 06:54:23.613  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=94
+12-23 06:54:23.627  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=95
+12-23 06:54:23.642  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=96
+12-23 06:54:23.658  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=97
+12-23 06:54:23.679  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=98
+12-23 06:54:23.696  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=99
+12-23 06:54:23.702  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=100
+12-23 06:54:23.945  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=READY percent=-1
+12-23 06:54:23.946  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=READY percent=-1
+12-23 06:54:26.741  7324  7937 I [jev-http]: vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.741  7324  7937 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.742  7324  7937 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=0 latencyMs=5948
+12-23 06:54:26.742  7324  7937 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=0 latencyMs=5948
+12-23 06:54:26.743  7324  7937 I [jev-http]: vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+12-23 06:54:26.743  7324  7937 I [jev-http]: [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+12-23 06:54:26.762  7324  7937 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+12-23 06:54:26.762  7324  7937 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+12-23 06:54:26.762  7324  8077 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=112 msgs=8 other=6 latest=other
+12-23 06:54:26.764  7324  8077 I [jev-flow]: dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-23 06:54:26.764  7324  8077 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-23 06:54:26.765  7324  8077 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=6 parsed=8
+12-23 06:54:26.765  7324  8077 I [jev-flow]: dossier: injected entries=4 form=solo
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-23 06:54:26.766  7324  8077 I [jev-flow]: dossier: injected entries=4 form=solo
+12-23 06:54:26.766  7324  8077 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-23 06:54:26.767  7324  8077 I [jev-flow]: [JevPlugin] stage: judge request sent t=10597ms
+12-23 06:54:27.517  7324  8077 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+12-23 06:54:27.517  7324  8077 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+12-23 06:54:27.518  7324  8077 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=6 parsed=8
+12-23 06:54:30.509  7324  8164 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=2989 group=persona
+12-23 06:54:30.510  7324  8164 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=2989 group=persona
+12-23 06:54:31.171  7324  8076 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+12-23 06:54:33.372  7324  8165 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+12-23 06:54:33.372  7324  8165 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+12-23 06:54:33.374  7324  7324 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17204ms uptimeMs=220560 thread=main
+--- end jev lines ---
+jev diagnostics row tapped on pass 5
+DIAG_OPEN=1
+--- diag pinned lines (verbatim) ---
+2026-12-23 06:54:23.469  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=87
+2026-12-23 06:54:23.501  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=88
+2026-12-23 06:54:23.529  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=89
+2026-12-23 06:54:23.541  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=90
+2026-12-23 06:54:23.555  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=91
+2026-12-23 06:54:23.575  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=92
+2026-12-23 06:54:23.595  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=93
+2026-12-23 06:54:23.614  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=94
+2026-12-23 06:54:23.627  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=95
+2026-12-23 06:54:23.642  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=96
+2026-12-23 06:54:23.659  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=97
+2026-12-23 06:54:23.680  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=98
+2026-12-23 06:54:23.697  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=99
+2026-12-23 06:54:23.703  [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=100
+2026-12-23 06:54:23.945  [JevPlugin] ocr(ppocr): download state=READY percent=-1
+2026-12-23 06:54:23.947  [JevPlugin] ocr(ppocr): download state=READY percent=-1
+2026-12-23 06:54:26.742  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-23 06:54:26.743  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-23 06:54:26.762  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+2026-12-23 06:54:26.763  [JevPlugin] ocr summary: path=vision chars=112 msgs=8 other=6 latest=other
+2026-12-23 06:54:26.764  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+2026-12-23 06:54:26.765  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-23 06:54:26.766  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-23 06:54:27.517  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+2026-12-23 06:54:30.511  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=2989 group=persona
+2026-12-23 06:54:33.372  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+completeness: 2026-12-23 06:54:26.743  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+dossier: 2026-12-23 06:54:26.766  [JevPlugin] dossier: injected entries=4 form=solo
+draft: 2026-12-23 06:54:33.372  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+judge: 2026-12-23 06:54:27.517  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+ocr: 2026-12-23 06:54:26.763  [JevPlugin] ocr summary: path=vision chars=112 msgs=8 other=6 latest=other
+sentinel: 2026-12-23 06:53:25.793  ime service started: logging enabled version=3.32.140 (20270229)
+shards: (none)
+terminal: 2026-12-23 06:54:33.374  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17204ms uptimeMs=220560 thread=main
+types: 2026-12-23 06:54:26.765  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+vision: 2026-12-23 06:54:26.762  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+--- end diag pinned lines ---
+JEV_FLAGS sentinel=1 fixture=1 kb=1 consent=0 total=4
+vision line: 2026-12-23 06:54:26.762  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+draft line: 2026-12-23 06:54:33.372  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+types line: 2026-12-23 06:54:26.742  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier line: 2026-12-23 06:54:26.764  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+JEV_TYPES_FLAGS types_ok=1 types_full=1 dossier_ok=1
+judge line: 2026-12-23 06:54:27.517  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+JEV_BUDGET_FLAGS judge_ok=1 flow_ms=17204 flow_ok=1
+ocr ppocr line: <none>
+ocr geometry line: <none>
+JEV_OCR_FLAGS path_ppocr=0 no_legacy=1 lines_ok=0 unavailable_seen=1 fallback_seen=0 conf_ok=0
+VERDICT jev: FAIL (candidates total=4 but types_ok=1 dossier_ok=1 judge_ok=1 flow_ok=1 path_ppocr=0 no_legacy=1 lines_ok=0 conf_ok=0 fallback_seen=0 types_full=1 flow_ms=17204; types: 2026-12-23 06:54:26.742  [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0; dossier: 2026-12-23 06:54:26.764  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present; judge: 2026-12-23 06:54:27.517  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

@@ -1,0 +1,170 @@
+12-23 06:53:58.805  7324  7324 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-23 06:53:58.819  7324  7937 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+12-23 06:54:16.170  7324  7324 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-23 06:54:16.171  7324  7324 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798008916171 stage=正在捕获 captureArrived=false
+12-23 06:54:16.171  7324  7324 I [main]  : [JevPlugin] panel attach gen=1 viewHash=75971184
+12-23 06:54:16.171  7324  8077 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=4
+12-23 06:54:16.172  7324  8077 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=2ms
+12-23 06:54:16.179  7324  7324 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:54:20.673  7324  8078 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4503ms
+12-23 06:54:20.673  7324  8078 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=189497
+12-23 06:54:20.674  7324  8078 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-23 06:54:20.674  7324  8078 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798008920674 stage=正在读取聊天 captureArrived=true
+12-23 06:54:20.715  7324  8077 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=16.9% dark=0.7% mean=227.3 stddev=30.9 blank=false
+12-23 06:54:20.750  7324  8077 I [jev-flow]: [JevPlugin] frame: 1080x2400
+12-23 06:54:20.754  7324  8077 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4584ms
+12-23 06:54:20.758  7324  8077 I [jev-flow]: [JevPlugin] ocr(ppocr): unavailable state=NOT_DOWNLOADED
+12-23 06:54:20.791  7324  7937 I [jev-http]: vision upload: bytes=104253 dims=1080x2400 q=80 src=1080x2400
+12-23 06:54:20.791  7324  7937 I [jev-http]: [JevPlugin] vision upload: bytes=104253 dims=1080x2400 q=80 src=1080x2400
+12-23 06:54:20.792  7324  7937 I [jev-http]: [JevPlugin] stage: vision request sent t=4622ms
+12-23 06:54:20.909  7324  7324 I [main]  : [JevPlugin] panel attach gen=1 viewHash=75971184
+12-23 06:54:20.923  7324  7324 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:54:20.939  7324  7324 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:54:20.953  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=-1
+12-23 06:54:20.954  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=-1
+12-23 06:54:20.965  7324  7324 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:54:21.145  7324  7324 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:54:22.030  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=0
+12-23 06:54:22.054  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=1
+12-23 06:54:22.080  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=2
+12-23 06:54:22.103  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=3
+12-23 06:54:22.121  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=4
+12-23 06:54:22.136  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=5
+12-23 06:54:22.144  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=6
+12-23 06:54:22.159  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=7
+12-23 06:54:22.174  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=8
+12-23 06:54:22.188  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=9
+12-23 06:54:22.198  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=10
+12-23 06:54:22.213  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=11
+12-23 06:54:22.226  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=12
+12-23 06:54:22.245  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=13
+12-23 06:54:22.260  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=14
+12-23 06:54:22.277  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=15
+12-23 06:54:22.293  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=16
+12-23 06:54:22.309  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=17
+12-23 06:54:22.326  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=18
+12-23 06:54:22.335  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=19
+12-23 06:54:22.350  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=20
+12-23 06:54:22.361  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=21
+12-23 06:54:22.376  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=22
+12-23 06:54:22.390  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=23
+12-23 06:54:22.402  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=24
+12-23 06:54:22.415  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=25
+12-23 06:54:22.428  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=26
+12-23 06:54:22.443  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=27
+12-23 06:54:22.457  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=28
+12-23 06:54:22.478  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=29
+12-23 06:54:22.517  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=30
+12-23 06:54:22.534  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=31
+12-23 06:54:22.556  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=32
+12-23 06:54:22.572  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=33
+12-23 06:54:22.586  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=34
+12-23 06:54:22.603  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=35
+12-23 06:54:22.622  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=36
+12-23 06:54:22.634  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=37
+12-23 06:54:22.646  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=38
+12-23 06:54:22.659  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=39
+12-23 06:54:22.676  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=40
+12-23 06:54:22.689  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=41
+12-23 06:54:22.704  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=42
+12-23 06:54:22.715  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=43
+12-23 06:54:22.725  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=44
+12-23 06:54:22.739  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=45
+12-23 06:54:22.754  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=46
+12-23 06:54:22.773  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=47
+12-23 06:54:22.792  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=48
+12-23 06:54:22.809  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=49
+12-23 06:54:22.827  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=50
+12-23 06:54:22.838  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=51
+12-23 06:54:22.849  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=52
+12-23 06:54:22.863  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=53
+12-23 06:54:22.881  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=54
+12-23 06:54:22.891  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=55
+12-23 06:54:22.904  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=56
+12-23 06:54:22.917  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=57
+12-23 06:54:22.931  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=58
+12-23 06:54:22.949  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=59
+12-23 06:54:22.967  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=60
+12-23 06:54:23.003  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=61
+12-23 06:54:23.021  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=62
+12-23 06:54:23.037  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=63
+12-23 06:54:23.054  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=64
+12-23 06:54:23.074  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=65
+12-23 06:54:23.090  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=66
+12-23 06:54:23.107  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=67
+12-23 06:54:23.126  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=68
+12-23 06:54:23.142  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=69
+12-23 06:54:23.159  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=70
+12-23 06:54:23.176  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=71
+12-23 06:54:23.192  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=72
+12-23 06:54:23.209  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=73
+12-23 06:54:23.226  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=74
+12-23 06:54:23.247  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=75
+12-23 06:54:23.260  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=76
+12-23 06:54:23.280  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=77
+12-23 06:54:23.303  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=78
+12-23 06:54:23.328  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=79
+12-23 06:54:23.349  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=80
+12-23 06:54:23.368  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=81
+12-23 06:54:23.382  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=82
+12-23 06:54:23.399  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=83
+12-23 06:54:23.411  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=84
+12-23 06:54:23.424  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=85
+12-23 06:54:23.447  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=86
+12-23 06:54:23.468  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=87
+12-23 06:54:23.499  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=88
+12-23 06:54:23.528  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=89
+12-23 06:54:23.540  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=90
+12-23 06:54:23.555  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=91
+12-23 06:54:23.574  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=92
+12-23 06:54:23.594  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=93
+12-23 06:54:23.613  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=94
+12-23 06:54:23.627  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=95
+12-23 06:54:23.642  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=96
+12-23 06:54:23.658  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=97
+12-23 06:54:23.679  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=98
+12-23 06:54:23.696  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=99
+12-23 06:54:23.702  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=DOWNLOADING percent=100
+12-23 06:54:23.945  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=READY percent=-1
+12-23 06:54:23.946  7324  7324 I [main]  : [JevPlugin] ocr(ppocr): download state=READY percent=-1
+12-23 06:54:26.741  7324  7937 I [jev-http]: vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.741  7324  7937 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=11 slots=11 chrome=2 folded=1 (spike97) quote_recheck=0 bottomGap=7 excised=471 dims=1080x2400 sides=unknown,system,other,system,other,other,other,other,system,other,other types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.742  7324  7937 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=0 latencyMs=5948
+12-23 06:54:26.742  7324  7937 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=0 latencyMs=5948
+12-23 06:54:26.743  7324  7937 I [jev-http]: vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+12-23 06:54:26.743  7324  7937 I [jev-http]: [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+12-23 06:54:26.743  7324  7937 I [jev-http]: [JevPlugin] ocr(vision): msgs=8 title=present t=10573ms
+12-23 06:54:26.761  7324  7937 I [jev-http]: [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=6 parsed=8 frame=1080x2400 band=-1..-1 excised=471 scan=120x400 bands=[s=-2,l=3,r=62] cap=0 low=399/400 barTop=1929 susp=0
+12-23 06:54:26.762  7324  7937 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+12-23 06:54:26.762  7324  7937 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5968
+12-23 06:54:26.762  7324  8077 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=112 msgs=8 other=6 latest=other
+12-23 06:54:26.763  7324  8077 I [jev-flow]: [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798008926763 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+12-23 06:54:26.764  7324  8077 I [jev-flow]: dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-23 06:54:26.764  7324  8077 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-23 06:54:26.765  7324  8077 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=6 parsed=8
+12-23 06:54:26.765  7324  8077 I [jev-flow]: dossier: injected entries=4 form=solo
+12-23 06:54:26.765  7324  8077 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-23 06:54:26.766  7324  8077 I [jev-flow]: dossier: injected entries=4 form=solo
+12-23 06:54:26.766  7324  8077 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-23 06:54:26.767  7324  8077 I [jev-flow]: [JevPlugin] stage: judge request sent t=10597ms
+12-23 06:54:27.515  7324  7937 I [jev-http]: [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=748
+12-23 06:54:27.517  7324  8077 I [jev-flow]: [JevPlugin] judge done: error=false intent=request_action danger=1.41 latencyMs=748 t=11347ms
+12-23 06:54:27.517  7324  8077 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+12-23 06:54:27.517  7324  8077 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=750 provider=jev
+12-23 06:54:27.518  7324  8077 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=6 parsed=8
+12-23 06:54:30.506  7324  8164 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=2986
+12-23 06:54:30.509  7324  8164 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=2989 group=persona
+12-23 06:54:30.510  7324  8164 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=2989 group=persona
+12-23 06:54:30.511  7324  8164 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-23 06:54:30.512  7324  8164 I [jev-draft]: [JevPlugin] draft group=persona arrived +3746ms items=2
+12-23 06:54:31.171  7324  8076 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+12-23 06:54:33.371  7324  8165 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5851
+12-23 06:54:33.372  7324  8165 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+12-23 06:54:33.372  7324  8165 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=5852 group=strategist
+12-23 06:54:33.373  7324  8165 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=1
+12-23 06:54:33.373  7324  8165 I [jev-draft]: [JevPlugin] draft group=strategist arrived +6607ms items=2
+12-23 06:54:33.374  7324  7324 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17204ms uptimeMs=220560 thread=main
+12-23 06:54:33.374  7324  7324 I [main]  : [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=17204ms
+12-23 06:54:33.375  7324  7324 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=17205ms
