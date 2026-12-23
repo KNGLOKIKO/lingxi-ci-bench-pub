@@ -136,9 +136,11 @@ hide_overlay_reopen() { # $1 = label
   local fr h
   fr=$(ime_frame_now); h=$(frame_height "$fr")
   if [ "${h:-0}" -ge 600 ] 2>/dev/null; then
-    log "japanese hiding keyboard/overlay before row search ($1) frame=[$fr] h=$h"
-    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
-    adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3
+    # run52: frame stays [0 1436 1080 2400] pos=down even with
+    # settings foreground; Back exits settings to launcher and
+    # clear-top resets scroll. Upper-band scroll works with the
+    # overlay present (dumps prove list movement), so no Back.
+    log "japanese overlay frame present, upper-band scroll only ($1) frame=[$fr] h=$h"
   fi
 }
 scroll_upper_toward_top() { adb shell input swipe "$CX" $((SH / 4)) "$CX" $((SH / 2)) 400 >/dev/null 2>&1; sleep 1; }
@@ -165,7 +167,7 @@ tap_settings_row() { # $1 = anchored title regex $2 = label
       log "settings row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
     fi
     marker="$(settings_subpage_marker "$EV/japanese_settings_$2_$i.xml")"
-    if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+    if [ -n "$marker" ] && [ "$backs" -lt 4 ] && [ "$i" -le 2 ]; then
       backs=$((backs + 1))
       log "settings row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
       adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
@@ -258,7 +260,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
     log "virtual keyboard page NOT opened ($label)"; return 1
   fi
   # Japanese row is the last Keyboard row: scroll the subpage down.
-  for i in $(seq 1 25); do
+  for i in $(seq 1 60); do
     dump_ui "japanese_vk_row_${label}_$i"
     if $UI find-text "$EV/japanese_vk_row_${label}_$i.xml" "Sentence japanese \(experimental\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）" >/dev/null 2>&1; then
       checked=$(japanese_switch_checked "japanese_vk_row_${label}_$i")
