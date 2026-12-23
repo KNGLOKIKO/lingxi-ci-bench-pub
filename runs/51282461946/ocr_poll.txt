@@ -1,0 +1,18 @@
+12-23 08:08:01.344  5817  6502 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:08:01.350  5817  6502 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:08:09.540  5817  6510 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:08:09.544  5817  6510 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:08:28.471  5817  6120 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:08:28.552  5817  6120 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:12:40.380  5817  9595 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:12:40.384  5817  9595 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-23 08:15:22.241 10058 10058 I [main]  : ocr: panel open enabled=false model=NOT_DOWNLOADED
+12-23 08:18:21.269 10058 10058 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-23 08:18:25.110 11392 11392 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-23 08:18:25.110 11392 11392 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-23 08:18:25.110 11392 11392 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-23 08:18:25.112 11392 11392 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-23 08:18:25.151 11392 11411 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-23 08:18:25.487 11392 11411 I [ocr-engine]: ocr: det done ms=112 boxes=2 img=642x206
+12-23 08:18:25.573 11392 11411 I [ocr-engine]: ocr: rec done ms=85 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-23 08:18:25.574 11392 11411 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=112 recMs=85
