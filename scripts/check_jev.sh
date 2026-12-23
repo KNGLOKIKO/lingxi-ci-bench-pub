@@ -236,6 +236,9 @@ if [ "$KB_OK" = "1" ] && [ "$FIXTURE_OK" = "1" ]; then
     sleep 3
   done
   log "jev AI tapped=$_ai_tapped"
+  # spike140 run59: visual segment JEV panel left a stale terminal in logcat; only a NEW terminal counts
+  TERM_BASE=$(jev_logcat | grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" || true)
+  log "jev terminal baseline=$TERM_BASE"
   WAIT_S=0
   for i in $(seq 1 72); do
     # Run #81: AI tap landed in Gboard (fg latin, Theme page)
@@ -317,7 +320,8 @@ if [ "$KB_OK" = "1" ] && [ "$FIXTURE_OK" = "1" ]; then
     jev_logcat >"$EV/jev_poll.txt"
     LAST=$(grep -E "stage:|vision: provider=|draft: provider=" "$EV/jev_poll.txt" | tail -1)
     log "jev poll $i (${WAIT_S}s) last: ${LAST:-<none yet>}"
-    if grep -qE "stage: terminal .* (draft-done|draft-empty|fail)" "$EV/jev_poll.txt"; then
+    TERM_NOW=$(grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" "$EV/jev_poll.txt" || true)
+    if [ "$TERM_NOW" -gt "$TERM_BASE" ]; then
       TERMINAL=$(grep -E "stage: terminal" "$EV/jev_poll.txt" | tail -1)
       log "jev terminal after ${WAIT_S}s: $TERMINAL"
       break
