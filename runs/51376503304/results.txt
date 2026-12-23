@@ -1,0 +1,101 @@
+=== lingxi-ci-bench ===
+run_id: 51376503304  checks: debt
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check debt starting (timeout 900s)
+
+=== CHECK debt (spike138/139 bench-debt screenshots) ===
+expected sentinel: logging enabled version=3.32.144 (20270233)
+screen 1080x2400
+debt hiding overlay/keyboard before row search (diag)
+back sent (hide_diag, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt diagnostics row tapped on pass 5
+DIAG_OPEN=1
+DEBT_SHOT debt_diag_1.png bytes=285545 sha256=f6138fb52031d71aabaed64ffba6c73cf11c4f092e97854c1a5fd34f93bb0db4
+DEBT_SHOT debt_diag_2.png bytes=393306 sha256=8fdd569f6f38511f53971b5b4218c2e9901ef1a272317bf83b066c51230531df
+DEBT_SHOT debt_diag_3.png bytes=394276 sha256=a2f8c1c8408a85d55a32cdc7027db7805302ea855b5b39ea56d3daa6082f485a
+DEBT_SHOT debt_diag_4.png bytes=419028 sha256=47af965fbf53273f1cd455d02efbbd0bd36adf247764511f5782c8629120d6c7
+--- debt diag pinned lines (verbatim) ---
+sentinel: 2026-12-23 16:05:21.631  ime service started: logging enabled version=3.32.144 (20270233)
+--- end debt diag pinned lines ---
+SENTINEL_OK=1 (diag pinned section only)
+debt home row tapped (kbstyle_main pass 7 dir=up)
+debt page row tapped (colorscheme_main pass 1 dir=up)
+debt color picker NOT confirmed open (main); visible texts:
+Color scheme
+灵犀液态玻璃／glass  ✓
+星空·梵高
+睡莲·莫奈
+吻·克里姆特
+神奈川冲浪里
+珍珠少女·维米尔
+植物园·森绿
+奶油粉黛
+水色·浅蓝
+夜幕·紫红
+多巴胺·彩虹渐变
+蓝图风
+瑞士网格
+复古广告风
+碧水／Aqua
+青天／Azure
+明月／Luna
+墨池／Ink
+CANCEL
+COLORS flags new=0 apply=0 restore=0
+debt home row (about): top reached after 3 toward-top pass(es) - searching downward
+debt home row (about): bottom reached (dump unchanged x3) - row absent
+debt home row NOT found (about)
+ABOUT flags about=0 privacy=0 license=0 rows=0 bottom=0
+debt probe zip pushed: -rw-rw---- 1 u0_a184 media_rw 899 2026-12-23 16:08 /sdcard/Download/lingxi-bench-license-probe.zip
+debt home row (script_plugins): top reached after 7 toward-top pass(es) - searching downward
+debt home row (script_plugins): bottom reached (dump unchanged x3) - row absent
+debt home row NOT found (script_plugins)
+PLUGIN flags consent=0 consent_license=0 manage=0 manage_license=0 cleanup=0
+MIGRATION_PROBE=run_as_denied (old-id seeding needs private shared_prefs write; migration NOT proven on this bench)
+DEBT_SHOT_BAD debt_colors_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_about_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_privacy_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_license_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_consent.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_consent_license.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_manage.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_manage_license.png bytes=0 magic=
+DEBT_SHOTS ok=1/9
+DEBT_FLAGS sentinel=1 colors_new=0 colors_apply=0 colors_restore=0 about=0 privacy=0 license_list=0 license_rows=0 license_bottom=0 consent=0 consent_license=0 manage=0 manage_license=0 cleanup=0 migration=0 migration_probe=run_as_denied privacy_diag=1 shots=1/9
+settings scrolled back to top (debt_end, 12 toward-top swipes)
+VERDICT debt: FAIL (see DEBT_FLAGS and debt_*.png; migration=0 is expected on this bench and is not the failure cause by itself)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
