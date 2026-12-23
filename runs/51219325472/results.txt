@@ -1,0 +1,77 @@
+=== lingxi-ci-bench ===
+run_id: 51219325472  checks: japanese
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 6s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check japanese starting (timeout 900s)
+
+=== CHECK japanese (spike107 octagram sentence japanese) ===
+expected version: 3.32.137 (20270226)
+japanese hiding keyboard/overlay before row search (selftest_stub) frame=[0 1436 1080 2400] h=964
+settings row (selftest_stub): top reached after 1 toward-top pass(es) - searching downward
+settings row (selftest_stub pass 7): subpage marker=clipboard - Back to root (1/4)
+settings row (selftest_stub pass 8): subpage marker=clipboard - Back to root (2/4)
+settings row (selftest_stub): bottom reached (dump unchanged) - row absent
+settings row NOT found (selftest_stub)
+japanese hiding keyboard/overlay before row search (model_1) frame=[0 1436 1080 2400] h=964
+settings row (model_1): top reached after 1 toward-top pass(es) - searching downward
+settings row (model_1 pass 6): subpage marker=clipboard - Back to root (1/4)
+settings row (model_1): bottom reached (dump unchanged) - row absent
+settings row NOT found (model_1)
+japanese hiding keyboard/overlay before row search (model_2) frame=[0 1436 1080 2400] h=964
+settings row (model_2): top reached after 1 toward-top pass(es) - searching downward
+settings row (model_2 pass 6): subpage marker=clipboard - Back to root (1/4)
+settings row (model_2): bottom reached (dump unchanged) - row absent
+settings row NOT found (model_2)
+japanese hiding keyboard/overlay before row search (switch_on) frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (switch_on nav pass 1)
+japanese switch row NOT found on virtual keyboard page (switch_on)
+japanese hiding keyboard/overlay before row search (selftest_table) frame=[0 1436 1080 2400] h=964
+settings row (selftest_table): top reached after 1 toward-top pass(es) - searching downward
+settings row (selftest_table pass 6): subpage marker=clipboard - Back to root (1/4)
+settings row (selftest_table): bottom reached (dump unchanged) - row absent
+settings row NOT found (selftest_table)
+JAPANESE_SHOT japanese_settings.png bytes=282870 sha256=b460a95b52e82113acb730bc983b8f634b6801e9842583fe92a129758825f1b2
+japanese hiding keyboard/overlay before row search (switch_off) frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (switch_off nav pass 1)
+japanese switch row NOT found on virtual keyboard page (switch_off)
+japanese hiding keyboard/overlay before row search (restore_off) frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (restore_off nav pass 1)
+japanese switch row NOT found on virtual keyboard page (restore_off)
+diag jmdict lines:
+  2026-12-23 01:37:48.267  jmdict: switch enabled=false state=NOT_DOWNLOADED
+JAPANESE_FLAGS sentinel=1 stub=0 kana=0 download=0 switch_on=0 kanji=0 roundtrip=0 restore=0 privacy=1
+VERDICT japanese: FAIL (sentinel=1 stub=0 kana=0 download=0 switch_on=0 kanji=0 roundtrip=0 restore=0 privacy=1 - see JAPANESE_FLAGS)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
