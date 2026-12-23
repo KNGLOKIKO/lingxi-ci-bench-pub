@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK float (spike126 floating keyboard) ==="
-EXPECT_VERSION="${FLOAT_EXPECT_VERSION:-3.32.143 (20270232)}"
+EXPECT_VERSION="${FLOAT_EXPECT_VERSION:-3.32.144 (20270233)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _float_on_exit() {
