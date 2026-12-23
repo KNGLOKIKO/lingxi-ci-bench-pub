@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK jev (spike67 JEV full-chain self-test) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.135 (20270224)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.136 (20270225)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
@@ -382,10 +382,14 @@ log "draft line: ${DRAFT_LINE:-<none>}"
 TYPES_LINE=$(grep -h "types: " "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 DOSSIER_LINE=$(grep -h "dossier: state=" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 TYPES_OK=0; printf '%s' "$TYPES_LINE" | grep -q "redpacket=" && TYPES_OK=1
+# spike136: local-blind fallback must restore the full type set;
+# quote/sticker/voice are invisible to PP-OCR (run49 subset).
+TYPES_FULL=0
+if printf '%s' "$TYPES_LINE" | grep -q "quote=" && printf '%s' "$TYPES_LINE" | grep -q "sticker=" && printf '%s' "$TYPES_LINE" | grep -q "voice="; then TYPES_FULL=1; fi
 DOSSIER_OK=0; printf '%s' "$DOSSIER_LINE" | grep -qE "state=(new|hit)" && DOSSIER_OK=1
 log "types line: ${TYPES_LINE:-<none>}"
 log "dossier line: ${DOSSIER_LINE:-<none>}"
-log "JEV_TYPES_FLAGS types_ok=$TYPES_OK dossier_ok=$DOSSIER_OK"
+log "JEV_TYPES_FLAGS types_ok=$TYPES_OK types_full=$TYPES_FULL dossier_ok=$DOSSIER_OK"
 # spike104: judge must answer (primary ok or fallback-judge ok,
 # never silent degraded) and the whole flow stays in budget
 # (device target <=20s; bench budget 30s for emulator/network).
@@ -420,10 +424,10 @@ log "ocr geometry line: ${GEO_LINE:-<none>}"
 log "JEV_OCR_FLAGS path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK unavailable_seen=$UNAVAILABLE_SEEN fallback_seen=$FALLBACK_SEEN conf_ok=$CONF_OK"
 
 VERDICT_DONE=1
-if [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ] && [ "$TYPES_OK" = "1" ] && [ "$DOSSIER_OK" = "1" ] && [ "$JUDGE_OK" = "1" ] && [ "$FLOW_OK" = "1" ] && [ "$PATH_PPOCR_OK" = "1" ] && [ "$NO_LEGACY_OK" = "1" ] && [ "$LINES_OK" = "1" ] && [ "$CONF_OK" = "1" ]; then
+if [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ] && [ "$TYPES_OK" = "1" ] && [ "$DOSSIER_OK" = "1" ] && [ "$JUDGE_OK" = "1" ] && [ "$FLOW_OK" = "1" ] && [ "$PATH_PPOCR_OK" = "1" ] && [ "$NO_LEGACY_OK" = "1" ] && [ "$LINES_OK" = "1" ] && [ "$CONF_OK" = "1" ] && [ "$FALLBACK_SEEN" = "1" ] && [ "$TYPES_FULL" = "1" ]; then
   log "VERDICT jev: PASS (candidates total=$TOTAL types+dossier+judge+ppocr ok flow_ms=${FLOW_MS:-none}; terminal: $TERMINAL)"
 elif [ -n "$TOTAL" ] && [ "$TOTAL" -ge 1 ]; then
-  log "VERDICT jev: FAIL (candidates total=$TOTAL but types_ok=$TYPES_OK dossier_ok=$DOSSIER_OK judge_ok=$JUDGE_OK flow_ok=$FLOW_OK path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK conf_ok=$CONF_OK flow_ms=${FLOW_MS:-none}; types: ${TYPES_LINE:-none}; dossier: ${DOSSIER_LINE:-none}; judge: ${JUDGE_LINE:-none})"
+  log "VERDICT jev: FAIL (candidates total=$TOTAL but types_ok=$TYPES_OK dossier_ok=$DOSSIER_OK judge_ok=$JUDGE_OK flow_ok=$FLOW_OK path_ppocr=$PATH_PPOCR_OK no_legacy=$NO_LEGACY_OK lines_ok=$LINES_OK conf_ok=$CONF_OK fallback_seen=$FALLBACK_SEEN types_full=$TYPES_FULL flow_ms=${FLOW_MS:-none}; types: ${TYPES_LINE:-none}; dossier: ${DOSSIER_LINE:-none}; judge: ${JUDGE_LINE:-none})"
 elif printf '%s' "$TERMINAL" | grep -qE "draft-empty|fail"; then
   log "VERDICT jev: FAIL (terminal without candidates: $TERMINAL; vision: ${VISION_LINE:-none}; draft: ${DRAFT_LINE:-none})"
 elif [ "$FIXTURE_OK" != "1" ]; then

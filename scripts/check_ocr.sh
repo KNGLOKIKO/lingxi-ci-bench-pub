@@ -22,7 +22,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK ocr (spike62 OCR selftest) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.135 (20270224)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.136 (20270225)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 
