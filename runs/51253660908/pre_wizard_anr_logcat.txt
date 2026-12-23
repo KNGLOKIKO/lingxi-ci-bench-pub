@@ -1,0 +1,21 @@
+12-23 05:11:37.975     0     0 I init    : Encryption policy of /data/anr set to c188a26edda6080a29c8a7777a6fc2ca v2 modes 1/4 flags 0x2
+12-23 05:11:59.157   548   842 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-23 05:11:59.157   548   842 I WifiScanRequestProxy: Scanning is enabled
+12-23 05:11:59.157   548   842 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-23 05:12:00.648   918   918 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@8889283, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@31c7c00
+12-23 05:12:01.828  1121  1429 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-23 05:12:02.366   548   842 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-23 05:12:02.366   548   842 I WifiScanRequestProxy: Scanning is enabled
+12-23 05:12:02.366   548   842 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-23 05:12:12.975  3166  3264 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-23 05:12:13.705   548   659 I WindowManager: ANR in ActivityRecord{b9ca83e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-23 05:12:13.878   548  3305 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_8783133811449050131.txt
+12-23 05:12:13.878   548  3305 I ActivityManager: Collecting stacks for pid 1196 into temporary file temp_anr_8783133811449050131.txt
+12-23 05:12:14.160   548  1257 W system_server: Long monitor contention with owner android.fg (568) at void com.android.server.wm.AnrController.lambda$dumpAnrStateAsync$0(com.android.server.wm.ActivityRecord, com.android.server.wm.WindowState, java.lang.String)(AnrController.java:371) waiters=2 in android.content.res.CompatibilityInfo com.android.server.wm.ActivityTaskManagerService$LocalService.compatibilityInfoForPackage(android.content.pm.ApplicationInfo) for 157ms
+12-23 05:12:14.161   548   987 W system_server: Long monitor contention with owner android.fg (568) at void com.android.server.wm.AnrController.lambda$dumpAnrStateAsync$0(com.android.server.wm.ActivityRecord, com.android.server.wm.WindowState, java.lang.String)(AnrController.java:371) waiters=4 in int com.android.server.wm.ActivityTaskManagerService$LocalService.getTaskToShowPermissionDialogOn(java.lang.String, int) for 139ms
+12-23 05:12:14.168   548   568 W Looper  : Slow dispatch took 368ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@1be7e93 m=0
+12-23 05:12:14.378   548  3312 I ActivityManager: Dumping to /data/anr/anr_2026-12-23-05-12-14-377
+12-23 05:12:23.198   548  3312 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-23 05:12:23.198   548  3312 E ActivityManager:     17% 3352/AnrAuxiliaryTas: 3.5% user + 14% kernel
+12-23 05:12:23.251   548  4102 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-23 05:12:23.283   548  3312 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 9414ms, latency 105ms
