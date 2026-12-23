@@ -143,14 +143,21 @@ hide_overlay_reopen() { # $1 = label
     log "japanese overlay frame present, upper-band scroll only ($1) frame=[$fr] h=$h"
   fi
 }
-scroll_upper_toward_top() { scroll_settings_toward_top "$CX" "$SH"; }
-scroll_upper_toward_bottom() { scroll_settings_toward_bottom "$CX" "$SH"; }
+# run54: lib swipes start at 3/4 height inside the keyboard overlay
+# (frame top ~1436/2400), so the settings list never moved and
+# hash-stall read as bottom. Swipe wholly in the upper band.
+scroll_upper_toward_top() {
+  adb shell input swipe "$CX" $((SH / 5)) "$CX" $((SH * 11 / 20)) 600 >/dev/null 2>&1; sleep 1
+}
+scroll_upper_toward_bottom() {
+  adb shell input swipe "$CX" $((SH * 11 / 20)) "$CX" $((SH / 5)) 600 >/dev/null 2>&1; sleep 1
+}
 
 tap_settings_row() { # $1 = anchored title regex $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
   hide_overlay_reopen "$2"
-  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash=""
+  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash="" stalls=0
   for i in $(seq 1 40); do
     dump_ui "japanese_settings_$2_$i"
     if anr_present "$EV/japanese_settings_$2_$i.xml"; then
@@ -173,11 +180,12 @@ tap_settings_row() { # $1 = anchored title regex $2 = label
       adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
     fi
     hash="$(sha256sum "$EV/japanese_settings_$2_$i.xml" 2>/dev/null | cut -d' ' -f1)"
-    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
-      dir="down"; prev_hash=""
+    if [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then stalls=$((stalls + 1)); else stalls=0; fi
+    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ "$stalls" -ge 3 ]; }; }; then
+      dir="down"; prev_hash=""; stalls=0
       log "settings row ($2): top reached after $top_passes toward-top pass(es) - searching downward"
-    elif [ "$dir" = "down" ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then
-      log "settings row ($2): bottom reached (dump unchanged) - row absent"
+    elif [ "$dir" = "down" ] && [ "$stalls" -ge 3 ]; then
+      log "settings row ($2): bottom reached (dump unchanged x3) - row absent"
       break
     fi
     prev_hash="$hash"
