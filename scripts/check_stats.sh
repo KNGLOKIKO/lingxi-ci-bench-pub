@@ -15,7 +15,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK stats (spike114 input stats + auto-learn V1) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.137 (20270226)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.138 (20270227)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {

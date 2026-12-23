@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK monet (spike127 Monet dynamic colour) ==="
-EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.137 (20270226)}"
+EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.138 (20270227)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _monet_on_exit() {
