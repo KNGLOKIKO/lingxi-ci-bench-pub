@@ -221,7 +221,29 @@ tap_home_row() { # $1 = anchored regex, $2 = label
     if visible_tap "debt_home_${2}_$i" "$1"; then
       log "debt home row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
     fi
+    # run67: clear-top relaunch does not pop the About fragment,
+    # and the lib marker set has no About entry - back out of a
+    # known About subpage explicitly (never when About is target).
+    if [ "$2" != "about" ] && [ "$backs" -lt 4 ] && dump_has "debt_home_${2}_$i" "Check for app updates"; then
+      backs=$((backs + 1))
+      log "debt home row ($2 pass $i): About subpage - Back to root ($backs/4)"
+      back_guarded "home_${2}_about" || true
+      continue
+    fi
+    # run67: launcher dump has no "All apps" text on this image;
+    # a dump with no app-package nodes means we left the app.
+    if ! grep -q 'package="com.lingxi.inputmethod"' "$EV/debt_home_${2}_$i.xml" 2>/dev/null; then
+      log "debt home row ($2 pass $i): outside app - relaunching"
+      adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+      sleep 3; continue
+    fi
     marker="$(settings_subpage_marker "$EV/debt_home_${2}_$i.xml")"
+    # run67: home list itself carries a Clipboard row; the lib
+    # marker false-positived on the home dump and Back exited
+    # the app. Never marker-back from a home-like dump.
+    if dump_has "debt_home_${2}_$i" "Rimes with your keystrokes|Appearance|Keyboard style|Schemata"; then
+      marker=""
+    fi
     if [ -n "$marker" ] && [ "$backs" -lt 4 ] && [ "$i" -le 2 ]; then
       backs=$((backs + 1))
       log "debt home row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
@@ -472,7 +494,7 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     sleep 3
     collect_scroll license debt_license "$EV/debt_license_union.txt" 40
     LICENSE_BOTTOM=$COLLECT_BOTTOM
-    LICENSE_ROWS=$(python3 "$HELPER" distinct-count "$EV/debt_license_union.txt" "^[A-Za-z0-9_.\\-]+:[0-9]" 2>/dev/null || echo 0)
+    LICENSE_ROWS=$(python3 "$HELPER" distinct-count "$EV/debt_license_union.txt" "^[A-Za-z0-9_.\\-]+:[A-Za-z0-9_.\\-]+:[0-9]|^[A-Za-z0-9_.\\-]+/[A-Za-z0-9_.\\-]+:[0-9]" 2>/dev/null || echo 0)
     explicit=0
     for marker in "Lucide" "English word lists" "sherpa-onnx" "X-ASR" \
                   "PaddleOCR" "RapidOCR" "Bergamot Translator" "JMdict"; do
