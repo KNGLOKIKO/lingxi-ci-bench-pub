@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK jevlocal (spike118 candidate jevlocalmark) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.136 (20270225)}"
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.137 (20270226)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _jevlocal_on_exit() {

@@ -17,7 +17,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK macro (spike129 macro actions) ==="
-EXPECT_VERSION="${MACRO_EXPECT_VERSION:-3.32.136 (20270225)}"
+EXPECT_VERSION="${MACRO_EXPECT_VERSION:-3.32.137 (20270226)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _macro_on_exit() {
