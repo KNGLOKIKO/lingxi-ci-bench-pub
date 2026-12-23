@@ -133,25 +133,28 @@ SELFTEST_ROW_RE='^Japanese dictionary self-test([ :：—-]|$)|^日语词典自�
 # Hide keyboard/overlay and reopen settings before searching
 # (check_ocr run46 shape), and scroll in the upper band only.
 hide_overlay_reopen() { # $1 = label
-  local fr h
-  fr=$(ime_frame_now); h=$(frame_height "$fr")
-  if [ "${h:-0}" -ge 600 ] 2>/dev/null; then
-    # run52: frame stays [0 1436 1080 2400] pos=down even with
-    # settings foreground; Back exits settings to launcher and
-    # clear-top resets scroll. Upper-band scroll works with the
-    # overlay present (dumps prove list movement), so no Back.
-    log "japanese overlay frame present, upper-band scroll only ($1) frame=[$fr] h=$h"
+  # run55: upper-band swipes never moved the settings-home list
+  # while the gate test-input overlay was up (dump carries
+  # "Test input"); VK subpage without overlay scrolled fine.
+  # OCR-proven shape (run46-48): Back only when the overlay is
+  # actually in the dump, plain am start reopen (clear-top in
+  # run52 exited to launcher), relaunch if launcher seen.
+  dump_ui "japanese_hide_$1"
+  if $UI find-text "$EV/japanese_hide_$1.xml" "Test input" >/dev/null 2>&1; then
+    log "japanese hiding overlay/keyboard before row search ($1)"
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+    adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3
+    dump_ui "japanese_hide_${1}_after"
+    if $UI find-text "$EV/japanese_hide_${1}_after.xml" "All apps" >/dev/null 2>&1; then
+      log "japanese launcher after hide ($1) - relaunching settings"
+      adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3
+    fi
   fi
 }
-# run54: lib swipes start at 3/4 height inside the keyboard overlay
-# (frame top ~1436/2400), so the settings list never moved and
-# hash-stall read as bottom. Swipe wholly in the upper band.
-scroll_upper_toward_top() {
-  adb shell input swipe "$CX" $((SH / 5)) "$CX" $((SH * 11 / 20)) 600 >/dev/null 2>&1; sleep 1
-}
-scroll_upper_toward_bottom() {
-  adb shell input swipe "$CX" $((SH * 11 / 20)) "$CX" $((SH / 5)) 600 >/dev/null 2>&1; sleep 1
-}
+# Overlay dismissed above, so lib scroll shape (3/4 -> 1/3,
+# grammar/ocr-proven) applies again.
+scroll_upper_toward_top() { scroll_settings_toward_top "$CX" "$SH"; }
+scroll_upper_toward_bottom() { scroll_settings_toward_bottom "$CX" "$SH"; }
 
 tap_settings_row() { # $1 = anchored title regex $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
