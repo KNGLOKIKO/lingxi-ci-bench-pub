@@ -1,0 +1,29 @@
+12-23 20:11:06.496  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, false)
+12-23 20:11:08.951  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, true)
+12-23 20:11:10.602  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, true)
+12-23 20:11:10.740  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.android.settings fieldId=0 fieldName=null extras=null}, true)
+12-23 20:11:15.450  1648  1648 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-23 20:12:25.808  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+12-23 20:12:25.812  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:12:37.248  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+12-23 20:12:37.254  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:12:50.217  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+12-23 20:12:50.217  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+12-23 20:12:50.224  4680  4680 I [main]  : stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+12-23 20:12:50.280  4680  4680 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+12-23 20:12:50.282  4680  4680 I [main]  : editor dump [onStartInputView]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+12-23 20:12:50.288  4680  4680 I [main]  : onWindowShown [none]: gen=9 icNull=false
+12-23 20:12:50.288  4680  4680 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+12-23 20:12:51.615  4680  4680 I [main]  : onWindowShown [none]: gen=9 icNull=false
+12-23 20:12:51.615  4680  4680 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+12-23 20:13:12.790  4680  4680 I [main]  : onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+12-23 20:13:38.299  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+12-23 20:13:38.306  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:13:57.509  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+12-23 20:13:57.513  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:14:42.949  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+12-23 20:14:42.950  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:15:11.623  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=14 icNull=false
+12-23 20:15:11.624  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+12-23 20:15:38.044  4680  4680 I [main]  : onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+12-23 20:15:38.048  4680  4680 I [main]  : editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0

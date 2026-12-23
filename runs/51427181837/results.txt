@@ -1,0 +1,106 @@
+=== lingxi-ci-bench ===
+run_id: 51427181837  checks: debt
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check debt starting (timeout 900s)
+
+=== CHECK debt (spike138/139 bench-debt screenshots) ===
+expected sentinel: logging enabled version=3.32.144 (20270233)
+screen 1080x2400
+debt hiding overlay/keyboard before row search (diag)
+back sent (hide_diag, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt diagnostics row tapped on pass 5
+DIAG_OPEN=1
+DEBT_SHOT debt_diag_1.png bytes=283164 sha256=02b66accc5f81fc706722c7e0a5188ba83f53feb2462c93cd4378713fff968af
+DEBT_SHOT debt_diag_2.png bytes=389837 sha256=e68f5445388257bc0e891ca761e104247f8e51bda3d584cd2f8ad8b14233dd6f
+DEBT_SHOT debt_diag_3.png bytes=391950 sha256=65bcbaf22b90c9b045ad3a9bdc8e237bb89dc8744d6d3277f0787d448728f927
+DEBT_SHOT debt_diag_4.png bytes=414919 sha256=ddef5ca007fb04d18c585356639528b2085c77214ae5a48c27239a5649ac280e
+--- debt diag pinned lines (verbatim) ---
+sentinel: 2026-12-23 20:11:29.321  ime service started: logging enabled version=3.32.144 (20270233)
+--- end debt diag pinned lines ---
+SENTINEL_OK=1 (diag pinned section only)
+debt home row tapped (kbstyle_main pass 7 dir=up)
+debt page row tapped (colorscheme_main pass 1 dir=up)
+debt color picker open (main)
+DEBT_SHOT debt_colors_1.png bytes=222507 sha256=1929f019e7b6630bf18f1832281c6cd0efddcef801728feb36f02f51749a7989
+debt colors pass 1 visible new names so far: forest cream aqua night
+COLORS_NEW_OK=1 seen: forest cream aqua night
+debt page row tapped (colors_apply_forest pass 1 dir=up)
+DEBT_SHOT debt_colors_applied.png bytes=195327 sha256=dc7d8f749039a2f038144dc8a6ce03c53234f418ad2b991bbb2a73181c1eb27a
+debt home row tapped (kbstyle_verify_forest pass 1 dir=up)
+debt page row tapped (colorscheme_verify_forest pass 1 dir=up)
+debt color picker open (verify_forest)
+DEBT_SHOT debt_colors_verify_forest.png bytes=222676 sha256=6f2db5499078d2371e9a8e13764671611bd236a11ba5520cf6b775f035cb5434
+debt forest scheme applied (check mark read back)
+debt page row tapped (colors_restore_default pass 1 dir=up)
+debt home row tapped (kbstyle_verify_default pass 1 dir=up)
+debt page row tapped (colorscheme_verify_default pass 1 dir=up)
+debt color picker open (verify_default)
+DEBT_SHOT debt_colors_verify_default.png bytes=222712 sha256=67017482207098efe039bc2e633f3cca40b612074705e1bba17c9e71a76c2d6f
+debt default scheme restored (check mark read back)
+debt color picker closed via Cancel
+COLORS flags new=1 apply=1 restore=1
+debt home row (about): top reached after 3 toward-top pass(es) - searching downward
+debt home row (about): bottom reached (dump unchanged x3) - row absent
+debt home row NOT found (about)
+ABOUT flags about=0 privacy=0 license=0 rows=0 bottom=0
+debt probe zip pushed: -rw-rw---- 1 u0_a190 media_rw 899 2026-12-23 20:16 /sdcard/Download/lingxi-bench-license-probe.zip
+debt home row (script_plugins): top reached after 4 toward-top pass(es) - searching downward
+debt home row (script_plugins): bottom reached (dump unchanged x3) - row absent
+debt home row NOT found (script_plugins)
+PLUGIN flags consent=0 consent_license=0 manage=0 manage_license=0 cleanup=0
+MIGRATION_PROBE=run_as_denied (old-id seeding needs private shared_prefs write; migration NOT proven on this bench)
+DEBT_SHOT_BAD debt_about_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_privacy_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_license_1.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_consent.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_consent_license.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_manage.png bytes=0 magic=
+DEBT_SHOT_BAD debt_plugin_manage_license.png bytes=0 magic=
+DEBT_SHOTS ok=2/9
+DEBT_FLAGS sentinel=1 colors_new=1 colors_apply=1 colors_restore=1 about=0 privacy=0 license_list=0 license_rows=0 license_bottom=0 consent=0 consent_license=0 manage=0 manage_license=0 cleanup=0 migration=0 migration_probe=run_as_denied privacy_diag=1 shots=2/9
+settings scrolled back to top (debt_end, 12 toward-top swipes)
+VERDICT debt: FAIL (see DEBT_FLAGS and debt_*.png; migration=0 is expected on this bench and is not the failure cause by itself)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

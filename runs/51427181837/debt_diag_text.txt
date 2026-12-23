@@ -1,0 +1,552 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=1 bulk=1 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 20:11:29.321  ime service started: logging enabled version=3.32.144 (20270233)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:37.255  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.222  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.238  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 20:12:50.239  [Translator] translator plugin loaded
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.247  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 20:12:50.264  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 20:12:50.267  CALC_ENGINE_LIFECYCLE: cid=none modeHash=212252383 event=keyboardSwitch oldModeHash=212252383 newModeHash=212252383 target=qwerty
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.275  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.279  glass square painter: none found above keyboardView
+2026-12-23 20:12:50.280  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,126-840,126]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,126]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-840,126]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.282  editor dump [onStartInputView]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.285  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 20:12:50.285  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 20:12:50.288  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[120 2274 960 2400] attrs=g81 x0 y0 w-1 h838
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.483  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:50.484  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 20:12:50.485  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.295  typing: stall mainDriftMs=1024 typing: touch=0 press=0 rel=0 comp=0 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+2026-12-23 20:12:51.296  CALC_ARM_ATTEMPT: cid=none modeHash=212252383 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-23 20:12:51.296  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=0 compPreeditLenBeforeArm=-1 windowOpen=false triggerLive=false
+2026-12-23 20:12:51.296  switch key: already on qwerty (no-op)
+2026-12-23 20:12:51.296  CALC_ARM_DECISION: cid=none modeHash=212252383 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 20:12:51.297  glass blur: crossWindowBlurEnabled=true
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.564  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:51.565  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 20:12:51.566  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.614  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:51.877  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+2026-12-23 20:13:12.808  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.868  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:37.914  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 20:11:29.110  stage: app-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.175  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:11:29.262  stage: ime-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.478  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2026-12-23 20:11:36.103  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:36.107  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2026-12-23 20:11:43.696  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:43.697  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 20:11:54.017  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:54.021  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 20:11:59.247  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:59.250  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 20:12:15.068  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:15.069  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=6 icNull=false
+2026-12-23 20:12:15.314  fuzzy: apply stage=callback reason=startup waitMs=46137
+2026-12-23 20:12:25.808  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:25.812  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-23 20:12:27.822  fuzzy: apply stage=updated reason=startup updateMs=12498
+2026-12-23 20:12:28.000  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.011  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.033  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.055  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.107  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=1 bulk=1 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 20:11:29.321  ime service started: logging enabled version=3.32.144 (20270233)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:37.255  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.222  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.238  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 20:12:50.239  [Translator] translator plugin loaded
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.247  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 20:12:50.264  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 20:12:50.267  CALC_ENGINE_LIFECYCLE: cid=none modeHash=212252383 event=keyboardSwitch oldModeHash=212252383 newModeHash=212252383 target=qwerty
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.275  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.279  glass square painter: none found above keyboardView
+2026-12-23 20:12:50.280  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,126-840,126]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,126]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-840,126]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.282  editor dump [onStartInputView]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.285  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 20:12:50.285  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 20:12:50.288  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[120 2274 960 2400] attrs=g81 x0 y0 w-1 h838
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.483  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:50.484  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 20:12:50.485  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.295  typing: stall mainDriftMs=1024 typing: touch=0 press=0 rel=0 comp=0 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+2026-12-23 20:12:51.296  CALC_ARM_ATTEMPT: cid=none modeHash=212252383 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-23 20:12:51.296  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=0 compPreeditLenBeforeArm=-1 windowOpen=false triggerLive=false
+2026-12-23 20:12:51.296  switch key: already on qwerty (no-op)
+2026-12-23 20:12:51.296  CALC_ARM_DECISION: cid=none modeHash=212252383 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 20:12:51.297  glass blur: crossWindowBlurEnabled=true
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.564  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:51.565  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 20:12:51.566  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.614  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:51.877  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+2026-12-23 20:13:12.808  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.868  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:37.914  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 20:11:29.110  stage: app-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.175  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:11:29.262  stage: ime-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.478  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2026-12-23 20:11:36.103  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:36.107  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2026-12-23 20:11:43.696  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:43.697  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 20:11:54.017  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:54.021  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 20:11:59.247  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:59.250  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 20:12:15.068  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:15.069  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=6 icNull=false
+2026-12-23 20:12:15.314  fuzzy: apply stage=callback reason=startup waitMs=46137
+2026-12-23 20:12:25.808  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:25.812  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-23 20:12:27.822  fuzzy: apply stage=updated reason=startup updateMs=12498
+2026-12-23 20:12:28.000  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.011  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.033  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.055  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.107  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=1 bulk=1 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 20:11:29.321  ime service started: logging enabled version=3.32.144 (20270233)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:37.255  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.222  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.238  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 20:12:50.239  [Translator] translator plugin loaded
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.247  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 20:12:50.264  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 20:12:50.267  CALC_ENGINE_LIFECYCLE: cid=none modeHash=212252383 event=keyboardSwitch oldModeHash=212252383 newModeHash=212252383 target=qwerty
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.275  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.279  glass square painter: none found above keyboardView
+2026-12-23 20:12:50.280  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,126-840,126]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,126]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-840,126]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.282  editor dump [onStartInputView]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.285  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 20:12:50.285  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 20:12:50.288  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[120 2274 960 2400] attrs=g81 x0 y0 w-1 h838
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.483  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:50.484  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 20:12:50.485  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.295  typing: stall mainDriftMs=1024 typing: touch=0 press=0 rel=0 comp=0 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+2026-12-23 20:12:51.296  CALC_ARM_ATTEMPT: cid=none modeHash=212252383 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-23 20:12:51.296  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=0 compPreeditLenBeforeArm=-1 windowOpen=false triggerLive=false
+2026-12-23 20:12:51.296  switch key: already on qwerty (no-op)
+2026-12-23 20:12:51.296  CALC_ARM_DECISION: cid=none modeHash=212252383 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 20:12:51.297  glass blur: crossWindowBlurEnabled=true
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.564  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:51.565  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 20:12:51.566  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.614  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:51.877  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+2026-12-23 20:13:12.808  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.868  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:37.914  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 20:11:29.110  stage: app-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.175  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:11:29.262  stage: ime-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.478  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2026-12-23 20:11:36.103  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:36.107  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2026-12-23 20:11:43.696  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:43.697  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 20:11:54.017  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:54.021  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 20:11:59.247  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:59.250  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 20:12:15.068  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:15.069  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=6 icNull=false
+2026-12-23 20:12:15.314  fuzzy: apply stage=callback reason=startup waitMs=46137
+2026-12-23 20:12:25.808  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:25.812  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-23 20:12:27.822  fuzzy: apply stage=updated reason=startup updateMs=12498
+2026-12-23 20:12:28.000  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.011  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.033  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.055  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.107  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=1 bulk=1 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 20:11:29.321  ime service started: logging enabled version=3.32.144 (20270233)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:37.255  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.222  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.238  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 20:12:50.239  [Translator] translator plugin loaded
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.247  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 20:12:50.264  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 20:12:50.267  CALC_ENGINE_LIFECYCLE: cid=none modeHash=212252383 event=keyboardSwitch oldModeHash=212252383 newModeHash=212252383 target=qwerty
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.275  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.279  glass square painter: none found above keyboardView
+2026-12-23 20:12:50.280  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,126-840,126]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-840,126]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-840,126]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.282  editor dump [onStartInputView]: pkg=com.lingxi.inputmethod inputType=0x1 imeOptions=0x6 sel=0..0 hint=len=9 fieldId=-1
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.285  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 20:12:50.285  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 20:12:50.288  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[120 2274 960 2400] attrs=g81 x0 y0 w-1 h838
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.483  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:50.484  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 20:12:50.485  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.295  typing: stall mainDriftMs=1024 typing: touch=0 press=0 rel=0 comp=0 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=1024 mainStalls=3 jevlogDropped=0
+2026-12-23 20:12:51.296  CALC_ARM_ATTEMPT: cid=none modeHash=212252383 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=equalAscii:qwerty
+2026-12-23 20:12:51.296  calc switch-arm: to=qwerty currentAscii=false targetAscii=false armedBefore=false rawLenBeforeArm=0 rawIsCc=false compLenBeforeArm=0 compPreeditLenBeforeArm=-1 windowOpen=false triggerLive=false
+2026-12-23 20:12:51.296  switch key: already on qwerty (no-op)
+2026-12-23 20:12:51.296  CALC_ARM_DECISION: cid=none modeHash=212252383 matched=false reason=switch-arm flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 20:12:51.297  glass blur: crossWindowBlurEnabled=true
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.297  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.564  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 20:12:51.565  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 20:12:51.566  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.614  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:51.877  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
+2026-12-23 20:13:12.808  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:12.868  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 20:13:37.914  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 20:11:29.110  stage: app-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.175  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:11:29.262  stage: ime-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:11:29.478  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2026-12-23 20:11:36.103  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:36.107  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2026-12-23 20:11:43.696  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:43.697  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 20:11:54.017  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:54.021  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 20:11:59.247  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:11:59.250  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 20:12:15.068  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:15.069  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=6 icNull=false
+2026-12-23 20:12:15.314  fuzzy: apply stage=callback reason=startup waitMs=46137
+2026-12-23 20:12:25.808  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:25.812  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-23 20:12:27.822  fuzzy: apply stage=updated reason=startup updateMs=12498
+2026-12-23 20:12:28.000  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.011  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.033  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.055  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2026-12-23 20:12:28.107  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2026-12-23 20:12:28.125  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=293
+2026-12-23 20:12:28.134  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=58952 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2026-12-23 20:12:37.248  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-23 20:12:37.254  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 20:12:50.217  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 20:12:50.217  onStartInput [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.224  stage: inputview-create proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.228  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.240  stage: registry-load-done proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.274  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 20:12:50.276  stage: inputview-built proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.281  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2026-12-23 20:12:50.284  stage: first-start-input proc=com.lingxi.inputmethod pid=4680
+2026-12-23 20:12:50.288  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:50.289  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:12:50.490  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 20:12:51.615  onWindowShown [none]: gen=9 icNull=false
+2026-12-23 20:12:51.615  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=236033929
+2026-12-23 20:13:12.790  onWindowHidden [none]: pkg=com.lingxi.inputmethod fieldId=-1 icNull=false
