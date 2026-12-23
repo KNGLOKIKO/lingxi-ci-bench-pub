@@ -143,8 +143,8 @@ hide_overlay_reopen() { # $1 = label
     log "japanese overlay frame present, upper-band scroll only ($1) frame=[$fr] h=$h"
   fi
 }
-scroll_upper_toward_top() { adb shell input swipe "$CX" $((SH / 4)) "$CX" $((SH / 2)) 400 >/dev/null 2>&1; sleep 1; }
-scroll_upper_toward_bottom() { adb shell input swipe "$CX" $((SH / 2)) "$CX" $((SH / 4)) 300 >/dev/null 2>&1; sleep 1; }
+scroll_upper_toward_top() { scroll_settings_toward_top "$CX" "$SH"; }
+scroll_upper_toward_bottom() { scroll_settings_toward_bottom "$CX" "$SH"; }
 
 tap_settings_row() { # $1 = anchored title regex $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
@@ -233,7 +233,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
   local vk_open=0 backs=0
   for i in $(seq 1 40); do
     dump_ui "japanese_vk_nav_${label}_$i"
-    if $UI find-text "$EV/japanese_vk_nav_${label}_$i.xml" "Sentence japanese \(experimental\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）" >/dev/null 2>&1; then
+    if $UI find-text "$EV/japanese_vk_nav_${label}_$i.xml" "Japanese kanji dictionary \(JMdict\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）" >/dev/null 2>&1; then
       vk_open=1; log "japanese switch row visible ($label nav pass $i)"; break
     fi
     if find_tap "$EV/japanese_vk_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
@@ -262,7 +262,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
   # Japanese row is the last Keyboard row: scroll the subpage down.
   for i in $(seq 1 60); do
     dump_ui "japanese_vk_row_${label}_$i"
-    if $UI find-text "$EV/japanese_vk_row_${label}_$i.xml" "Sentence japanese \(experimental\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）" >/dev/null 2>&1; then
+    if $UI find-text "$EV/japanese_vk_row_${label}_$i.xml" "Japanese kanji dictionary \(JMdict\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）" >/dev/null 2>&1; then
       checked=$(japanese_switch_checked "japanese_vk_row_${label}_$i")
       log "japanese switch row found ($label pass $i) checked=$checked want=$want"
       snap "japanese_switch_${label}_before"; shot_log "japanese_switch_${label}_before"
@@ -271,7 +271,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
         log "japanese switch already $want ($label) - not tapping"
         return 0
       fi
-      if find_tap "$EV/japanese_vk_row_${label}_$i.xml" "Sentence japanese \(experimental\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）"; then
+      if find_tap "$EV/japanese_vk_row_${label}_$i.xml" "Japanese kanji dictionary \(JMdict\)|日语汉字词典（JMdict）|日語漢字詞典（JMdict）"; then
         sleep 2
         dump_ui "japanese_switch_${label}_after"
         GS_CHECKED_AFTER=$(japanese_switch_checked "japanese_switch_${label}_after")
