@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK phrase (spike115 phrase mining V2) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.138 (20270227)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.139 (20270228)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {

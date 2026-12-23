@@ -9,6 +9,9 @@
 # diff_reconfirm, atomic_switch, smoke_rollback,
 # legacy_migrate, uninstall_retain, tofu_mismatch, privacy,
 # restore_off. Diag carries counts only.
+# LICENSE_FLAGS (spike139 R3): license_missing_store_reject,
+# license_missing_local_warn, license_mismatch + privacy needles
+# SelftestMarker/selftestauthor must not leak into diag.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib.sh
@@ -16,7 +19,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK store (spike117 plugin-store framework) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.138 (20270227)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.139 (20270228)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -398,6 +401,8 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$INSTALL_LINE" in *"uninstallRetain=1"*) RETAIN_OK=1 ;; esac
     case "$INSTALL_LINE" in *"tofuMismatch=1"*) TOFU_OK=1 ;; esac
     case "$INSTALL_LINE" in *"restoreOff=1"*) RESTORE_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"licenseMissingStoreReject=1"*) LIC_STORE_OK=1 ;; esac
+    case "$INSTALL_LINE" in *"licenseMissingLocalWarn=1"*) LIC_LOCAL_OK=1 ;; esac
   fi
   # spike125: index self-test line follows.
   if wait_diag_count_gt "store: index selftest" 0 20 index; then
@@ -419,13 +424,14 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$INDEX_LINE" in *"hostAllowlist=1"*) IDX_HOST_OK=1 ;; esac
     case "$INDEX_LINE" in *"offlineFallback=1"*) IDX_OFFLINE_OK=1 ;; esac
     case "$INDEX_LINE" in *"restoreOff=1"*) IDX_RESTORE_OK=1 ;; esac
+    case "$INDEX_LINE" in *"licenseMismatch=1"*) LIC_MISMATCH_OK=1 ;; esac
   fi
 fi
 snap store_selftest; shot_log store_selftest
 
 PRIVACY_OK=1
 STORE_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store:" || true)
-for needle in example.com evil.example nihao https:// dl.5202014; do
+for needle in example.com evil.example nihao https:// dl.5202014 SelftestMarker selftestauthor; do
   case "$STORE_LINES" in *"$needle"*) PRIVACY_OK=0; log "privacy leak in store diag: $needle" ;; esac
 done
 SENTINEL_OK=0
@@ -434,6 +440,7 @@ SENTINEL_OK=0
 dump_stats_diag final
 log "INSTALL_FLAGS parse_no_land=$PARSE_NOLAND_OK confirm_default_off=$CONFIRM_OFF_OK sig_tamper_reject=$SIG_REJECT_OK downgrade_reject=$DOWNGRADE_OK local_downgrade_confirm=$LOCAL_DOWN_OK diff_reconfirm=$DIFF_RECONFIRM_OK atomic_switch=$ATOMIC_OK smoke_rollback=$SMOKE_RB_OK legacy_migrate=$LEGACY_OK uninstall_retain=$RETAIN_OK tofu_mismatch=$TOFU_OK privacy=$PRIVACY_OK restore_off=$RESTORE_OK"
 log "INDEX_FLAGS index_sig_ok=$IDX_SIG_OK index_sig_tamper=$IDX_TAMPER_OK index_kid_unknown=$IDX_KID_OK seq_rollback=$IDX_ROLLBACK_OK seq_equal_ok=$IDX_EQUAL_OK index_expired=$IDX_EXPIRED_OK etag_304=$IDX_304_OK etag_200=$IDX_200_OK subfile_sha_mismatch=$IDX_SUBFILE_OK entry_manifest_mismatch=$IDX_ENTRY_OK download_sha_mismatch=$IDX_DL_OK revoke_block=$IDX_REVOKE_BLOCK_OK revoke_warn=$IDX_REVOKE_WARN_OK host_allowlist=$IDX_HOST_OK offline_fallback=$IDX_OFFLINE_OK privacy=$PRIVACY_OK restore_off=$IDX_RESTORE_OK"
+log "LICENSE_FLAGS license_missing_store_reject=${LIC_STORE_OK:-0} license_missing_local_warn=${LIC_LOCAL_OK:-0} license_mismatch=${LIC_MISMATCH_OK:-0} privacy=$PRIVACY_OK"
 log "STORE_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK schema1_old_pkg=$SCHEMA1_OK schema2_parse=$SCHEMA2_OK default_off=$DEFAULT_OFF_OK grant_toggle=$GRANT_OK domain_deny=$DOMAIN_OK ssrf_deny=$SSRF_OK hostver_gate=$HOSTVER_OK sig_ok=$SIG_OK sig_tamper=$SIG_TAMPER_OK diff_nonempty=$DIFF_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && \
@@ -454,7 +461,8 @@ if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && 
    [ "$IDX_ENTRY_OK" = "1" ] && [ "$IDX_DL_OK" = "1" ] && \
    [ "$IDX_REVOKE_BLOCK_OK" = "1" ] && [ "$IDX_REVOKE_WARN_OK" = "1" ] && \
    [ "$IDX_HOST_OK" = "1" ] && [ "$IDX_OFFLINE_OK" = "1" ] && \
-   [ "$IDX_RESTORE_OK" = "1" ]; then
+   [ "$IDX_RESTORE_OK" = "1" ] && [ "${LIC_STORE_OK:-0}" = "1" ] && \
+   [ "${LIC_LOCAL_OK:-0}" = "1" ] && [ "${LIC_MISMATCH_OK:-0}" = "1" ]; then
   log "VERDICT store: PASS (framework + install + index v1, diag privacy)"
 else
   log "VERDICT store: FAIL (see STORE_FLAGS and shots)"
