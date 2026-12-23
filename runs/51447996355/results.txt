@@ -1,0 +1,169 @@
+=== lingxi-ci-bench ===
+run_id: 51447996355  checks: debt
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check debt starting (timeout 900s)
+
+=== CHECK debt (spike138/139 bench-debt screenshots) ===
+expected sentinel: logging enabled version=3.32.144 (20270233)
+screen 1080x2400
+debt hiding overlay/keyboard before row search (diag)
+back sent (hide_diag, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt diagnostics row tapped on pass 6
+DIAG_OPEN=1
+DEBT_SHOT debt_diag_1.png bytes=284631 sha256=cb93229bb3138c2691d2231cfda9ef45bc66a0126a25a24f5ae66c98b682ff32
+DEBT_SHOT debt_diag_2.png bytes=380493 sha256=f72fdef5e2c6605c77cc5a6e024e569854e518abb7cd853b5250a6f8d1a20cb9
+DEBT_SHOT debt_diag_3.png bytes=395397 sha256=7c45ad5c8a512f6d80362a5a4c685bbdd2f0df3e50fc0a84c29bd384c69f8088
+DEBT_SHOT debt_diag_4.png bytes=410505 sha256=c8a2fec5e948a2b3f15367bd62587e3819a69a4d3b9295b6c31c589f650bc4ab
+--- debt diag pinned lines (verbatim) ---
+sentinel: 2026-12-23 22:01:26.227  ime service started: logging enabled version=3.32.144 (20270233)
+--- end debt diag pinned lines ---
+SENTINEL_OK=1 (diag pinned section only)
+debt home row tapped (kbstyle_main pass 5 dir=up)
+debt page row tapped (colorscheme_main pass 1 dir=up)
+debt color picker open (main)
+DEBT_SHOT debt_colors_1.png bytes=222669 sha256=465e811fd5f998eee69203a34c3bf3539ec5f42740cf7f2ba782d303582b7639
+debt colors pass 1 visible new names so far: forest cream aqua night
+COLORS_NEW_OK=1 seen: forest cream aqua night
+debt page row tapped (colors_apply_forest pass 1 dir=up)
+DEBT_SHOT debt_colors_applied.png bytes=195212 sha256=046b4c5b46e3e7387314c114830e053c25cd09703884885876d0798ab3642cef
+debt home row (kbstyle_verify_forest pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_forest pass 1 dir=up)
+debt color picker open (verify_forest)
+DEBT_SHOT debt_colors_verify_forest.png bytes=222294 sha256=a81622694d016bfba9d9dd4b8a60ac0807ae158a0c80fc811c9597c780c9b277
+debt forest scheme applied (check mark read back)
+debt page row tapped (colors_restore_default pass 1 dir=up)
+debt home row (kbstyle_verify_default pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_default pass 1 dir=up)
+debt color picker open (verify_default)
+DEBT_SHOT debt_colors_verify_default.png bytes=222296 sha256=f6822961024c3b8492b64a89acf13f6a529576f3c399d226de226ae81ad05589
+debt default scheme restored (check mark read back)
+debt color picker closed via Cancel
+COLORS flags new=1 apply=1 restore=1
+debt home row (about pass 1): Keyboard style subpage - Back to root (1/4)
+back sent (home_about_kbstyle, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row (about): top reached after 3 toward-top pass(es) - searching downward
+debt home row tapped (about pass 11 dir=down)
+DEBT_SHOT debt_about_1.png bytes=164650 sha256=38e3858052633b8d3b9d7c82425945b18c796c9598ee68b4fe4226ef8acac184
+debt collect (about pass 2): dump unchanged stall=1
+debt collect (about pass 3): dump unchanged stall=2
+debt collect (about): passes=2 shots=1 bottom=1 union_lines=57
+ABOUT_OK=1 privacy_row_count=1 licenses_row_count=1
+debt page row tapped (privacy_row pass 1 dir=up)
+DEBT_SHOT debt_privacy_1.png bytes=681475 sha256=0ff3457269134389eb205afb845898c1a2f7d2b570b5f749bc439712ec626deb
+debt collect (privacy pass 2): dump unchanged stall=1
+debt collect (privacy pass 3): dump unchanged stall=2
+debt collect (privacy): passes=2 shots=1 bottom=1 union_lines=102
+debt privacy markers title=1 date=1 cloud_vision=1
+back sent (privacy_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt page row tapped (licenses_row pass 1 dir=up)
+DEBT_SHOT debt_license_1.png bytes=283329 sha256=8db1b2ca94461014c3d7f28900f28eff9d23ff50c62ebd196901336f591c6ca4
+DEBT_SHOT debt_license_2.png bytes=212653 sha256=e47f53f13be130b0ad040a55f97d4887261b34ba180ea69b55fc23abbd9f9dfc
+DEBT_SHOT debt_license_3.png bytes=176383 sha256=b15b3fb62d3b87ed21b48d5023538d1800a63a1ac0469f1ce605976a18eb5c1a
+DEBT_SHOT debt_license_4.png bytes=160086 sha256=4b9458ec4b8977dd0b0571919b3316fc1488f2f08ddf4ddb0e6c113c6e21a929
+DEBT_SHOT debt_license_5.png bytes=179049 sha256=d8f8521c9a5a67c139a683531bf5f3e91cf931a48ce19224cc7c934cd7236b58
+DEBT_SHOT debt_license_6.png bytes=185846 sha256=acfb14bc6c34586c0b2e8fc7c4572185be2045614a597de2d98f53d41c3befae
+DEBT_SHOT debt_license_7.png bytes=190087 sha256=5b7a2a7250a19ec1416dade957bb0047e74fa61d343c4cd0736a7fe939d72339
+DEBT_SHOT debt_license_8.png bytes=179231 sha256=b418a78bf0cf1aa38d879818ea3018db49b9df90ed2d64b132f07fcbbeb1de94
+DEBT_SHOT debt_license_9.png bytes=189204 sha256=68e9b3cb837bd344e0858f52892b27888cfd39035ddb6f691afb95f232598964
+DEBT_SHOT debt_license_10.png bytes=191142 sha256=752a6e1209037f4dedbdf4ef3b3e20823edd1adca4d8c7f47ebc95e8ff999401
+DEBT_SHOT debt_license_11.png bytes=192991 sha256=828517eb97272cd289f7621d9bb7ca051df2133c43872a37928666cfa5ce9a15
+DEBT_SHOT debt_license_12.png bytes=175354 sha256=0fb85673aa72b8a4eadaa71de00c53b10c03fd9b1091e3b7dcc7c924facff991
+DEBT_SHOT debt_license_13.png bytes=185099 sha256=67e79c4c83dd0eeddbe8a3ad2ea9a39e28daa9868a45197f7dcbd466bf3e7d20
+DEBT_SHOT debt_license_14.png bytes=174917 sha256=6e0c7ff07c4ddef7976c32c05104e4f7bebd0d98f7deea2be63d491ffb2a9c40
+DEBT_SHOT debt_license_15.png bytes=189697 sha256=641996e08f795a6163ff2e59863b7819ce3382dea857ba1228f9f83fa1e826bc
+DEBT_SHOT debt_license_16.png bytes=176771 sha256=b93da16e9b212f1080595d2f565f0aa5e7d68411ec3f0ebeb92ff961abba4e98
+DEBT_SHOT debt_license_17.png bytes=174350 sha256=aae1e9c75f36f9abbb3958b22dcfa30501a6fdb6bc1a5659dc3ad1ef293801f7
+DEBT_SHOT debt_license_18.png bytes=191862 sha256=4a944f3f3dd54eb1723d9fd0ac34d925618974bb4c12bb556b17af843213a6e7
+DEBT_SHOT debt_license_19.png bytes=205568 sha256=0cc24173d08593c79c518ac50e5af9417f3c054f19e7628a975854b43bb6e69d
+DEBT_SHOT debt_license_20.png bytes=198002 sha256=89d5a3a77755d5e423035bf0a2352955c487b73edc3bf3d67b0bd7256e0d4439
+DEBT_SHOT debt_license_21.png bytes=197617 sha256=ba1a42cc901dfc81d7da7b8ee5ec35e3060272628a595f2272d96f369985ca2c
+DEBT_SHOT debt_license_22.png bytes=185818 sha256=4990622aca3bb7ed62f2c29080be39c2572c44f19f86195fb166db85f8fcb35f
+DEBT_SHOT debt_license_23.png bytes=173765 sha256=6504b5523b33fe7feaf167aae4aa055addf4c3551f9ff01ad4c8a801ed32428a
+debt collect (license pass 24): dump unchanged stall=1
+debt collect (license pass 25): dump unchanged stall=2
+debt collect (license): passes=24 shots=23 bottom=1 union_lines=554
+debt license explicit row [Lucide] count=2
+debt license explicit row [English word lists] count=1
+debt license explicit row [sherpa-onnx] count=2
+debt license explicit row [X-ASR] count=2
+debt license explicit row [PaddleOCR] count=2
+debt license explicit row [RapidOCR] count=2
+debt license explicit row [Bergamot Translator] count=1
+debt license explicit row [JMdict] count=1
+debt license explicit=8/8 library_rows=130 bottom=1
+back sent (license_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+ABOUT flags about=1 privacy=1 license=1 rows=130 bottom=1
+debt probe zip pushed: -rw-rw---- 1 u0_a175 media_rw 899 2026-12-23 22:07 /sdcard/Download/lingxi-bench-license-probe.zip
+debt home row (script_plugins pass 1): About subpage - Back to root (1/4)
+back sent (home_script_plugins_about, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row tapped (script_plugins pass 6 dir=up)
+DEBT_SHOT debt_plugin_manage_before.png bytes=70653 sha256=1dcf7e02077d4fe71763400ff0e693cd56411b974ef519fb1d783921ee658966
+debt page row tapped (import_btn pass 1 dir=up)
+DEBT_SHOT debt_plugin_picker.png bytes=91449 sha256=e86dc9060b11a4aa95cbb6626a07590420fb10b9d5b6adf3db6fef9c136e4523
+debt picker visible texts:
+Images
+Audio
+Videos
+Documents
+BROWSE FILES IN OTHER APPS
+灵犀输入法
+Recent files
+Recent
+lingxi-bench-license-probe.zip
+10:07 PM, 899 B, ZIP archive
+debt probe file picked (attempt 1)
+DEBT_SHOT debt_plugin_consent.png bytes=126488 sha256=decfe294f2ce7d2c0bb4df022613ff2ec21b70045616624cf1c692df50344f81
+CONSENT_OK=1
+debt page row tapped (consent_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_consent_license.png bytes=123288 sha256=9fda49437781aac8949798ea7ad0040d1e1f42d685afe7e1d9137bd90bd4deb0
+CONSENT_LIC_OK=1
+debt consent Install tapped
+DEBT_SHOT debt_plugin_manage.png bytes=118412 sha256=ec8e074d3dc8ff3f0afcf70740e2c472a4bfea11bfa560a9c1e0a015e1f98663
+MANAGE_OK=1
+debt page row tapped (manage_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_manage_license.png bytes=135302 sha256=593a0cc1dba1f20c8ad221fc547d2c26117881e04b9d379416b59b25f5a51d0f
+MANAGE_LIC_OK=1
+debt page row tapped (probe_delete_cleanup pass 1 dir=up)
+DEBT_SHOT debt_probe_delete_confirm_cleanup.png bytes=133831 sha256=a0513580dc7c00c6075dbd44c3fc62654e5b25d6dd984c4a2f3e011d425638e9
+debt probe deleted (cleanup)
+PLUGIN flags consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1
+MIGRATION_PROBE=run_as_denied (old-id seeding needs private shared_prefs write; migration NOT proven on this bench)
+DEBT_SHOTS ok=9/9
+DEBT_FLAGS sentinel=1 colors_new=1 colors_apply=1 colors_restore=1 about=1 privacy=1 license_list=1 license_rows=130 license_bottom=1 consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1 migration=0 migration_probe=run_as_denied privacy_diag=1 shots=9/9
+settings scrolled back to top (debt_end, 12 toward-top swipes)
+VERDICT debt: PASS (screenshot segments only: license full list, color new names visible + apply/restore, privacy page, plugin consent/manage license rows + disclosures; migration=0 NOT covered - old-id seeding impossible on this bench, see DEBT_FLAGS; adjudicator must eyeball debt_*.png)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
