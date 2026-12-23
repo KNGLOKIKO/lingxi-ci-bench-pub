@@ -126,9 +126,28 @@ open_host_page() { # $1 = input type $2 = label
 MODEL_ROW_RE='^JMdict dictionary([ :：—-]|$)|^JMdict 词典([ :：—-]|$)|^JMdict 詞典([ :：—-]|$)'
 SELFTEST_ROW_RE='^Japanese dictionary self-test([ :：—-]|$)|^日语词典自测([ :：—-]|$)|^日語詞典自測([ :：—-]|$)'
 
+# run51: japanese ran first after the readiness gate, whose
+# test-input overlay + keyboard cover the lower settings area;
+# lib scroll swipes start at 3/4 height (inside the overlay), so
+# the list never moved and hash-stall read as "bottom reached".
+# Hide keyboard/overlay and reopen settings before searching
+# (check_ocr run46 shape), and scroll in the upper band only.
+hide_overlay_reopen() { # $1 = label
+  local fr h
+  fr=$(ime_frame_now); h=$(frame_height "$fr")
+  if [ "${h:-0}" -ge 600 ] 2>/dev/null; then
+    log "japanese hiding keyboard/overlay before row search ($1) frame=[$fr] h=$h"
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+    adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3
+  fi
+}
+scroll_upper_toward_top() { adb shell input swipe "$CX" $((SH / 4)) "$CX" $((SH / 2)) 400 >/dev/null 2>&1; sleep 1; }
+scroll_upper_toward_bottom() { adb shell input swipe "$CX" $((SH / 2)) "$CX" $((SH / 4)) 300 >/dev/null 2>&1; sleep 1; }
+
 tap_settings_row() { # $1 = anchored title regex $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
+  hide_overlay_reopen "$2"
   local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash=""
   for i in $(seq 1 40); do
     dump_ui "japanese_settings_$2_$i"
@@ -137,6 +156,10 @@ tap_settings_row() { # $1 = anchored title regex $2 = label
       save_anr_evidence "$EV/japanese_settings_$2_$i.xml" "japanese_settings_$2_$i"
       clear_anr "$EV/japanese_settings_$2_$i.xml" "japanese_settings_$2_$i" || true
       sleep 1; continue
+    fi
+    if $UI find-text "$EV/japanese_settings_$2_$i.xml" "All apps" >/dev/null 2>&1; then
+      log "settings row ($2 pass $i): launcher seen - relaunching settings"
+      adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1; sleep 3; continue
     fi
     if find_tap "$EV/japanese_settings_$2_$i.xml" "$1"; then
       log "settings row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
@@ -157,9 +180,9 @@ tap_settings_row() { # $1 = anchored title regex $2 = label
     fi
     prev_hash="$hash"
     if [ "$dir" = "up" ]; then
-      top_passes=$((top_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+      top_passes=$((top_passes + 1)); scroll_upper_toward_top
     else
-      scroll_settings_toward_bottom "$CX" "$SH"
+      scroll_upper_toward_bottom
     fi
   done
   log "settings row NOT found ($2)"
@@ -204,6 +227,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
   GS_CHECKED_AFTER="unknown"
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
+  hide_overlay_reopen "$label"
   local vk_open=0 backs=0
   for i in $(seq 1 40); do
     dump_ui "japanese_vk_nav_${label}_$i"
@@ -225,9 +249,9 @@ set_japanese_switch() { # $1 = true/false $2 = label
     fi
     prev_hash="$hash"
     if [ "$dir" = "up" ]; then
-      top_passes=$((top_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+      top_passes=$((top_passes + 1)); scroll_upper_toward_top
     else
-      scroll_settings_toward_bottom "$CX" "$SH"
+      scroll_upper_toward_bottom
     fi
   done
   if [ "$vk_open" != "1" ]; then
@@ -255,7 +279,7 @@ set_japanese_switch() { # $1 = true/false $2 = label
       fi
       log "japanese switch row tap failed ($label pass $i)"; return 1
     fi
-    scroll_settings_toward_bottom "$CX" "$SH"
+    scroll_upper_toward_bottom
   done
   log "japanese switch row NOT found on virtual keyboard page ($label)"
   return 1
