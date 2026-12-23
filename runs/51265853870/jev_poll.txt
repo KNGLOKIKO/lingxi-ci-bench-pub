@@ -1,0 +1,59 @@
+12-23 06:35:00.564  9920  9920 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-23 06:35:00.595  9920  9959 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+12-23 06:37:51.094  9920  9920 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-23 06:37:51.094  9920  9920 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798007931094 stage=正在捕获 captureArrived=false
+12-23 06:37:51.095  9920  9920 I [main]  : [JevPlugin] panel attach gen=1 viewHash=200767205
+12-23 06:37:51.095  9920 10800 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1
+12-23 06:37:51.096  9920 10800 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=2ms
+12-23 06:37:51.101  9920  9920 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:37:54.498  9920 10801 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3404ms
+12-23 06:37:54.498  9920 10801 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=39197
+12-23 06:37:54.500  9920 10801 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-23 06:37:54.500  9920 10801 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798007934500 stage=正在读取聊天 captureArrived=true
+12-23 06:37:54.558  9920 10800 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=0.0% dark=0.0% mean=255.0 stddev=0.0 blank=true
+12-23 06:37:54.559  9920 10800 I [jev-flow]: [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3465ms
+12-23 06:37:54.567  9920  9920 I [main]  : [JevPlugin] panel attach gen=1 viewHash=200767205
+12-23 06:37:54.839  9920  9920 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:37:54.859  9920  9920 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:37:54.903  9920  9920 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:37:55.761  9920 10800 I [jev-flow]: [JevPlugin] capture: closing screen before capture gen=1
+12-23 06:37:57.680  9920 10800 I [jev-flow]: [JevPlugin] stage: re-capture ok gen=1 bytes=39456 t=6586ms
+12-23 06:38:00.681  9920 10800 I [jev-flow]: [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+12-23 06:38:00.681  9920 10800 I [jev-flow]: [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=9587ms
+12-23 06:38:00.682  9920  9920 I [main]  : [JevPlugin] panel attach gen=1 viewHash=200767205
+12-23 06:38:00.685  9920  9920 I [main]  : [JevPlugin] stage: terminal gen=1 fail t=9591ms uptimeMs=591345 thread=main
+12-23 06:38:00.685  9920  9920 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=9591ms
+12-23 06:38:00.689  9920  9920 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:38:17.676  9920  9920 I [main]  : [JevPlugin] panel teardown gen=1
+12-23 06:38:45.795 11064 11064 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-23 06:38:45.812 11064 11257 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+12-23 06:39:03.442 11064 11064 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-23 06:39:03.442 11064 11064 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798008003442 stage=正在捕获 captureArrived=false
+12-23 06:39:03.443 11064 11064 I [main]  : [JevPlugin] panel attach gen=1 viewHash=258546564
+12-23 06:39:03.443 11064 11386 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1
+12-23 06:39:03.444 11064 11386 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=2ms
+12-23 06:39:03.450 11064 11064 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:39:06.894 11064 11387 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3452ms
+12-23 06:39:06.894 11064 11387 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=38688
+12-23 06:39:06.895 11064 11387 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-23 06:39:06.895 11064 11387 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798008006895 stage=正在读取聊天 captureArrived=true
+12-23 06:39:06.913 11064 11064 I [main]  : [JevPlugin] panel attach gen=1 viewHash=258546564
+12-23 06:39:06.970 11064 11386 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=0.0% dark=100.0% mean=0.0 stddev=0.0 blank=true
+12-23 06:39:06.970 11064 11386 I [jev-flow]: [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3528ms
+12-23 06:39:07.015 11064 11064 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:39:07.135 11064 11064 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:39:07.163 11064 11064 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:39:08.171 11064 11386 I [jev-flow]: [JevPlugin] capture: closing screen before capture gen=1
+12-23 06:39:12.305 11064 11386 I [jev-flow]: [JevPlugin] stage: re-capture ok gen=1 bytes=192519 t=8863ms
+12-23 06:39:12.360 11064 11386 I [jev-flow]: [JevPlugin] blank check: attempt=1 content=16.9% dark=0.7% mean=227.3 stddev=30.9 blank=false
+12-23 06:39:12.449 11064 11386 I [jev-flow]: [JevPlugin] frame: 1080x2400
+12-23 06:39:12.486 11064 11386 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=9044ms
+12-23 06:39:12.499 11064 11386 I [jev-flow]: [JevPlugin] ocr(ppocr): unavailable state=NOT_DOWNLOADED
+12-23 06:39:12.512 11064 11064 I [main]  : [JevPlugin] panel attach gen=1 viewHash=258546564
+12-23 06:39:12.614 11064 11064 I [main]  : [JevPlugin] panel-added gen=1
+12-23 06:39:12.624 11064 11064 I [main]  : [JevPlugin] ocr(ppocr): download state=LOAD_FAILED percent=-1
+12-23 06:39:12.673 11064 11257 I [jev-http]: vision upload: bytes=104805 dims=1080x2400 q=80 src=1080x2400
+12-23 06:39:12.674 11064 11257 I [jev-http]: [JevPlugin] vision upload: bytes=104805 dims=1080x2400 q=80 src=1080x2400
+12-23 06:39:12.676 11064 11257 I [jev-http]: [JevPlugin] stage: vision request sent t=9234ms
+12-23 06:39:14.631 11482 11482 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-23 06:39:14.632 11482 11515 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED

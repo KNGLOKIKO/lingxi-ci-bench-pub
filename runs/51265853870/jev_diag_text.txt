@@ -1,0 +1,624 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=4 bulk=2 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=2 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 06:39:14.491  ime service started: logging enabled version=3.32.140 (20270229)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-23 06:38:00.685  [JevPlugin] stage: terminal gen=1 fail t=9591ms uptimeMs=591345 thread=main
+frame: 2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+identity: 2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+hw: 2026-12-23 06:35:55.702  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-23 06:37:13.340  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.631  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 06:39:14.632  [Translator] translator plugin loaded
+2026-12-23 06:39:14.632  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.647  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 06:39:14.655  CALC_ENGINE_LIFECYCLE: cid=none modeHash=64630504 event=keyboardSwitch oldModeHash=64630504 newModeHash=64630504 target=qwerty
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.675  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.679  glass square painter: none found above keyboardView
+2026-12-23 06:39:14.679  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=4 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-0,0]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.680  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.683  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:14.683  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 06:39:14.689  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[0 0 0 0] attrs=g81 x0 y0 w-1 h838
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:14.854  CALC_ARM_ATTEMPT: cid=none modeHash=64630504 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=asciiChange:qwerty
+2026-12-23 06:39:14.856  calc switch: to=qwerty currentAscii=true targetAscii=false armed=false rawIsCc=false rawLen=0 decision=commit trace=KeyboardPage$attachKeyboard$1$4.invokeSuspend:242
+2026-12-23 06:39:14.856  CALC_ARM_DECISION: cid=none modeHash=64630504 matched=false reason=switch-ascii flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 06:39:14.969  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:14.971  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 06:39:14.971  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:16.867  switch key: already on qwerty (no-op)
+2026-12-23 06:39:16.868  glass blur: crossWindowBlurEnabled=true
+2026-12-23 06:39:16.872  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.876  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.977  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:16.979  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 06:39:16.979  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.080  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.098  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h1006
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:17.100  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.101  typing: stall mainDriftMs=2151 typing: touch=0 press=0 rel=0 comp=2 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=1 jevlogDropped=0
+2026-12-23 06:39:17.351  switch key: already on qwerty (no-op)
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:22.245  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:22.318  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:22.690  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-23 06:39:22.750  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 06:39:23.287  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:44.993  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 06:39:03.441  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-23 06:39:03.441  scriptclick: hop=registry plugin=jev found=true
+2026-12-23 06:39:03.443  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:03.444  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-23 06:39:03.445  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:03.447  screen open: IME window panel (sink)
+2026-12-23 06:39:04.477  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:06.892  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3452ms
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture ok gen=1 bytes=38688
+2026-12-23 06:39:06.895  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=5->5 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-23 06:39:06.895  [JevPlugin] capture editor check gen=1: identity match
+2026-12-23 06:39:06.913  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:06.914  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:06.915  screen open: IME window panel (sink)
+2026-12-23 06:39:06.971  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3528ms
+2026-12-23 06:39:07.005  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:07.010  onWindowShown [none]: gen=6 icNull=false
+2026-12-23 06:39:07.010  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=6 connHash=260165060
+2026-12-23 06:39:07.329  window show request: before=false after=true inputStarted=true
+2026-12-23 06:39:08.195  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:08.449  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 06:39:08.832  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=9 icNull=false
+2026-12-23 06:39:09.383  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-23 06:39:09.389  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-23 06:39:09.764  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 06:39:09.771  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+2026-12-23 06:39:12.305  [JevPlugin] stage: re-capture ok gen=1 bytes=192519 t=8863ms
+2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+2026-12-23 06:39:12.359  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.363  onWindowShown [none]: gen=11 icNull=false
+2026-12-23 06:39:12.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=11 connHash=72720073
+2026-12-23 06:39:12.488  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=9044ms
+2026-12-23 06:39:12.513  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:12.514  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:12.515  screen open: IME window panel (sink)
+2026-12-23 06:39:12.677  [JevPlugin] stage: vision request sent t=9234ms
+2026-12-23 06:39:14.441  stage: app-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.445  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=startup changed=0
+2026-12-23 06:39:14.450  stage: ime-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.626  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=4 bulk=2 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=2 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 06:39:14.491  ime service started: logging enabled version=3.32.140 (20270229)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-23 06:38:00.685  [JevPlugin] stage: terminal gen=1 fail t=9591ms uptimeMs=591345 thread=main
+frame: 2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+identity: 2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+hw: 2026-12-23 06:35:55.702  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-23 06:37:13.340  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.631  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 06:39:14.632  [Translator] translator plugin loaded
+2026-12-23 06:39:14.632  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.647  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 06:39:14.655  CALC_ENGINE_LIFECYCLE: cid=none modeHash=64630504 event=keyboardSwitch oldModeHash=64630504 newModeHash=64630504 target=qwerty
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.675  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.679  glass square painter: none found above keyboardView
+2026-12-23 06:39:14.679  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=4 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-0,0]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.680  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.683  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:14.683  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 06:39:14.689  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[0 0 0 0] attrs=g81 x0 y0 w-1 h838
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:14.854  CALC_ARM_ATTEMPT: cid=none modeHash=64630504 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=asciiChange:qwerty
+2026-12-23 06:39:14.856  calc switch: to=qwerty currentAscii=true targetAscii=false armed=false rawIsCc=false rawLen=0 decision=commit trace=KeyboardPage$attachKeyboard$1$4.invokeSuspend:242
+2026-12-23 06:39:14.856  CALC_ARM_DECISION: cid=none modeHash=64630504 matched=false reason=switch-ascii flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 06:39:14.969  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:14.971  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 06:39:14.971  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:16.867  switch key: already on qwerty (no-op)
+2026-12-23 06:39:16.868  glass blur: crossWindowBlurEnabled=true
+2026-12-23 06:39:16.872  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.876  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.977  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:16.979  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 06:39:16.979  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.080  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.098  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h1006
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:17.100  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.101  typing: stall mainDriftMs=2151 typing: touch=0 press=0 rel=0 comp=2 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=1 jevlogDropped=0
+2026-12-23 06:39:17.351  switch key: already on qwerty (no-op)
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:22.245  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:22.318  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:22.690  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-23 06:39:22.750  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 06:39:23.287  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:44.993  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 06:39:03.441  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-23 06:39:03.441  scriptclick: hop=registry plugin=jev found=true
+2026-12-23 06:39:03.443  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:03.444  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-23 06:39:03.445  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:03.447  screen open: IME window panel (sink)
+2026-12-23 06:39:04.477  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:06.892  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3452ms
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture ok gen=1 bytes=38688
+2026-12-23 06:39:06.895  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=5->5 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-23 06:39:06.895  [JevPlugin] capture editor check gen=1: identity match
+2026-12-23 06:39:06.913  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:06.914  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:06.915  screen open: IME window panel (sink)
+2026-12-23 06:39:06.971  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3528ms
+2026-12-23 06:39:07.005  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:07.010  onWindowShown [none]: gen=6 icNull=false
+2026-12-23 06:39:07.010  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=6 connHash=260165060
+2026-12-23 06:39:07.329  window show request: before=false after=true inputStarted=true
+2026-12-23 06:39:08.195  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:08.449  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 06:39:08.832  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=9 icNull=false
+2026-12-23 06:39:09.383  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-23 06:39:09.389  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-23 06:39:09.764  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 06:39:09.771  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+2026-12-23 06:39:12.305  [JevPlugin] stage: re-capture ok gen=1 bytes=192519 t=8863ms
+2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+2026-12-23 06:39:12.359  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.363  onWindowShown [none]: gen=11 icNull=false
+2026-12-23 06:39:12.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=11 connHash=72720073
+2026-12-23 06:39:12.488  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=9044ms
+2026-12-23 06:39:12.513  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:12.514  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:12.515  screen open: IME window panel (sink)
+2026-12-23 06:39:12.677  [JevPlugin] stage: vision request sent t=9234ms
+2026-12-23 06:39:14.441  stage: app-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.445  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=startup changed=0
+2026-12-23 06:39:14.450  stage: ime-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.626  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=4 bulk=2 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=2 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 06:39:14.491  ime service started: logging enabled version=3.32.140 (20270229)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-23 06:38:00.685  [JevPlugin] stage: terminal gen=1 fail t=9591ms uptimeMs=591345 thread=main
+frame: 2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+identity: 2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+hw: 2026-12-23 06:35:55.702  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-23 06:37:13.340  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.631  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 06:39:14.632  [Translator] translator plugin loaded
+2026-12-23 06:39:14.632  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.647  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 06:39:14.655  CALC_ENGINE_LIFECYCLE: cid=none modeHash=64630504 event=keyboardSwitch oldModeHash=64630504 newModeHash=64630504 target=qwerty
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.675  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.679  glass square painter: none found above keyboardView
+2026-12-23 06:39:14.679  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=4 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-0,0]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.680  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.683  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:14.683  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 06:39:14.689  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[0 0 0 0] attrs=g81 x0 y0 w-1 h838
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:14.854  CALC_ARM_ATTEMPT: cid=none modeHash=64630504 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=asciiChange:qwerty
+2026-12-23 06:39:14.856  calc switch: to=qwerty currentAscii=true targetAscii=false armed=false rawIsCc=false rawLen=0 decision=commit trace=KeyboardPage$attachKeyboard$1$4.invokeSuspend:242
+2026-12-23 06:39:14.856  CALC_ARM_DECISION: cid=none modeHash=64630504 matched=false reason=switch-ascii flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 06:39:14.969  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:14.971  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 06:39:14.971  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:16.867  switch key: already on qwerty (no-op)
+2026-12-23 06:39:16.868  glass blur: crossWindowBlurEnabled=true
+2026-12-23 06:39:16.872  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.876  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.977  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:16.979  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 06:39:16.979  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.080  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.098  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h1006
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:17.100  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.101  typing: stall mainDriftMs=2151 typing: touch=0 press=0 rel=0 comp=2 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=1 jevlogDropped=0
+2026-12-23 06:39:17.351  switch key: already on qwerty (no-op)
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:22.245  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:22.318  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:22.690  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-23 06:39:22.750  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 06:39:23.287  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:44.993  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 06:39:03.441  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-23 06:39:03.441  scriptclick: hop=registry plugin=jev found=true
+2026-12-23 06:39:03.443  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:03.444  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-23 06:39:03.445  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:03.447  screen open: IME window panel (sink)
+2026-12-23 06:39:04.477  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:06.892  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3452ms
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture ok gen=1 bytes=38688
+2026-12-23 06:39:06.895  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=5->5 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-23 06:39:06.895  [JevPlugin] capture editor check gen=1: identity match
+2026-12-23 06:39:06.913  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:06.914  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:06.915  screen open: IME window panel (sink)
+2026-12-23 06:39:06.971  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3528ms
+2026-12-23 06:39:07.005  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:07.010  onWindowShown [none]: gen=6 icNull=false
+2026-12-23 06:39:07.010  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=6 connHash=260165060
+2026-12-23 06:39:07.329  window show request: before=false after=true inputStarted=true
+2026-12-23 06:39:08.195  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:08.449  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 06:39:08.832  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=9 icNull=false
+2026-12-23 06:39:09.383  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-23 06:39:09.389  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-23 06:39:09.764  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 06:39:09.771  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+2026-12-23 06:39:12.305  [JevPlugin] stage: re-capture ok gen=1 bytes=192519 t=8863ms
+2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+2026-12-23 06:39:12.359  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.363  onWindowShown [none]: gen=11 icNull=false
+2026-12-23 06:39:12.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=11 connHash=72720073
+2026-12-23 06:39:12.488  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=9044ms
+2026-12-23 06:39:12.513  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:12.514  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:12.515  screen open: IME window panel (sink)
+2026-12-23 06:39:12.677  [JevPlugin] stage: vision request sent t=9234ms
+2026-12-23 06:39:14.441  stage: app-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.445  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=startup changed=0
+2026-12-23 06:39:14.450  stage: ime-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.626  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=4 bulk=2 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=2 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-23 06:39:14.491  ime service started: logging enabled version=3.32.140 (20270229)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: 2026-12-23 06:38:00.685  [JevPlugin] stage: terminal gen=1 fail t=9591ms uptimeMs=591345 thread=main
+frame: 2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+identity: 2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+hw: 2026-12-23 06:35:55.702  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-23 06:37:13.340  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.631  [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+2026-12-23 06:39:14.632  [Translator] translator plugin loaded
+2026-12-23 06:39:14.632  [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.647  space swipe bind: kb=預設26鍵 left=bound right=bound
+2026-12-23 06:39:14.655  CALC_ENGINE_LIFECYCLE: cid=none modeHash=64630504 event=keyboardSwitch oldModeHash=64630504 newModeHash=64630504 target=qwerty
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.675  glass plate: blur=off plateOnly=true plateAlpha=0.76 keyAlpha=82 frost=12 blur=45 plateSource=none windowHeight=0 keyboardHeight=0 floating=false panel=false probe=false
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.679  glass square painter: none found above keyboardView
+2026-12-23 06:39:14.679  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-0,0]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-0,0]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=4 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-0,0]
+  panel: glass=true radius=52px probe=false plate=null decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.680  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.683  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:14.683  composition resync [start-input]: forwardedLen=-1 cachedLen=0
+2026-12-23 06:39:14.689  glass blur: active=true available=true radiusPx=47 glass=true contentH=838 windowH=838 floating=false reason=window-shown rect=[0 0 0 0] attrs=g81 x0 y0 w-1 h838
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:14.854  CALC_ARM_ATTEMPT: cid=none modeHash=64630504 rawLenBeforeArm=0 rawIsCc=false rawSnapshotHash=0 sourceKey=asciiChange:qwerty
+2026-12-23 06:39:14.856  calc switch: to=qwerty currentAscii=true targetAscii=false armed=false rawIsCc=false rawLen=0 decision=commit trace=KeyboardPage$attachKeyboard$1$4.invokeSuspend:242
+2026-12-23 06:39:14.856  CALC_ARM_DECISION: cid=none modeHash=64630504 matched=false reason=switch-ascii flagSet=false armedAt=0 windowMs=3000 rawSnapshotHash=0
+2026-12-23 06:39:14.969  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:14.971  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=838 keyboardHeight=838 floating=false panel=false probe=false
+2026-12-23 06:39:14.971  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:16.867  switch key: already on qwerty (no-op)
+2026-12-23 06:39:16.868  glass blur: crossWindowBlurEnabled=true
+2026-12-23 06:39:16.872  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=availability-change rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.876  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1562 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:16.977  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-23 06:39:16.979  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-23 06:39:16.979  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.080  switch key: to=qwerty from=qwerty composing=false
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.098  glass blur: active=true available=true radiusPx=47 glass=true contentH=1006 windowH=1006 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h1006
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:17.100  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=pinyin-strip rect=[0 1562 1080 2526] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:17.101  typing: stall mainDriftMs=2151 typing: touch=0 press=0 rel=0 comp=2 bulk=0 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2151 mainStalls=1 jevlogDropped=0
+2026-12-23 06:39:17.351  switch key: already on qwerty (no-op)
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:22.245  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:22.318  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:22.690  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-23 06:39:22.750  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2026-12-23 06:39:23.287  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-23 06:39:44.993  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-23 06:39:03.441  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-23 06:39:03.441  scriptclick: hop=registry plugin=jev found=true
+2026-12-23 06:39:03.443  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:03.444  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-23 06:39:03.445  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:03.447  screen open: IME window panel (sink)
+2026-12-23 06:39:04.477  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-23 06:39:04.479  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:06.892  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=3452ms
+2026-12-23 06:39:06.894  [JevPlugin] stage: capture ok gen=1 bytes=38688
+2026-12-23 06:39:06.895  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=5->5 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-23 06:39:06.895  [JevPlugin] capture editor check gen=1: identity match
+2026-12-23 06:39:06.913  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:06.914  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:06.915  screen open: IME window panel (sink)
+2026-12-23 06:39:06.971  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=3528ms
+2026-12-23 06:39:07.005  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=6 icNull=false
+2026-12-23 06:39:07.010  onWindowShown [none]: gen=6 icNull=false
+2026-12-23 06:39:07.010  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=6 connHash=260165060
+2026-12-23 06:39:07.329  window show request: before=false after=true inputStarted=true
+2026-12-23 06:39:08.195  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:08.449  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-23 06:39:08.832  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=9 icNull=false
+2026-12-23 06:39:09.383  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-23 06:39:09.389  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-23 06:39:09.764  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-23 06:39:09.771  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.300  capture: frame ready (192519 bytes 1080x2400 frameAge=266ms content=12.8% dark=0.8% blank=false blankRetries=0)
+2026-12-23 06:39:12.305  [JevPlugin] stage: re-capture ok gen=1 bytes=192519 t=8863ms
+2026-12-23 06:39:12.306  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=9->9 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=recapture-blank
+2026-12-23 06:39:12.359  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=11 icNull=false
+2026-12-23 06:39:12.363  onWindowShown [none]: gen=11 icNull=false
+2026-12-23 06:39:12.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=11 connHash=72720073
+2026-12-23 06:39:12.488  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=9044ms
+2026-12-23 06:39:12.513  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-23 06:39:12.514  screen launch requested from live IME session (BAL exception path)
+2026-12-23 06:39:12.515  screen open: IME window panel (sink)
+2026-12-23 06:39:12.677  [JevPlugin] stage: vision request sent t=9234ms
+2026-12-23 06:39:14.441  stage: app-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.445  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=startup changed=0
+2026-12-23 06:39:14.450  stage: ime-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.626  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.627  stage: inputview-create proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.629  stage: registry-load-begin proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.632  stage: registry-load-done proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.674  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2026-12-23 06:39:14.676  stage: inputview-built proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.680  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=1 icNull=false
+2026-12-23 06:39:14.682  stage: first-start-input proc=com.lingxi.inputmethod pid=11482
+2026-12-23 06:39:14.690  onWindowShown [none]: gen=1 icNull=false
+2026-12-23 06:39:14.691  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=1 connHash=225324999
+2026-12-23 06:39:15.002  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2026-12-23 06:39:17.092  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-23 06:39:17.099  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-23 06:39:22.244  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-23 06:39:22.245  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2026-12-23 06:39:23.284  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-23 06:39:23.287  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
