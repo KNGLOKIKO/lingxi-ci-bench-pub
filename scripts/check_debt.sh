@@ -218,6 +218,29 @@ tap_home_row() { # $1 = anchored regex, $2 = label
       adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
       sleep 3; continue
     fi
+    # run68: clear-top relaunch does not pop the Keyboard style
+    # fragment either; after the colors segment the About and
+    # Script plugins searches scrolled that subpage to its
+    # bottom and never reached the home list (its title also
+    # reads "Keyboard style", so the home-like guard below
+    # cleared any marker). Subpage-only rows identify it:
+    # Glass texture + Full theme editor, with no home-only
+    # APPEARANCE / Color scheme editor co-visible.
+    if dump_has "debt_home_${2}_$i" "Glass texture" && \
+       dump_has "debt_home_${2}_$i" "Full theme editor" && \
+       ! dump_has "debt_home_${2}_$i" "APPEARANCE|Color scheme editor"; then
+      case "$2" in
+        kbstyle_*)
+          log "debt home row ($2 pass $i): already on Keyboard style subpage"
+          return 0 ;;
+      esac
+      if [ "$backs" -lt 4 ]; then
+        backs=$((backs + 1))
+        log "debt home row ($2 pass $i): Keyboard style subpage - Back to root ($backs/4)"
+        back_guarded "home_${2}_kbstyle" || true
+        continue
+      fi
+    fi
     if visible_tap "debt_home_${2}_$i" "$1"; then
       log "debt home row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
     fi
