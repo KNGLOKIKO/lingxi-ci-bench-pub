@@ -1,0 +1,21 @@
+12-23 07:02:03.421     0     0 I init    : Encryption policy of /data/anr set to ded5f2dea4fcfbab3157edc4b0402403 v2 modes 1/4 flags 0x2
+12-23 07:02:23.366   549   836 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-23 07:02:23.366   549   836 I WifiScanRequestProxy: Scanning is enabled
+12-23 07:02:23.366   549   836 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-23 07:02:24.670   911   911 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@abd98b2, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@2ec7003
+12-23 07:02:25.398  1117  1359 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-23 07:02:26.414   549   836 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-23 07:02:26.414   549   836 I WifiScanRequestProxy: Scanning is enabled
+12-23 07:02:26.414   549   836 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-23 07:02:35.355  2967  3106 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-23 07:02:51.808  1812  3934 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-23 07:02:54.539  1812  3934 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-23 07:03:08.541   549  1921 W ScanResultUtil: Empty or null ScanResult list
+12-23 07:03:08.541   549  1921 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-23 07:03:08.543   549  1921 W ScanResultUtil: Empty or null ScanResult list
+12-23 07:03:08.543   549  1921 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-23 07:03:08.543   549  1921 W ScanResultUtil: Empty or null ScanResult list
+12-23 07:03:08.544   549  1921 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-23 07:03:08.544   549  1921 W ScanResultUtil: Empty or null ScanResult list
+12-23 07:03:08.544   549  1921 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-23 07:04:05.359   549   569 E BLASTSyncEngine: WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
