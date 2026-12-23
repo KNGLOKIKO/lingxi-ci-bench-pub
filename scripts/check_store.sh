@@ -19,7 +19,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK store (spike117 plugin-store framework) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.142 (20270231)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.143 (20270232)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -425,6 +425,7 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$INDEX_LINE" in *"offlineFallback=1"*) IDX_OFFLINE_OK=1 ;; esac
     case "$INDEX_LINE" in *"restoreOff=1"*) IDX_RESTORE_OK=1 ;; esac
     case "$INDEX_LINE" in *"licenseMismatch=1"*) LIC_MISMATCH_OK=1 ;; esac
+    case "$INDEX_LINE" in *"officialKeys=1"*) OFFICIAL_KEYS_OK=1 ;; esac
   fi
 fi
 snap store_selftest; shot_log store_selftest
@@ -439,7 +440,7 @@ SENTINEL_OK=0
 
 dump_stats_diag final
 log "INSTALL_FLAGS parse_no_land=$PARSE_NOLAND_OK confirm_default_off=$CONFIRM_OFF_OK sig_tamper_reject=$SIG_REJECT_OK downgrade_reject=$DOWNGRADE_OK local_downgrade_confirm=$LOCAL_DOWN_OK diff_reconfirm=$DIFF_RECONFIRM_OK atomic_switch=$ATOMIC_OK smoke_rollback=$SMOKE_RB_OK legacy_migrate=$LEGACY_OK uninstall_retain=$RETAIN_OK tofu_mismatch=$TOFU_OK privacy=$PRIVACY_OK restore_off=$RESTORE_OK"
-log "INDEX_FLAGS index_sig_ok=$IDX_SIG_OK index_sig_tamper=$IDX_TAMPER_OK index_kid_unknown=$IDX_KID_OK seq_rollback=$IDX_ROLLBACK_OK seq_equal_ok=$IDX_EQUAL_OK index_expired=$IDX_EXPIRED_OK etag_304=$IDX_304_OK etag_200=$IDX_200_OK subfile_sha_mismatch=$IDX_SUBFILE_OK entry_manifest_mismatch=$IDX_ENTRY_OK download_sha_mismatch=$IDX_DL_OK revoke_block=$IDX_REVOKE_BLOCK_OK revoke_warn=$IDX_REVOKE_WARN_OK host_allowlist=$IDX_HOST_OK offline_fallback=$IDX_OFFLINE_OK privacy=$PRIVACY_OK restore_off=$IDX_RESTORE_OK"
+log "INDEX_FLAGS index_sig_ok=$IDX_SIG_OK index_sig_tamper=$IDX_TAMPER_OK index_kid_unknown=$IDX_KID_OK seq_rollback=$IDX_ROLLBACK_OK seq_equal_ok=$IDX_EQUAL_OK index_expired=$IDX_EXPIRED_OK etag_304=$IDX_304_OK etag_200=$IDX_200_OK subfile_sha_mismatch=$IDX_SUBFILE_OK entry_manifest_mismatch=$IDX_ENTRY_OK download_sha_mismatch=$IDX_DL_OK revoke_block=$IDX_REVOKE_BLOCK_OK revoke_warn=$IDX_REVOKE_WARN_OK host_allowlist=$IDX_HOST_OK offline_fallback=$IDX_OFFLINE_OK official_keys=${OFFICIAL_KEYS_OK:-0} privacy=$PRIVACY_OK restore_off=$IDX_RESTORE_OK"
 log "LICENSE_FLAGS license_missing_store_reject=${LIC_STORE_OK:-0} license_missing_local_warn=${LIC_LOCAL_OK:-0} license_mismatch=${LIC_MISMATCH_OK:-0} privacy=$PRIVACY_OK"
 log "STORE_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK schema1_old_pkg=$SCHEMA1_OK schema2_parse=$SCHEMA2_OK default_off=$DEFAULT_OFF_OK grant_toggle=$GRANT_OK domain_deny=$DOMAIN_OK ssrf_deny=$SSRF_OK hostver_gate=$HOSTVER_OK sig_ok=$SIG_OK sig_tamper=$SIG_TAMPER_OK diff_nonempty=$DIFF_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
@@ -462,7 +463,8 @@ if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$SCHEMA1_OK" = "1" ] && 
    [ "$IDX_REVOKE_BLOCK_OK" = "1" ] && [ "$IDX_REVOKE_WARN_OK" = "1" ] && \
    [ "$IDX_HOST_OK" = "1" ] && [ "$IDX_OFFLINE_OK" = "1" ] && \
    [ "$IDX_RESTORE_OK" = "1" ] && [ "${LIC_STORE_OK:-0}" = "1" ] && \
-   [ "${LIC_LOCAL_OK:-0}" = "1" ] && [ "${LIC_MISMATCH_OK:-0}" = "1" ]; then
+   [ "${LIC_LOCAL_OK:-0}" = "1" ] && [ "${LIC_MISMATCH_OK:-0}" = "1" ] && \
+   [ "${OFFICIAL_KEYS_OK:-0}" = "1" ]; then
   log "VERDICT store: PASS (framework + install + index v1, diag privacy)"
 else
   log "VERDICT store: FAIL (see STORE_FLAGS and shots)"
