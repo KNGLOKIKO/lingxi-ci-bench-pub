@@ -1,0 +1,105 @@
+=== lingxi-ci-bench ===
+run_id: 51233778673  checks: japanese
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check japanese starting (timeout 900s)
+
+=== CHECK japanese (spike107 octagram sentence japanese) ===
+expected version: 3.32.137 (20270226)
+japanese hiding overlay/keyboard before row search (selftest_stub)
+settings row (selftest_stub): top reached after 3 toward-top pass(es) - searching downward
+settings row tapped (selftest_stub pass 9 dir=down)
+diag proven (selftest_stub): jmdict: selftest state= count 0->1
+stub selftest line: 2026-12-23 03:06:16.864  jmdict: selftest state=NOT_DOWNLOADED stub=1 kanji=0 kana=3 probes=3
+japanese hiding overlay/keyboard before row search (model_1)
+settings row tapped (model_1 pass 1 dir=up)
+japanese hiding overlay/keyboard before row search (switch_on)
+virtual keyboard page opened (switch_on nav pass 1)
+japanese switch row found (switch_on pass 5) checked=false want=true
+JAPANESE_SHOT japanese_switch_switch_on_before.png bytes=307275 sha256=accf743c28ca389b9c0db964dcd8a09015dad0dd8a4e67c02fd8b2e993ebd836
+japanese switch after tap (switch_on) checked=true want=true
+JAPANESE_SHOT japanese_switch_switch_on_after.png bytes=322418 sha256=ce1181d3f0b3a86210802c43580f5e327dd4eb07d5d8f871e845a7d341eb883f
+diag proven (switch_on): jmdict: switch enabled=true count 0->1
+diag proven (deploy_on): jmdict: deploy ok=true count 0->1
+settings row (selftest_table pass 1): subpage marker=virtual-keyboard - Back to root (1/4)
+settings row (selftest_table): top reached after 3 toward-top pass(es) - searching downward
+settings row tapped (selftest_table pass 10 dir=down)
+diag proven (selftest_table): jmdict: selftest state= count 1->2
+table selftest line: 2026-12-23 03:07:58.338  jmdict: selftest state=READY stub=0 kanji=3 kana=3 probes=3
+JAPANESE_SHOT japanese_settings.png bytes=283099 sha256=42ba7cdf0a66c5184eb47aa227e36deb2006760fed6ded50542a5022851d6bb3
+japanese hiding overlay/keyboard before row search (switch_off)
+virtual keyboard page opened (switch_off nav pass 1)
+japanese switch row found (switch_off pass 5) checked=true want=false
+JAPANESE_SHOT japanese_switch_switch_off_before.png bytes=325153 sha256=bf7a525ce8ca0548994b1f129a15e919eaf9b6c49bb5849440700e517fe8301a
+japanese switch after tap (switch_off) checked=false want=false
+JAPANESE_SHOT japanese_switch_switch_off_after.png bytes=323923 sha256=25dee6ccdb48e3465eb2d89a5360ee81c0460f6a6df45cd6995eeae37c7761e9
+diag proven (switch_off): jmdict: switch enabled=false count 1->2
+japanese switch row visible (switch_reon nav pass 1)
+japanese switch row found (switch_reon pass 1) checked=false want=true
+JAPANESE_SHOT japanese_switch_switch_reon_before.png bytes=323923 sha256=25dee6ccdb48e3465eb2d89a5360ee81c0460f6a6df45cd6995eeae37c7761e9
+japanese switch after tap (switch_reon) checked=true want=true
+JAPANESE_SHOT japanese_switch_switch_reon_after.png bytes=330044 sha256=bc00f0874ec45f9a9e1bf12f59a0c7bf0690ee3c53dc4e80eaa43dce4cfef584
+diag proven (switch_reon): jmdict: switch enabled=true count 1->2
+japanese switch row visible (restore_off nav pass 1)
+japanese switch row found (restore_off pass 1) checked=true want=false
+JAPANESE_SHOT japanese_switch_restore_off_before.png bytes=325100 sha256=4b016e11152350a3cc83f2cefb4d7780ccc62925f59060cd48f2b10c3803a6c7
+japanese switch after tap (restore_off) checked=false want=false
+JAPANESE_SHOT japanese_switch_restore_off_after.png bytes=323871 sha256=d5ab79976952fc033627ae48f28394a4b235d32ec0760449ca08708ba03fc98a
+diag proven (restore_off): jmdict: switch enabled=false count 2->3
+diag jmdict lines:
+  2026-12-23 03:06:16.721  jmdict: selftest start state=NOT_DOWNLOADED
+  2026-12-23 03:06:16.864  jmdict: selftest state=NOT_DOWNLOADED stub=1 kanji=0 kana=3 probes=3
+  2026-12-23 03:06:33.161  jmdict: model state=DOWNLOADING size=2415664
+  2026-12-23 03:06:34.400  jmdict: model state=READY sha256=verified bytes=2415664 version=v0.2-20180712
+  2026-12-23 03:06:34.409  jmdict: model state=OFF reason=switch-off
+  2026-12-23 03:06:52.610  jmdict: switch enabled=false state=OFF
+  2026-12-23 03:07:11.706  jmdict: switch enabled=true state=OFF
+  2026-12-23 03:07:11.720  jmdict: model state=READY stub=0
+  2026-12-23 03:07:11.759  jmdict: deploy ok=true ms=35 state=READY
+  2026-12-23 03:07:58.171  jmdict: selftest start state=READY
+  2026-12-23 03:07:58.338  jmdict: selftest state=READY stub=0 kanji=3 kana=3 probes=3
+  2026-12-23 03:08:33.907  jmdict: switch enabled=false state=READY
+  2026-12-23 03:08:33.928  jmdict: model state=OFF stub=1
+  2026-12-23 03:08:33.955  jmdict: deploy ok=true ms=27 state=OFF
+  2026-12-23 03:08:48.259  jmdict: switch enabled=true state=OFF
+  2026-12-23 03:08:48.272  jmdict: model state=READY stub=0
+  2026-12-23 03:08:48.320  jmdict: deploy ok=true ms=48 state=READY
+  2026-12-23 03:09:03.792  jmdict: switch enabled=false state=READY
+  2026-12-23 03:09:03.806  jmdict: model state=OFF stub=1
+  2026-12-23 03:09:03.838  jmdict: deploy ok=true ms=17 state=OFF
+JAPANESE_FLAGS sentinel=1 stub=1 kana=1 download=1 switch_on=1 kanji=1 roundtrip=1 restore=1 privacy=1
+VERDICT japanese: PASS (stub kana-only, JMdict download READY verified, switch on deploy, kanji candidates via self-test, roundtrip, restore off, diag carries no probe text)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

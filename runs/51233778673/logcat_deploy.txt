@@ -1,0 +1,100 @@
+12-23 03:09:04.308  4212  8339 I rime.trime: Pass 1: total 0 entries collected.
+12-23 03:09:04.308  4212  8339 I rime.trime: num unique syllables: 0
+12-23 03:09:04.308  4212  8339 I rime.trime: num of entries to encode: 0
+12-23 03:09:04.308  4212  8339 I rime.trime: collecting entries from /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/japanese.jmdict.dict.yaml
+12-23 03:09:04.311  4212  8339 I rime.trime: Pass 1: total 0 entries collected.
+12-23 03:09:04.311  4212  8339 I rime.trime: num unique syllables: 0
+12-23 03:09:04.311  4212  8339 I rime.trime: num of entries to encode: 0
+12-23 03:09:04.311  4212  8339 I rime.trime: collecting entries from /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/japanese.kana.dict.yaml
+12-23 03:09:04.312  4212  8339 I rime.trime: Pass 1: total 594 entries collected.
+12-23 03:09:04.312  4212  8339 I rime.trime: num unique syllables: 281
+12-23 03:09:04.312  4212  8339 I rime.trime: num of entries to encode: 0
+12-23 03:09:04.312  4212  8339 I rime.trime: Pass 2: total 594 entries collected.
+12-23 03:09:04.312  4212  8339 I rime.trime: Pass 3: total 594 entries collected.
+12-23 03:09:04.316  4212  8339 I rime.trime: building table.
+12-23 03:09:04.319  4212  8339 I rime.trime: num syllables: 281
+12-23 03:09:04.319  4212  8339 I rime.trime: num entries: 594
+12-23 03:09:04.319  4212  8339 I rime.trime: estimated file size: 51104
+12-23 03:09:04.319  4212  8339 I rime.trime: creating file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.table.bin'.
+12-23 03:09:04.319  4212  8339 I rime.trime: opening file for read/write access.
+12-23 03:09:04.319  4212  8339 I rime.trime: creating metadata.
+12-23 03:09:04.319  4212  8339 I rime.trime: creating syllabary.
+12-23 03:09:04.319  4212  8339 I rime.trime: creating table index.
+12-23 03:09:04.319  4212  8339 I rime.trime: saving table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.table.bin
+12-23 03:09:04.319  4212  8339 I rime.trime: shrinking file to fit data size. capacity: 51104
+12-23 03:09:04.319  4212  8339 I rime.trime: resize file to: 15180
+12-23 03:09:04.319  4212  8339 I rime.trime: building reversedb...
+12-23 03:09:04.320  4212  8339 I rime.trime: overwriting file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.reverse.bin'.
+12-23 03:09:04.320  4212  8339 I rime.trime: resize file to: 13296
+12-23 03:09:04.352  4212  8339 I rime.trime: opening file for read/write access.
+12-23 03:09:04.352  4212  8339 I rime.trime: saving reverse file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.reverse.bin
+12-23 03:09:04.352  4212  8339 I rime.trime: shrinking file to fit data size. capacity: 13296
+12-23 03:09:04.352  4212  8339 I rime.trime: resize file to: 12336
+12-23 03:09:04.352  4212  8339 I rime.trime: building prism...
+12-23 03:09:04.352  4212  8339 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.schema.yaml'.
+12-23 03:09:04.362  4212  8339 I rime.trime: creating file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.prism.bin'.
+12-23 03:09:04.362  4212  8339 I rime.trime: opening file for read/write access.
+12-23 03:09:04.362  4212  8339 I rime.trime: saving prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/japanese.prism.bin
+12-23 03:09:04.362  4212  8339 I rime.trime: shrinking file to fit data size. capacity: 16988
+12-23 03:09:04.362  4212  8339 I rime.trime: resize file to: 10428
+12-23 03:09:04.362  4212  8339 I rime.trime: unit 'japanese' is ready.
+12-23 03:09:04.362  4212  8328 I rime.trime: compiling unit 'double_pinyin'.
+12-23 03:09:04.362  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin.schema.yaml
+12-23 03:09:04.413  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.413  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin.prism.bin
+12-23 03:09:04.413  4212  8328 I rime.trime: found double array image of size 1024.
+12-23 03:09:04.413  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.413  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin.schema.yaml (3151283324)
+12-23 03:09:04.413  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.413  4212  8328 I rime.trime: unit 'double_pinyin' is ready.
+12-23 03:09:04.413  4212  8328 I rime.trime: compiling unit 'double_pinyin_abc'.
+12-23 03:09:04.413  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_abc.schema.yaml
+12-23 03:09:04.468  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.468  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_abc.prism.bin
+12-23 03:09:04.468  4212  8328 I rime.trime: found double array image of size 1024.
+12-23 03:09:04.469  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.469  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_abc.schema.yaml (1259187732)
+12-23 03:09:04.469  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.472  4212  8328 I rime.trime: unit 'double_pinyin_abc' is ready.
+12-23 03:09:04.472  4212  8328 I rime.trime: compiling unit 'double_pinyin_flypy'.
+12-23 03:09:04.472  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_flypy.schema.yaml
+12-23 03:09:04.523  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.523  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_flypy.prism.bin
+12-23 03:09:04.523  4212  8328 I rime.trime: found double array image of size 1024.
+12-23 03:09:04.523  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.523  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_flypy.schema.yaml (2849338076)
+12-23 03:09:04.523  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.523  4212  8328 I rime.trime: unit 'double_pinyin_flypy' is ready.
+12-23 03:09:04.523  4212  8328 I rime.trime: compiling unit 'double_pinyin_mspy'.
+12-23 03:09:04.523  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.schema.yaml
+12-23 03:09:04.566  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.566  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.prism.bin
+12-23 03:09:04.566  4212  8328 I rime.trime: found double array image of size 1024.
+12-23 03:09:04.566  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.566  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_mspy.schema.yaml (3173738925)
+12-23 03:09:04.566  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.567  4212  8328 I rime.trime: unit 'double_pinyin_mspy' is ready.
+12-23 03:09:04.567  4212  8328 I rime.trime: compiling unit 'double_pinyin_pyjj'.
+12-23 03:09:04.567  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.schema.yaml
+12-23 03:09:04.611  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.612  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.prism.bin
+12-23 03:09:04.612  4212  8328 I rime.trime: found double array image of size 1024.
+12-23 03:09:04.612  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.612  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/double_pinyin_pyjj.schema.yaml (1992456415)
+12-23 03:09:04.612  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.612  4212  8328 I rime.trime: unit 'double_pinyin_pyjj' is ready.
+12-23 03:09:04.612  4212  8328 I rime.trime: compiling unit 't9_pinyin'.
+12-23 03:09:04.612  4212  8328 I rime.trime: compiling dictionary for /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.schema.yaml
+12-23 03:09:04.655  4212  8328 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.table.bin
+12-23 03:09:04.655  4212  8328 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.prism.bin
+12-23 03:09:04.655  4212  8328 I rime.trime: found double array image of size 512.
+12-23 03:09:04.655  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/shared/pinyin_simp.dict.yaml[1 file(s)] (356340185)
+12-23 03:09:04.655  4212  8328 I rime.trime: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/t9_pinyin.schema.yaml (3744994478)
+12-23 03:09:04.655  4212  8328 I rime.trime: loading reversedb: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/pinyin_simp.reverse.bin
+12-23 03:09:04.656  4212  8328 I rime.trime: unit 't9_pinyin' is ready.
+12-23 03:09:04.656  4212  8328 I rime.trime: finished updating schemas: 11 success, 0 failure.
+12-23 03:09:04.656  4212  8328 I rime.trime: loading config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-23 03:09:04.656  4212  8328 I rime.trime: write: var/last_build_time
+12-23 03:09:04.656  4212  8328 I rime.trime: saving config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-23 03:09:04.656  4212  8328 I rime.trime: clean up trash.
+12-23 03:09:04.657  4212  8328 I rime.trime: 3 tasks ran: 3 success, 0 failure.
