@@ -292,6 +292,15 @@ fi
 # ---------- 3. cross-supplier: judge-only invoke ----------
 DEGRADE_BEFORE=$(diag_count "empty-key degrade")
 DRAFT_NOKEY_BEFORE=$(diag_count "draft: provider=agnes outcome=failed")
+# run72: diag lines live in the pinned section at the head of
+# jevstatus.txt, so tail-N windows over the whole file never see
+# them (poll ran the full 90s, cross_supplier=0 despite degrade
+# reply=0 + vision primary=no-key source=judge in diag). Judge by
+# count deltas over the whole file instead of tail windows.
+PRIMARY_NOKEY_BEFORE=$(diag_cat | grep -cE "primary=no-key|kind=no-key.*source=(reply|none)" || true)
+case "$PRIMARY_NOKEY_BEFORE" in ''|*[!0-9]*) PRIMARY_NOKEY_BEFORE=0 ;; esac
+AGNES_JUDGE_BEFORE=$(diag_cat | grep -cE "provider=agnes.*source=judge" || true)
+case "$AGNES_JUDGE_BEFORE" in ''|*[!0-9]*) AGNES_JUDGE_BEFORE=0 ;; esac
 if open_fixture && raise_kb cross; then
   if tap_jev cross; then
     # vision primary no-key -> openrouter fallback with fake judge
@@ -300,7 +309,7 @@ if open_fixture && raise_kb cross; then
     for i in $(seq 1 18); do
       sleep 5
       if [ "$(diag_count 'empty-key degrade')" -gt "$DEGRADE_BEFORE" ] && \
-         diag_cat | tail -40 | grep -qE "kind=(no-key|key)"; then
+         [ "$(diag_cat | grep -cE 'primary=no-key|kind=no-key.*source=(reply|none)' || true)" -gt "$PRIMARY_NOKEY_BEFORE" ]; then
         break
       fi
     done
@@ -315,10 +324,15 @@ if open_fixture && raise_kb cross; then
     # OpenRouter fallback kind=key status=401 source=judge (same
     # supplier), draft never runs. Accept that or a reply no-key
     # line; reject any Agnes line carrying the judge key source.
+    PRIMARY_NOKEY_AFTER=$(diag_cat | grep -cE "primary=no-key|kind=no-key.*source=(reply|none)" || true)
+    case "$PRIMARY_NOKEY_AFTER" in ''|*[!0-9]*) PRIMARY_NOKEY_AFTER=0 ;; esac
+    AGNES_JUDGE_AFTER=$(diag_cat | grep -cE "provider=agnes.*source=judge" || true)
+    case "$AGNES_JUDGE_AFTER" in ''|*[!0-9]*) AGNES_JUDGE_AFTER=0 ;; esac
+    log "cross counts degrade $DEGRADE_BEFORE->$(diag_count 'empty-key degrade') primary_nokey $PRIMARY_NOKEY_BEFORE->$PRIMARY_NOKEY_AFTER agnes_judge $AGNES_JUDGE_BEFORE->$AGNES_JUDGE_AFTER"
     if [ "$(diag_count 'empty-key degrade')" -gt "$DEGRADE_BEFORE" ] && \
        diag_cat | grep -F "empty-key degrade" | tail -1 | grep -q "reply=0" && \
-       diag_cat | tail -60 | grep -qE "primary=no-key|kind=no-key.*source=(reply|none)" && \
-       ! diag_cat | tail -60 | grep -qE "provider=agnes.*source=judge"; then
+       [ "$PRIMARY_NOKEY_AFTER" -gt "$PRIMARY_NOKEY_BEFORE" ] && \
+       [ "$AGNES_JUDGE_AFTER" -le "$AGNES_JUDGE_BEFORE" ]; then
       CROSS_OK=1
     fi
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
