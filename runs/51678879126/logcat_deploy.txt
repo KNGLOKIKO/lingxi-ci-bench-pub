@@ -1,0 +1,100 @@
+12-24 22:34:24.986  3900  5405 E rime.trime: error opening gram db '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/zh-hans-t-essay-bgw.gram'.
+12-24 22:34:24.986  3900  5405 E rime.trime: failed to load grammar database: zh-hans-t-essay-bgw
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=translator prescription='script_translator' class='script_translator' namespace='translator' cost_us=16178 cost_ms=16.178 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: loading dictionary 'english'.
+12-24 22:34:24.986  3900  5405 I rime.trime: loading table file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.table.bin
+12-24 22:34:24.986  3900  5405 I rime.trime: loading prism file: /storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/build/english.prism.bin
+12-24 22:34:24.986  3900  5405 I rime.trime: found double array image of size 210688.
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=translator prescription='table_translator@english' class='table_translator' namespace='english' cost_us=215 cost_ms=0.215 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=translator prescription='reverse_lookup_translator' class='reverse_lookup_translator' namespace='translator' cost_us=3 cost_ms=0.003 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@date_time_translator' class='lua_translator' namespace='date_time_translator' cost_us=12 cost_ms=0.012 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=translator prescription='lua_translator@calculator_translator' class='lua_translator' namespace='calculator_translator' cost_us=2 cost_ms=0.002 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=filter prescription='simplifier@emoji_suggestion' class='simplifier' namespace='emoji_suggestion' cost_us=48 cost_ms=0.048 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=filter prescription='simplifier' class='simplifier' namespace='filter' cost_us=31 cost_ms=0.031 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: [ComponentTiming] type=filter prescription='lua_filter@jev_kaomoji_filter' class='lua_filter' namespace='jev_kaomoji_filter' cost_us=6 cost_ms=0.006 success=1
+12-24 22:34:24.986  3900  5405 I rime.trime: ConcreteEngine::InitializeOptions
+12-24 22:34:24.986  3900  5405 I rime.trime: found switch option: ascii_mode, reset: 0
+12-24 22:34:24.986  3900  5405 I rime.trime: updated option: ascii_mode
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: full_shape, reset: -1
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: ascii_punct, reset: -1
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: prediction, reset: 1
+12-24 22:34:24.987  3900  5405 I rime.trime: updated option: prediction
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: kaomoji_suggestion, reset: 1
+12-24 22:34:24.987  3900  5405 I rime.trime: updated option: kaomoji_suggestion
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: simplification, reset: 0
+12-24 22:34:24.987  3900  5405 I rime.trime: updated option: simplification
+12-24 22:34:24.987  3900  5405 I rime.trime: found switch option: emoji_suggestion, reset: 1
+12-24 22:34:24.987  3900  5405 I rime.trime: updated option: emoji_suggestion
+12-24 22:34:24.987  3900  5405 I rime.trime: write: var/previously_selected_schema
+12-24 22:34:24.988  3900  5405 I rime.trime: write: var/schema_access_time/pinyin_simp
+12-24 22:34:24.988  3900  5405 I rime.trime: saving config file '/storage/emulated/0/Android/data/com.lingxi.inputmethod/files/rime/user.yaml'.
+12-24 22:34:24.991  3900  5405 I rime.trime: simulate key sequence: nihao
+12-24 22:34:24.991  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.013  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.013  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.013  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.013  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.030  3900  5405 I rime.trime: simulate key sequence: zongguo
+12-24 22:34:25.030  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.030  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.030  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.031  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.031  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.032  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.032  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.036  3900  5405 I rime.trime: simulate key sequence: lanfang
+12-24 22:34:25.036  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.036  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.036  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.037  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.037  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.038  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.038  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.045  3900  5405 I rime.trime: simulate key sequence: heiji
+12-24 22:34:25.045  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.046  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.046  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.046  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.046  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.064  3900  5405 I rime.trime: simulate key sequence: beijin
+12-24 22:34:25.064  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.064  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.065  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.065  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.065  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.065  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.070  3900  5405 I rime.trime: simulate key sequence: len
+12-24 22:34:25.071  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.071  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:25.071  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:34:34.003  5781  5812 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-24 22:34:34.967  5861  6174 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-24 22:34:34.972  5861  6174 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-24 22:34:37.950  3900  5405 I rime.trime: updated option: soft_cursor
+12-24 22:34:54.970  3517  3517 I BgTaskExecutorImpl: Starting PERIODIC background task MDD_MAINTENANCE_TASK.
+12-24 22:34:55.025  3517  3608 I A       : NGA Sync: MDD Task: MDD.MAINTENANCE.PERIODIC.GCM.TASK done.
+12-24 22:35:25.512  5861  5972 I Icing   : MaintenanceDriver: Registering all GCM Tasks.
+12-24 22:35:25.551  5781  5946 I LSR     : Cancelling periodic location reporting maintenance task [CONTEXT service_id=277 ]
+12-24 22:35:26.618  5861  6723 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.pulp.PulpMddMaintenanceService.PulpMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-24 22:35:26.620  5861  6723 I SemanticLocation: [Scheduler] Periodic Task com.google.android.gms.semanticlocationhistory.federated.regionfetcher.RegionMddMaintenanceService.RegionMddMaintenanceTask is scheduled to run EVERY_DAY [CONTEXT service_id=173 ]
+12-24 22:37:56.219  3900  5405 I rime.trime: updated option: soft_cursor
+12-24 22:37:58.216  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.217  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.439  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.441  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.686  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.691  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.914  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:58.917  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.148  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.151  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.387  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.389  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.613  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.617  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.839  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:37:59.841  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:38:00.093  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:38:00.097  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:38:00.315  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')
+12-24 22:38:00.318  3900  5405 E rime.trime: LuaProcessor::ProcessKeyEvent of *calc_keys error(2): ...data/com.lingxi.inputmethod/files/rime/lua/calc_keys.lua:51: attempt to call a number value (method 'keycode')

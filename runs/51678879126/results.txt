@@ -1,0 +1,150 @@
+=== lingxi-ci-bench ===
+run_id: 51678879126  checks: revoke,store
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+dump_ui (pre_wizard): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (pre_wizard): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check revoke starting (timeout 900s)
+
+=== CHECK revoke (store revocation drill) ===
+expected sentinel: logging enabled version=3.32.146 (20270235)
+screen 1080x2400
+live index: seq/revocations/actions = 4 3 block-install,disable,warn
+PHASE=drill
+SENTINEL_OK=1 (diag pinned section, 3.32.146 (20270235))
+drill-disable zip downloaded sha256=92f0ac98cb41901231b08185684e83bbfdeb4142078f9da645d1efc79ccd6f7e
+revoke hiding overlay/keyboard before row search (script_plugins)
+back sent (hide_script_plugins, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+revoke home row (script_plugins): top reached after 3 toward-top pass(es) - searching downward
+revoke home row tapped (script_plugins pass 5 dir=down)
+revoke page row tapped (import_btn pass 1 dir=up)
+REVOKE_SHOT revoke_picker.png bytes=92731 sha256=e7e27c7788c197de0ea90404aa3f30669295d06fc666fdc918e6ed7f49ad1a2a
+drill-disable file picked (attempt 1)
+REVOKE_SHOT revoke_consent.png bytes=141675 sha256=1d359f0fc9b451542f12583bbca9e91508ed0df196e2bf4fea878c6768b8f75a
+consent Install tapped
+REVOKE_SHOT revoke_import_result.png bytes=133743 sha256=62479bbfca754c87d4ec6c92cc79dcae575183fa7b1d8e5dfe4f25b4e3dc8211
+IMPORT_OK=1
+REVOKE_SHOT revoke_manage_before.png bytes=126603 sha256=66334bba8bf03d3336d34c89a5fe1063f1bdd5d2180498143401678850f3f528
+drill-disable switch before store visit: true true 103 1219
+BEFORE_OK=1
+revoke home row (plugin_store pass 1): Script plugins subpage - Back to root (1/4)
+back sent (home_plugin_store_scriptplugins, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+revoke home row tapped (plugin_store pass 2 dir=up)
+diag proven (store_fetch): store: index fetch result=(ok|not_modified) seq=4
+REVOKE_SHOT revoke_store_1.png bytes=255462 sha256=36c90c2d7d3212906777f54c80a4004327c708abf91aab94d0a886e0bbe42d62
+revoke collect (store pass 2): dump unchanged stall=1
+revoke collect (store pass 3): dump unchanged stall=2
+revoke collect (store): passes=2 shots=1 bottom=1 union_lines=57
+STORE_SEQ_OK=1
+store buttons (revoke_collect_store_1): warn=[true 540 1104] block=[false 540 1472] disable=[false 540 1840]
+store buttons (revoke_collect_store_2): warn=[true 540 1104] block=[false 540 1472] disable=[false 540 1840]
+store buttons (revoke_collect_store_3): warn=[true 540 1104] block=[false 540 1472] disable=[false 540 1840]
+WARN_ROW_OK=1 WARN_BTN_OK=1 BLOCK_ROW_OK=1 BLOCK_BTN_OK=1 DISABLE_ROW_OK=1 DISABLE_BTN_OK=1
+block button for tap attempt: false 540 1472
+REVOKE_SHOT revoke_block_tapped.png bytes=255465 sha256=bbb1d78b6b2e65b470b1d0d14fd784dc58cc39eaecc8179ee295dd18cb672033
+BLOCK_TAP_OK=1
+warn button for install: true 540 1104
+REVOKE_SHOT revoke_warn_detail.png bytes=251714 sha256=488c3180af0d76236f88134c4ce5b0c0c44062b07a406bbbd18300505e60db04
+warn detail Install tapped (download starts)
+REVOKE_SHOT revoke_warn_consent.png bytes=226671 sha256=6fafdefd7156afccf9dda7722beba084a6f3cb29d8c2b236348db2a7ed1e05aa
+warn consent Install tapped
+REVOKE_SHOT revoke_warn_result.png bytes=212435 sha256=3b194d655155f20d5ded3b48913a9d64ff903581f4a0004f4c5704932488966a
+WARN_INSTALL_OK=1
+diag proven (revoke_applied): store: index revoke applied=
+DIAG_REVOKE_OK=1
+revoke home row (script_plugins_after pass 1): Plugin store subpage - Back to root (1/4)
+back sent (home_script_plugins_after_pluginstore, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+revoke home row tapped (script_plugins_after pass 2 dir=up)
+REVOKE_SHOT revoke_manage_1.png bytes=215057 sha256=87fde4ba369bf749d47cc8699709d7598f3801aa8539e1702e37f55433e8c53f
+revoke collect (manage pass 2): dump unchanged stall=1
+revoke collect (manage pass 3): dump unchanged stall=2
+revoke collect (manage): passes=2 shots=1 bottom=1 union_lines=81
+manage switches (revoke_collect_manage_1): disable=[false false 103 1266] warn=[true true 103 2061]
+manage switches (revoke_collect_manage_2): disable=[false false 103 1266] warn=[true true 103 2061]
+manage switches (revoke_collect_manage_3): disable=[false false 103 1266] warn=[true true 103 2061]
+disable switch before re-open attempt: false false 103 1266
+REVOKE_SHOT revoke_manage_reopen.png bytes=234339 sha256=2ec574c56a78d15c48d260a6b5d0bae9c4266045c46a372e65c09f29597e0c5a
+disable switch after re-open attempt: false false 103 1266
+DISABLE_MANAGE_OK=1 WARN_MANAGE_OK=1 SWITCH_LOCK_OK=1
+back sent (revoke_exit_1, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+REVOKE_DIAG 2026-12-24 22:35:53.161  store: install smoke=1
+REVOKE_DIAG 2026-12-24 22:35:53.172  store: import schema=2 tier=OFFICIAL declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+REVOKE_DIAG 2026-12-24 22:35:53.174  store: install version=1.0.0 state=ENABLED result=atomic_switch
+REVOKE_DIAG 2026-12-24 22:35:53.176  store: install state=DISABLED result=state
+REVOKE_DIAG 2026-12-24 22:35:53.177  store: install state=ENABLED result=state
+REVOKE_DIAG 2026-12-24 22:36:18.017  store: index fetch result=ok seq=4 entries=4 skipped=0
+REVOKE_DIAG 2026-12-24 22:36:18.018  store: index revoke applied=1
+REVOKE_DIAG 2026-12-24 22:36:51.824  store: install smoke=1
+REVOKE_DIAG 2026-12-24 22:36:51.834  store: import schema=2 tier=OFFICIAL declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+REVOKE_DIAG 2026-12-24 22:36:51.837  store: install version=1.0.0 state=ENABLED result=atomic_switch
+REVOKE_DIAG 2026-12-24 22:36:51.839  store: install state=DISABLED result=state
+REVOKE_DIAG 2026-12-24 22:36:51.840  store: install state=ENABLED result=state
+REVOKE_DIAG 2026-12-24 22:36:52.522  store: index fetch result=ok seq=4 entries=4 skipped=0
+REVOKE_DIAG 2026-12-24 22:36:52.523  store: index revoke applied=1
+REVOKE_FLAGS phase=drill sentinel=1 import=1 before_enabled=1 store_seq=1 warn_row=1 warn_button=1 block_row=1 block_button=1 block_tap_no_detail=1 disable_row=1 disable_button=1 warn_install=1 warn_manage=1 disable_manage=1 switch_locked=1 diag_revoke=1 privacy=1
+REVOKE_RECOVERY_FLAGS phase=drill sentinel=1 import=1 before_enabled=1 store_seq=1 rec_store=0 rec_manage=0 privacy=1
+VERDICT revoke: PASS (drill seq4 warn/block-install/disable end to end; adjudicator must eyeball revoke_*.png)
+check store starting (timeout 900s)
+
+=== CHECK store (spike117 plugin-store framework) ===
+expected version: 3.32.146 (20270235)
+host page marker seen (store_off pass 3)
+keyboard ready (store_off): frame=[0 1436 1080 2400] h=964
+store diag before selftest: 14
+settings row NOT found (selftest)
+STORE_SHOT store_selftest.png bytes=286867 sha256=b08b3bfa2d3dc4079a061382a960248ce4e10d7646d262b5933c9aa4b22c210c
+STORE_DIAG_DUMP begin (final)
+STORE_DIAG 2026-12-24 22:35:53.161  store: install smoke=1
+STORE_DIAG 2026-12-24 22:35:53.172  store: import schema=2 tier=OFFICIAL declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+STORE_DIAG 2026-12-24 22:35:53.174  store: install version=1.0.0 state=ENABLED result=atomic_switch
+STORE_DIAG 2026-12-24 22:35:53.176  store: install state=DISABLED result=state
+STORE_DIAG 2026-12-24 22:35:53.177  store: install state=ENABLED result=state
+STORE_DIAG 2026-12-24 22:36:18.017  store: index fetch result=ok seq=4 entries=4 skipped=0
+STORE_DIAG 2026-12-24 22:36:18.018  store: index revoke applied=1
+STORE_DIAG 2026-12-24 22:36:51.824  store: install smoke=1
+STORE_DIAG 2026-12-24 22:36:51.834  store: import schema=2 tier=OFFICIAL declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+STORE_DIAG 2026-12-24 22:36:51.837  store: install version=1.0.0 state=ENABLED result=atomic_switch
+STORE_DIAG 2026-12-24 22:36:51.839  store: install state=DISABLED result=state
+STORE_DIAG 2026-12-24 22:36:51.840  store: install state=ENABLED result=state
+STORE_DIAG 2026-12-24 22:36:52.522  store: index fetch result=ok seq=4 entries=4 skipped=0
+STORE_DIAG 2026-12-24 22:36:52.523  store: index revoke applied=1
+STORE_DIAG_DUMP end (final)
+INSTALL_FLAGS parse_no_land=0 confirm_default_off=0 sig_tamper_reject=0 downgrade_reject=0 local_downgrade_confirm=0 diff_reconfirm=0 atomic_switch=0 smoke_rollback=0 legacy_migrate=0 uninstall_retain=0 tofu_mismatch=0 privacy=1 restore_off=0
+INDEX_FLAGS index_sig_ok=0 index_sig_tamper=0 index_kid_unknown=0 seq_rollback=0 seq_equal_ok=0 index_expired=0 etag_304=0 etag_200=0 subfile_sha_mismatch=0 entry_manifest_mismatch=0 download_sha_mismatch=0 revoke_block=0 revoke_warn=0 host_allowlist=0 offline_fallback=0 official_keys=0 privacy=1 restore_off=0
+LICENSE_FLAGS license_missing_store_reject=0 license_missing_local_warn=0 license_mismatch=0 privacy=1
+STORE_FLAGS sentinel=1 kb=1 schema1_old_pkg=0 schema2_parse=0 default_off=0 grant_toggle=0 domain_deny=0 ssrf_deny=0 hostver_gate=0 sig_ok=0 sig_tamper=0 diff_nonempty=0 privacy=1
+VERDICT store: FAIL (see STORE_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
