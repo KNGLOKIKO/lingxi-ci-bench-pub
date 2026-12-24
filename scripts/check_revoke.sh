@@ -232,6 +232,37 @@ tap_home_row() { # $1 = anchored regex, $2 = label
         continue
       fi
     fi
+    # run74: clear-top relaunch does not pop the Script plugins
+    # fragment either, and lib settings_subpage_marker has no
+    # entry for it: after the local import the plugin_store
+    # search scrolled the manage page (Import plugin package
+    # button + drill row) to its bottom and never reached the
+    # home list, so the store page (the revocation trigger)
+    # never opened and the following store check inherited the
+    # same subpage. Back out of the two known plugin subpages
+    # explicitly, unless that subpage is the target itself.
+    case "$2" in
+      script_plugins*) ;;
+      *)
+        if [ "$backs" -lt 4 ] && dump_has "revoke_home_${2}_$i" \
+            "Import plugin package"; then
+          backs=$((backs + 1))
+          log "revoke home row ($2 pass $i): Script plugins subpage - Back to root ($backs/4)"
+          back_guarded "home_${2}_scriptplugins" || true
+          continue
+        fi ;;
+    esac
+    case "$2" in
+      plugin_store*) ;;
+      *)
+        if [ "$backs" -lt 4 ] && dump_has "revoke_home_${2}_$i" \
+            "Refresh index|\\u5237\\u65b0\\u7d22\\u5f15"; then
+          backs=$((backs + 1))
+          log "revoke home row ($2 pass $i): Plugin store subpage - Back to root ($backs/4)"
+          back_guarded "home_${2}_pluginstore" || true
+          continue
+        fi ;;
+    esac
     if visible_tap "revoke_home_${2}_$i" "$1"; then
       log "revoke home row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
     fi
@@ -744,6 +775,18 @@ if [ "$PHASE_OK" = "1" ]; then
     log "REC_STORE_OK=$REC_STORE_OK REC_MANAGE_OK=$REC_MANAGE_OK"
   fi
 fi
+
+# run74: leave the settings root behind, not a plugin subpage,
+# so a following check in the same run starts from home.
+for _exit_i in 1 2 3; do
+  dump_ui "revoke_exit_$_exit_i" || break
+  if dump_has "revoke_exit_$_exit_i" "Import plugin package" || \
+     dump_has "revoke_exit_$_exit_i" "Refresh index|\\u5237\\u65b0\\u7d22\\u5f15"; then
+    back_guarded "revoke_exit_$_exit_i" || break
+  else
+    break
+  fi
+done
 
 # Diag privacy: plugin ids never enter store: diag lines.
 PRIVACY_OK=1
