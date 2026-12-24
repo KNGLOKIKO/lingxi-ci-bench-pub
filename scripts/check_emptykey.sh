@@ -4,7 +4,7 @@
 # on a self-use build the guard never fires and this check FAILs
 # by design (that is the point: it proves the formal shape).
 # Criteria (empty-key-firstuse-plan + consult additions):
-#   sentinel     diag pinned version line 3.32.145 (20270234)
+#   sentinel     diag pinned version line 3.32.146 (20270235)
 #   jev_guide    fresh data, tap JEV: guide card shot + diag
 #                "empty-key guard ... action=guide", zero capture /
 #                vision request lines added, no spinner terminal
@@ -37,7 +37,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK emptykey (spike145 formal empty-key first use) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.145 (20270234)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.146 (20270235)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
@@ -255,6 +255,7 @@ if find_in_settings "判断服务 API Key" judge_row; then
       dump_ui emptykey_secret_typed
       # password field: the fake key must not be readable in dump
       if $UI find-text "$EV/emptykey_secret_typed.xml" "$FAKE_KEY" >/dev/null 2>&1; then
+        SECRET_LEAK=1
         log "secret dialog dump LEAKS fake key in plain text"
       else
         log "secret dialog dump does not expose fake key"
@@ -281,6 +282,12 @@ if [ "$(diag_count "$FAKE_KEY")" != "0" ]; then
   log "diag LEAKS fake key"
   SUMMARY_OK=0
 fi
+# run71: dialog showed the fake key in plain text (shot + dump);
+# masking is part of the criterion, not just a log line.
+if [ "${SECRET_LEAK:-0}" = "1" ]; then
+  log "secret field not masked: summary_last4 fails"
+  SUMMARY_OK=0
+fi
 
 # ---------- 3. cross-supplier: judge-only invoke ----------
 DEGRADE_BEFORE=$(diag_count "empty-key degrade")
@@ -304,9 +311,14 @@ if open_fixture && raise_kb cross; then
     # reply primary must be no-key/source=reply (nothing sent to
     # Agnes with the OpenRouter key) OR the whole draft settled via
     # fallback with primary=no-key recorded.
+    # run71 shape: degrade reply=0, vision primary=no-key then
+    # OpenRouter fallback kind=key status=401 source=judge (same
+    # supplier), draft never runs. Accept that or a reply no-key
+    # line; reject any Agnes line carrying the judge key source.
     if [ "$(diag_count 'empty-key degrade')" -gt "$DEGRADE_BEFORE" ] && \
        diag_cat | grep -F "empty-key degrade" | tail -1 | grep -q "reply=0" && \
-       diag_cat | tail -60 | grep -qE "kind=no-key.*source=(reply|none)"; then
+       diag_cat | tail -60 | grep -qE "primary=no-key|kind=no-key.*source=(reply|none)" && \
+       ! diag_cat | tail -60 | grep -qE "provider=agnes.*source=judge"; then
       CROSS_OK=1
     fi
     adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
@@ -350,15 +362,19 @@ if [ "$CLOUD_ON" = "1" ] && open_fixture && raise_kb translate; then
   if kb_visible emptykey_translate_toolbar; then
     Y=$((KB_LOC_TOP - 595 * SH / 2400))
     tap_xy $((SW * 417 / 1000)) "$Y"; sleep 3
-    adb shell input text "hello" >/dev/null 2>&1
+    # run71: bare "hello" stayed in pinyin composition, strip never
+    # fired. Commit with space+period (check_translate shape).
+    TB_BEFORE=$(diag_count 'TB_RESULT')
+    adb shell input text "hello%sworld." >/dev/null 2>&1
     for i in $(seq 1 12); do
       sleep 3
-      [ "$(diag_count 'TB_RESULT')" -gt 0 ] && \
+      [ "$(diag_count 'TB_RESULT')" -gt "$TB_BEFORE" ] && \
         diag_cat | grep -F "TB_RESULT" | tail -1 | grep -q "kind=no-key" && break
     done
     snap emptykey_translate_cloud; shot_log emptykey_translate_cloud
     log "tb diag: $(diag_last 'TB_RESULT')"
-    if diag_cat | grep -F "TB_RESULT" | tail -3 | grep -q "kind=no-key"; then
+    if [ "$(diag_count 'TB_RESULT')" -gt "${TB_BEFORE:-0}" ] && \
+       diag_cat | grep -F "TB_RESULT" | tail -1 | grep -q "kind=no-key"; then
       TRANSLATE_OK=1
     fi
   fi
@@ -385,9 +401,9 @@ if open_fixture && raise_kb polish; then
     if tap_toolbar_pm "$SW" "$SH" 83 "toolbar grid emptykey polish try$try" emptykey_polish_probe; then
       sleep 3
       if [ "$try" = "1" ]; then
-        tap_xy $((SW * 615 / 1000)) $((SH * 362 / 1000))
+        tap_xy $(bench_pt "$SW" "$SH" 615 362)
       else
-        tap_xy $((SW * 611 / 1000)) $((SH * 313 / 1000))
+        tap_xy $(bench_pt "$SW" "$SH" 611 313)
       fi
       sleep 3
       snap emptykey_polish; shot_log emptykey_polish
