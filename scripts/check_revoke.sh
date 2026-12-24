@@ -2,9 +2,11 @@
 # Check: store revocation true drill (prep 2026-12-24, plan:
 # store-revocation-drill-plan-2026-12-24.md). Phase is detected
 # from the LIVE signed index, so the same check is dispatched
-# twice: once while sequence 2 (three drill entries revoked
+# twice per drill round: once while a drill sequence (2, then
+# 4 on re-run; three drill entries revoked
 # warn/block-install/disable) is published, once after the
-# sequence 3 recovery index (phrases only, no revocations).
+# following recovery sequence (3, then 5; phrases only, no
+# revocations).
 # Drill phase, fresh emulator: local-import the drill-disable
 # package through the real SAF picker BEFORE opening the store
 # page (store-page open is the only revocation trigger;
@@ -585,8 +587,9 @@ PYEOF
 )
 log "live index: seq/revocations/actions = ${PHASE_LINE:-fetch-failed}"
 case "$PHASE_LINE" in
-  "2 3 block-install,disable,warn") PHASE="drill"; LIVE_SEQ=2 ;;
-  "3 0 "*) PHASE="recovery"; LIVE_SEQ=3 ;;
+  "2 3 block-install,disable,warn"|"4 3 block-install,disable,warn")
+    PHASE="drill"; LIVE_SEQ=${PHASE_LINE%% *} ;;
+  "3 0 "*|"5 0 "*) PHASE="recovery"; LIVE_SEQ=${PHASE_LINE%% *} ;;
 esac
 log "PHASE=$PHASE"
 PHASE_OK=0; [ "$PHASE" != "unknown" ] && PHASE_OK=1
@@ -744,7 +747,7 @@ if [ "$PHASE_OK" = "1" ]; then
     [ "$WARN_MANAGE_OK" -ge 11 ] && WARN_MANAGE_OK=1 || WARN_MANAGE_OK=0
     log "DISABLE_MANAGE_OK=$DISABLE_MANAGE_OK WARN_MANAGE_OK=$WARN_MANAGE_OK SWITCH_LOCK_OK=$SWITCH_LOCK_OK"
   else
-    # ---------- Recovery phase (sequence 3, no revocations) ----------
+    # ---------- Recovery phase (sequence 3/5, no revocations) ----------
     if union_has "$EV/revoke_store_union.txt" "\u5feb\u6377\u77ed\u8bed" 2>/dev/null && \
        ! union_has "$EV/revoke_store_union.txt" "Revocation drill|Revoked" 2>/dev/null; then
       REC_STORE_OK=1
@@ -811,12 +814,12 @@ if [ "$PHASE" = "drill" ] && [ "$SENTINEL_OK" = "1" ] && \
    [ "$WARN_INSTALL_OK" = "1" ] && [ "$WARN_MANAGE_OK" = "1" ] && \
    [ "$DISABLE_MANAGE_OK" = "1" ] && [ "$SWITCH_LOCK_OK" = "1" ] && \
    [ "$DIAG_REVOKE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT revoke: PASS (drill seq2 warn/block-install/disable end to end; adjudicator must eyeball revoke_*.png)"
+  log "VERDICT revoke: PASS (drill seq$LIVE_SEQ warn/block-install/disable end to end; adjudicator must eyeball revoke_*.png)"
 elif [ "$PHASE" = "recovery" ] && [ "$SENTINEL_OK" = "1" ] && \
    [ "$IMPORT_OK" = "1" ] && [ "$BEFORE_OK" = "1" ] && \
    [ "$STORE_SEQ_OK" = "1" ] && [ "$REC_STORE_OK" = "1" ] && \
    [ "$REC_MANAGE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT revoke: PASS (recovery seq3 no lingering revocation; removal-transition not proven on fresh bench, see drill plan)"
+  log "VERDICT revoke: PASS (recovery seq$LIVE_SEQ no lingering revocation; removal-transition not proven on fresh bench, see drill plan)"
 else
   log "VERDICT revoke: FAIL (phase=$PHASE; see REVOKE_FLAGS and revoke_*.png)"
 fi
