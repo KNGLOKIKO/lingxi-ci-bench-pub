@@ -1,0 +1,167 @@
+=== lingxi-ci-bench ===
+run_id: 51518509218  checks: emptykey
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check emptykey starting (timeout 900s)
+
+=== CHECK emptykey (spike145 formal empty-key first use) ===
+expected version: 3.32.145 (20270234)
+ime process reset (emptykey_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:emptykey_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+fixture marker seen (launch 1 pass 3)
+EMPTYKEY_SHOT emptykey_fixture.png bytes=185620 sha256=037086e9ffcab83439fc6ddcf4e81b87179728cebb8bcd49f13a67cce83a1d02
+assert_default_ime (emptykey_kb:emptykey_kbprobe_guide_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_guide_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_guide_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_guide_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2154 blue_bot=2312 dark_n=902 pos=down kb_top_est=1500 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+consent pregrant (emptykey_before_jev): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+assert_default_ime (emptykey_kb:emptykey_toolbar_guide_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_toolbar_guide_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar guide try1 (attempt 1 measure 1)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar guide try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate emptykey_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar guide try1 attempt 1: blue key gone after tap (panel transition)
+tap_jev (guide try 1): tapped
+EMPTYKEY_SHOT emptykey_guide.png bytes=305148 sha256=b5c28c19e6ee749cd7392746e2d6fd88d72ef7998e32d9b0102ee142a085a44d
+guide diag: 2026-12-24 05:36:13.354  [JevPlugin] jev: empty-key guard stage=panel judge=0 reply=0 vision=0 action=guide
+guide deltas guard=1 capture=0 vision=0
+settings row (judge_row): top reached after 2 toward-top pass(es) - searching downward
+settings row found (judge_row pass 5 dir=down): 判断服务 API Key
+EMPTYKEY_SHOT emptykey_settings_judge.png bytes=182413 sha256=7491fbe9d1ca9a3b22ccc38046661bff796a23e3b7455274e97d60ec402c20ff
+settings row found (row_回复_识别服务 API Key pass 1 dir=up): 回复/识别服务 API Key
+settings row (row_智谱视觉 API Key): top reached after 4 toward-top pass(es) - searching downward
+settings row found (row_智谱视觉 API Key pass 7 dir=down): 智谱视觉 API Key
+settings row (row_云端翻译 API Key): top reached after 4 toward-top pass(es) - searching downward
+settings row found (row_云端翻译 API Key pass 10 dir=down): 云端翻译 API Key
+settings row found (judge_fill pass 2 dir=up): 判断服务 API Key
+EMPTYKEY_SHOT emptykey_secret_dialog.png bytes=248965 sha256=8b1a2756e2473f9006a5845fa781f7b226cd89bbb81342236f0189ecb1da4e0b
+EMPTYKEY_SHOT emptykey_secret_typed.png bytes=779364 sha256=e964d061384d63ee3ba0fc356f4047b4a5d9d87076713ccc8569e5fe4ed48965
+secret dialog dump LEAKS fake key in plain text
+EMPTYKEY_SHOT emptykey_secret_saved.png bytes=286654 sha256=5582154989fd0d0b2f7a67c8d0b7a791447a9f96cb08686cc75a0933029bf808
+secret summary shows last4 0000
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_cross_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_cross_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_cross_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_cross_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_toolbar_cross_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_toolbar_cross_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar cross try1 (attempt 1 measure 1)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar cross try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate emptykey_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar cross try1 attempt 1: blue key gone after tap (panel transition)
+tap_jev (cross try 1): tapped
+EMPTYKEY_SHOT emptykey_cross.png bytes=263245 sha256=f9583d49c146af289f3ae2db96e592a9e1d79445ba6f99e4450fe11b5038a345
+degrade diag: 2026-12-24 05:38:59.748  [JevPlugin] jev: empty-key degrade judge=1 reply=0 vision=0 visionSource=none
+vision diag: 2026-12-24 05:39:06.265  [JevPlugin] vision: provider=openrouter-vl outcome=failed primary=no-key kind=key status=401 ex=- latencyMs=1721 source=judge
+draft diag: 
+assert_default_ime (emptykey_kb:emptykey_kbprobe_dict_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_dict_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+EMPTYKEY_SHOT emptykey_dict.png bytes=748022 sha256=8aa5144b0c346163e745b37dcc0cfa12247d9bd1dc3f97e725d5dfdc3041cac3
+no fake key in candidates or diag (dict file itself run-as denied on bench)
+settings row (cloud_switch): top reached after 6 toward-top pass(es) - searching downward
+settings row found (cloud_switch pass 11 dir=down): 本地模型未就绪时用云端翻译
+EMPTYKEY_SHOT emptykey_cloud_on.png bytes=257231 sha256=a546b268eb75566e7e2fb369ea9c4246bc9145dd2b75758d75ae11ce845d1a3c
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_translate_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_translate_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_translate_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_translate_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_translate_toolbar): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_translate_toolbar: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+EMPTYKEY_SHOT emptykey_translate_cloud.png bytes=821648 sha256=80869a3f2f135a72408a7593e39231d8d34ffc349aa0163370a5e4f6fe215b7c
+tb diag: 
+settings row found (cloud_off pass 1 dir=up): 本地模型未就绪时用云端翻译
+cloud fallback switched back off
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid emptykey polish try1 (attempt 1 measure 1)
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid emptykey polish try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate emptykey_polish_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid emptykey polish try1 attempt 1: blue key gone after tap (panel transition)
+EMPTYKEY_SHOT emptykey_polish.png bytes=186230 sha256=1d09d998593df2e6ddcc77af945973bc1cd80df3a20ad1a134b1d00b15f80213
+polish panel open unproven (try1): no new polish: open diag
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_3): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_3: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_4): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_4: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_5): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_5: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_retry_final): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_retry_final: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 1: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 2: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 3: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 4: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 5: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 6: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 7: y=none band=72-1680 fg=com.lingxi.inputmethod
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=754 blue_cx=991 blue_top=714 blue_bot=766 dark_n=649 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y measure invalid for toolbar grid emptykey polish try2 attempt 1 measure 8: y=none band=72-1680 fg=com.lingxi.inputmethod
+TOOLBAR_TAP_SKIPPED toolbar grid emptykey polish try2 (no same-state recurrence in 8 measures, A=none B=none prefer=any)
+settings row (about): top reached after 5 toward-top pass(es) - searching downward
+settings row found (about pass 15 dir=down): ^About$|^关于$
+EMPTYKEY_SHOT emptykey_privacy.png bytes=693669 sha256=4f26c662087b9c33e0c39ac210b9af0c83372fe63a9dfb106f515667bd091c70
+privacy copy states unfilled-key behaviour, no built-in key claim
+diag pinned lines:
+  2026-12-24 05:34:14.629  ime service started: logging enabled version=3.32.145 (20270234)
+  2026-12-24 05:35:32.737  ime service started: logging enabled version=3.32.145 (20270234)
+  2026-12-24 05:36:13.354  [JevPlugin] jev: empty-key guard stage=panel judge=0 reply=0 vision=0 action=guide
+  2026-12-24 05:38:59.748  [JevPlugin] jev: empty-key degrade judge=1 reply=0 vision=0 visionSource=none
+  2026-12-24 05:39:06.265  [JevPlugin] vision: provider=openrouter-vl outcome=failed primary=no-key kind=key status=401 ex=- latencyMs=1721 source=judge
+EMPTYKEY_FLAGS sentinel=1 jev_guide=1 jev_settings=1 summary_last4=1 cross_supplier=0 dict_no_learn=1 translate_cloud=0 polish_regress=0 privacy_copy=1
+VERDICT emptykey: FAIL (see EMPTYKEY_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
