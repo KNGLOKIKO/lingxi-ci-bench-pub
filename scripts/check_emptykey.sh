@@ -162,18 +162,40 @@ open_settings_home() {
 # Scroll the settings list until $1 (regex) is in the dump.
 # $2 = label. Leaves the matching dump in emptykey_set_$2.xml.
 find_in_settings() {
-  local pat="$1" label="$2" i
+  local pat="$1" label="$2" i dir="up" up_passes=0 prev_hash="" hash="" stalls=0
+  # run70: a label containing '/' made the dump path invalid
+  # (emptykey_set_row_回复/识别... -> 14 empty dumps); sanitize.
+  label=$(printf '%s' "$label" | tr '/' '_')
   open_settings_home
-  for i in $(seq 1 14); do
+  # run70: --activity-clear-top keeps the list scroll position, so
+  # a down-only search overshoots rows above the retained offset
+  # (judge found pass 3, then reply/zhipu/cloud/judge_fill all
+  # NOT found while visible in the judge shot). Search toward the
+  # top first (check_debt shape), then downward; stall = edge.
+  for i in $(seq 1 36); do
     dump_ui "emptykey_set_$label"
     if $UI find-text "$EV/emptykey_set_$label.xml" "$pat" >/dev/null 2>&1; then
-      log "settings row found ($label pass $i): $pat"
+      log "settings row found ($label pass $i dir=$dir): $pat"
       return 0
     fi
-    # upper-half long swipe (check_debt lesson: lower start lands
-    # on the keyboard overlay / test-input float)
-    adb shell input swipe "$CX" $((SH * 55 / 100)) "$CX" $((SH * 20 / 100)) 600 >/dev/null 2>&1
-    sleep 2
+    hash="$(sha256sum "$EV/emptykey_set_$label.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then stalls=$((stalls + 1)); else stalls=0; fi
+    if [ "$dir" = "up" ] && { [ "$up_passes" -ge 12 ] || { [ "$up_passes" -ge 1 ] && [ "$stalls" -ge 2 ]; }; }; then
+      dir="down"; prev_hash=""; stalls=0
+      log "settings row ($label): top reached after $up_passes toward-top pass(es) - searching downward"
+    elif [ "$dir" = "down" ] && [ "$stalls" -ge 3 ]; then
+      log "settings row ($label): bottom reached (dump unchanged x3) - row absent"
+      break
+    fi
+    prev_hash="$hash"
+    if [ "$dir" = "up" ]; then
+      up_passes=$((up_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+    else
+      # upper-half long swipe (check_debt lesson: lower start lands
+      # on the keyboard overlay / test-input float)
+      adb shell input swipe "$CX" $((SH * 55 / 100)) "$CX" $((SH * 20 / 100)) 600 >/dev/null 2>&1
+      sleep 2
+    fi
   done
   log "settings row NOT found ($label): $pat"
   return 1
@@ -355,18 +377,32 @@ fi
 
 # ---------- 6. polish regression ----------
 POLISH_REQ_BEFORE=$(diag_count "polish: request")
+POLISH_OPEN_BEFORE=$(diag_count "polish: open")
 if open_fixture && raise_kb polish; then
-  # grid (x=83) then AI polish cell (check_polish geometry)
-  if tap_toolbar_pm "$SW" "$SH" 83 "toolbar grid emptykey polish" emptykey_polish_probe; then
-    sleep 3
-    tap_xy $((SW * 615 / 1000)) $((SH * 362 / 1000)); sleep 3
-    snap emptykey_polish; shot_log emptykey_polish
-    if diag_cat | grep -q "polish: open enabled=false" && \
-       [ "$(diag_count 'polish: request')" = "$POLISH_REQ_BEFORE" ]; then
-      POLISH_OK=1
+  # grid (x=83) then AI polish cell; check_polish two-try shape
+  # (run70 single 615/362 tap closed back to fixture, no diag).
+  for try in 1 2; do
+    if tap_toolbar_pm "$SW" "$SH" 83 "toolbar grid emptykey polish try$try" emptykey_polish_probe; then
+      sleep 3
+      if [ "$try" = "1" ]; then
+        tap_xy $((SW * 615 / 1000)) $((SH * 362 / 1000))
+      else
+        tap_xy $((SW * 611 / 1000)) $((SH * 313 / 1000))
+      fi
+      sleep 3
+      snap emptykey_polish; shot_log emptykey_polish
+      if [ "$(diag_count 'polish: open')" -gt "$POLISH_OPEN_BEFORE" ] && \
+         diag_cat | grep -q "polish: open enabled=false" && \
+         [ "$(diag_count 'polish: request')" = "$POLISH_REQ_BEFORE" ]; then
+        POLISH_OK=1
+        break
+      fi
+      log "polish panel open unproven (try$try): no new polish: open diag"
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+      raise_kb polish_retry || true
     fi
-    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
-  fi
+  done
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
 fi
 
 # ---------- 7. privacy copy ----------
