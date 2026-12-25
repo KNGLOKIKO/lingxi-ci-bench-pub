@@ -790,6 +790,11 @@ for _exit_i in 1 2 3; do
     break
   fi
 done
+# run75: home keeps its mid-list scroll offset after Back, and
+# check_store tap_settings_row only searches downward for the
+# Virtual keyboard row above that offset, so its selftest row
+# search ran to About and missed. Scroll home back to the top.
+settings_scroll_to_top "$CX" "$SH" revoke_exit
 
 # Diag privacy: plugin ids never enter store: diag lines.
 PRIVACY_OK=1
