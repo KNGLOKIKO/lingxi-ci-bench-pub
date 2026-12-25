@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK float (spike126 floating keyboard) ==="
-EXPECT_VERSION="${FLOAT_EXPECT_VERSION:-3.32.146 (20270235)}"
+EXPECT_VERSION="${FLOAT_EXPECT_VERSION:-3.32.147 (20270236)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _float_on_exit() {
@@ -359,7 +359,7 @@ DEFAULT_OFF_OK=0
 [ "$MODE_ON_BEFORE" = "0" ] && DEFAULT_OFF_OK=1
 
 # ---------- phase 2: selftest row ----------
-SELF_OK=0; GEOM_OK=0; MODE_OK=0; BUCKET_OK=0
+SELF_OK=0; GEOM_OK=0; MODE_OK=0; BUCKET_OK=0; TOUCH_OK=0; FLOOR_OK=0
 if tap_settings_row "^Floating keyboard self-test$|^悬浮键盘自检$|^懸浮鍵盤自檢$" "Floating keyboard self-test|悬浮键盘自检|懸浮鍵盤自檢" float; then
   if wait_diag_count_gt "float: selftest" "$FLOAT_BEFORE" 60 float; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "float: selftest" | tail -1)
@@ -367,7 +367,9 @@ if tap_settings_row "^Floating keyboard self-test$|^悬浮键盘自检$|^懸浮�
     case "$SELF_LINE" in *"clamp=1"*"snap=1"*"fraction=1"*"scaleClamp=1"*) GEOM_OK=1 ;; esac
     case "$SELF_LINE" in *"modeTable=1"*"defaultPos=1"*) MODE_OK=1 ;; esac
     case "$SELF_LINE" in *"bucket=1"*) BUCKET_OK=1 ;; esac
-    [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && [ "$BUCKET_OK" = "1" ] && SELF_OK=1
+    case "$SELF_LINE" in *"touch48=1"*"minWidth=1"*"landscapeMin=1"*"narrowFit=1"*) TOUCH_OK=1 ;; esac
+    case "$SELF_LINE" in *"heightFloor=1"*"keyFloor=1"*"boundsClamp=1"*) FLOOR_OK=1 ;; esac
+    [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && [ "$BUCKET_OK" = "1" ] && [ "$TOUCH_OK" = "1" ] && [ "$FLOOR_OK" = "1" ] && SELF_OK=1
   fi
 fi
 
@@ -399,11 +401,12 @@ done
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 dump_stats_diag final
-log "FLOAT_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK geometry=$GEOM_OK mode=$MODE_OK bucket=$BUCKET_OK toggle=$TOGGLE_OK reset=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
+log "FLOAT_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK geometry=$GEOM_OK mode=$MODE_OK bucket=$BUCKET_OK touch48=$TOUCH_OK floors=$FLOOR_OK toggle=$TOGGLE_OK reset=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$DEFAULT_OFF_OK" = "1" ] && \
    [ "$SELF_OK" = "1" ] && [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && \
-   [ "$BUCKET_OK" = "1" ] && [ "$TOGGLE_OK" = "1" ] && [ "$RESET_OK" = "1" ] && \
+   [ "$BUCKET_OK" = "1" ] && [ "$TOUCH_OK" = "1" ] && [ "$FLOOR_OK" = "1" ] && \
+   [ "$TOGGLE_OK" = "1" ] && [ "$RESET_OK" = "1" ] && \
    [ "$RESTORE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
   log "VERDICT float: PASS (default off, geometry/mode selftest, toggle, reset, restore)"
 else

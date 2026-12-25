@@ -4,7 +4,7 @@
 # on a self-use build the guard never fires and this check FAILs
 # by design (that is the point: it proves the formal shape).
 # Criteria (empty-key-firstuse-plan + consult additions):
-#   sentinel     diag pinned version line 3.32.146 (20270235)
+#   sentinel     diag pinned version line 3.32.147 (20270236)
 #   jev_guide    fresh data, tap JEV: guide card shot + diag
 #                "empty-key guard ... action=guide", zero capture /
 #                vision request lines added, no spinner terminal
@@ -37,7 +37,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK emptykey (spike145 formal empty-key first use) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.146 (20270235)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.147 (20270236)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
