@@ -14,7 +14,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK monet (spike127 Monet dynamic colour) ==="
-EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.146 (20270235)}"
+EXPECT_VERSION="${MONET_EXPECT_VERSION:-3.32.147 (20270236)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _monet_on_exit() {
@@ -401,7 +401,7 @@ DEFAULT_OFF_OK=0
 [ "$MODE_ON_BEFORE" = "0" ] && DEFAULT_OFF_OK=1
 
 # ---------- phase 2: selftest row ----------
-SELF_OK=0; GEOM_OK=0; MODE_OK=0; BUCKET_OK=0
+SELF_OK=0; GEOM_OK=0; MODE_OK=0; BUCKET_OK=0; WALL_OK=0
 if tap_settings_row "^Monet dynamic colour self-test$|^Monet 动态取色自检$|^Monet 動態取色自檢$" "Monet dynamic colour self-test|Monet 动态取色自检|Monet 動態取色自檢" monet; then
   if wait_diag_count_gt "monet: selftest" "$MONET_BEFORE" 60 monet; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "monet: selftest" | tail -1)
@@ -409,7 +409,8 @@ if tap_settings_row "^Monet dynamic colour self-test$|^Monet 动态取色自检$
     case "$SELF_LINE" in *"sixSlots=1"*"textContrast=1"*"accentVisible=1"*) GEOM_OK=1 ;; esac
     case "$SELF_LINE" in *"alphaKept=1"*"identity=1"*"nameMap=1"*) MODE_OK=1 ;; esac
     case "$SELF_LINE" in *"darkLight=1"*) BUCKET_OK=1 ;; esac
-    [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && [ "$BUCKET_OK" = "1" ] && SELF_OK=1
+    case "$SELF_LINE" in *"wallpaperListener=1"*"wallpaperBump=1"*"wallpaperGate=1"*) WALL_OK=1 ;; esac
+    [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && [ "$BUCKET_OK" = "1" ] && [ "$WALL_OK" = "1" ] && SELF_OK=1
   fi
 fi
 
@@ -439,11 +440,11 @@ done
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 dump_stats_diag final
-log "MONET_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK slots=$GEOM_OK contrast=$MODE_OK alpha=$BUCKET_OK toggle=$TOGGLE_OK mode_diag=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
+log "MONET_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK slots=$GEOM_OK contrast=$MODE_OK alpha=$BUCKET_OK wallpaper=$WALL_OK toggle=$TOGGLE_OK mode_diag=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$DEFAULT_OFF_OK" = "1" ] && \
    [ "$SELF_OK" = "1" ] && [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && \
-   [ "$BUCKET_OK" = "1" ] && [ "$TOGGLE_OK" = "1" ] && [ "$RESET_OK" = "1" ] && \
+   [ "$BUCKET_OK" = "1" ] && [ "$WALL_OK" = "1" ] && [ "$TOGGLE_OK" = "1" ] && [ "$RESET_OK" = "1" ] && \
    [ "$RESTORE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
   log "VERDICT monet: PASS (default off, six-slot/contrast selftest, toggle, restore)"
 else
