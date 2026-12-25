@@ -32,7 +32,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK revoke (store revocation drill) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.146 (20270235)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.147 (20270236)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && log "note: BENCH_SETUP_FAIL=1 - running anyway for evidence"
