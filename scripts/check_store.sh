@@ -370,8 +370,16 @@ IDX_SIG_OK=0; IDX_TAMPER_OK=0; IDX_KID_OK=0; IDX_ROLLBACK_OK=0
 IDX_EQUAL_OK=0; IDX_EXPIRED_OK=0; IDX_304_OK=0; IDX_200_OK=0
 IDX_SUBFILE_OK=0; IDX_ENTRY_OK=0; IDX_DL_OK=0; IDX_REVOKE_BLOCK_OK=0
 IDX_REVOKE_WARN_OK=0; IDX_HOST_OK=0; IDX_OFFLINE_OK=0; IDX_RESTORE_OK=0
+# run76: baseline must count the same needle waited on. STORE_BEFORE
+# counts every "store:" line (6 after a preceding revoke check), so
+# waiting for "store: selftest" count > 6 never fired and STORE_FLAGS
+# zeroed although the selftest diag line was all 1. Capture per-needle
+# baselines before the tap (install/index likewise, not fixed 0).
+SELF_BEFORE=$(diag_count "store: selftest")
+INSTALL_BEFORE=$(diag_count "store: install selftest")
+INDEX_BEFORE=$(diag_count "store: index selftest")
 if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店自檢$" "Plugin store self-test|插件商店自检|插件商店自檢" selftest; then
-  if wait_diag_count_gt "store: selftest" "$STORE_BEFORE" 20 selftest; then
+  if wait_diag_count_gt "store: selftest" "$SELF_BEFORE" 20 selftest; then
     SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: selftest" | tail -1)
     log "store selftest line: $SELF_LINE"
     case "$SELF_LINE" in *"schema1=1"*) SCHEMA1_OK=1 ;; esac
@@ -386,7 +394,7 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$SELF_LINE" in *"diff=1"*) DIFF_OK=1 ;; esac
   fi
   # spike124: install self-test line follows the framework one.
-  if wait_diag_count_gt "store: install selftest" 0 20 install; then
+  if wait_diag_count_gt "store: install selftest" "$INSTALL_BEFORE" 20 install; then
     INSTALL_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: install selftest" | tail -1)
     log "store install selftest line: $INSTALL_LINE"
     case "$INSTALL_LINE" in *"parseNoLand=1"*) PARSE_NOLAND_OK=1 ;; esac
@@ -405,7 +413,7 @@ if tap_settings_row "^Plugin store self-test$|^插件商店自检$|^插件商店
     case "$INSTALL_LINE" in *"licenseMissingLocalWarn=1"*) LIC_LOCAL_OK=1 ;; esac
   fi
   # spike125: index self-test line follows.
-  if wait_diag_count_gt "store: index selftest" 0 20 index; then
+  if wait_diag_count_gt "store: index selftest" "$INDEX_BEFORE" 20 index; then
     INDEX_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "store: index selftest" | tail -1)
     log "store index selftest line: $INDEX_LINE"
     case "$INDEX_LINE" in *"sigOk=1"*) IDX_SIG_OK=1 ;; esac
