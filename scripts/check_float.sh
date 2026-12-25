@@ -7,6 +7,29 @@
 # privacy diag counts/buckets only. Drag/resize/snap/collapse
 # gestures are covered by geometry selftest + diag hooks; adb
 # swipe equivalence is not asserted (consult pending).
+# spike147 conflict surfaces, bench-feasible subset only:
+#  - popup_touchable: long-press inside the float card; the IME
+#    touchable region must gain a rect or expand beyond the card
+#    union (popup bounds merged into touchable, spike147 audit).
+#  - landscape_card / landscape_restore: rotate the emulator to
+#    landscape with float on; card union must stay inside the
+#    landscape display and narrower than full width (card never
+#    split/full-cover), then restore portrait and re-check.
+# Not bench-assertable, deliberately no fake criteria:
+#  - split-screen fallback: no reliable adb split entry for the
+#    Chrome data-page host with IME focus on the GH emulator;
+#    substitute is the landscape width criterion above (display
+#    size, not host shape, drives the split/landscape decision)
+#    plus real-device check.
+#  - physical keyboard cut-in: product filters synthetic adb keys
+#    (deviceId<0 / virtual) by design, so useVirtualKeyboard=false
+#    cannot be forced from the bench; substitute is the physkb
+#    selftest/diag surface and real-device check.
+#  - translate strip overlay in float mode: toolbar coordinates
+#    inside card geometry are uncalibrated and strip state needs
+#    translate enable/model; substitute is check_translate docked
+#    fixed-height proof (same InputView fixed-height path counts
+#    the strip, spike99) plus float_on screenshot review.
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib.sh
@@ -46,6 +69,40 @@ dump_stats_diag() { # $1 label: status fuzzy: lines for adjudication
   adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "float:" | tail -40 | \
     while IFS= read -r line; do log "FLOAT_DIAG $line"; done
   log "FLOAT_DIAG_DUMP end ($1)"
+}
+
+touchable_rects() { # echoes "n x1 y1 x2 y2" union of IME touchable rects
+  adb shell dumpsys window windows 2>/dev/null | python3 -c '
+import re, sys
+text = sys.stdin.read()
+blocks = re.split(r"(?=^  Window #\d+ )", text, flags=re.M)
+for b in blocks:
+    if b.startswith("  Window #") and "InputMethod" in b.split("\n", 1)[0]:
+        m = re.search(r"touchable region=SkRegion\((.*)\)", b)
+        if not m:
+            continue
+        rects = [(int(a), int(c), int(d), int(e)) for a, c, d, e in
+                 re.findall(r"\((\d+),(\d+),(\d+),(\d+)\)", m.group(1))]
+        rects = [r for r in rects if r[2] > r[0] and r[3] > r[1]]
+        if rects:
+            print(len(rects), min(r[0] for r in rects), min(r[1] for r in rects),
+                  max(r[2] for r in rects), max(r[3] for r in rects))
+            raise SystemExit
+print("0 0 0 0 0")
+' 2>/dev/null || echo "0 0 0 0 0"
+}
+
+png_size() { # $1 shot basename -> "W H" from PNG IHDR
+  python3 -c '
+import struct, sys
+try:
+    with open(sys.argv[1], "rb") as f:
+        head = f.read(24)
+    w, h = struct.unpack(">II", head[16:24])
+    print(w, h)
+except Exception:
+    print("0 0")
+' "$EV/$1.png" 2>/dev/null || echo "0 0"
 }
 
 wait_diag_count_gt() { # $1 fixed string $2 baseline $3 timeout $4 label
@@ -385,6 +442,91 @@ wait_kb float_on_host || true
 sleep 2
 if [ "$(diag_count "float: mode=on")" -gt "$MODE_ON_MID" ]; then TOGGLE_OK=1; fi
 snap float_on; shot_log float_on
+
+# ---------- phase 3b: conflict surfaces (popup + landscape) ----------
+POPUP_OK=0; LAND_OK=0; LAND_RESTORE_OK=0
+read -r PN PX1 PY1 PX2 PY2 <<<"$(touchable_rects)"
+log "FLOAT_CARD portrait rects=$PN union=[$PX1 $PY1 $PX2 $PY2] screen=${SW}x${SH}"
+if [ "${PN:-0}" -ge 1 ] && [ "$PX2" -gt "$PX1" ] && [ "$PY2" -gt "$PY1" ]; then
+  for attempt in "500 480" "350 580" "650 680"; do
+    read -r ax_pm ay_pm <<<"$attempt"
+    ax=$((PX1 + (PX2 - PX1) * ax_pm / 1000))
+    ay=$((PY1 + (PY2 - PY1) * ay_pm / 1000))
+    log "FLOAT_POPUP attempt pm=($ax_pm,$ay_pm) xy=($ax,$ay) baseline rects=$PN union=[$PX1 $PY1 $PX2 $PY2]"
+    adb shell input swipe "$ax" "$ay" "$ax" "$ay" 900 >/dev/null 2>&1
+    sleep 2
+    read -r QN QX1 QY1 QX2 QY2 <<<"$(touchable_rects)"
+    log "FLOAT_POPUP after rects=$QN union=[$QX1 $QY1 $QX2 $QY2]"
+    snap "float_popup_attempt_${ax_pm}_${ay_pm}"; shot_log "float_popup_attempt_${ax_pm}_${ay_pm}"
+    if [ "${QN:-0}" -gt "$PN" ] || [ "$QY1" -lt $((PY1 - 20)) ] || \
+       [ "$QX1" -lt $((PX1 - 20)) ] || [ "$QX2" -gt $((PX2 + 20)) ]; then
+      POPUP_OK=1
+      log "FLOAT_POPUP proven: touchable expanded beyond card (rects $PN->$QN)"
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+      break
+    fi
+    log "FLOAT_POPUP not proven at pm=($ax_pm,$ay_pm) - trying next key position"
+  done
+else
+  log "FLOAT_POPUP bench_fail: no float card touchable union in portrait (float on state unproven)"
+fi
+# Back may have hidden the keyboard; refocus host before rotation.
+read -r RN RX1 RY1 RX2 RY2 <<<"$(touchable_rects)"
+if [ "${RN:-0}" -lt 1 ]; then
+  log "FLOAT_CARD gone after popup phase - reopening host"
+  open_host_page text float_conflict_refocus
+  sleep 2
+fi
+# Landscape: rotate display, card must stay in-bounds, not full width.
+adb shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
+adb shell settings put system user_rotation 1 >/dev/null 2>&1
+LW=0; LH=0
+for i in $(seq 1 10); do
+  sleep 2
+  snap float_landscape_probe
+  read -r LW LH <<<"$(png_size float_landscape_probe)"
+  log "FLOAT_LANDSCAPE probe $i shot=${LW}x${LH}"
+  [ "${LW:-0}" -gt "${LH:-0}" ] && break
+done
+if [ "${LW:-0}" -le "${LH:-0}" ]; then
+  log "FLOAT_LANDSCAPE bench_fail: rotation not applied (shot still ${LW}x${LH}), product not judged"
+else
+  tap_xy $((LW / 2)) $((LH / 4)); sleep 2
+  for i in $(seq 1 10); do
+    read -r LN LX1 LY1 LX2 LY2 <<<"$(touchable_rects)"
+    log "FLOAT_LANDSCAPE card probe $i rects=$LN union=[$LX1 $LY1 $LX2 $LY2] display=${LW}x${LH}"
+    if [ "${LN:-0}" -ge 1 ] && [ "$LX1" -ge 0 ] && [ "$LY1" -ge 0 ] && \
+       [ "$LX2" -le "$LW" ] && [ "$LY2" -le "$LH" ] && \
+       [ $((LX2 - LX1)) -lt "$LW" ] && [ $((LX2 - LX1)) -gt 200 ] && \
+       [ $((LY2 - LY1)) -gt 150 ]; then
+      LAND_OK=1; break
+    fi
+    sleep 2
+  done
+  snap float_landscape_on; shot_log float_landscape_on
+  [ "$LAND_OK" = "1" ] || log "FLOAT_LANDSCAPE product_fail: card union out of bounds or full-width in landscape (see probes)"
+fi
+# Restore portrait regardless; later checks assume portrait.
+adb shell settings put system user_rotation 0 >/dev/null 2>&1
+for i in $(seq 1 10); do
+  sleep 2
+  snap float_landscape_restored
+  read -r RW RH <<<"$(png_size float_landscape_restored)"
+  log "FLOAT_LANDSCAPE restore probe $i shot=${RW}x${RH}"
+  [ "${RH:-0}" -gt "${RW:-0}" ] && break
+done
+adb shell settings put system accelerometer_rotation 1 >/dev/null 2>&1
+shot_log float_landscape_restored
+tap_xy "$CX" $((SH / 4)); sleep 2
+read -r BN BX1 BY1 BX2 BY2 <<<"$(touchable_rects)"
+log "FLOAT_CARD restored portrait rects=$BN union=[$BX1 $BY1 $BX2 $BY2] screen=${SW}x${SH}"
+if [ "${RH:-0}" -gt "${RW:-0}" ] && [ "${BN:-0}" -ge 1 ] && \
+   [ "$BX1" -ge 0 ] && [ "$BY1" -ge 0 ] && [ "$BX2" -le "$SW" ] && \
+   [ "$BY2" -le "$SH" ] && [ $((BX2 - BX1)) -lt "$SW" ]; then
+  LAND_RESTORE_OK=1
+else
+  log "FLOAT_LANDSCAPE restore not proven (shot=${RW:-0}x${RH:-0} rects=$BN)"
+fi
 RESET_BEFORE=$(diag_count "float: reset")
 if tap_settings_row "^Reset floating position and size$|^重置悬浮位置与大小$|^重置懸浮位置與大小$" "Reset floating position and size|重置悬浮位置与大小|重置懸浮位置與大小" float_reset; then
   if wait_diag_count_gt "float: reset" "$RESET_BEFORE" 30 float_reset; then RESET_OK=1; fi
@@ -401,14 +543,16 @@ done
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 dump_stats_diag final
-log "FLOAT_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK geometry=$GEOM_OK mode=$MODE_OK bucket=$BUCKET_OK touch48=$TOUCH_OK floors=$FLOOR_OK toggle=$TOGGLE_OK reset=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
+log "FLOAT_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK geometry=$GEOM_OK mode=$MODE_OK bucket=$BUCKET_OK touch48=$TOUCH_OK floors=$FLOOR_OK toggle=$TOGGLE_OK popup_touchable=$POPUP_OK landscape_card=$LAND_OK landscape_restore=$LAND_RESTORE_OK reset=$RESET_OK restore_off=$RESTORE_OK privacy=$PRIVACY_OK"
 VERDICT_DONE=1
 if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$DEFAULT_OFF_OK" = "1" ] && \
    [ "$SELF_OK" = "1" ] && [ "$GEOM_OK" = "1" ] && [ "$MODE_OK" = "1" ] && \
    [ "$BUCKET_OK" = "1" ] && [ "$TOUCH_OK" = "1" ] && [ "$FLOOR_OK" = "1" ] && \
-   [ "$TOGGLE_OK" = "1" ] && [ "$RESET_OK" = "1" ] && \
+   [ "$TOGGLE_OK" = "1" ] && [ "$POPUP_OK" = "1" ] && \
+   [ "$LAND_OK" = "1" ] && [ "$LAND_RESTORE_OK" = "1" ] && \
+   [ "$RESET_OK" = "1" ] && \
    [ "$RESTORE_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT float: PASS (default off, geometry/mode selftest, toggle, reset, restore)"
+  log "VERDICT float: PASS (default off, geometry/mode selftest, toggle, popup touchable, landscape card, reset, restore)"
 else
   log "VERDICT float: FAIL (see FLOAT_FLAGS and shots)"
 fi
