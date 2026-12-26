@@ -500,16 +500,24 @@ else
   # of 1080) and the keyboard, hidden by the popup Back, never reopened.
   # Tap the input-box centre (55% height) whenever no card-height union
   # is present; do not tap blindly over a visible card.
+  # run80: rotation hid the keyboard yet the IME window kept a
+  # card-height landscape union ([136 116 2431 1080]) and the
+  # screenshot showed no keyboard at all -- union height alone cannot
+  # prove visibility (same stale-region trap as the run79 bottom
+  # strip, one size up). Require dumpsys mInputShown=true for the
+  # card verdict, and tap the input centre whenever not shown,
+  # regardless of union height.
   for i in $(seq 1 10); do
     read -r LN LX1 LY1 LX2 LY2 <<<"$(touchable_rects)"
-    log "FLOAT_LANDSCAPE card probe $i rects=$LN union=[$LX1 $LY1 $LX2 $LY2] display=${LW}x${LH}"
-    if [ "${LN:-0}" -ge 1 ] && [ "$LX1" -ge -40 ] && [ "$LY1" -ge 0 ] && \
+    LSHOWN=$(adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -oE 'mInputShown=(true|false)' | head -1 | cut -d= -f2)
+    log "FLOAT_LANDSCAPE card probe $i rects=$LN union=[$LX1 $LY1 $LX2 $LY2] display=${LW}x${LH} shown=${LSHOWN:-unknown}"
+    if [ "$LSHOWN" = "true" ] && [ "${LN:-0}" -ge 1 ] && [ "$LX1" -ge -40 ] && [ "$LY1" -ge 0 ] && \
        [ "$LX2" -le $((LW + 40)) ] && [ "$LY2" -le $((LH + 40)) ] && \
        [ $((LX2 - LX1)) -lt "$LW" ] && [ $((LX2 - LX1)) -gt 200 ] && \
        [ $((LY2 - LY1)) -gt 250 ]; then
       LAND_OK=1; break
     fi
-    if [ $((LY2 - LY1)) -le 250 ]; then
+    if [ "$LSHOWN" != "true" ] || [ $((LY2 - LY1)) -le 250 ]; then
       tap_xy $((LW / 2)) $((LH * 55 / 100)); sleep 2
     else
       sleep 2
@@ -532,14 +540,16 @@ shot_log float_landscape_restored
 for refocus_try in 1 2 3; do
   tap_xy "$CX" $((SH / 4)); sleep 2
   read -r BN BX1 BY1 BX2 BY2 <<<"$(touchable_rects)"
-  log "FLOAT_CARD restored portrait try $refocus_try rects=$BN union=[$BX1 $BY1 $BX2 $BY2] screen=${SW}x${SH}"
-  [ "${BN:-0}" -ge 1 ] && [ $((BY2 - BY1)) -gt 300 ] && break
+  BSHOWN=$(adb shell dumpsys input_method 2>/dev/null | tr -d '\r' | grep -oE 'mInputShown=(true|false)' | head -1 | cut -d= -f2)
+  log "FLOAT_CARD restored portrait try $refocus_try rects=$BN union=[$BX1 $BY1 $BX2 $BY2] screen=${SW}x${SH} shown=${BSHOWN:-unknown}"
+  [ "$BSHOWN" = "true" ] && [ "${BN:-0}" -ge 1 ] && [ $((BY2 - BY1)) -gt 300 ] && break
 done
 snap float_landscape_restored_after; shot_log float_landscape_restored_after
 # run79: baseline portrait union width was 1111 on a 1080 screen (touchable
 # padding past the right edge), so BX2<=SW / width<SW could never pass.
 # Judge restore against the pre-rotation baseline union instead.
-if [ "${RH:-0}" -gt "${RW:-0}" ] && [ "${BN:-0}" -ge 1 ] && \
+# run80: also require mInputShown=true (union alone proved stale-able).
+if [ "$BSHOWN" = "true" ] && [ "${RH:-0}" -gt "${RW:-0}" ] && [ "${BN:-0}" -ge 1 ] && \
    [ "$BX1" -ge -40 ] && [ "$BY1" -ge 0 ] && \
    [ "$BX2" -le $((PX2 + 40)) ] && [ "$BY2" -le $((SH + 40)) ] && \
    [ $((BX2 - BX1)) -le $((PX2 - PX1 + 40)) ] && \
