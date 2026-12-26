@@ -1,0 +1,93 @@
+=== lingxi-ci-bench ===
+run_id: 51916397437  checks: typing
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typing starting (timeout 900s)
+
+=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ===
+expected version: 3.32.147 (20270236)
+url bar tapped at 514 209
+keyboard ready (typing_initial): frame=[0 1436 1080 2400] h=964
+TYPING_SHOT typing_keyboard_idle.png bytes=35752 sha256=0717398925e513f4b9985b7dbdd8832d39566b8b2ee57ecfdaee4f239e87fd3b
+clear_field before_nihao: field=[about:blank]
+TYPING_SHOT typing_pinyin_bar.png bytes=664920 sha256=7f83990fa413a5e8ddf94183fad0a57dcd11d7c11e0ebced7c8f6d557623d3a9
+candidate-bar close-up shot mid-composition (niha) for pinyin-strip adjudication
+ROUND nihao OK field=[啊你好] ms=7084
+clear_field before_zhongguo: field=[Search or type web address]
+ROUND zhongguo OK field=[啊中国] ms=6157
+clear_field before_xiexie: field=[Search or type web address]
+ROUND xiexie OK field=[啊谢谢] ms=5882
+clear_field before_women: field=[Search or type web address]
+ROUND women OK field=[啊我们] ms=5828
+clear_field before_jintian: field=[Search or type web address]
+ROUND jintian OK field=[啊今天] ms=5970
+clear_field before_pengyou: field=[Search or type web address]
+ROUND pengyou OK field=[啊朋友] ms=5836
+keyboard ready (typing_refocus): frame=[0 1436 1080 2400] h=964
+clear_field before_refocus: field=[Search or type web address]
+ROUND refocus OK field=[啊你好]
+clear_field before_english: field=[啊你好a]
+ROUND english OK field=[啊你好ahello]
+clear_field before_number: field=[啊你好ahello]
+TYPING_SHOT typing_number_face.png bytes=619190 sha256=9658308d8e6aaded0abf081b92d513e458beb12a92f39a80567e5943d25c9c16
+TYPING_SHOT typing_number_calc.png bytes=611430 sha256=a8b2a1ec7c207d8e4a1476326109b8558bbe0ea4e93e9b7d7aaa79e2902560b3
+numeric field after 123+4 taps: [啊你好ahello 啊123+4]
+ROUND number OK
+TYPING_SHOT typing_back_to_letters.png bytes=677217 sha256=27fa1fa5a9ff3fcf3af00066cf748f49c433c92a34fb8781ad171f38f988233a
+diag typing/stall lines:
+  2026-12-26 07:40:02.475  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:07.702  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:40:13.182  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:18.256  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:40:23.708  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:28.851  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:40:34.402  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:39.474  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:40:49.267  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:54.303  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:40:58.560  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:40:59.571  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:41:09.713  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:41:10.709  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:41:11.708  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:41:15.242  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:41:15.249  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:41:16.242  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 07:41:22.943  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 07:41:23.945  PY_STRIP visible=false heightDp=16 barDp=46
+SENTINEL_OK=1 rounds=9/9 pinyin_shot=1 number_shot=1 py_strip_on=1 py_strip_off=1
+VERDICT typing: PASS (all 9 rounds committed, pinyin row above candidates shown+collapsed per PY_STRIP, typing_pinyin_bar shot for region adjudication: pinyin small row above candidate row, candidate area pinyin-free, sentinel_ok=1)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
