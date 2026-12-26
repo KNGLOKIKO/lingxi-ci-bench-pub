@@ -1,0 +1,107 @@
+=== lingxi-ci-bench ===
+run_id: 51884594871  checks: float
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check float starting (timeout 900s)
+
+=== CHECK float (spike126 floating keyboard) ===
+expected version: 3.32.147 (20270236)
+host page marker seen (float_off pass 3)
+keyboard ready (float_off): frame=[0 1436 1080 2400] h=964
+float diag before: selftest=0 mode_on=0
+virtual keyboard page opened (float nav pass 1)
+scene row centered (float pass 1): cy=1609 band=[600,1800]
+settings row tapped (float pass 13)
+FLOAT_SHOT float_row_float.png bytes=256062 sha256=b19f50a13cb923f28874a6f250f0b184e3a0f4c9df26c992f903f33d910ef573
+diag wait (float): float: selftest baseline=0 timeout=60s
+diag proven (float): float: selftest
+float selftest line: 2026-12-26 02:38:19.855  float: selftest clamp=1 snap=1 fraction=1 scaleClamp=1 modeTable=1 defaultPos=1 bucket=1 portraitPref=0 touch48=1 minWidth=1 landscapeMin=1 narrowFit=1 heightFloor=1 keyFloor=1 boundsClamp=1
+scene switch row visible (float_on nav pass 1)
+scene row centered (float_on pass 1): cy=1139 band=[600,1800]
+scene switch row found (float_on pass 1) checked=false want=true
+FLOAT_SHOT float_switch_float_on_before.png bytes=256062 sha256=b19f50a13cb923f28874a6f250f0b184e3a0f4c9df26c992f903f33d910ef573
+scene row centered (float_on_after pass 1): cy=1139 band=[600,1800]
+scene switch after tap (float_on readback 1) checked=true want=true
+FLOAT_SHOT float_switch_float_on_after.png bytes=257148 sha256=d66b682525f0b66d852a6459f0eecfe10c13cfbd36ee36f2c9a34dbd9a0e4cec
+host page marker seen (float_on_host pass 1)
+keyboard NOT ready (float_on_host): frame=[none]
+FLOAT_SHOT float_on.png bytes=822948 sha256=3e707f2df2b717f0c4657add405c3defa285714d9cb448e2fb2f82336455f38d
+FLOAT_CARD portrait rects=2 union=[0 1310 1111 2400] screen=1080x2400
+FLOAT_POPUP attempt pm=(500,480) xy=(555,1833) baseline rects=2 union=[0 1310 1111 2400]
+FLOAT_POPUP after rects=2 union=[0 1211 1111 2400]
+FLOAT_SHOT float_popup_attempt_500_480.png bytes=898171 sha256=70d662891108bd198c34fb4cf8ace7353c54d9dd7b52ec7f515e46bcf7f67dcb
+FLOAT_POPUP proven: touchable expanded beyond card (rects 2->2)
+FLOAT_CARD refocus try 1 rects=2 union=[0 1310 1111 2400]
+FLOAT_LANDSCAPE probe 1 shot=2400x1080
+FLOAT_LANDSCAPE card probe 1 rects=2 union=[136 116 2431 1080] display=2400x1080
+FLOAT_SHOT float_landscape_on.png bytes=75486 sha256=68ca8526ce0616d2b5500d346965342586c2606c9b56bfe861ab01621eeb705f
+FLOAT_LANDSCAPE restore probe 1 shot=1080x2400
+FLOAT_SHOT float_landscape_restored.png bytes=60747 sha256=778871429ec575451f1de545e819137473dbcfa80ddb395a332e14525ec8eba7
+FLOAT_CARD restored portrait try 1 rects=2 union=[0 1436 1111 2400] screen=1080x2400
+FLOAT_SHOT float_landscape_restored_after.png bytes=713569 sha256=6dcfaf381af0be92310bec87f3454b0344678527770651d9ee1f130fbe529a4c
+scene row centered (float_reset pass 1): cy=1374 band=[600,1800]
+settings row tapped (float_reset pass 1)
+FLOAT_SHOT float_row_float_reset.png bytes=219422 sha256=f06827509b7b8140c3bed7159c31f7e8a201f727ec19c96e098c4e59a8f62923
+diag wait (float_reset): float: reset baseline=0 timeout=30s
+diag proven (float_reset): float: reset
+scene switch row visible (float_off2 nav pass 1)
+scene row centered (float_off2 pass 1): cy=1139 band=[600,1800]
+scene switch row found (float_off2 pass 1) checked=true want=false
+FLOAT_SHOT float_switch_float_off2_before.png bytes=219422 sha256=f06827509b7b8140c3bed7159c31f7e8a201f727ec19c96e098c4e59a8f62923
+scene row centered (float_off2_after pass 1): cy=1139 band=[600,1800]
+scene switch after tap (float_off2 readback 1) checked=false want=false
+FLOAT_SHOT float_switch_float_off2_after.png bytes=255956 sha256=07d4751ce1ef0079bdb7eddea86b8b08d634672c2cd5c385564b44dcee2b703b
+FLOAT_SHOT float_run.png bytes=255956 sha256=07d4751ce1ef0079bdb7eddea86b8b08d634672c2cd5c385564b44dcee2b703b
+FLOAT_DIAG_DUMP begin (final)
+FLOAT_DIAG 2026-12-26 02:38:19.855  float: selftest clamp=1 snap=1 fraction=1 scaleClamp=1 modeTable=1 defaultPos=1 bucket=1 portraitPref=0 touch48=1 minWidth=1 landscapeMin=1 narrowFit=1 heightFloor=1 keyFloor=1 boundsClamp=1
+FLOAT_DIAG 2026-12-26 02:38:29.649  float: mode=on landscape=0 scale=100
+FLOAT_DIAG 2026-12-26 02:39:35.654  float: reset scale=100 collapsed=0
+FLOAT_DIAG 2026-12-26 02:39:45.346  float: mode=off landscape=0 scale=100
+FLOAT_DIAG_DUMP end (final)
+FLOAT_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 geometry=1 mode=1 bucket=1 touch48=1 floors=1 toggle=1 popup_touchable=1 landscape_card=1 landscape_restore=1 reset=1 restore_off=1 privacy=1
+VERDICT float: PASS (default off, geometry/mode selftest, toggle, popup touchable, landscape card, reset, restore)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
