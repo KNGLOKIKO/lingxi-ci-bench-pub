@@ -242,14 +242,18 @@ fi
 
 # ---------- diag counters ----------
 DIAG_LINES=""
+SENTINEL_OK=0
 for p in "/sdcard/Android/data/$PKG/cache/jev/jevstatus.txt"; do
-  DIAG_LINES=$(adb shell cat "$p" 2>/dev/null | tr -d '\r' | grep -E "typing:|stall|logging enabled|PY_STRIP" | tail -20 || true)
+  DIAG_FULL=$(adb shell cat "$p" 2>/dev/null | tr -d '\r' || true)
+  [ -n "$DIAG_FULL" ] || continue
+  DIAG_LINES=$(printf '%s\n' "$DIAG_FULL" | grep -E "typing:|stall|logging enabled|PY_STRIP" | tail -20 || true)
+  # Sentinel line sits in the diag header; grep the full file, not
+  # the tail -20 display window (typing/stall lines push it out).
+  printf '%s' "$DIAG_FULL" | grep -q "logging enabled version=$EXPECT_VERSION" && SENTINEL_OK=1
   [ -n "$DIAG_LINES" ] && break
 done
 log "diag typing/stall lines:"
 printf '%s\n' "$DIAG_LINES" | while IFS= read -r ln; do [ -n "$ln" ] && log "  $ln"; done
-SENTINEL_OK=0
-printf '%s' "$DIAG_LINES" | grep -q "logging enabled version=$EXPECT_VERSION" && SENTINEL_OK=1
 # spike104: pinyin row above candidates must have shown during
 # composition and collapsed after commit (PY_STRIP diag).
 PY_STRIP_ON=0; PY_STRIP_OFF=0
