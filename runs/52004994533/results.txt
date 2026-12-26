@@ -1,0 +1,308 @@
+=== lingxi-ci-bench ===
+run_id: 52004994533  checks: typing,translate,debt
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+dump_ui (pre_wizard_anr_closed): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (pre_wizard_anr_closed): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check typing starting (timeout 900s)
+
+=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ===
+expected version: 3.32.147 (20270236)
+url bar tapped at 514 209
+keyboard ready (typing_initial): frame=[0 1436 1080 2400] h=964
+TYPING_SHOT typing_keyboard_idle.png bytes=636580 sha256=6ccb6c3c481f0f875fa2281fd78ce1d16872e3504a03704f21faff9c70ece0cc
+clear_field before_nihao: field=[about:blank]
+TYPING_SHOT typing_pinyin_bar.png bytes=663531 sha256=caae5c84510fd467a489a03349b7922d7abd48dd962ab4e720b1d53664e0a550
+candidate-bar close-up shot mid-composition (niha) for pinyin-strip adjudication
+ROUND nihao OK field=[啊你好] ms=7383
+clear_field before_zhongguo: field=[Search or type web address]
+ROUND zhongguo OK field=[啊中国] ms=6427
+clear_field before_xiexie: field=[Search or type web address]
+ROUND xiexie OK field=[啊谢谢] ms=6031
+clear_field before_women: field=[Search or type web address]
+ROUND women OK field=[啊我们] ms=6009
+clear_field before_jintian: field=[Search or type web address]
+ROUND jintian OK field=[啊今天] ms=6206
+clear_field before_pengyou: field=[Search or type web address]
+ROUND pengyou OK field=[啊朋友] ms=6365
+keyboard ready (typing_refocus): frame=[0 1436 1080 2400] h=964
+clear_field before_refocus: field=[Search or type web address]
+ROUND refocus OK field=[啊你好]
+clear_field before_english: field=[啊你好a]
+ROUND english OK field=[啊你好ahello]
+clear_field before_number: field=[啊你好ahello]
+TYPING_SHOT typing_number_face.png bytes=618461 sha256=215cf8c3bc980ac35e426f446d25bf99ada0aa27db4b95b33525c1becc64c64b
+TYPING_SHOT typing_number_calc.png bytes=599739 sha256=c0f0ca2009bc0c612d7043e684bd59daae96252fe3996ffee3a7583a23a79513
+numeric field after 123+4 taps: [啊你好ahello 啊123+4]
+ROUND number OK
+TYPING_SHOT typing_back_to_letters.png bytes=665921 sha256=c9055380af0ad24d1f81fc84f264adc93cebfe588876d90bd97a9d2b3384e695
+diag typing/stall lines:
+  2026-12-26 20:39:24.910  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:39:30.110  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:39:35.756  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:39:41.096  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:39:46.808  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:39:52.327  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:39:57.986  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:03.545  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:13.700  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:19.043  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:23.471  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:24.496  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:35.104  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:36.114  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:37.108  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:40.892  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:40.901  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:41.874  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-26 20:40:48.891  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-26 20:40:49.892  PY_STRIP visible=false heightDp=16 barDp=46
+SENTINEL_OK=1 rounds=9/9 pinyin_shot=1 number_shot=1 py_strip_on=1 py_strip_off=1
+VERDICT typing: PASS (all 9 rounds committed, pinyin row above candidates shown+collapsed per PY_STRIP, typing_pinyin_bar shot for region adjudication: pinyin small row above candidate row, candidate area pinyin-free, sentinel_ok=1)
+check translate starting (timeout 900s)
+
+=== CHECK translate (spike100 local Bergamot strip) ===
+expected sentinel: logging enabled version=3.32.147 (20270236)
+screen 1080x2400
+ime process reset (translate_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:translate_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+translate fixture launch attempt 1
+translate fixture marker seen (launch 1 pass 1)
+FIXTURE_OK=1 foreground=com.android.chrome
+TRANSLATE_SHOT translate_fixture_loaded.png bytes=190946 sha256=44187a05a2ff4ac6c8eff236e1da77e95c92509217f9fe19122028a79275e544
+assert_default_ime (translate_before_fixture_tap): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+fixture input tap at 453,2267 (send-button row, try1)
+assert_default_ime (translate_kb:translate_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fixture keyboard not verified Lingxi (try 1) - re-assert + refocus
+fixture input tap at 453,2267 (send-button row, try2)
+assert_default_ime (translate_kb:translate_kbprobe_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fixture keyboard not verified Lingxi (try 2) - re-assert + refocus
+fixture input tap at 453,2267 (send-button row, try3)
+assert_default_ime (translate_kb:translate_kbprobe_3): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_3: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fixture keyboard not verified Lingxi (try 3) - re-assert + refocus
+fixture input tap at 453,2267 (send-button row, try4)
+assert_default_ime (translate_kb:translate_kbprobe_4): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_4: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fixture keyboard not verified Lingxi (try 4) - re-assert + refocus
+fixture input tap at 453,2267 (send-button row, try5)
+assert_default_ime (translate_kb:translate_kbprobe_5): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_5: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fixture keyboard not verified Lingxi (try 5) - re-assert + refocus
+keyboard NOT ready (fixture) fg=com.android.chrome
+password host page loaded (data: URL)
+password tap point 514 209 rejected (omnibox band y<=288), geometry tap instead
+password input geometry tap x=540 y=600
+assert_default_ime (translate_kb:translate_kbwait_password): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbwait_password: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard ready (password): pos=down top_est=1436
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>TBHOST</h1><input type=password placeholder=TB_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+TRANSLATE_SHOT translate_pw_focus_shot.png bytes=651515 sha256=85f896a8838bfa695f360bd4af6a1104f6288c8dd87b62129852812d4e6ad29c
+password focus proven: focused EditText below omnibox, sentinel masked
+assert_default_ime (translate_kb:translate_pw_toolbar): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_pw_toolbar: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+password: tapping translate icon x=450 y=1495
+password gate: TB_BLOCK delta proven=1 TB_REQ delta=0 (must be 0)
+TRANSLATE_SHOT translate_password.png bytes=652301 sha256=554330894c309c051f924007622d6851229ee6f5b70a926e4fc99c06b9632e15
+--- TB diag lines (verbatim tail) ---
+  2026-12-26 20:36:48.619  stage: app-create proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:36:48.762  stage: ime-create proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:38:21.910  stage: inputview-create proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:38:21.916  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:38:21.920  stage: registry-load-done proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:38:21.961  stage: inputview-built proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:38:21.966  stage: first-start-input proc=com.lingxi.inputmethod pid=4652
+  2026-12-26 20:40:54.387  stage: app-create proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:54.517  stage: ime-create proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:54.750  stage: inputview-create proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:56.713  stage: registry-load-begin proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:56.723  stage: registry-load-done proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:56.809  stage: inputview-built proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:40:56.813  stage: first-start-input proc=com.lingxi.inputmethod pid=8990
+  2026-12-26 20:41:54.409  TB_SLOT visible=true mode=COMPACT heightDp=40
+  2026-12-26 20:41:54.761  TB_BLOCK reason=sensitive inputType=0xe1
+  2026-12-26 20:41:54.762  [Translator] TB_BLOCK reason=sensitive
+  2026-12-26 20:41:54.763  TB_SLOT visible=false mode=HIDDEN heightDp=0
+  2026-12-26 20:41:56.931  TB_BLOCK reason=sensitive inputType=0xe1
+  2026-12-26 20:41:56.931  [Translator] TB_BLOCK reason=sensitive
+cpu diag: 
+stage segmentation ok=0 warmup_a=0 warmup_b=0
+TRANSLATE_FLAGS sentinel=1 fixture=1 kb=0 strip=0 req=0 result_ok=0 commit=0 commit_tried=0 stale=0 shot=0 pw_covered=1 pw_block=1 pw_req_delta=0 missing_a=0 dl_a=0 local_a=0 missing_b=0 dl_b=0 local_b=0 cloud_seen=0 loadinfer=0 warmup_a=0 warmup_b=0 stage=0 missing_c=0 dl_c=0 pivot_c=0 warmup_c=0 missing_d=0 dl_d=0 pivot_d=0 warmup_d=0
+VERDICT translate: INCONCLUSIVE (fixture=1 kb=0 strip_activated=0 - activation/host not proven, product not judged)
+check debt starting (timeout 900s)
+
+=== CHECK debt (spike138/139 bench-debt screenshots) ===
+expected sentinel: logging enabled version=3.32.147 (20270236)
+screen 1080x2400
+debt diagnostics row tapped on pass 6
+DIAG_OPEN=1
+DEBT_SHOT debt_diag_1.png bytes=284408 sha256=969d1575d958644f8274ac5f203241a50c3915643f03b3c862109756fa35b0bb
+DEBT_SHOT debt_diag_2.png bytes=360944 sha256=a48f357a35f687606615467e54fea5d7426d17d393e938e2748c9d39daae381c
+DEBT_SHOT debt_diag_3.png bytes=378026 sha256=edc1dda5f1cd66a927717c4011baab8067cd20632ecfec07b660d89794fc142f
+DEBT_SHOT debt_diag_4.png bytes=377513 sha256=e368a8fbf06981c0bc9385da3f022cb699b35a1dab702ce6293d1b9444fafe60
+--- debt diag pinned lines (verbatim) ---
+sentinel: 2026-12-26 20:40:54.530  ime service started: logging enabled version=3.32.147 (20270236)
+--- end debt diag pinned lines ---
+SENTINEL_OK=1 (diag pinned section only)
+debt home row tapped (kbstyle_main pass 6 dir=up)
+debt page row tapped (colorscheme_main pass 1 dir=up)
+debt color picker open (main)
+DEBT_SHOT debt_colors_1.png bytes=223124 sha256=eebb6bdc109cf4c152f84146f7a76863ec803720e99fb36b797611620dec6660
+debt colors pass 1 visible new names so far: forest cream aqua night
+COLORS_NEW_OK=1 seen: forest cream aqua night
+debt page row tapped (colors_apply_forest pass 1 dir=up)
+DEBT_SHOT debt_colors_applied.png bytes=195958 sha256=fcfff932310d35d92ec5574b37daa43188b1bd80ff02b61cc04d2cbdb35bb09a
+debt home row (kbstyle_verify_forest pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_forest pass 1 dir=up)
+debt color picker open (verify_forest)
+DEBT_SHOT debt_colors_verify_forest.png bytes=223134 sha256=39c7a5e32e208b9d9ae32b639ded3590564d78400865d38ec906973d6001f39f
+debt forest scheme applied (check mark read back)
+debt page row tapped (colors_restore_default pass 1 dir=up)
+debt home row (kbstyle_verify_default pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_default pass 1 dir=up)
+debt color picker open (verify_default)
+DEBT_SHOT debt_colors_verify_default.png bytes=222330 sha256=18f03d2f899a89499438a9dbd2ef7543bd81765c5cd9117e00061572be743e1f
+debt default scheme restored (check mark read back)
+debt color picker closed via Cancel
+COLORS flags new=1 apply=1 restore=1
+debt home row (about pass 1): Keyboard style subpage - Back to root (1/4)
+back sent (home_about_kbstyle, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row (about): top reached after 3 toward-top pass(es) - searching downward
+debt home row tapped (about pass 11 dir=down)
+DEBT_SHOT debt_about_1.png bytes=157065 sha256=70460861a58fc3a132b0a8aadba61ffb7be6a6696fbf705d4767feddf18c7df7
+debt collect (about pass 2): dump unchanged stall=1
+debt collect (about pass 3): dump unchanged stall=2
+debt collect (about): passes=2 shots=1 bottom=1 union_lines=60
+ABOUT_OK=1 privacy_row_count=1 licenses_row_count=1
+debt page row tapped (privacy_row pass 1 dir=up)
+DEBT_SHOT debt_privacy_1.png bytes=694302 sha256=901ce5a6191f493ff61d6f166cbeee0e391fa5bef62e0d712936e43b3afd5c33
+debt collect (privacy pass 2): dump unchanged stall=1
+debt collect (privacy pass 3): dump unchanged stall=2
+debt collect (privacy): passes=2 shots=1 bottom=1 union_lines=102
+debt privacy markers title=1 date=0 cloud_vision=1
+back sent (privacy_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt page row tapped (licenses_row pass 1 dir=up)
+DEBT_SHOT debt_license_1.png bytes=283724 sha256=db95ff9f95464a239259dd87646f37b1e547273b989e50d80228abbbe4f1352f
+DEBT_SHOT debt_license_2.png bytes=208576 sha256=7512b2a83953e3e512581c038b12b2130553bad2115e6b7daaba1e55e6a4238a
+DEBT_SHOT debt_license_3.png bytes=180483 sha256=73611c97d7deb7e05e3b67cbd366283b722a3158ee8a7b97946ff9aaf3995178
+DEBT_SHOT debt_license_4.png bytes=155275 sha256=ca0cd9c88aaace3653db00bb06a900409f84959ee5ef99d4c33bf3e624743c46
+DEBT_SHOT debt_license_5.png bytes=183048 sha256=5e3a33d5f889747ded70e76af2af7e87b74340d453149c583f5a8f00be980d09
+DEBT_SHOT debt_license_6.png bytes=179504 sha256=674767e03578120ce7ce1ccd85e92dff74d1eaa98f8888a13f644c13a1c618ef
+DEBT_SHOT debt_license_7.png bytes=184981 sha256=2b25851306c198d65e1fe1c1a3a97e086928001cd7e73c9b7039f9990a30ee1e
+DEBT_SHOT debt_license_8.png bytes=182670 sha256=468c7da55c98d9a1b97315a4a2fd98b93a60f3ace6fcaf1c73f475f297d5ff2c
+DEBT_SHOT debt_license_9.png bytes=190845 sha256=05e71111101943882bf42a7f22968d5eb75a5e3a787f5564d0e1a2c7c6195e8b
+DEBT_SHOT debt_license_10.png bytes=194568 sha256=45ae4cad83ef8ae23fe3fb9a401b3a499f8044de7ac24501d14d10d93ea5bc7f
+DEBT_SHOT debt_license_11.png bytes=194160 sha256=240fcfdd96c62fa01833c0a12d20328c01ebfa6327632c3ba508c6328a8b4a93
+DEBT_SHOT debt_license_12.png bytes=192095 sha256=08c4fecc652a35e4747a3cc684d4abedc262a2fe9272847fb2a693c670f43a38
+DEBT_SHOT debt_license_13.png bytes=182570 sha256=21c0080b59c291b507b485f5939daa5cea23082d8e21e6288f48c747d1bedc95
+DEBT_SHOT debt_license_14.png bytes=186395 sha256=f1d04139019dc2e1844f2f910fbd5a1d63fa5a1b6ae99974415627c58a9cab09
+DEBT_SHOT debt_license_15.png bytes=184123 sha256=d5f40485d1d1bb467223e7598c4c5ec4d2a698e030b6c9312310186ba842a4af
+DEBT_SHOT debt_license_16.png bytes=190148 sha256=9fe52c3283174b203ae91b1d14aa8f95044f0e9247bc28c96d15199638b46471
+DEBT_SHOT debt_license_17.png bytes=173328 sha256=b73ad1930589fdf8c91aa2f185692b8179452a13d353e2ff6b682543270c33ad
+DEBT_SHOT debt_license_18.png bytes=184684 sha256=33daf4c0cda45d9a0a8ae3c5fcb2921cff20f1cbcaf3715c961672c546ddd80e
+DEBT_SHOT debt_license_19.png bytes=197229 sha256=cbf84ac4bdb809eb8e91e08f865e5b97405e81e84806ebeaea921b5dc6bfce65
+DEBT_SHOT debt_license_20.png bytes=200958 sha256=1b47efac0384083b414d1db8ac29442633bc16f2ce6cd82aca952a548d30394e
+DEBT_SHOT debt_license_21.png bytes=191808 sha256=4bc68ea3b2fda1212386b2ec919237284a861374d2020966b02fb5e357137ab5
+DEBT_SHOT debt_license_22.png bytes=193254 sha256=59982167ce571fda0310ebd90a96b3dfe2b5dfaf03c7f22be4e3613afbe1f2ac
+DEBT_SHOT debt_license_23.png bytes=174264 sha256=d0e1aa2f0d80a5c9916eb04bd0edbd91b840cea2fb5daf9c17c5c6b6b059f96e
+debt collect (license pass 24): dump unchanged stall=1
+debt collect (license pass 25): dump unchanged stall=2
+debt collect (license): passes=24 shots=23 bottom=1 union_lines=556
+debt license explicit row [Lucide] count=2
+debt license explicit row [English word lists] count=1
+debt license explicit row [sherpa-onnx] count=2
+debt license explicit row [X-ASR] count=2
+debt license explicit row [PaddleOCR] count=2
+debt license explicit row [RapidOCR] count=2
+debt license explicit row [Bergamot Translator] count=1
+debt license explicit row [JMdict] count=1
+debt license explicit=8/8 library_rows=130 bottom=1
+back sent (license_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+ABOUT flags about=1 privacy=0 license=1 rows=130 bottom=1
+debt probe zip pushed: -rw-rw---- 1 u0_a179 media_rw 899 2026-12-26 20:47 /sdcard/Download/lingxi-bench-license-probe.zip
+debt home row (script_plugins pass 1): About subpage - Back to root (1/4)
+back sent (home_script_plugins_about, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row tapped (script_plugins pass 7 dir=up)
+DEBT_SHOT debt_plugin_manage_before.png bytes=70293 sha256=6f6b3043278ce97e2feed32088f3d380a4a146806ec5abd609f36449d1b08218
+debt page row tapped (import_btn pass 1 dir=up)
+DEBT_SHOT debt_plugin_picker.png bytes=90785 sha256=b1feb2ccda01d468f51cd62714faa67080fee2da77dce6ac7e55b4969edd7078
+debt picker visible texts:
+Images
+Audio
+Videos
+Documents
+BROWSE FILES IN OTHER APPS
+灵犀输入法
+Recent files
+Recent
+lingxi-bench-license-probe.zip
+8:47 PM, 899 B, ZIP archive
+debt probe file picked (attempt 1)
+DEBT_SHOT debt_plugin_consent.png bytes=126116 sha256=7956cb282baf19b69e0c009c6ca6b0e285502a9b42f6e152b1df14110653b397
+CONSENT_OK=1
+debt page row tapped (consent_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_consent_license.png bytes=122941 sha256=aa6984d810db5767bc8b3729b6c6bad374b5617efe7207d666afc497ac78d344
+CONSENT_LIC_OK=1
+debt consent Install tapped
+DEBT_SHOT debt_plugin_manage.png bytes=118213 sha256=47912099359e53be7855405dd438d57a0cbf17917b647c20c93a86d9409820d6
+MANAGE_OK=1
+debt page row tapped (manage_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_manage_license.png bytes=135006 sha256=49fc37122adcfd1e37f11166699bfe35cc7fab1ba1f315e9354500c6ee5f5ea7
+MANAGE_LIC_OK=1
+debt page row tapped (probe_delete_cleanup pass 1 dir=up)
+DEBT_SHOT debt_probe_delete_confirm_cleanup.png bytes=134234 sha256=9ed5665b9c4864f3b1119b43fc5a4aaf95813e76a71870ca31a5abe63eca1508
+debt probe deleted (cleanup)
+PLUGIN flags consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1
+MIGRATION_PROBE=run_as_denied (old-id seeding needs private shared_prefs write; migration NOT proven on this bench)
+DEBT_SHOTS ok=9/9
+DEBT_FLAGS sentinel=1 colors_new=1 colors_apply=1 colors_restore=1 about=1 privacy=0 license_list=1 license_rows=130 license_bottom=1 consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1 migration=0 migration_probe=run_as_denied privacy_diag=1 shots=9/9
+settings scrolled back to top (debt_end, 12 toward-top swipes)
+VERDICT debt: FAIL (see DEBT_FLAGS and debt_*.png; migration=0 is expected on this bench and is not the failure cause by itself)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

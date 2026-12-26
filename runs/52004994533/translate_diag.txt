@@ -1,0 +1,20 @@
+2026-12-26 20:36:48.619  stage: app-create proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:36:48.762  stage: ime-create proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:38:21.910  stage: inputview-create proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:38:21.916  stage: registry-load-begin proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:38:21.920  stage: registry-load-done proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:38:21.961  stage: inputview-built proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:38:21.966  stage: first-start-input proc=com.lingxi.inputmethod pid=4652
+2026-12-26 20:40:54.387  stage: app-create proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:54.517  stage: ime-create proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:54.750  stage: inputview-create proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:56.713  stage: registry-load-begin proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:56.723  stage: registry-load-done proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:56.809  stage: inputview-built proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:40:56.813  stage: first-start-input proc=com.lingxi.inputmethod pid=8990
+2026-12-26 20:41:54.409  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-26 20:41:54.761  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-26 20:41:54.762  [Translator] TB_BLOCK reason=sensitive
+2026-12-26 20:41:54.763  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-26 20:41:56.931  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-26 20:41:56.931  [Translator] TB_BLOCK reason=sensitive
