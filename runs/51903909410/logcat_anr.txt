@@ -1,0 +1,42 @@
+12-26 05:38:02.745     0     0 I init    : Encryption policy of /data/anr set to 118b14bacc3922d39da82f2026924991 v2 modes 1/4 flags 0x2
+12-26 05:38:25.081   544   839 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-26 05:38:25.081   544   839 I WifiScanRequestProxy: Scanning is enabled
+12-26 05:38:25.081   544   839 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-26 05:38:26.656   914   914 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@a04960d, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@4ba09c2
+12-26 05:38:27.750  1123  1375 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-26 05:38:28.312   544   839 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-26 05:38:28.312   544   839 I WifiScanRequestProxy: Scanning is enabled
+12-26 05:38:28.312   544   839 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-26 05:38:38.140  2874  3064 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-26 05:39:00.371  1835  1869 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-26 05:39:03.478  1835  2795 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-26 05:39:17.463   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:17.463   544  2059 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:39:17.476   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:17.477   544  2059 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:39:17.477   544  2614 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:17.477   544  2614 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-26 05:39:17.478   544  2614 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:17.478   544  2614 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-26 05:39:17.512   544  2617 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:17.512   544  2617 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:39:59.227   544  1007 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:59.227   544  1007 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:39:59.253   544  1007 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:59.253   544  1007 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:39:59.253   544  1007 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:59.253   544  1007 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-26 05:39:59.253   544  1007 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:59.253   544  1007 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-26 05:39:59.548   544  1007 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:39:59.548   544  1007 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:40:08.995   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:40:08.995   544  2059 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:40:09.000   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:40:09.000   544  2059 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-26 05:40:09.000   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:40:09.000   544  2059 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-26 05:40:09.000   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:40:09.000   544  2059 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-26 05:40:09.001   544  2059 W ScanResultUtil: Empty or null ScanResult list
+12-26 05:40:09.001   544  2059 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
