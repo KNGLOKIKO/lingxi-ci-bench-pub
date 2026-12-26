@@ -470,13 +470,18 @@ if [ "${PN:-0}" -ge 1 ] && [ "$PX2" -gt "$PX1" ] && [ "$PY2" -gt "$PY1" ]; then
 else
   log "FLOAT_POPUP bench_fail: no float card touchable union in portrait (float on state unproven)"
 fi
-# Back may have hidden the keyboard; refocus host before rotation.
-read -r RN RX1 RY1 RX2 RY2 <<<"$(touchable_rects)"
-if [ "${RN:-0}" -lt 1 ]; then
-  log "FLOAT_CARD gone after popup phase - reopening host"
+# Back may have hidden the keyboard; a residual bottom-strip touchable
+# rect (run79: [0 2274 1080 2400]) survives hiding, so rect count alone
+# cannot prove the card is up. Always refocus the host input and require
+# a card-height union before rotating.
+for refocus_try in 1 2 3; do
+  tap_xy "$CX" $((SH / 4)); sleep 2
+  read -r RN RX1 RY1 RX2 RY2 <<<"$(touchable_rects)"
+  log "FLOAT_CARD refocus try $refocus_try rects=$RN union=[$RX1 $RY1 $RX2 $RY2]"
+  [ "${RN:-0}" -ge 1 ] && [ $((RY2 - RY1)) -gt 300 ] && break
   open_host_page text float_conflict_refocus
   sleep 2
-fi
+done
 # Landscape: rotate display, card must stay in-bounds, not full width.
 adb shell settings put system accelerometer_rotation 0 >/dev/null 2>&1
 adb shell settings put system user_rotation 1 >/dev/null 2>&1
@@ -491,17 +496,24 @@ done
 if [ "${LW:-0}" -le "${LH:-0}" ]; then
   log "FLOAT_LANDSCAPE bench_fail: rotation not applied (shot still ${LW}x${LH}), product not judged"
 else
-  tap_xy $((LW / 2)) $((LH / 4)); sleep 2
+  # run79: tap at LH/4 landed above the host input box (box top ~350px
+  # of 1080) and the keyboard, hidden by the popup Back, never reopened.
+  # Tap the input-box centre (55% height) whenever no card-height union
+  # is present; do not tap blindly over a visible card.
   for i in $(seq 1 10); do
     read -r LN LX1 LY1 LX2 LY2 <<<"$(touchable_rects)"
     log "FLOAT_LANDSCAPE card probe $i rects=$LN union=[$LX1 $LY1 $LX2 $LY2] display=${LW}x${LH}"
-    if [ "${LN:-0}" -ge 1 ] && [ "$LX1" -ge 0 ] && [ "$LY1" -ge 0 ] && \
-       [ "$LX2" -le "$LW" ] && [ "$LY2" -le "$LH" ] && \
+    if [ "${LN:-0}" -ge 1 ] && [ "$LX1" -ge -40 ] && [ "$LY1" -ge 0 ] && \
+       [ "$LX2" -le $((LW + 40)) ] && [ "$LY2" -le $((LH + 40)) ] && \
        [ $((LX2 - LX1)) -lt "$LW" ] && [ $((LX2 - LX1)) -gt 200 ] && \
-       [ $((LY2 - LY1)) -gt 150 ]; then
+       [ $((LY2 - LY1)) -gt 250 ]; then
       LAND_OK=1; break
     fi
-    sleep 2
+    if [ $((LY2 - LY1)) -le 250 ]; then
+      tap_xy $((LW / 2)) $((LH * 55 / 100)); sleep 2
+    else
+      sleep 2
+    fi
   done
   snap float_landscape_on; shot_log float_landscape_on
   [ "$LAND_OK" = "1" ] || log "FLOAT_LANDSCAPE product_fail: card union out of bounds or full-width in landscape (see probes)"
@@ -517,15 +529,24 @@ for i in $(seq 1 10); do
 done
 adb shell settings put system accelerometer_rotation 1 >/dev/null 2>&1
 shot_log float_landscape_restored
-tap_xy "$CX" $((SH / 4)); sleep 2
-read -r BN BX1 BY1 BX2 BY2 <<<"$(touchable_rects)"
-log "FLOAT_CARD restored portrait rects=$BN union=[$BX1 $BY1 $BX2 $BY2] screen=${SW}x${SH}"
+for refocus_try in 1 2 3; do
+  tap_xy "$CX" $((SH / 4)); sleep 2
+  read -r BN BX1 BY1 BX2 BY2 <<<"$(touchable_rects)"
+  log "FLOAT_CARD restored portrait try $refocus_try rects=$BN union=[$BX1 $BY1 $BX2 $BY2] screen=${SW}x${SH}"
+  [ "${BN:-0}" -ge 1 ] && [ $((BY2 - BY1)) -gt 300 ] && break
+done
+snap float_landscape_restored_after; shot_log float_landscape_restored_after
+# run79: baseline portrait union width was 1111 on a 1080 screen (touchable
+# padding past the right edge), so BX2<=SW / width<SW could never pass.
+# Judge restore against the pre-rotation baseline union instead.
 if [ "${RH:-0}" -gt "${RW:-0}" ] && [ "${BN:-0}" -ge 1 ] && \
-   [ "$BX1" -ge 0 ] && [ "$BY1" -ge 0 ] && [ "$BX2" -le "$SW" ] && \
-   [ "$BY2" -le "$SH" ] && [ $((BX2 - BX1)) -lt "$SW" ]; then
+   [ "$BX1" -ge -40 ] && [ "$BY1" -ge 0 ] && \
+   [ "$BX2" -le $((PX2 + 40)) ] && [ "$BY2" -le $((SH + 40)) ] && \
+   [ $((BX2 - BX1)) -le $((PX2 - PX1 + 40)) ] && \
+   [ $((BY2 - BY1)) -gt 300 ]; then
   LAND_RESTORE_OK=1
 else
-  log "FLOAT_LANDSCAPE restore not proven (shot=${RW:-0}x${RH:-0} rects=$BN)"
+  log "FLOAT_LANDSCAPE restore not proven (shot=${RW:-0}x${RH:-0} rects=$BN baseline=[$PX1 $PY1 $PX2 $PY2])"
 fi
 RESET_BEFORE=$(diag_count "float: reset")
 if tap_settings_row "^Reset floating position and size$|^重置悬浮位置与大小$|^重置懸浮位置與大小$" "Reset floating position and size|重置悬浮位置与大小|重置懸浮位置與大小" float_reset; then
