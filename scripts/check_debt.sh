@@ -505,7 +505,7 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     # TextView, so the dump union carries the whole text even
     # when only the top is in the shot; shots show the layout.
     p_title=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u7075\\u7280\\u8f93\\u5165\\u6cd5\\u9690\\u79c1\\u8bf4\\u660e" 2>/dev/null || echo 0)
-    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-23" 2>/dev/null || echo 0)
+    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-24" 2>/dev/null || echo 0)
     p_cloud=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u4e91\\u7aef\\u89c6\\u89c9" 2>/dev/null || echo 0)
     log "debt privacy markers title=$p_title date=$p_date cloud_vision=$p_cloud"
     if [ "${p_title:-0}" -ge 1 ] && [ "${p_date:-0}" -ge 1 ] && [ "${p_cloud:-0}" -ge 1 ]; then
