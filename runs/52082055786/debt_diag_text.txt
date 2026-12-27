@@ -1,0 +1,624 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-27 08:36:50.723  ime service started: logging enabled version=3.32.147 (20270236)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-27 08:37:58.453  stage: translate-svc-create proc=com.lingxi.inputmethod:translate pid=7935
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-27 08:46:45.209  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.213  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.214  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.215  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.219  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.220  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.229  calc key: value=0x74 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.231  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.235  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.237  calc key: value=0x74 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.238  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.240  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.241  calc key: value=0x31 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.245  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.252  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.253  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.255  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.266  calc key: value=0x31 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.268  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.270  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.280  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x32 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.290  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.291  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.293  calc key: value=0x32 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.294  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.295  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.306  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.310  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.315  calc key: value=0x33 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.315  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.319  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.332  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.337  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.342  calc key: value=0x33 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.349  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.353  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:50.925  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:51.032  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:46:51.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.776  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  typing: stall mainDriftMs=715 typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-27 08:46:52.520  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:47:16.784  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-27 08:46:21.420  translate: model loaded pair=ja-en loadMs=261 resident=[en-zh, ja-en]
+2026-12-27 08:46:21.420  translate: warmup done pair=ja-en loadMs=261
+2026-12-27 08:46:21.421  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.423  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.425  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.496  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:21.498  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-27 08:46:21.499  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-27 08:46:21.499  translate: stage=dispatch gen=1000012 pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.502  translate: stage=warmup-queued pair=en-zh
+2026-12-27 08:46:21.503  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.503  translate: stage=infer-queued gen=1000012 pair=ja-en
+2026-12-27 08:46:21.503  translate: stage=warmup-start pair=en-zh
+2026-12-27 08:46:21.504  translate: warmup done pair=en-zh loadMs=0
+2026-12-27 08:46:21.504  translate: stage=infer-start pair=ja-en inLen=6
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=en-zh loadMs=0
+2026-12-27 08:46:22.201  translate: stage=infer-done pair=ja-en inferMs=696 outLen=12
+2026-12-27 08:46:22.202  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=696
+2026-12-27 08:46:22.203  translate: stage=dispatch gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-queued gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-start pair=en-zh inLen=12
+2026-12-27 08:46:22.829  translate: stage=infer-done pair=en-zh inferMs=625 outLen=20
+2026-12-27 08:46:22.830  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=625
+2026-12-27 08:46:22.833  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=1333 attempts=1 budgetMs=36000 loadMs=0 inferMs=1321
+2026-12-27 08:46:26.290  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:26.296  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-27 08:46:26.802  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:26.803  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2026-12-27 08:46:26.808  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:27.679  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.877  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.882  onWindowShown [none]: gen=10 icNull=false
+2026-12-27 08:46:32.883  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=234474563
+2026-12-27 08:46:33.013  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-27 08:46:33.984  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-27 08:46:43.103  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-27 08:46:43.103  scriptclick: hop=registry plugin=translator found=true
+2026-12-27 08:46:43.106  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-27 08:46:43.109  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:43.109  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:43.111  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:43.111  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:43.269  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:43.470  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:43.471  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:43.471  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-27 08:36:50.723  ime service started: logging enabled version=3.32.147 (20270236)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-27 08:37:58.453  stage: translate-svc-create proc=com.lingxi.inputmethod:translate pid=7935
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-27 08:46:45.209  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.213  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.214  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.215  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.219  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.220  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.229  calc key: value=0x74 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.231  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.235  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.237  calc key: value=0x74 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.238  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.240  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.241  calc key: value=0x31 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.245  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.252  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.253  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.255  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.266  calc key: value=0x31 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.268  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.270  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.280  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x32 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.290  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.291  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.293  calc key: value=0x32 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.294  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.295  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.306  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.310  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.315  calc key: value=0x33 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.315  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.319  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.332  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.337  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.342  calc key: value=0x33 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.349  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.353  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:50.925  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:51.032  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:46:51.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.776  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  typing: stall mainDriftMs=715 typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-27 08:46:52.520  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:47:16.784  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-27 08:46:21.420  translate: model loaded pair=ja-en loadMs=261 resident=[en-zh, ja-en]
+2026-12-27 08:46:21.420  translate: warmup done pair=ja-en loadMs=261
+2026-12-27 08:46:21.421  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.423  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.425  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.496  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:21.498  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-27 08:46:21.499  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-27 08:46:21.499  translate: stage=dispatch gen=1000012 pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.502  translate: stage=warmup-queued pair=en-zh
+2026-12-27 08:46:21.503  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.503  translate: stage=infer-queued gen=1000012 pair=ja-en
+2026-12-27 08:46:21.503  translate: stage=warmup-start pair=en-zh
+2026-12-27 08:46:21.504  translate: warmup done pair=en-zh loadMs=0
+2026-12-27 08:46:21.504  translate: stage=infer-start pair=ja-en inLen=6
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=en-zh loadMs=0
+2026-12-27 08:46:22.201  translate: stage=infer-done pair=ja-en inferMs=696 outLen=12
+2026-12-27 08:46:22.202  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=696
+2026-12-27 08:46:22.203  translate: stage=dispatch gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-queued gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-start pair=en-zh inLen=12
+2026-12-27 08:46:22.829  translate: stage=infer-done pair=en-zh inferMs=625 outLen=20
+2026-12-27 08:46:22.830  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=625
+2026-12-27 08:46:22.833  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=1333 attempts=1 budgetMs=36000 loadMs=0 inferMs=1321
+2026-12-27 08:46:26.290  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:26.296  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-27 08:46:26.802  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:26.803  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2026-12-27 08:46:26.808  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:27.679  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.877  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.882  onWindowShown [none]: gen=10 icNull=false
+2026-12-27 08:46:32.883  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=234474563
+2026-12-27 08:46:33.013  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-27 08:46:33.984  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-27 08:46:43.103  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-27 08:46:43.103  scriptclick: hop=registry plugin=translator found=true
+2026-12-27 08:46:43.106  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-27 08:46:43.109  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:43.109  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:43.111  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:43.111  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:43.269  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:43.470  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:43.471  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:43.471  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-27 08:36:50.723  ime service started: logging enabled version=3.32.147 (20270236)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-27 08:37:58.453  stage: translate-svc-create proc=com.lingxi.inputmethod:translate pid=7935
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-27 08:46:45.209  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.213  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.214  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.215  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.219  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.220  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.229  calc key: value=0x74 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.231  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.235  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.237  calc key: value=0x74 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.238  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.240  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.241  calc key: value=0x31 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.245  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.252  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.253  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.255  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.266  calc key: value=0x31 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.268  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.270  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.280  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x32 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.290  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.291  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.293  calc key: value=0x32 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.294  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.295  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.306  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.310  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.315  calc key: value=0x33 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.315  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.319  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.332  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.337  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.342  calc key: value=0x33 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.349  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.353  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:50.925  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:51.032  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:46:51.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.776  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  typing: stall mainDriftMs=715 typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-27 08:46:52.520  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:47:16.784  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-27 08:46:21.420  translate: model loaded pair=ja-en loadMs=261 resident=[en-zh, ja-en]
+2026-12-27 08:46:21.420  translate: warmup done pair=ja-en loadMs=261
+2026-12-27 08:46:21.421  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.423  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.425  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.496  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:21.498  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-27 08:46:21.499  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-27 08:46:21.499  translate: stage=dispatch gen=1000012 pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.502  translate: stage=warmup-queued pair=en-zh
+2026-12-27 08:46:21.503  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.503  translate: stage=infer-queued gen=1000012 pair=ja-en
+2026-12-27 08:46:21.503  translate: stage=warmup-start pair=en-zh
+2026-12-27 08:46:21.504  translate: warmup done pair=en-zh loadMs=0
+2026-12-27 08:46:21.504  translate: stage=infer-start pair=ja-en inLen=6
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=en-zh loadMs=0
+2026-12-27 08:46:22.201  translate: stage=infer-done pair=ja-en inferMs=696 outLen=12
+2026-12-27 08:46:22.202  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=696
+2026-12-27 08:46:22.203  translate: stage=dispatch gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-queued gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-start pair=en-zh inLen=12
+2026-12-27 08:46:22.829  translate: stage=infer-done pair=en-zh inferMs=625 outLen=20
+2026-12-27 08:46:22.830  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=625
+2026-12-27 08:46:22.833  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=1333 attempts=1 budgetMs=36000 loadMs=0 inferMs=1321
+2026-12-27 08:46:26.290  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:26.296  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-27 08:46:26.802  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:26.803  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2026-12-27 08:46:26.808  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:27.679  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.877  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.882  onWindowShown [none]: gen=10 icNull=false
+2026-12-27 08:46:32.883  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=234474563
+2026-12-27 08:46:33.013  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-27 08:46:33.984  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-27 08:46:43.103  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-27 08:46:43.103  scriptclick: hop=registry plugin=translator found=true
+2026-12-27 08:46:43.106  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-27 08:46:43.109  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:43.109  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:43.111  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:43.111  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:43.269  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:43.470  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:43.471  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:43.471  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-27 08:36:50.723  ime service started: logging enabled version=3.32.147 (20270236)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-27 08:37:58.453  stage: translate-svc-create proc=com.lingxi.inputmethod:translate pid=7935
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: 2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-27 08:46:45.209  calc key: value=0x65 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.213  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.214  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.215  calc key: value=0x65 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.219  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.220  calc key: value=0x65 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.229  calc key: value=0x74 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.231  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.235  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.237  calc key: value=0x74 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.238  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.240  calc key: value=0x74 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.241  calc key: value=0x31 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.245  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.252  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.253  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.255  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.266  calc key: value=0x31 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.268  calc check: value=0x31 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.270  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x31 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.280  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x31 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.281  calc key: value=0x32 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.282  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.290  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.291  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.293  calc key: value=0x32 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.294  calc check: value=0x32 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.295  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x32 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.306  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.310  calc key: value=0x32 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.315  calc key: value=0x33 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.315  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.319  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.332  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.337  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.342  calc key: value=0x33 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  calc check: value=0x33 armed=false active=false rawLenBefore=0
+2026-12-27 08:46:45.343  CALC_DIGIT: cid=a1-20315 modeHash=198656225 key=0x33 flagSeenBeforeDigit=false active=false engineSessionHash=234949212
+2026-12-27 08:46:45.349  calc arm: rawLen=0 armed=false
+2026-12-27 08:46:45.353  calc key: value=0x33 rawLenAfter=0 armed=false
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:50.925  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:51.032  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:46:51.200  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-27 08:46:51.776  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  typing: stall mainDriftMs=715 typing: touch=24 press=24 rel=24 comp=197 bulk=189 commit=3 rimeKeyPeakMs=48 rimeKeySlow=0 mainDriftPeakMs=3155 mainStalls=9 jevlogDropped=0
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-27 08:46:52.520  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-27 08:47:16.784  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-27 08:46:21.420  translate: model loaded pair=ja-en loadMs=261 resident=[en-zh, ja-en]
+2026-12-27 08:46:21.420  translate: warmup done pair=ja-en loadMs=261
+2026-12-27 08:46:21.421  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.423  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.425  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.496  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:21.498  translate: stage=warmup-request pair=en-zh bound=true
+2026-12-27 08:46:21.499  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+2026-12-27 08:46:21.499  translate: stage=dispatch gen=1000012 pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:21.500  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:21.502  translate: stage=warmup-queued pair=en-zh
+2026-12-27 08:46:21.503  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:21.503  translate: stage=infer-queued gen=1000012 pair=ja-en
+2026-12-27 08:46:21.503  translate: stage=warmup-start pair=en-zh
+2026-12-27 08:46:21.504  translate: warmup done pair=en-zh loadMs=0
+2026-12-27 08:46:21.504  translate: stage=infer-start pair=ja-en inLen=6
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:21.516  translate: stage=warmup-proven pair=en-zh loadMs=0
+2026-12-27 08:46:22.201  translate: stage=infer-done pair=ja-en inferMs=696 outLen=12
+2026-12-27 08:46:22.202  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=696
+2026-12-27 08:46:22.203  translate: stage=dispatch gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-queued gen=1000013 pair=en-zh
+2026-12-27 08:46:22.204  translate: stage=infer-start pair=en-zh inLen=12
+2026-12-27 08:46:22.829  translate: stage=infer-done pair=en-zh inferMs=625 outLen=20
+2026-12-27 08:46:22.830  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=625
+2026-12-27 08:46:22.833  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=1333 attempts=1 budgetMs=36000 loadMs=0 inferMs=1321
+2026-12-27 08:46:26.290  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:26.296  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2026-12-27 08:46:26.802  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:26.803  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2026-12-27 08:46:26.808  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:27.679  onStartInput [none] restarting=true pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.877  onStartInputView [none] restarting=false pkg=null inputType=0xe1 fieldId=-1 gen=10 icNull=false
+2026-12-27 08:46:32.882  onWindowShown [none]: gen=10 icNull=false
+2026-12-27 08:46:32.883  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=234474563
+2026-12-27 08:46:33.013  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-27 08:46:33.984  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-27 08:46:43.103  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-27 08:46:43.103  scriptclick: hop=registry plugin=translator found=true
+2026-12-27 08:46:43.106  TB_SLOT visible=true mode=COMPACT heightDp=40
+2026-12-27 08:46:43.109  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:43.109  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:43.111  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:43.111  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:43.269  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:43.470  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:43.471  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:43.471  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-27 08:46:45.686  TB_BLOCK reason=sensitive inputType=0xe1
+2026-12-27 08:46:45.687  [Translator] TB_BLOCK reason=sensitive
+2026-12-27 08:46:50.920  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-27 08:46:51.029  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-27 08:46:52.124  translate: stage=warmup-request pair=ja-en bound=true
+2026-12-27 08:46:52.127  translate: stage=warmup-queued pair=ja-en
+2026-12-27 08:46:52.128  translate: stage=warmup-start pair=ja-en
+2026-12-27 08:46:52.129  translate: warmup done pair=ja-en loadMs=0
+2026-12-27 08:46:52.459  translate: stage=warmup-proven pair=ja-en loadMs=0
+2026-12-27 08:46:52.491  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-27 08:46:52.517  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
