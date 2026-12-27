@@ -187,6 +187,16 @@ COMMIT_OK=0; COMMIT_TRIED=0; STALE_SEEN=0; STRIP_SHOT=0
 refocus_fixture_input() { # $1 = label
   [ "$(fg_package)" = "com.android.chrome" ] || { log "translate refocus ($1): fg=$(fg_package) not Chrome - tap SKIPPED"; return 1; }
   dump_ui "translate_input_$1"
+  # run83: Chrome auto-translate bar (Chinese (Simplified)/English)
+  # covers the fixture input row; the send-row tap lands on it and
+  # no keyboard opens (kb=0, blue_n=0 x5). Dismiss via its close X
+  # (bottom-right geometry) and re-dump before tapping the input.
+  if $UI find-text "$EV/translate_input_$1.xml" "Chinese \(Simplified\)" >/dev/null 2>&1; then
+    tap_xy $((SW * 933 / 1000)) $((SH * 945 / 1000))
+    log "translate: dismissed Chrome translate bar ($1)"
+    sleep 2
+    dump_ui "translate_input_$1"
+  fi
   local xy sx sy
   xy=$($UI find-text "$EV/translate_input_$1.xml" "发送" 2>/dev/null || true)
   if is_xy "$xy"; then
