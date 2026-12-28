@@ -1,0 +1,715 @@
+=== lingxi-ci-bench ===
+run_id: 52242622886  checks: ocr,typing,visual,jev,debt
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=19s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check ocr starting (timeout 900s)
+
+=== CHECK ocr (spike62 OCR selftest) ===
+expected sentinel: logging enabled version=3.32.148 (20270237)
+screen 1080x2400
+settings nav pass 1: settings root marker seen
+ocr hiding keyboard before row search frame=[0 1436 1080 2400] h=964
+settings nav pass 1: settings root marker seen
+ocr row pass 2: settings top reached after 1 toward-top pass(es) - searching downward
+ocr selftest row tapped on pass 9
+ROW_TAPPED: 1 top_passes=1
+ocr poll 1 (15s) last ocr line: 12-28 06:54:05.931  7545  7565 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=53 recMs=75
+ocr terminal line after 15s: 12-28 06:54:05.931  7545  7565 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=53 recMs=75
+--- ocr lines (verbatim) ---
+12-28 06:52:18.757  5790  6407 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:18.758  5790  6407 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:21.994  5790  6386 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:26.869  5790  6415 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:26.870  5790  6415 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:28.763  5790  6415 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:28.764  5790  6415 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:29.998  5790  6431 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:52:29.999  5790  6431 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:53:04.654  5790  7012 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:53:04.656  5790  7012 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 06:54:02.535  4945  4945 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-28 06:54:05.538  7545  7545 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-28 06:54:05.539  7545  7545 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 06:54:05.539  7545  7545 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-28 06:54:05.541  7545  7545 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-28 06:54:05.584  7545  7565 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-28 06:54:05.855  7545  7565 I [ocr-engine]: ocr: det done ms=53 boxes=2 img=642x206
+12-28 06:54:05.930  7545  7565 I [ocr-engine]: ocr: rec done ms=75 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-28 06:54:05.931  7545  7565 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=53 recMs=75
+--- end ocr lines ---
+OCR_FLAGS sentinel=0 row_tapped=1 selftest_pass=1 det=1 rec=1
+VERDICT ocr: PASS (model READY, det+rec done, selftest PASS; terminal: 12-28 06:54:05.931  7545  7565 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=53 recMs=75)
+settings scrolled back to top (ocr_end, 12 toward-top swipes)
+check typing starting (timeout 900s)
+
+=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ===
+expected version: 3.32.148 (20270237)
+url bar tapped at 514 209
+keyboard ready (typing_initial): frame=[0 1436 1080 2400] h=964
+TYPING_SHOT typing_keyboard_idle.png bytes=33539 sha256=19ef502cef307ce4d9b7c0b834c0ab36be49f4c7ae824b6c2a829ebd778f4861
+clear_field before_nihao: field=[about:blank]
+TYPING_SHOT typing_pinyin_bar.png bytes=662440 sha256=f9eed7f1f3057b9b5e138cd531750df7d029fb1a1d404ee6e84de3e26b347e25
+candidate-bar close-up shot mid-composition (niha) for pinyin-strip adjudication
+ROUND nihao OK field=[啊你好] ms=6908
+clear_field before_zhongguo: field=[Search or type web address]
+ROUND zhongguo OK field=[啊中国] ms=5843
+clear_field before_xiexie: field=[Search or type web address]
+ROUND xiexie OK field=[啊谢谢] ms=6154
+clear_field before_women: field=[Search or type web address]
+ROUND women OK field=[啊我们] ms=5558
+clear_field before_jintian: field=[Search or type web address]
+ROUND jintian OK field=[啊今天] ms=5931
+clear_field before_pengyou: field=[Search or type web address]
+ROUND pengyou OK field=[啊朋友] ms=6026
+keyboard ready (typing_refocus): frame=[0 1436 1080 2400] h=964
+clear_field before_refocus: field=[Search or type web address]
+ROUND refocus OK field=[啊你好]
+clear_field before_english: field=[啊你好a]
+ROUND english OK field=[啊你好ahello]
+clear_field before_number: field=[啊你好ahello]
+TYPING_SHOT typing_number_face.png bytes=618252 sha256=f83240936d46127558856f5202ba3388010234074d62a91296818e9fe53ed10d
+TYPING_SHOT typing_number_calc.png bytes=599568 sha256=d5eeb974d511a3c7f71c525097cdd551f1462a5d3296fe6d3a3d9dc5a05ad7b1
+numeric field after 123+4 taps: [啊你好ahello 啊123+4]
+ROUND number OK
+TYPING_SHOT typing_back_to_letters.png bytes=665562 sha256=d60a991448f928d4c23ba703048bbce5650b25e5dc4e9f9b8698fd26d7550c93
+diag typing/stall lines:
+  2026-12-28 06:55:17.826  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:55:22.698  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:55:28.026  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:55:32.893  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:55:38.275  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:55:43.475  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:55:48.853  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:55:54.015  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:03.826  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:08.800  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:13.096  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:14.101  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:24.040  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:25.041  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:26.033  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:29.544  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:29.544  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:30.544  PY_STRIP visible=false heightDp=16 barDp=46
+  2026-12-28 06:56:36.916  PY_STRIP visible=true heightDp=16 barDp=62
+  2026-12-28 06:56:37.916  PY_STRIP visible=false heightDp=16 barDp=46
+SENTINEL_OK=1 rounds=9/9 pinyin_shot=1 number_shot=1 py_strip_on=1 py_strip_off=1
+VERDICT typing: PASS (all 9 rounds committed, pinyin row above candidates shown+collapsed per PY_STRIP, typing_pinyin_bar shot for region adjudication: pinyin small row above candidate row, candidate area pinyin-free, sentinel_ok=1)
+check visual starting (timeout 840s)
+
+=== CHECK visual (spike71 visual gate part=all: no shots, no delivery) ===
+expected version: 3.32.148 (20270237) (sentinel itself is judged by the diag checks; visual does not fake it)
+screen 1080x2400
+visual segment settings elapsed=0s/780s fg=com.android.chrome
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+fg verified com.lingxi.inputmethod (home_try1, pass 1)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings scrolled toward top (home)
+kb_locate visual_home_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+settings home marker seen on try 1 (fg=settings, Appearance + home rows, overlay/keyboard down)
+VISUAL_SHOT visual_settings_home.png bytes=154956 sha256=89de9f50fadaadac81a2a0560f1b8be8a294db0705f855db7d57754fcdffc119
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (glass_try1)
+settings row 'kbstyle' tapped on pass 1 (pattern: Keyboard style|键盘样式)
+settings row 'glass' tapped on pass 1 (pattern: Glass texture|玻璃质感|玻璃纹理)
+glass page marker seen on try 1 (title + transparency/blur/frost controls)
+GLASS_NAV_OK=1
+VISUAL_SHOT visual_settings_glass.png bytes=164685 sha256=801921d5b24559abe85af042626bfcadecf12888e60ea55e58d1a3313a76509e
+visual segment overlay elapsed=42s/780s fg=com.lingxi.inputmethod
+settings root pass 1 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root pass 2 not confirmed (fg=com.lingxi.inputmethod)
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 3 (fg=com.lingxi.inputmethod)
+settings scrolled toward top (overlay)
+overlay try 1: tapped overflow at 1020,204
+overlay menu text: Developer
+overlay menu text: About
+overlay entry not in overflow menu; dismissing menu, trying keyboard icon entry
+back sent (settings, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+settings root confirmed on pass 1 (fg=com.lingxi.inputmethod)
+overlay try 1: tapped keyboard icon at 898,204
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay try 1: keyboard covers sheet - hiding with guarded back
+back sent (overlay_hide_kb, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+kb_locate visual_overlay_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+overlay marker seen (fg=settings, title + type pills, keyboard down, sheet visible)
+OVERLAY_NAV_OK=1
+VISUAL_SHOT visual_test_overlay.png bytes=143745 sha256=8009d06aa3104df4395839301523e9c207317cb06f40d17a9a4d7c0e186f3d3b
+kb_locate visual_reset_after_overlay: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (after_overlay): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (after_overlay): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+background pages served on runner 127.0.0.1:18765 via adb reverse (http pid 6399 curl_ok=1)
+visual segment kb_white elapsed=100s/780s fg=com.lingxi.inputmethod
+kb_locate visual_reset_before_bg_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=782 blue_cx=936 blue_top=2118 blue_bot=2252 dark_n=443 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+ime state reset (before_bg_white): keyboard surface not up, no back (fg=com.lingxi.inputmethod)
+ime state reset (before_bg_white): fg=com.lingxi.inputmethod frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_white try 1)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_white: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_white, try 2, pos=down)
+VISUAL_KB_OK visual_kb_white keyboard verified before shot
+VISUAL_SHOT visual_kb_white.png bytes=654843 sha256=776690ff71e90d23ebf42e81960e483eca9ee4cb2230d5a437fd0acabdc732b3
+tapped 123 numeric face (white) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_number_white.png bytes=587592 sha256=c57acce8a2fae6b750950d96465f1a54a7f7652cbdbf8d176d281d6bce929841
+tapped ABC back to letters (white) at 86 2180 (per-mille 80,772 bottom-anchored, live frame [0 1394 1080 2358])
+visual segment kb_color elapsed=120s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_color, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_color): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_color, pass 1)
+background page color visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=59699 blue_cx=943 blue_top=1070 blue_bot=2226 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_color try 1)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_color: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_color, try 2, pos=down)
+VISUAL_KB_OK visual_kb_color keyboard verified before shot
+VISUAL_SHOT visual_kb_color.png bytes=661846 sha256=7fdc8ac2d5eb01c1fc70f56f38f54e28bda7dcd663e779c34e37a3eb74303295
+tapped 123 numeric face (color) at 178 2180 (per-mille 165,772 bottom-anchored, live frame [0 1394 1080 2358])
+VISUAL_SHOT visual_number_color.png bytes=594455 sha256=1d622ce7142db89588c71ff718c5bd727150a0fabefec63b43759fef23f9db0a
+tapped ABC back to letters (color) at 86 2180 (per-mille 80,772 bottom-anchored, live frame [0 1436 1080 2400])
+visual segment kb_dark elapsed=144s/780s fg=com.android.chrome
+kb_locate visual_reset_before_bg_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_bg_dark, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_bg_dark): fg=com.android.chrome frame=[0 1436 1080 2400]
+fg verified com.android.chrome (open_bg_dark, pass 1)
+background page dark visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, kb_dark try 1)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_kb_dark: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (kb_dark, try 2, pos=down)
+VISUAL_KB_OK visual_kb_dark keyboard verified before shot
+VISUAL_SHOT visual_kb_dark.png bytes=654617 sha256=55c444be0e35199e78b5dae04312fdcb9486f560ed9cded9ad8c0f906c682764
+visual segment panels elapsed=164s/780s fg=com.android.chrome
+consent pregrant (before_panels): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+ime process reset (before_panels): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:before_panels): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate visual_reset_before_panels: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=922 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_before_panels, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (before_panels): fg=com.android.chrome frame=[0 1436 1080 2400]
+kb_locate visual_host_kbcheck1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+fg verified com.android.chrome (open_bg_white, pass 1)
+background page white visible on pass 1 (fg=com.android.chrome)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+input tap at 540,2215 (bottom-input geometry, host_1 try 1)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_host_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (host_1, try 2, pos=down)
+panels host ready: Chrome white page + keyboard up (fg=com.android.chrome)
+visual segment visual_panel_grid elapsed=191s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_grid: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_grid, try 1, pos=down)
+DIAG_SEQ grid pre-tap fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_pre_visual_panel_grid.png
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ grid +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_1s.png
+kb_locate visual_diag_grid_1s: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+DIAG_SEQ grid +1s keyboard surface NOT visible
+probe visual_diag_grid_1s gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=243 stdev=29 white=0.93 blue=0.003
+grid_visible visual_diag_grid_1s: empty-band stdev=1 mean=241 card-band stdev=29 (need stdev<8, 235<=mean<=250, card stdev>=25)
+DIAG_SEQ grid +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=visual_diag_grid_3s.png
+DIAG_SEQ logcat: 12-28 06:59:42.066 10785 10785 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=187333057
+DIAG_SEQ logcat: 12-28 06:59:42.067 10785 10785 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-28 06:59:42.067 10785 10785 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=187333057
+DIAG_SEQ logcat: 12-28 06:59:42.079 10785 10785 I [main]  : onWindowShown [none]: gen=5 icNull=false
+DIAG_SEQ logcat: 12-28 06:59:42.079 10785 10785 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=187333057
+VISUAL_SHOT visual_panel_grid.png bytes=803066 sha256=533742895768b11ab614be4319b3f3edc1943fcaed8990891e5d5d240565e906
+probe visual_panel_grid gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=243 stdev=29 white=0.93 blue=0.003
+grid_visible visual_panel_grid: empty-band stdev=1 mean=241 card-band stdev=29 (need stdev<8, 235<=mean<=250, card stdev>=25)
+VISUAL_PANEL_OK visual_panel_grid marker=grid try=1 sha256=533742895768b11ab614be4319b3f3edc1943fcaed8990891e5d5d240565e906
+visual segment visual_panel_handwriting elapsed=208s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=243 stdev=29 white=0.93 blue=0.003
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=29 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid already open (try 1, fg=Chrome)
+tapped grid handwriting card centre at 158 1784 (per-mille 147,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_handwriting.png bytes=842241 sha256=a8d436a88dc156f4b1c818dc73a8b6234df94fef4f81bf2ae4079c9e5dc2e3f0
+probe visual_panel_handwriting canvas: mean=243 stdev=1 white=1.00 blue=0.000 gridband: mean=228 stdev=34 white=0.63 blue=0.111 bottom: mean=240 stdev=34 white=0.63 blue=0.000
+hw_panel_visible visual_panel_handwriting: canvas stdev=1 white=1.00 grid-band stdev=34 blue=0.111 bottom stdev=34 (need canvas<8 + bottom>=20 + (grid-band<8 or not-downloaded white>=0.95+blue>=0.05))
+VISUAL_PANEL_OK visual_panel_handwriting marker=hw try=1 sha256=a8d436a88dc156f4b1c818dc73a8b6234df94fef4f81bf2ae4079c9e5dc2e3f0
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_handwriting: frame-band mean=228 stdev=34 (panel/grid mean<=250; bare white page mean=255)
+panel close (handwriting): panel surface up - guarded back closes panel
+back sent (close_panel_handwriting, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_handwriting: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (handwriting), keyboard back
+visual segment visual_panel_ocr elapsed=222s/780s fg=com.android.chrome
+probe visual_grid_open_probe gridband: mean=219 stdev=40 white=0.16 blue=0.000 cardband: mean=230 stdev=22 white=0.16 blue=0.000
+grid_visible visual_grid_open_probe: empty-band stdev=40 mean=219 card-band stdev=22 (need stdev<8, 235<=mean<=250, card stdev>=25)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_grid_open_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (grid_open_1, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid try1 attempt 1: blue key gone after tap (panel transition)
+probe visual_grid_open_probe gridband: mean=241 stdev=1 white=0.73 blue=0.000 cardband: mean=243 stdev=29 white=0.93 blue=0.003
+grid_visible visual_grid_open_probe: empty-band stdev=1 mean=241 card-band stdev=29 (need stdev<8, 235<=mean<=250, card stdev>=25)
+grid opened (try 1)
+tapped grid OCR card centre at 411 1784 (per-mille 381,362 bottom-anchored, live frame [0 1436 1080 2400])
+VISUAL_SHOT visual_panel_ocr.png bytes=831167 sha256=bafb3afcd925d0ec8aafca1c3b018e0d0235394d354a53069ae123803dffd2a3
+kb_locate visual_panel_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_ocr marker=generic try=1 sha256=bafb3afcd925d0ec8aafca1c3b018e0d0235394d354a53069ae123803dffd2a3
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_ocr: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (ocr): panel surface up - guarded back closes panel
+back sent (close_panel_ocr, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_ocr: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (ocr), keyboard back
+visual segment visual_panel_emoji elapsed=250s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_emoji, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar emoji try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar emoji try1 at 270 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 250, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar emoji try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_emoji.png bytes=866045 sha256=bf8a587dccf9380724abcb532ebd9702ded84307919fe7c4cffc59dc2bfa7266
+kb_locate visual_panel_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_emoji marker=generic try=1 sha256=bf8a587dccf9380724abcb532ebd9702ded84307919fe7c4cffc59dc2bfa7266
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_emoji: frame-band mean=241 stdev=1 (panel/grid mean<=250; bare white page mean=255)
+panel close (emoji): panel surface up - guarded back closes panel
+back sent (close_panel_emoji, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_emoji: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (emoji), keyboard back
+visual segment visual_panel_translate elapsed=274s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_translate, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar translate single tap try1 x=450 y=1495
+VISUAL_SHOT visual_panel_translate.png bytes=732154 sha256=8d2869a8bd9ef9ca877bdd09053d513b8a216e56dfd213afd73e2ee7ddfca40b
+kb_locate visual_panel_translate: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel marker visual_panel_translate: strip proven (TB_SLOT visible=true delta, keyboard visible)
+VISUAL_PANEL_OK visual_panel_translate marker=strip try=1 sha256=8d2869a8bd9ef9ca877bdd09053d513b8a216e56dfd213afd73e2ee7ddfca40b
+kb_locate visual_close_translate_strip: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+closing translate strip: single tap x=450 y=1495
+kb_locate visual_close_translate: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel already closed (translate), keyboard visible, no back
+visual segment visual_panel_voice elapsed=288s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_voice, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar voice try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar voice try1 at 629 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 583, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar voice try1 attempt 1: blue key gone after tap (panel transition)
+VISUAL_SHOT visual_panel_voice.png bytes=577154 sha256=850145c3aa907afed5438eb57e341a271ae9c2dfe4d167504f9c3997ab1a7d9d
+kb_locate visual_panel_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_voice marker=generic try=1 sha256=850145c3aa907afed5438eb57e341a271ae9c2dfe4d167504f9c3997ab1a7d9d
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_voice: frame-band mean=248 stdev=30 (panel/grid mean<=250; bare white page mean=255)
+panel close (voice): panel surface up - guarded back closes panel
+back sent (close_panel_voice, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_voice: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (voice), keyboard back
+visual segment visual_panel_jev elapsed=310s/780s fg=com.android.chrome
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate visual_kbprobe_pre_visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard verified visible stable (pre_visual_panel_jev, try 1, pos=down)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar AI (JEV) try1 (attempt 1 measure 1)
+kb_locate visual_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar AI (JEV) try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate visual_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar AI (JEV) try1 attempt 1: blue key gone after tap (panel transition)
+JEV consent dialog gone on pass 1
+VISUAL_SHOT visual_panel_jev.png bytes=181628 sha256=e2e350d0f4fdb312402f12a721558e416027c91b20d55db089580b7db0f921be
+kb_locate visual_panel_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+VISUAL_PANEL_OK visual_panel_jev marker=jev try=1 sha256=e2e350d0f4fdb312402f12a721558e416027c91b20d55db089580b7db0f921be
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel_surface_up visual_close_jev: frame-band mean=217 stdev=6 (panel/grid mean<=250; bare white page mean=255)
+panel close (jev): panel surface up - guarded back closes panel
+back sent (close_panel_jev, fg was com.android.chrome, now fg=com.android.chrome)
+kb_locate visual_close_jev: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+panel closed via back (jev), keyboard back
+kb_locate visual_reset_after_visual: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+back sent (reset_after_visual, fg was com.android.chrome, now fg=com.android.chrome)
+ime state reset (after_visual): fg=com.android.chrome frame=[0 1436 1080 2400]
+ime re-selected after visual: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+visual state isolation done: fg=com.google.android.apps.nexuslauncher frame=[0 1436 1080 2400]
+--- visual gate validation (required shots, min 15000B, PNG, mutually distinct) ---
+VISUAL_SHOT visual_kb_white.png bytes=654843 sha256=776690ff71e90d23ebf42e81960e483eca9ee4cb2230d5a437fd0acabdc732b3 png_magic=89504e47
+VISUAL_SHOT visual_kb_color.png bytes=661846 sha256=7fdc8ac2d5eb01c1fc70f56f38f54e28bda7dcd663e779c34e37a3eb74303295 png_magic=89504e47
+VISUAL_SHOT visual_kb_dark.png bytes=654617 sha256=55c444be0e35199e78b5dae04312fdcb9486f560ed9cded9ad8c0f906c682764 png_magic=89504e47
+VISUAL_SHOT visual_number_white.png bytes=587592 sha256=c57acce8a2fae6b750950d96465f1a54a7f7652cbdbf8d176d281d6bce929841 png_magic=89504e47
+VISUAL_SHOT visual_number_color.png bytes=594455 sha256=1d622ce7142db89588c71ff718c5bd727150a0fabefec63b43759fef23f9db0a png_magic=89504e47
+VISUAL_SHOT visual_settings_home.png bytes=154956 sha256=89de9f50fadaadac81a2a0560f1b8be8a294db0705f855db7d57754fcdffc119 png_magic=89504e47
+VISUAL_SHOT visual_settings_glass.png bytes=164685 sha256=801921d5b24559abe85af042626bfcadecf12888e60ea55e58d1a3313a76509e png_magic=89504e47
+VISUAL_SHOT visual_test_overlay.png bytes=143745 sha256=8009d06aa3104df4395839301523e9c207317cb06f40d17a9a4d7c0e186f3d3b png_magic=89504e47
+VISUAL_SHOT visual_panel_grid.png bytes=803066 sha256=533742895768b11ab614be4319b3f3edc1943fcaed8990891e5d5d240565e906 png_magic=89504e47
+VISUAL_SHOT visual_panel_jev.png bytes=181628 sha256=e2e350d0f4fdb312402f12a721558e416027c91b20d55db089580b7db0f921be png_magic=89504e47
+VISUAL_SHOT visual_panel_handwriting.png bytes=842241 sha256=a8d436a88dc156f4b1c818dc73a8b6234df94fef4f81bf2ae4079c9e5dc2e3f0 png_magic=89504e47
+VISUAL_SHOT visual_panel_ocr.png bytes=831167 sha256=bafb3afcd925d0ec8aafca1c3b018e0d0235394d354a53069ae123803dffd2a3 png_magic=89504e47
+VISUAL_SHOT visual_panel_emoji.png bytes=866045 sha256=bf8a587dccf9380724abcb532ebd9702ded84307919fe7c4cffc59dc2bfa7266 png_magic=89504e47
+VISUAL_SHOT visual_panel_translate.png bytes=732154 sha256=8d2869a8bd9ef9ca877bdd09053d513b8a216e56dfd213afd73e2ee7ddfca40b png_magic=89504e47
+VISUAL_SHOT visual_panel_voice.png bytes=577154 sha256=850145c3aa907afed5438eb57e341a271ae9c2dfe4d167504f9c3997ab1a7d9d png_magic=89504e47
+VISUAL_NAV_FAIL_LIST: none
+VISUAL_SHOTS ok=15/15 bad: none
+DIAG 2026-12-28 06:58:59.726  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-28 06:59:00.726  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-28 06:59:02.247  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-28 06:59:03.249  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-28 06:59:26.024  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+DIAG 2026-12-28 06:59:26.319  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+DIAG 2026-12-28 06:59:28.316  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-28 06:59:28.324  PY_STRIP visible=false heightDp=16 barDp=46
+DIAG 2026-12-28 06:59:28.622  PY_STRIP visible=true heightDp=16 barDp=62
+DIAG 2026-12-28 06:59:29.423  PY_STRIP visible=false heightDp=16 barDp=46
+--- region-by-region review placeholders (adjudicator fills every line, compares v4 card + design tokens, attaches shots to the report) ---
+VISUAL_REVIEW [ ] visual_kb_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_kb_dark.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_white.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_number_color.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_home.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_settings_glass.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_test_overlay.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_grid.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_jev.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_handwriting.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_ocr.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_emoji.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_translate.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VISUAL_REVIEW [ ] visual_panel_voice.png 底板tint=_ 键影=_ 棱线=_ 功能键=_ 顶栏=_ 分组=_ 图标=_ 浮层遮挡=_ 模糊带=_ 文字可读(深/浅/彩背景自动对比)=_ 对照v4/token结论=_
+VERDICT visual: PASS (shots complete 15/15 and distinct; layering NOT judged here - delivery still requires the filled VISUAL_REVIEW lines and the shots attached to the report)
+check jev starting (timeout 900s)
+
+=== CHECK jev (spike67 JEV full-chain self-test) ===
+expected sentinel: logging enabled version=3.32.148 (20270237)
+screen 1080x2400
+ime process reset (jev_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:jev_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jev fixture launch attempt 1 (url=https://test.5202014.xyz/fixture/jev-chat/view#preset=types-mixed)
+jev fixture chat marker seen (launch 1 pass 1)
+FIXTURE_OK=1 foreground=com.android.chrome
+assert_default_ime (jev_kb:jev_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev dismissing Chrome translate bar (try1)
+jev input tap at 453,2267 (send-button row, try1)
+assert_default_ime (jev_kb:jev_kbprobe_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbprobe_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard verified visible (try 2)
+consent pregrant (jev_before_ai): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+KB_OK=1
+jev AI toolbar tap (measured toolbar-y, live frame [0 1436 1080 2400])
+DIAG_SEQ jev pre-tap try 1 fg=com.android.chrome frame=[0 1436 1080 2400]
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jev_kb:jev_kbstable_pre_ai_try1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jev_kbstable_pre_ai_try1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+jev keyboard stable-enough (pre_ai_try1, pos down->down, fg=Chrome; two-state handled in tap_toolbar_pm run62)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar icon try1 (attempt 1 measure 1)
+kb_locate jev_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar icon try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jev_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar icon try1 attempt 1: blue key gone after tap (panel transition)
+DIAG_SEQ jev +1s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_1s.png
+DIAG_SEQ jev +3s fg=com.android.chrome frame=[0 1436 1080 2400] shot=jev_diag_ai_3s.png
+DIAG_SEQ logcat: 12-28 07:03:05.052 11933 11933 I [main]  : editor dump [onStartInput]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-28 07:03:06.802 11933 11933 I [main]  : onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=6 icNull=false
+DIAG_SEQ logcat: 12-28 07:03:06.803 11933 11933 I [main]  : editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x8c0a1 imeOptions=0x12000002 sel=0..0 hint=null fieldId=-1
+DIAG_SEQ logcat: 12-28 07:03:06.807 11933 11933 I [main]  : onWindowShown [none]: gen=6 icNull=false
+DIAG_SEQ logcat: 12-28 07:03:06.808 11933 11933 I [main]  : screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=6 connHash=20902341
+jev AI tapped=1
+jev terminal baseline=1
+jev poll 1 (2s) last: 12-28 07:03:08.247 11933 12128 I [jev-http]: [JevPlugin] stage: vision request sent t=4341ms
+jev poll 2 (4s) last: 12-28 07:03:18.908 11933 12286 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15002ms panelUp=true t=15002ms
+jev poll 3 (6s) last: 12-28 07:03:21.715 11933 12378 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=4452 group=persona
+jev poll 4 (8s) last: 12-28 07:03:27.860 11933 12379 I [jev-draft]: [JevPlugin] stage: draft primary failed kind=timeout group=strategist -> text fallback
+jev poll 5 (10s) last: 12-28 07:03:27.860 11933 12379 I [jev-draft]: [JevPlugin] stage: draft primary failed kind=timeout group=strategist -> text fallback
+jev poll 6 (12s) last: 12-28 07:03:33.907 11933 12286 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（降级生成中） total=30001ms panelUp=true t=30001ms
+jev poll 7 (14s) last: 12-28 07:03:33.907 11933 12286 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（降级生成中） total=30001ms panelUp=true t=30001ms
+jev poll 8 (16s) last: 12-28 07:03:43.905 11933 11933 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=39999ms uptimeMs=766623 thread=main
+jev terminal after 16s: 12-28 07:03:43.905 11933 11933 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=39999ms uptimeMs=766623 thread=main
+jev wait total 16s consent_tapped=0
+--- jev lines (verbatim) ---
+12-28 06:53:00.893  4945  6950 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+12-28 06:59:26.000 10785 10824 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-28 07:01:57.029 10785 11685 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=2ms
+12-28 07:01:59.867 10785 11686 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2840ms
+12-28 07:01:59.868 10785 11686 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=35136
+12-28 07:01:59.927 10785 11685 I [jev-flow]: [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2900ms
+12-28 07:02:06.820 10785 11685 I [jev-flow]: [JevPlugin] stage: re-capture unavailable gen=1: 截屏画面空白，请重试
+12-28 07:02:07.015 10785 10785 I [main]  : [JevPlugin] stage: terminal gen=1 fail t=9988ms uptimeMs=669732 thread=main
+12-28 07:02:48.864 11933 12128 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-28 07:03:03.909 11933 12287 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=3ms
+12-28 07:03:06.669 11933 12288 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2763ms
+12-28 07:03:06.670 11933 12288 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=68453
+12-28 07:03:06.765 11933 12287 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=2859ms
+12-28 07:03:08.037 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=6 chars=28 msgs=4
+12-28 07:03:08.037 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[36,53,191,285,291,404] confAvg=853
+12-28 07:03:08.051 11933 12287 I [jev-flow]: [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=1267 guardMs=13 totalMs=1282
+12-28 07:03:08.240 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=4 chars=28 types=1 -> vision
+12-28 07:03:08.247 11933 12128 I [jev-http]: vision upload: bytes=48364 dims=1080x1436 q=80 src=1080x1436
+12-28 07:03:08.247 11933 12128 I [jev-http]: [JevPlugin] vision upload: bytes=48364 dims=1080x1436 q=80 src=1080x1436
+12-28 07:03:08.247 11933 12128 I [jev-http]: [JevPlugin] stage: vision request sent t=4341ms
+12-28 07:03:08.300 11933 12128 I [jev-http]: vision shards: band count bands=3 excised=789 dims=1080x1436 recycled=false (spike89)
+12-28 07:03:08.300 11933 12128 I [jev-http]: [JevPlugin] vision shards: band count bands=3 excised=789 dims=1080x1436 recycled=false (spike89)
+12-28 07:03:08.301 11933 12128 I [jev-http]: vision shards: channel=0 bands=3 shards=1 legacy
+12-28 07:03:08.301 11933 12128 I [jev-http]: [JevPlugin] vision shards: channel=0 bands=3 shards=1 legacy
+12-28 07:03:11.323 11933 12128 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3076
+12-28 07:03:11.323 11933 12128 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3076
+12-28 07:03:13.630 11933 12128 I [jev-http]: vision type-suspect (spike90): types: pat=3,redpacket=4,system=1,text=1,transfer=1,voice=3 latest=transfer latest_side=me msgs=13 last_kind=transfer tail_system=0
+12-28 07:03:13.630 11933 12128 I [jev-http]: [JevPlugin] vision type-suspect (spike90): types: pat=3,redpacket=4,system=1,text=1,transfer=1,voice=3 latest=transfer latest_side=me msgs=13 last_kind=transfer tail_system=0
+12-28 07:03:15.363 11933 12128 I [jev-http]: vision shards: band-tail (spike93): bands=0 tailBands=3 types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+12-28 07:03:15.363 11933 12128 I [jev-http]: [JevPlugin] vision shards: band-tail (spike93): bands=0 tailBands=3 types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+12-28 07:03:16.380 11933 12128 I [jev-http]: vision completeness: declared=8 parsed=11 marker=1 tail=1 head=1 trigger=head+tail action=retry-merge-types retry_msgs=3 retry_typed=2 retry_marker=1 merge_appended=0 merge_prepended=6 crop=1620x2154 headcrop=1620x1183 retry_channel=0 retry_ms=5055 retry_err=-
+12-28 07:03:16.380 11933 12128 I [jev-http]: [JevPlugin] vision completeness: declared=8 parsed=11 marker=1 tail=1 head=1 trigger=head+tail action=retry-merge-types retry_msgs=3 retry_typed=2 retry_marker=1 merge_appended=0 merge_prepended=6 crop=1620x2154 headcrop=1620x1183 retry_channel=0 retry_ms=5055 retry_err=-
+12-28 07:03:16.384 11933 12128 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8135 source=vision
+12-28 07:03:16.384 11933 12128 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8135 source=vision
+12-28 07:03:16.384 11933 12287 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=156 msgs=18 other=8 latest=me
+12-28 07:03:16.384 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr): vision-compare localMsgs=4 visionMsgs=18 localTypes=1 visionTypes=6 pick=vision
+12-28 07:03:16.386 11933 12287 I [jev-flow]: dossier: state=new form=solo entries=3 added=3 filtered=0 title=present
+12-28 07:03:16.386 11933 12287 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=3 added=3 filtered=0 title=present
+12-28 07:03:16.386 11933 12287 I [jev-flow]: types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+12-28 07:03:16.386 11933 12287 I [jev-flow]: [JevPlugin] types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+12-28 07:03:16.387 11933 12287 I [jev-flow]: [JevPlugin] attribution: msgs=18 other=8 latest=me path=vision guard=abstain chrome=0 gate=pass bands=0 parsed=18
+12-28 07:03:16.387 11933 12287 I [jev-flow]: dossier: injected entries=3 form=solo
+12-28 07:03:16.387 11933 12287 I [jev-flow]: [JevPlugin] dossier: injected entries=3 form=solo
+12-28 07:03:16.388 11933 12287 I [jev-flow]: dossier: injected entries=3 form=solo
+12-28 07:03:16.388 11933 12287 I [jev-flow]: [JevPlugin] dossier: injected entries=3 form=solo
+12-28 07:03:16.388 11933 12287 I [jev-flow]: [JevPlugin] stage: judge request sent t=12482ms
+12-28 07:03:17.262 11933 12287 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge
+12-28 07:03:17.262 11933 12287 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge
+12-28 07:03:17.262 11933 12287 I [jev-flow]: [JevPlugin] attribution: latest=me awaiting=true path=vision guard=abstain chrome=0 gate=pass bands=0 parsed=18
+12-28 07:03:18.908 11933 12286 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15002ms panelUp=true t=15002ms
+12-28 07:03:21.715 11933 12378 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=4452 group=persona
+12-28 07:03:21.715 11933 12378 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=4452 group=persona
+12-28 07:03:27.860 11933 12379 I [jev-draft]: [JevPlugin] stage: draft primary failed kind=timeout group=strategist -> text fallback
+12-28 07:03:33.907 11933 12286 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（降级生成中） total=30001ms panelUp=true t=30001ms
+12-28 07:03:43.903 11933 12379 I [jev-draft]: draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=26640 group=strategist
+12-28 07:03:43.903 11933 12379 I [jev-draft]: [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=26640 group=strategist
+12-28 07:03:43.905 11933 11933 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=39999ms uptimeMs=766623 thread=main
+--- end jev lines ---
+jev diagnostics row tapped on pass 6
+DIAG_OPEN=1
+--- diag pinned lines (verbatim) ---
+2026-12-28 07:03:08.240  [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=4 chars=28 types=1 -> vision
+2026-12-28 07:03:08.247  [JevPlugin] vision upload: bytes=48364 dims=1080x1436 q=80 src=1080x1436
+2026-12-28 07:03:08.300  [JevPlugin] vision shards: band count bands=3 excised=789 dims=1080x1436 recycled=false (spike89)
+2026-12-28 07:03:08.302  [JevPlugin] vision shards: channel=0 bands=3 shards=1 legacy
+2026-12-28 07:03:13.631  [JevPlugin] vision type-suspect (spike90): types: pat=3,redpacket=4,system=1,text=1,transfer=1,voice=3 latest=transfer latest_side=me msgs=13 last_kind=transfer tail_system=0
+2026-12-28 07:03:15.363  [JevPlugin] vision shards: band-tail (spike93): bands=0 tailBands=3 types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+2026-12-28 07:03:16.380  [JevPlugin] vision completeness: declared=8 parsed=11 marker=1 tail=1 head=1 trigger=head+tail action=retry-merge-types retry_msgs=3 retry_typed=2 retry_marker=1 merge_appended=0 merge_prepended=6 crop=1620x2154 headcrop=1620x1183 retry_channel=0 retry_ms=5055 retry_err=-
+2026-12-28 07:03:16.384  [JevPlugin] ocr summary: path=vision chars=156 msgs=18 other=8 latest=me
+2026-12-28 07:03:16.384  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8135 source=vision
+2026-12-28 07:03:16.385  [JevPlugin] ocr(ppocr): vision-compare localMsgs=4 visionMsgs=18 localTypes=1 visionTypes=6 pick=vision
+2026-12-28 07:03:16.386  [JevPlugin] dossier: state=new form=solo entries=3 added=3 filtered=0 title=present
+2026-12-28 07:03:16.387  [JevPlugin] dossier: injected entries=3 form=solo
+2026-12-28 07:03:16.387  [JevPlugin] types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+2026-12-28 07:03:16.388  [JevPlugin] dossier: injected entries=3 form=solo
+2026-12-28 07:03:17.262  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge
+2026-12-28 07:03:21.716  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=4452 group=persona
+2026-12-28 07:03:43.904  [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=26640 group=strategist
+completeness: 2026-12-28 07:03:16.380  [JevPlugin] vision completeness: declared=8 parsed=11 marker=1 tail=1 head=1 trigger=head+tail action=retry-merge-types retry_msgs=3 retry_typed=2 retry_marker=1 merge_appended=0 merge_prepended=6 crop=1620x2154 headcrop=1620x1183 retry_channel=0 retry_ms=5055 retry_err=-
+dossier: 2026-12-28 07:03:16.388  [JevPlugin] dossier: injected entries=3 form=solo
+draft: 2026-12-28 07:03:43.904  [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=26640 group=strategist
+judge: 2026-12-28 07:03:17.262  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge
+ocr: 2026-12-28 07:03:16.384  [JevPlugin] ocr summary: path=vision chars=156 msgs=18 other=8 latest=me
+sentinel: 2026-12-28 07:02:34.752  ime service started: logging enabled version=3.32.148 (20270237)
+shards: 2026-12-28 07:03:08.302  [JevPlugin] vision shards: channel=0 bands=3 shards=1 legacy
+terminal: 2026-12-28 07:03:43.905  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=39999ms uptimeMs=766623 thread=main
+types: 2026-12-28 07:03:16.387  [JevPlugin] types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+vision: 2026-12-28 07:03:16.384  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8135 source=vision
+--- end diag pinned lines ---
+JEV_FLAGS sentinel=1 fixture=1 kb=1 consent=0 total=4
+vision line: 2026-12-28 07:03:16.384  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=8135 source=vision
+draft line: 2026-12-28 07:03:43.904  [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=26640 group=strategist
+types line: 2026-12-28 07:03:15.363  [JevPlugin] vision shards: band-tail (spike93): bands=0 tailBands=3 types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0
+dossier line: 2026-12-28 07:03:16.386  [JevPlugin] dossier: state=new form=solo entries=3 added=3 filtered=0 title=present
+JEV_TYPES_FLAGS types_ok=1 types_full=0 dossier_ok=1
+judge line: 2026-12-28 07:03:17.262  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge
+JEV_BUDGET_FLAGS judge_ok=1 flow_ms=39999 flow_ok=0
+ocr ppocr line: 12-28 07:03:08.037 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=6 chars=28 msgs=4
+ocr geometry line: 12-28 07:03:08.037 11933 12287 I [jev-flow]: [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[36,53,191,285,291,404] confAvg=853
+JEV_OCR_FLAGS path_ppocr=1 no_legacy=1 lines_ok=1 unavailable_seen=0 fallback_seen=1 conf_ok=1
+VERDICT jev: FAIL (candidates total=4 but types_ok=1 dossier_ok=1 judge_ok=1 flow_ok=0 path_ppocr=1 no_legacy=1 lines_ok=1 conf_ok=1 fallback_seen=1 types_full=0 flow_ms=39999; types: 2026-12-28 07:03:15.363  [JevPlugin] vision shards: band-tail (spike93): bands=0 tailBands=3 types: pat=3,redpacket=5,system=1,text=4,transfer=1,voice=4 latest=transfer latest_side=me msgs=18 last_kind=transfer tail_system=0; dossier: 2026-12-28 07:03:16.386  [JevPlugin] dossier: state=new form=solo entries=3 added=3 filtered=0 title=present; judge: 2026-12-28 07:03:17.262  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=874 provider=jev source=judge)
+check debt starting (timeout 900s)
+
+=== CHECK debt (spike138/139 bench-debt screenshots) ===
+expected sentinel: logging enabled version=3.32.148 (20270237)
+screen 1080x2400
+debt diagnostics row tapped on pass 1
+DIAG_OPEN=1
+DEBT_SHOT debt_diag_1.png bytes=380076 sha256=f06b0cb5e28f7719c6d819b16114f47cb45cbaf71360bd59801105d3f5483b94
+DEBT_SHOT debt_diag_2.png bytes=381171 sha256=8fe1e453c7a040c41e51b6106c2f0fae1c30e39e1c3ed0bd9a6e744178b89824
+DEBT_SHOT debt_diag_3.png bytes=401084 sha256=967731318253f692a7bbab66ab0486707ff565c99e6f928e0792850fccab25a3
+DEBT_SHOT debt_diag_4.png bytes=417078 sha256=efb62b91c4e61bed92693d9ee455b584eb2f638567461548421efc725882022e
+--- debt diag pinned lines (verbatim) ---
+sentinel: 2026-12-28 07:02:34.752  ime service started: logging enabled version=3.32.148 (20270237)
+--- end debt diag pinned lines ---
+SENTINEL_OK=1 (diag pinned section only)
+debt home row tapped (kbstyle_main pass 5 dir=up)
+debt page row tapped (colorscheme_main pass 1 dir=up)
+debt color picker open (main)
+DEBT_SHOT debt_colors_1.png bytes=222778 sha256=12b3aa2902e5b7d650b11d4f372848d82f5201dae25d5fdf29db99dcbcc290c0
+debt colors pass 1 visible new names so far: forest cream aqua night
+COLORS_NEW_OK=1 seen: forest cream aqua night
+debt page row tapped (colors_apply_forest pass 1 dir=up)
+DEBT_SHOT debt_colors_applied.png bytes=195630 sha256=6c90c290f157db07eb3d5bb3b1a746695a172201572c69f7eed4f2443c3dcd33
+debt home row (kbstyle_verify_forest pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_forest pass 1 dir=up)
+debt color picker open (verify_forest)
+DEBT_SHOT debt_colors_verify_forest.png bytes=222683 sha256=bf2535d3e5a2bb08d50d984ec0a2bc2a37d4d1cf5635484cc18ed82d4c34cd15
+debt forest scheme applied (check mark read back)
+debt page row tapped (colors_restore_default pass 1 dir=up)
+debt home row (kbstyle_verify_default pass 1): already on Keyboard style subpage
+debt page row tapped (colorscheme_verify_default pass 1 dir=up)
+debt color picker open (verify_default)
+DEBT_SHOT debt_colors_verify_default.png bytes=222849 sha256=bc720a125f6cc4a7e09bfdf38f5787b07111ab86298de66b6d91d37614bd2341
+debt default scheme restored (check mark read back)
+debt color picker closed via Cancel
+COLORS flags new=1 apply=1 restore=1
+debt home row (about pass 1): Keyboard style subpage - Back to root (1/4)
+back sent (home_about_kbstyle, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row (about pass 2): Keyboard style subpage - Back to root (2/4)
+back sent (home_about_kbstyle, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row (about): top reached after 4 toward-top pass(es) - searching downward
+debt home row tapped (about pass 13 dir=down)
+DEBT_SHOT debt_about_1.png bytes=165471 sha256=8dbaed35d54af00b8e346d879efbf801e7a1a8185b32c1918695be5f4d1755e4
+debt collect (about pass 2): dump unchanged stall=1
+debt collect (about pass 3): dump unchanged stall=2
+debt collect (about): passes=2 shots=1 bottom=1 union_lines=57
+ABOUT_OK=1 privacy_row_count=1 licenses_row_count=1
+debt page row tapped (privacy_row pass 1 dir=up)
+DEBT_SHOT debt_privacy_1.png bytes=683583 sha256=6a7f4716d91ff725aa5058f4a4c038140162cc8e2b7c1323b9435e69fc19a7fc
+debt collect (privacy pass 2): dump unchanged stall=1
+debt collect (privacy pass 3): dump unchanged stall=2
+debt collect (privacy): passes=2 shots=1 bottom=1 union_lines=102
+debt privacy markers title=1 date=1 cloud_vision=1
+back sent (privacy_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt page row tapped (licenses_row pass 1 dir=up)
+DEBT_SHOT debt_license_1.png bytes=282777 sha256=ec34983b9637b816e1dc8023d8cc416d9d405711a6fc3f37d4406713665e223f
+DEBT_SHOT debt_license_2.png bytes=164182 sha256=ce7b048b28ad47df84fe10bcec8ca831cd824b484d98037eb395b479295788fe
+DEBT_SHOT debt_license_3.png bytes=155248 sha256=aeaefcbfe3fda01159a8a28b1bc17d846276af04e6ebab8f30b80b7dc6e466aa
+DEBT_SHOT debt_license_4.png bytes=184720 sha256=c5e4bd01e7e68b5ff4df66c2b6a445cbedae46d6fa41e3926ebace0a9cef82c1
+DEBT_SHOT debt_license_5.png bytes=175725 sha256=ec5ce95f3ce8faf2892ed7963d0759662bc05992a5b76588b1cff0ebb0847a76
+DEBT_SHOT debt_license_6.png bytes=188284 sha256=efb9417217bbc8efad1f606c6d0058b5d2ec2bbd25aa97c282646d5cad70b089
+DEBT_SHOT debt_license_7.png bytes=181405 sha256=a31eb5dc54823e1fbc3a86c49bdbf9f4fe531f555eaa4be55c8d43804c7f0845
+DEBT_SHOT debt_license_8.png bytes=196514 sha256=df5d028e1d0d9e8f405258339e0f1a7d8304070f3a4ac6872a15ff62120ae1a8
+DEBT_SHOT debt_license_9.png bytes=203673 sha256=7ea463241993f1d095f354a14b568b3ae68a1f54b94e2100d68b22e33c3dbcd0
+DEBT_SHOT debt_license_10.png bytes=180431 sha256=1bce7300ecd41f9fffae897bfef4628e957ed759a061d637701826fc554b28ec
+DEBT_SHOT debt_license_11.png bytes=175637 sha256=f9646a118049aed70829dc47ad92254f1421a7b576b9badedd869545b8a7df36
+DEBT_SHOT debt_license_12.png bytes=185677 sha256=1f9716445c3f896bb5c15b251f369651ed393eb96b4251d8efc968dee4b646d0
+DEBT_SHOT debt_license_13.png bytes=183835 sha256=40c9b26b89b2c7972715421051952c695b109c0838dae70303434a74e30baa47
+DEBT_SHOT debt_license_14.png bytes=187028 sha256=008f8835c99f8c9802eb7c4025dd314148a8314366ca038e593548c41de0399c
+DEBT_SHOT debt_license_15.png bytes=187756 sha256=ebccc08bf9938da5462bd48df758ec23fcfdc796ffffbdcafdea935175b45e0b
+DEBT_SHOT debt_license_16.png bytes=206486 sha256=b81818cc6bd6901e28efd88f82d9e22c7595f346f0f7eec871cdba703fb43d3c
+DEBT_SHOT debt_license_17.png bytes=199514 sha256=6c707d3d7a6d87d3b2214c87a2ef6a1614d48cdbe355ce180ef9d892ce7c2652
+DEBT_SHOT debt_license_18.png bytes=197088 sha256=4c45229ea9dae8d930041bbfc60227cdcf9e95f49e73358626be556bf46cf6d1
+DEBT_SHOT debt_license_19.png bytes=186597 sha256=0892b17825c13e5fe6713ba1868feb34e4365453ac060ac9dbcecb38fb46cbd5
+DEBT_SHOT debt_license_20.png bytes=174372 sha256=cd506c7c6610ae6f2cf8958fa76a9961ec7a5a92a6004a175bdbb206dfe4c308
+debt collect (license pass 21): dump unchanged stall=1
+debt collect (license pass 22): dump unchanged stall=2
+debt collect (license): passes=21 shots=20 bottom=1 union_lines=487
+debt license explicit row [Lucide] count=2
+debt license explicit row [English word lists] count=1
+debt license explicit row [sherpa-onnx] count=2
+debt license explicit row [X-ASR] count=2
+debt license explicit row [PaddleOCR] count=2
+debt license explicit row [RapidOCR] count=2
+debt license explicit row [Bergamot Translator] count=1
+debt license explicit row [JMdict] count=1
+debt license explicit=8/8 library_rows=130 bottom=1
+back sent (license_back, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+ABOUT flags about=1 privacy=1 license=1 rows=130 bottom=1
+debt probe zip pushed: -rw-rw---- 1 u0_a189 media_rw 899 2026-12-28 07:09 /sdcard/Download/lingxi-bench-license-probe.zip
+debt home row (script_plugins pass 1): About subpage - Back to root (1/4)
+back sent (home_script_plugins_about, fg was com.lingxi.inputmethod, now fg=com.lingxi.inputmethod)
+debt home row tapped (script_plugins pass 8 dir=up)
+DEBT_SHOT debt_plugin_manage_before.png bytes=70810 sha256=f789551e86c71d72b8359f301f0c61b6eefbb306d7c5c3222b65c92834561b91
+debt page row tapped (import_btn pass 1 dir=up)
+DEBT_SHOT debt_plugin_picker.png bytes=91234 sha256=06ba6f82e5573a9683569de4eeae0eac957eb990651166cdfd27f4b51a67569a
+debt picker visible texts:
+Images
+Audio
+Videos
+Documents
+BROWSE FILES IN OTHER APPS
+灵犀输入法
+Recent files
+Recent
+lingxi-bench-license-probe.zip
+7:09 AM, 899 B, ZIP archive
+debt probe file picked (attempt 1)
+DEBT_SHOT debt_plugin_consent.png bytes=125960 sha256=11d013faee93a1e2adb9ff7b4827ac758a4f9da44783ee7cb808562afb9188b9
+CONSENT_OK=1
+debt page row tapped (consent_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_consent_license.png bytes=122840 sha256=1c1dcd97c259476a123f0fce7792aa910689336f85c5d5274d7d3671dae80771
+CONSENT_LIC_OK=1
+debt consent Install tapped
+DEBT_SHOT debt_plugin_manage.png bytes=117929 sha256=b438f7cb66fdd68c16e9c9a6e127116a0116509684a2a1b7cebd270811d2a98a
+MANAGE_OK=1
+debt page row tapped (manage_view_license pass 1 dir=up)
+DEBT_SHOT debt_plugin_manage_license.png bytes=134883 sha256=5e5f9ec679a4ab08d88eee999d6d082de5d203382565793f765710b25ffa6557
+MANAGE_LIC_OK=1
+debt page row tapped (probe_delete_cleanup pass 1 dir=up)
+DEBT_SHOT debt_probe_delete_confirm_cleanup.png bytes=133396 sha256=811fdb8aa25f2a73163e426e9ff0ff5627f821225c1693484eda5161d97e6a2f
+debt probe deleted (cleanup)
+PLUGIN flags consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1
+MIGRATION_PROBE=run_as_denied (old-id seeding needs private shared_prefs write; migration NOT proven on this bench)
+DEBT_SHOTS ok=9/9
+DEBT_FLAGS sentinel=1 colors_new=1 colors_apply=1 colors_restore=1 about=1 privacy=1 license_list=1 license_rows=130 license_bottom=1 consent=1 consent_license=1 manage=1 manage_license=1 cleanup=1 migration=0 migration_probe=run_as_denied privacy_diag=1 shots=9/9
+settings scrolled back to top (debt_end, 12 toward-top swipes)
+VERDICT debt: PASS (screenshot segments only: license full list, color new names visible + apply/restore, privacy page, plugin consent/manage license rows + disclosures; migration=0 NOT covered - old-id seeding impossible on this bench, see DEBT_FLAGS; adjudicator must eyeball debt_*.png)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
