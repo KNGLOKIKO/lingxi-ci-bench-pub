@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK bench (spike118 candidate benchmark) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.147 (20270236)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.148 (20270237)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
