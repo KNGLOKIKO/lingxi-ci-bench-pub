@@ -1,0 +1,13 @@
+12-28 10:34:50.592  5550  6543 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 10:34:50.593  5550  6543 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 10:35:21.616  5550  6862 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 10:35:21.646  5550  6862 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-28 10:35:37.806  4042  4042 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-28 10:35:41.056  7051  7051 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-28 10:35:41.056  7051  7051 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-28 10:35:41.056  7051  7051 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-28 10:35:41.058  7051  7051 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-28 10:35:41.091  7051  7069 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-28 10:35:41.399  7051  7069 I [ocr-engine]: ocr: det done ms=101 boxes=2 img=642x206
+12-28 10:35:41.458  7051  7069 I [ocr-engine]: ocr: rec done ms=58 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-28 10:35:41.459  7051  7069 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=101 recMs=58
