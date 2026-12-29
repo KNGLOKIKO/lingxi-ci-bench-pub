@@ -1,0 +1,15 @@
+12-29 13:36:49.477  5725  6536 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:36:49.484  5725  6536 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:36:53.992  5725  6534 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:36:53.993  5725  6534 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:37:17.248  5725  6926 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:37:17.250  5725  6926 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 13:38:16.227  4481  4481 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-29 13:38:20.287  7457  7457 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-29 13:38:20.288  7457  7457 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-29 13:38:20.288  7457  7457 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 13:38:20.289  7457  7457 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-29 13:38:20.323  7457  7475 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-29 13:38:20.543  7457  7475 I [ocr-engine]: ocr: det done ms=67 boxes=2 img=642x206
+12-29 13:38:20.631  7457  7475 I [ocr-engine]: ocr: rec done ms=87 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-29 13:38:20.632  7457  7475 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=67 recMs=87
