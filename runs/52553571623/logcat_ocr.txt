@@ -1,0 +1,23 @@
+12-29 15:36:15.738  6005  6119 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:15.741  6005  6119 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:16.707  6005  6304 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:16.708  6005  6304 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:17.569  6005  6307 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:17.570  6005  6307 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:18.487  6005  6304 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:18.490  6005  6304 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:25.289  6005  6310 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:25.289  6005  6310 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:26.124  6005  6257 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:36:26.126  6005  6257 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:37:04.116  6005  6110 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:37:04.117  6005  6110 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-29 15:37:10.696  4122  4122 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-29 15:37:13.004  7042  7042 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-29 15:37:13.005  7042  7042 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-29 15:37:13.005  7042  7042 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-29 15:37:13.006  7042  7042 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-29 15:37:13.051  7042  7060 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-29 15:37:13.312  7042  7060 I [ocr-engine]: ocr: det done ms=108 boxes=2 img=642x206
+12-29 15:37:13.356  7042  7060 I [ocr-engine]: ocr: rec done ms=43 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-29 15:37:13.358  7042  7060 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=108 recMs=43
