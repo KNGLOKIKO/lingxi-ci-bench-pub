@@ -205,8 +205,40 @@ if [ "$KB_OK" = "1" ] && [ "$FIXTURE_OK" = "1" ]; then
   # no stage ever fired. tap_toolbar_pm now double-measures and
   # skips blind taps; retry the whole tap up to 3x, with a
   # pre/+1s/+3s diag shot sequence on the first landed tap.
+  # spike140 run59: visual segment JEV panel left a stale terminal
+  # in logcat; only a NEW terminal counts. Run #88: baseline was
+  # taken AFTER the tap loop, but try1 had already triggered the
+  # full chain (misjudged TOOLBAR_TAP_NO_TRANSITION, tries 2-3
+  # deferred), so baseline=1 already included this run's terminal
+  # and the poll waited 315s for a count that could never rise.
+  # Take baseline BEFORE the first AI tap; also remember the last
+  # terminal line itself so a new terminal is recognised even if
+  # the tail-window count does not rise (stale line scrolled out).
+  TERM_BASE=$(jev_logcat | grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" || true)
+  TERM_BASE_LINE=$(jev_logcat | grep -E "stage: terminal .* (draft-done|draft-empty|fail)" | tail -1)
+  log "jev terminal baseline=$TERM_BASE (pre-AI-tap, run88)"
   _ai_tapped=0
   for _ai_try in 1 2 3; do
+    # Run #88 fallback: an earlier try may already have triggered
+    # the chain despite a no-transition verdict. If a NEW terminal
+    # line is already present, do not tap again - go straight to
+    # the poll, which backfills TERMINAL from it.
+    _term_last=$(jev_logcat | grep -E "stage: terminal .* (draft-done|draft-empty|fail)" | tail -1)
+    if [ -n "$_term_last" ] && [ "$_term_last" != "$TERM_BASE_LINE" ]; then
+      log "jev new terminal already present before try $_ai_try (earlier tap triggered chain, run88): $_term_last"
+      _ai_tapped=1
+      break
+    fi
+    # Refresh this try's baseline right before its tap, but only
+    # downward: a count that rose since the pre-tap baseline may
+    # be this run's own terminal and must never be absorbed into
+    # the baseline (run88); a falling count is the tail window
+    # sliding past a stale line.
+    _term_now=$(jev_logcat | grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" || true)
+    if [ "$_term_now" -lt "$TERM_BASE" ]; then
+      TERM_BASE="$_term_now"
+      log "jev terminal baseline refreshed down to $TERM_BASE before try $_ai_try"
+    fi
     log "DIAG_SEQ jev pre-tap try $_ai_try fg=$(fg_package) frame=[$(ime_frame_now)]"
     # Run #57: tap only on a position-stable keyboard; the
     # double-double toolbar measure in lib.sh is the second gate.
@@ -236,9 +268,6 @@ if [ "$KB_OK" = "1" ] && [ "$FIXTURE_OK" = "1" ]; then
     sleep 3
   done
   log "jev AI tapped=$_ai_tapped"
-  # spike140 run59: visual segment JEV panel left a stale terminal in logcat; only a NEW terminal counts
-  TERM_BASE=$(jev_logcat | grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" || true)
-  log "jev terminal baseline=$TERM_BASE"
   WAIT_S=0
   for i in $(seq 1 72); do
     # Run #81: AI tap landed in Gboard (fg latin, Theme page)
@@ -321,8 +350,14 @@ if [ "$KB_OK" = "1" ] && [ "$FIXTURE_OK" = "1" ]; then
     LAST=$(grep -E "stage:|vision: provider=|draft: provider=" "$EV/jev_poll.txt" | tail -1)
     log "jev poll $i (${WAIT_S}s) last: ${LAST:-<none yet>}"
     TERM_NOW=$(grep -cE "stage: terminal .* (draft-done|draft-empty|fail)" "$EV/jev_poll.txt" || true)
-    if [ "$TERM_NOW" -gt "$TERM_BASE" ]; then
-      TERMINAL=$(grep -E "stage: terminal" "$EV/jev_poll.txt" | tail -1)
+    TERM_LAST=$(grep -E "stage: terminal .* (draft-done|draft-empty|fail)" "$EV/jev_poll.txt" | tail -1)
+    # Backfill (run88): accept an already-present NEW terminal
+    # (line differs from the pre-tap baseline line) even when the
+    # count has only reached, not exceeded, the baseline - never
+    # idle-poll past a terminal that is already on record. An
+    # unchanged stale line (spike140) still does not count.
+    if [ "$TERM_NOW" -gt "$TERM_BASE" ] || { [ -n "$TERM_LAST" ] && [ "$TERM_LAST" != "$TERM_BASE_LINE" ]; }; then
+      TERMINAL="$TERM_LAST"
       log "jev terminal after ${WAIT_S}s: $TERMINAL"
       break
     fi
@@ -383,7 +418,16 @@ log "vision line: ${VISION_LINE:-<none>}"
 log "draft line: ${DRAFT_LINE:-<none>}"
 # spike70 product criteria: typed counts must show the redpacket
 # (local-OCR subset) and the dossier must have keyed on the title.
-TYPES_LINE=$(grep -h "types: " "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
+# Run #88: plain grep "types: " tail-1 across logcat+diag picked
+# the vision shards slots line (pat/redpacket/text subset, its
+# "types:" follows "other") instead of the final types line, so
+# types_full read 0 on a full set. Anchor on the final line
+# shape "] types: pat=" (shards lines never match), logcat last
+# line first, diag only if logcat has none; last-resort fallback
+# keeps the old scan minus shards lines.
+TYPES_LINE=$(grep -h "] types: pat=" "$EV/logcat_jev.txt" 2>/dev/null | tail -1)
+[ -z "$TYPES_LINE" ] && TYPES_LINE=$(grep -h "] types: pat=" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
+[ -z "$TYPES_LINE" ] && TYPES_LINE=$(grep -h "types: " "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | grep -v "vision shards:" | tail -1)
 DOSSIER_LINE=$(grep -h "dossier: state=" "$EV/logcat_jev.txt" "$EV/jev_diag_text.txt" 2>/dev/null | tail -1)
 TYPES_OK=0; printf '%s' "$TYPES_LINE" | grep -q "redpacket=" && TYPES_OK=1
 # spike136: local-blind fallback must restore the full type set;
