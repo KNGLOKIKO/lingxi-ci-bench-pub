@@ -47,8 +47,28 @@
 #     (jev_local_model_confirm_delete) and Cancel closes it
 #     with no delete diag. Money-stance Switch (descriptor
 #     key strategist_money_willing, JevPlugin.kt/JevConfig.kt,
-#     default false) visible unchecked on the settings home
-#     plugin category.
+#     default false) visible unchecked. Actual render site
+#     (source-verified spike149 bench-fix round): there is NO
+#     separate JEV plugin settings page -- PluginRegistry.
+#     populateSettings renders every descriptor inline on the
+#     settings HOME list (MainFragment smart zone, plugin
+#     category after Advanced/Script plugins/Plugin store);
+#     JEV is the first factory, so its rows run enable switch,
+#     three SecretText API-key rows, kb-learning switch,
+#     dossier switch, money switch, sms switch, each with
+#     summary "JEV". Run #90 never reached it: phase 5 relied
+#     on lib settings_subpage_marker to Back out of the
+#     Virtual keyboard subpage, but is_settings_home
+#     false-positives there (VK summaries contain the words
+#     "user dictionary", ui.py find-text is case-insensitive
+#     substring), the marker stayed empty, and all 25 search
+#     scrolls ran on the VK subpage. Phase 5 now classifies
+#     the page directly (money_page_kind, check_glide run40
+#     precedent), Backs only on a proven VK subpage, and
+#     searches the home list toward-top first then downward
+#     with stall detection. Criteria unchanged: found +
+#     checked=false passes, checked=true FAILs, not found /
+#     state unknown stays INCONCLUSIVE.
 #  4. Self-test row jev_local_selftest: diag "jevlocal:
 #     selftest" all ten flags =1 under current semantics
 #     (JevLocalSelfTest in ReplyEngine.kt: dlGate=1 means
@@ -125,6 +145,36 @@ status_notdl_ok() { # $1 = settings dump-union text -> 1/0
   esac
 }
 
+money_page_kind() { # $1 = all-text of one dump -> vk/home/other
+  # Direct page classification for the money-switch search.
+  # lib is_settings_home must NOT be used here: it matches
+  # "User dictionary" case-insensitively, and Virtual
+  # keyboard subpage summaries contain "user dictionary", so
+  # run #90 read the VK subpage as home and never Backed out.
+  # VK subpage = its title co-visible with a VK-only row
+  # (self-test / JEV local model rows live only there; the
+  # home list carries the Virtual keyboard ENTRY row but
+  # never those rows, and never co-visible with the entry).
+  local t="$1" money plugin_cat
+  money=$(printf '\346\266\211\351\222\261\347\253\213\345\234\272')
+  plugin_cat=$(printf '\346\217\222\344\273\266')
+  case "$t" in
+    *"APPEARANCE"*"Keyboard style"*|*"Appearance"*"Keyboard style"*)
+      echo home; return ;;
+  esac
+  case "$t" in
+    *"Virtual keyboard"*)
+      case "$t" in
+        *"self-test"*|*"JEV local"*|*"Glide typing"*)
+          echo vk; return ;;
+      esac ;;
+  esac
+  case "$t" in
+    *"$money"*|*"$plugin_cat"*|*"API Key"*) echo home; return ;;
+  esac
+  echo other
+}
+
 if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _pass=0; _fail=0
   _t() { # $1 label $2 got $3 want
@@ -143,6 +193,15 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t privacy_leak "$(privacy_leak_in "jevlocal: note $CANARY_FIXTURE_1")" "$CANARY_FIXTURE_1"
   _t status_ok "$(status_notdl_ok "Not downloaded - about 986 MB")" 1
   _t status_ready "$(status_notdl_ok "Ready - about 986 MB")" 0
+  _vk=$(printf 'Virtual keyboard\nStatistics self-test\nthe Rime user dictionary is separate\nJEV local strategist model')
+  _t page_vk_misfire "$(money_page_kind "$_vk")" vk
+  _home=$(printf 'APPEARANCE\nKeyboard style\nVirtual keyboard\nUser dictionary')
+  _t page_home_top "$(money_page_kind "$_home")" home
+  _plug=$(printf '\346\217\222\344\273\266\nJEV\nAPI Key\n\346\266\211\351\222\261\347\253\213\345\234\272')
+  _t page_home_plugin "$(money_page_kind "$_plug")" home
+  _mid=$(printf 'Virtual keyboard\nGeneral\nClipboard')
+  _t page_home_mid_not_vk "$(money_page_kind "$_mid")" other
+  _t page_other "$(money_page_kind "Chrome")" other
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -702,23 +761,33 @@ else
 fi
 snap jevlocal_run; shot_log jevlocal_run
 
-# ---------- phase 5: money-stance switch (settings home) ----------
+# ---------- phase 5: money-stance switch (home plugin category) ----------
+# Descriptor rows render inline on the settings home list
+# (see header). Phase 4 leaves the VK subpage resumed, so
+# classify each dump directly and Back only on a proven VK
+# subpage (run #90: lib marker misfired, search scrolled the
+# subpage 25 passes). Search toward-top first (home list may
+# be left scrolled past the plugin category), then downward,
+# with dump-hash stall detection at both ends.
 MONEY_SWITCH_OK=0
-adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
 sleep 3
-# Back out of any subpage toward the home list first.
-for i in 1 2 3; do
-  dump_ui "jevlocal_money_nav_$i"
-  marker="$(settings_subpage_marker "$EV/jevlocal_money_nav_$i.xml")"
-  [ -z "$marker" ] && break
-  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
-done
-money_found=0
-for i in $(seq 1 25); do
+money_found=0; money_backs=0; money_dir="up"; money_up=0
+money_prev_hash=""; money_stalls=0; money_last_text=""
+for i in $(seq 1 44); do
   dump_ui "jevlocal_money_$i"
   if $UI find-text "$EV/jevlocal_money_$i.xml" "\u6d89\u94b1\u7acb\u573a" >/dev/null 2>&1; then
     money_found=1
     mstate=$(money_switch_state "jevlocal_money_$i")
+    if [ "$mstate" = "unknown" ]; then
+      # Row may be half-composed at the viewport edge; one
+      # scroll + redump before calling the state unknown.
+      scroll_settings_toward_bottom "$CX" "$SH"
+      dump_ui "jevlocal_money_${i}b"
+      if $UI find-text "$EV/jevlocal_money_${i}b.xml" "\u6d89\u94b1\u7acb\u573a" >/dev/null 2>&1; then
+        mstate=$(money_switch_state "jevlocal_money_${i}b")
+      fi
+    fi
     log "jevlocal money switch found pass $i checked=$mstate"
     snap jevlocal_money_switch; shot_log jevlocal_money_switch
     if [ "$mstate" = "false" ]; then MONEY_SWITCH_OK=1
@@ -726,9 +795,46 @@ for i in $(seq 1 25); do
     else add_inconc "money-switch-state-unknown"; fi
     break
   fi
-  scroll_settings_toward_bottom "$CX" "$SH"
+  money_last_text=$($UI all-text "$EV/jevlocal_money_$i.xml" 2>/dev/null)
+  mkind=$(money_page_kind "$money_last_text")
+  if [ "$mkind" = "vk" ] && [ "$money_backs" -lt 4 ]; then
+    money_backs=$((money_backs + 1))
+    log "jevlocal money nav pass $i: Virtual keyboard subpage (direct kind=vk) - Back to home root ($money_backs/4)"
+    adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+    money_prev_hash=""; money_stalls=0
+    continue
+  fi
+  if ! grep -q "package=\"$PKG\"" "$EV/jevlocal_money_$i.xml" 2>/dev/null; then
+    log "jevlocal money nav pass $i: outside app - relaunching settings"
+    adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+    sleep 3; money_prev_hash=""; money_stalls=0
+    continue
+  fi
+  mhash="$(sha256sum "$EV/jevlocal_money_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+  if [ -n "$mhash" ] && [ "$mhash" = "$money_prev_hash" ]; then
+    money_stalls=$((money_stalls + 1))
+  else
+    money_stalls=0
+  fi
+  if [ "$money_dir" = "up" ] && { [ "$money_up" -ge 12 ] || { [ "$money_up" -ge 1 ] && [ "$money_stalls" -ge 2 ]; }; }; then
+    money_dir="down"; money_prev_hash=""; money_stalls=0
+    log "jevlocal money nav pass $i: home top reached after $money_up toward-top pass(es) - searching downward for plugin category"
+  elif [ "$money_dir" = "down" ] && [ "$money_stalls" -ge 3 ]; then
+    log "jevlocal money nav pass $i: home bottom reached (dump unchanged x3) - money row absent"
+    break
+  fi
+  money_prev_hash="$mhash"
+  if [ "$money_dir" = "up" ]; then
+    money_up=$((money_up + 1)); scroll_settings_toward_top "$CX" "$SH"
+  else
+    scroll_settings_toward_bottom "$CX" "$SH"
+  fi
 done
-[ "$money_found" = "1" ] || add_inconc "money-switch-not-found-on-home"
+if [ "$money_found" != "1" ]; then
+  log "jevlocal money switch not found; last visible texts:"
+  printf '%s\n' "$money_last_text" | head -12 | while IFS= read -r line; do log "jevlocal money last: $line"; done
+  add_inconc "money-switch-not-found-on-home"
+fi
 
 # ---------- phase 6: panel default, then degraded ----------
 PANEL_DEFAULT_OK=0; PANEL_DEGRADED_OK=0; DEGRADED_ITEMS0_OK=0
