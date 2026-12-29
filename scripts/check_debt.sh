@@ -39,7 +39,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK debt (spike138/139 bench-debt screenshots) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.148 (20270237)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.149 (20270238)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && log "note: BENCH_SETUP_FAIL=1 - running anyway for evidence"
@@ -501,14 +501,20 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     sleep 2
     collect_scroll privacy debt_privacy "$EV/debt_privacy_union.txt" 10
     # Markers from PrivacyFragment.PRIVACY_TEXT (title, date,
-    # local_blind cloud-vision wording). The page is one big
-    # TextView, so the dump union carries the whole text even
-    # when only the top is in the shot; shots show the layout.
+    # version, local_blind cloud-vision wording, spike149 local
+    # strategist no_url wording). The page is one big TextView,
+    # so the dump union carries the whole text even when only
+    # the top is in the shot; shots show the layout. spike149:
+    # date/version/no_url markers updated locally -- push this
+    # script together with the spike149 package, not before it
+    # (the 3.32.148 package still shows the 2026-12-28 text).
     p_title=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u7075\\u7280\\u8f93\\u5165\\u6cd5\\u9690\\u79c1\\u8bf4\\u660e" 2>/dev/null || echo 0)
-    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-28" 2>/dev/null || echo 0)
+    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-29" 2>/dev/null || echo 0)
     p_cloud=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u4e91\\u7aef\\u89c6\\u89c9" 2>/dev/null || echo 0)
-    log "debt privacy markers title=$p_title date=$p_date cloud_vision=$p_cloud"
-    if [ "${p_title:-0}" -ge 1 ] && [ "${p_date:-0}" -ge 1 ] && [ "${p_cloud:-0}" -ge 1 ]; then
+    p_version=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "3\.32\.149" 2>/dev/null || echo 0)
+    p_local=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "no_url" 2>/dev/null || echo 0)
+    log "debt privacy markers title=$p_title date=$p_date version=$p_version cloud_vision=$p_cloud local_no_url=$p_local"
+    if [ "${p_title:-0}" -ge 1 ] && [ "${p_date:-0}" -ge 1 ] && [ "${p_version:-0}" -ge 1 ] && [ "${p_cloud:-0}" -ge 1 ] && [ "${p_local:-0}" -ge 1 ]; then
       PRIVACY_OK=1
     fi
     back_guarded privacy_back || true
@@ -519,14 +525,19 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     LICENSE_BOTTOM=$COLLECT_BOTTOM
     LICENSE_ROWS=$(python3 "$HELPER" distinct-count "$EV/debt_license_union.txt" "^[A-Za-z0-9_.\\-]+:[A-Za-z0-9_.\\-]+:[0-9]|^[A-Za-z0-9_.\\-]+/[A-Za-z0-9_.\\-]+:[0-9]" 2>/dev/null || echo 0)
     explicit=0
+    # spike149: +llama.cpp/Qwen2.5 explicit license rows (11
+    # markers, threshold 10 keeps the one-miss allowance of
+    # the old 7/8; push together with the spike149 build).
     for marker in "Lucide" "English word lists" "sherpa-onnx" "X-ASR" \
-                  "PaddleOCR" "RapidOCR" "Bergamot Translator" "JMdict"; do
+                  "PaddleOCR" "RapidOCR" "Bergamot Translator" "JMdict" \
+                  "llama.cpp" "Qwen2.5-1.5B-Instruct" \
+                  "本地军师模型"; do
       c=$(python3 "$HELPER" distinct-count "$EV/debt_license_union.txt" "$marker" 2>/dev/null || echo 0)
       log "debt license explicit row [$marker] count=$c"
       [ "${c:-0}" -ge 1 ] && explicit=$((explicit + 1))
     done
-    log "debt license explicit=$explicit/8 library_rows=$LICENSE_ROWS bottom=$LICENSE_BOTTOM"
-    if [ "$explicit" -ge 7 ] && [ "${LICENSE_ROWS:-0}" -ge 60 ] && [ "$LICENSE_BOTTOM" = "1" ]; then
+    log "debt license explicit=$explicit/11 library_rows=$LICENSE_ROWS bottom=$LICENSE_BOTTOM"
+    if [ "$explicit" -ge 10 ] && [ "${LICENSE_ROWS:-0}" -ge 60 ] && [ "$LICENSE_BOTTOM" = "1" ]; then
       LICENSE_OK=1
     fi
     back_guarded license_back || true

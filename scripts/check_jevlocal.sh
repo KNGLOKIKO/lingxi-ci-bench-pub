@@ -1,25 +1,159 @@
 #!/usr/bin/env bash
-# spike118: candidate-quality jevlocalmark.
-# Criteria (phrase-mining-v2-build-plan-2026-12-22):
-#   default_off zero phrase: diag; on switches (stats+mining+
-#   show) readback; selftest synthetic shadow/active/session/
-#   filter/decay/dedup/append + seeded demo phrase; collect
-#   diag on pinyin commit; append_pos seeded phrase appended
-#   after native (shot, first unchanged, diag appended>=1);
-#   dedup nihao zero append; pw_zero password zero phrase diag;
-#   canary/privacy diag carries no phrase text or pinyin;
-#   clear phrase library only (stats commit still counts, Rime
-#   candidates still work, seeded phrase no longer appends);
-#   rejevlocal_off zero again.
+# spike149 item 9: check_jevlocal expanded criteria (local
+# strategist panel/settings/self-test). Prepared locally with
+# the spike149 tree; push ONLY together with the spike149
+# package in the push round -- on a 3.32.148 package the new
+# rows/route lines do not exist and this script is EXPECTED
+# to FAIL/INCONCLUSIVE. Do not push ahead of the package.
+# EXPECT_VERSION sentinel flipped to 3.32.149 (20270238) in
+# the spike149 push round (whole-script action, with the
+# spike149 package -- not ahead of it).
+#
+# Criteria (anchors verified against product source):
+#  1. Default state: local-reply switch (keyboard_jev_local_
+#     reply, AppPrefs.kt) and cloud-fallback switch
+#     (keyboard_jev_cloud_fallback) both read checked=false
+#     before any tap; panel route diag
+#     "strategist route=CLOUD_DEFAULT state=- swap=0"
+#     (JevPlugin.kt startDraftRun) and group headers carry NO
+#     source label (StrategistPanelLogic persona/strategist
+#     Meta null on CLOUD_DEFAULT) -- header wording is judged
+#     by the adjudicator on jevlocal_panel_default.png, the
+#     IME window has no uiautomator nodes.
+#  2. Local on + model not downloaded (the only reachable
+#     bench state while MODEL_URL is empty): route diag
+#     "strategist route=DEGRADED state=NOT_DOWNLOADED swap=0",
+#     strategist group arrives items=0 ("draft group=
+#     strategist arrived ... items=0", onExternalGroup), no
+#     "strategist local done/failed" line, and the panel shot
+#     jevlocal_panel_degraded.png must show verbatim the
+#     MODEL_MISSING degraded note (StrategistDegradedCopy in
+#     StrategistContextMapper.kt; expected text is logged as
+#     JEVLOCAL_EXPECT_DEGRADED) under the local-source header
+#     label (StrategistPanelLogic.STRATEGIST_LOCAL_LABEL),
+#     with NO candidate rows in that group. Zero silent cloud:
+#     there is NO per-group cloud-request counter in diag
+#     (draftAndRank includeStrategist=false is code-only), so
+#     this is anchored by route=DEGRADED + items=0 + note/
+#     label on the shot; the counter gap is stated, not faked.
+#  3. Settings rows jev_local_model_status/_download/_delete
+#     (KeyboardSettingsFragment.kt): status summary states
+#     not-downloaded + about 986 MB (MODEL_BYTES=986054848,
+#     strings jev_local_model_not_downloaded/_size_mb);
+#     tapping download refuses explicitly: diag "jevlocal:
+#     download refused reason=no_url" plus the no_url summary
+#     wording (jev_local_model_no_url) in the dump union;
+#     tapping delete opens the confirm dialog
+#     (jev_local_model_confirm_delete) and Cancel closes it
+#     with no delete diag. Money-stance Switch (descriptor
+#     key strategist_money_willing, JevPlugin.kt/JevConfig.kt,
+#     default false) visible unchecked on the settings home
+#     plugin category.
+#  4. Self-test row jev_local_selftest: diag "jevlocal:
+#     selftest" all ten flags =1 under current semantics
+#     (JevLocalSelfTest in ReplyEngine.kt: dlGate=1 means
+#     empty MODEL_URL refuses download, modelMissing=1 means
+#     model not ready; both flip only in the downloader
+#     round, together with this script).
+#  5. Privacy: jevlocal:/strategist diag lines carry counts/
+#     timings only -- fixture marker words and the synthetic
+#     self-test tokens must not appear in them.
+#  6. Shots: jevlocal_settings_model.png (three rows),
+#     jevlocal_settings_no_url.png, jevlocal_delete_dialog
+#     .png, jevlocal_money_switch.png, jevlocal_panel_
+#     default.png, jevlocal_panel_degraded.png. The visual
+#     15-shot gate is NOT duplicated here.
+# NOT covered (anchor only, enable after the downloader is
+# wired and MODEL_URL filled): route=LOCAL true generation,
+# "strategist local done ... loadMs= inferMs=" timing,
+# shard download/sha/resume, swap temperature batches.
+# Privacy-page markers live in check_debt (item 8); not
+# repeated here.
+# ASCII-only: Chinese anchors are \u escapes (check_debt
+# precedent) so a web-UI push cannot mangle them.
+# Verdict: PASS = every flag 1 (adjudicator still eyeballs
+# the panel/settings shots); FAIL = a product anchor was
+# contradicted; INCONCLUSIVE = bench navigation / fixture /
+# cloud judge never reached the anchor (no fake PASS).
 set -u
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=lib.sh
 source "$ROOT/scripts/lib.sh"
 
+# ---- verbatim anchors (decoded for the adjudicator log) ----
+ANCHOR_DEGRADED=$'\u672c\u5730\u519b\u5e08\u6a21\u578b\u5c1a\u672a\u4e0b\u8f7d\uff0c\u8fd9\u7ec4\u6ca1\u6709\u751f\u6210\u3002\u4e0b\u8f7d\u540e\u53ef\u5728\u672c\u673a\u751f\u6210\uff1b\u6ca1\u6709\u8054\u7f51\u751f\u6210\u3002'
+ANCHOR_LABEL_PERSONA_CLOUD=$'\u5c0f\u7a7a\u7248 \u00b7 \u4e91\u7aef\u751f\u6210'
+ANCHOR_LABEL_STRATEGIST_LOCAL=$'\u72d7\u5934\u519b\u5e08\u7248 \u00b7 \u672c\u673a\u751f\u6210'
+ANCHOR_LABEL_STRATEGIST_CLOUD=$'\u72d7\u5934\u519b\u5e08\u7248 \u00b7 \u4e91\u7aef\u751f\u6210'
+CANARY_FIXTURE_1=$'\u660e\u5929\u8bb0\u5f97\u5e26\u7968'
+CANARY_FIXTURE_2=$'\u606d\u559c\u53d1\u8d22'
+
+# ---- pure criteria helpers (offline-testable) ----
+selftest_flags_ok() { # $1 = selftest diag line -> 1/0
+  local f
+  for f in noSilentCloud localFirst cloudOptIn routeNone \
+      moneyNever moneyStance moneyNormal dlGate shaRefuse \
+      modelMissing; do
+    case "$1" in *"$f=1"*) ;; *) echo 0; return ;; esac
+  done
+  echo 1
+}
+route_line_ok() { # $1 = diag line $2 = route -> 1/0
+  case "$1" in
+    *"strategist route=$2 state="*" swap="*) echo 1 ;;
+    *) echo 0 ;;
+  esac
+}
+degraded_line_ok() { # $1 = diag line -> 1/0 (current state)
+  case "$1" in
+    *"strategist route=DEGRADED state=NOT_DOWNLOADED swap="*) echo 1 ;;
+    *) echo 0 ;;
+  esac
+}
+privacy_leak_in() { # $1 = diag text -> leaking needle or empty
+  local n
+  for n in synthetic nihao "$CANARY_FIXTURE_1" "$CANARY_FIXTURE_2"; do
+    case "$1" in *"$n"*) echo "$n"; return ;; esac
+  done
+  echo ""
+}
+status_notdl_ok() { # $1 = settings dump-union text -> 1/0
+  case "$1" in *"986 MB"*) ;; *) echo 0; return ;; esac
+  case "$1" in
+    *"Not downloaded"*) echo 1 ;;
+    *) echo 0 ;;
+  esac
+}
+
+if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
+  _pass=0; _fail=0
+  _t() { # $1 label $2 got $3 want
+    if [ "$2" = "$3" ]; then _pass=$((_pass + 1));
+    else _fail=$((_fail + 1)); echo "OFFLINE FAIL $1 got=$2 want=$3"; fi
+  }
+  _good="jevlocal: selftest noSilentCloud=1 localFirst=1 cloudOptIn=1 moneyNever=1 moneyStance=1 moneyNormal=1 dlGate=1 shaRefuse=1 modelMissing=1 routeNone=1"
+  _t selftest_good "$(selftest_flags_ok "$_good")" 1
+  _t selftest_dl0 "$(selftest_flags_ok "${_good/dlGate=1/dlGate=0}")" 0
+  _t selftest_missing "$(selftest_flags_ok "jevlocal: selftest dlGate=1")" 0
+  _t route_default "$(route_line_ok "[Jev] strategist route=CLOUD_DEFAULT state=- swap=0" CLOUD_DEFAULT)" 1
+  _t route_wrong "$(route_line_ok "strategist route=DEGRADED state=NOT_DOWNLOADED swap=0" CLOUD_DEFAULT)" 0
+  _t degraded_ok "$(degraded_line_ok "strategist route=DEGRADED state=NOT_DOWNLOADED swap=0")" 1
+  _t degraded_dl "$(degraded_line_ok "strategist route=DEGRADED state=DOWNLOADING swap=0")" 0
+  _t privacy_clean "$(privacy_leak_in "strategist route=DEGRADED state=NOT_DOWNLOADED swap=0")" ""
+  _t privacy_leak "$(privacy_leak_in "jevlocal: note $CANARY_FIXTURE_1")" "$CANARY_FIXTURE_1"
+  _t status_ok "$(status_notdl_ok "Not downloaded - about 986 MB")" 1
+  _t status_ready "$(status_notdl_ok "Ready - about 986 MB")" 0
+  echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
+  [ "$_fail" = "0" ]
+  exit $?
+fi
+
 log ""
-log "=== CHECK jevlocal (spike118 candidate jevlocalmark) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.148 (20270237)}"
-log "expected version: $EXPECT_VERSION"
+log "=== CHECK jevlocal (spike149 item 9 local strategist) ==="
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.149 (20270238)}"
+log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike149 package, old package expected FAIL/INCONCLUSIVE)"
+log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
+log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
 VERDICT_DONE=0
 _jevlocal_on_exit() {
   [ "${VERDICT_DONE:-0}" = "1" ] || log "VERDICT jevlocal: INCONCLUSIVE (script aborted before verdict section; see log above)"
@@ -30,6 +164,10 @@ read -r SW SH <<<"$(screen_size)"
 case "${SW}${SH}" in *[!0-9]*|"") SW=1080; SH=2400 ;; esac
 CX=$((SW / 2))
 STATUS_FILE="/sdcard/Android/data/$PKG/cache/jev/jevstatus.txt"
+FAIL_REASONS=""
+INCONC_REASONS=""
+add_fail() { FAIL_REASONS="$FAIL_REASONS $1"; log "jevlocal FAIL anchor: $1"; }
+add_inconc() { INCONC_REASONS="$INCONC_REASONS $1"; log "jevlocal INCONCLUSIVE anchor: $1"; }
 
 shot_log() {
   local bytes sha
@@ -37,35 +175,22 @@ shot_log() {
   sha=$(sha256sum "$EV/$1.png" 2>/dev/null | cut -d' ' -f1)
   log "JEVLOCAL_SHOT $1.png bytes=$bytes sha256=$sha"
 }
-
 diag_count() {
   local n
   n=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -cF "$1" || true)
   case "$n" in ''|*[!0-9]*) n=0 ;; esac
   echo "$n"
 }
-
-dump_stats_diag() { # $1 label: status fuzzy: lines for adjudication
+diag_last() { # $1 fixed string -> last matching line
+  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "$1" | tail -1
+}
+dump_diag() { # $1 label
   log "JEVLOCAL_DIAG_DUMP begin ($1)"
-  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "jevlocal:" | tail -40 | \
+  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | \
+    grep -E "jevlocal:|strategist route=|strategist local|draft group=" | tail -40 | \
     while IFS= read -r line; do log "JEVLOCAL_DIAG $line"; done
   log "JEVLOCAL_DIAG_DUMP end ($1)"
 }
-
-wait_diag_count_gt() { # $1 fixed string $2 baseline $3 timeout $4 label
-  local waited=0
-  log "diag wait ($4): $1 baseline=$2 timeout=${3}s"
-  while [ "$waited" -lt "$3" ]; do
-    if [ "$(diag_count "$1")" -gt "$2" ]; then
-      log "diag proven ($4): $1"; return 0
-    fi
-    sleep 5; waited=$((waited + 5))
-  done
-  log "diag NOT proven ($4): $1 after ${3}s count=$(diag_count "$1")"
-  dump_stats_diag "$4"
-  return 1
-}
-
 wait_kb() {
   local i fr h
   for i in $(seq 1 15); do
@@ -77,57 +202,6 @@ wait_kb() {
   done
   log "keyboard NOT ready ($1): frame=[${fr:-none}]"; return 1
 }
-
-letter_pm() {
-  case "$1" in
-    q) echo "50 211" ;;  w) echo "150 211" ;; e) echo "250 211" ;;
-    r) echo "350 211" ;; t) echo "450 211" ;; y) echo "550 211" ;;
-    u) echo "650 211" ;; i) echo "750 211" ;; o) echo "850 211" ;;
-    p) echo "950 211" ;;
-    a) echo "100 398" ;; s) echo "200 398" ;; d) echo "300 398" ;;
-    f) echo "400 398" ;; g) echo "500 398" ;; h) echo "600 398" ;;
-    j) echo "700 398" ;; k) echo "800 398" ;; l) echo "900 398" ;;
-    z) echo "200 585" ;; x) echo "300 585" ;; c) echo "400 585" ;;
-    v) echo "500 585" ;; b) echo "600 585" ;; n) echo "700 585" ;;
-    m) echo "800 585" ;;
-    *) return 1 ;;
-  esac
-}
-
-type_pinyin() { # $1 = letters
-  local i ch pm xy
-  for i in $(seq 1 ${#1}); do
-    ch=$(printf '%s' "$1" | cut -c"$i")
-    pm=$(letter_pm "$ch") || continue
-    xy=$(jevlocal_pt "$SW" "$SH" $pm)
-    tap_xy $xy
-    sleep 0.3
-  done
-  sleep 2
-}
-
-open_host_page() { # $1 = input type $2 = label
-  local url="data:text/html,<meta name=viewport content=\"width=device-width\"><h1>SCENE%48OST</h1><input type=$1 placeholder=SCENE%5FINPUT autofocus style=\"display:block;font-size:40px;width:92%;height:250px\">"
-  adb shell "am start -a android.intent.action.VIEW -d '$url' -n com.android.chrome/com.google.android.apps.chrome.Main" >/dev/null 2>&1
-  sleep 4
-  local i t
-  for i in 1 2 3; do
-    dump_ui "jevlocal_host_$2_$i"
-    for t in "Use without an account" "Accept & continue" "No thanks" "Not now"; do
-      if find_tap "$EV/jevlocal_host_$2_$i.xml" "$t"; then sleep 2; break; fi
-    done
-    if $UI find-text "$EV/jevlocal_host_$2_$i.xml" "SCENE" >/dev/null 2>&1; then
-      log "host page marker seen ($2 pass $i)"; break
-    fi
-    sleep 2
-  done
-  tap_xy "$CX" $((SH / 4)); sleep 2
-}
-
-# The scene switch sits after the fuzzy group rows on the Virtual
-# keyboard subpage; checked state is read from the row's Switch node.
-PHRASE_RE='Input statistics|输入统计|輸入統計'
-
 switch_checked() { # $1 dump basename $2 title substring (en)
   # run14: the row sat half-exposed at the screen bottom, its own
   # Switch was absent from the dump, and the ancestor climb read
@@ -213,10 +287,12 @@ center_row() { # $1 dump basename $2 needle $3 label
 }
 
 FS_CHECKED_AFTER="unknown"
+FS_CHECKED_BEFORE="unknown"
 set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   local re="$1" needle="$2" want="$3" label="$4"
   local i marker dir="up" top_passes=0 prev_hash="" hash checked
   FS_CHECKED_AFTER="unknown"
+FS_CHECKED_BEFORE="unknown"
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
   local vk_open=0 backs=0
@@ -225,7 +301,7 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
     if $UI find-text "$EV/jevlocal_vk_nav_${label}_$i.xml" "$re" >/dev/null 2>&1; then
       vk_open=1; log "scene switch row visible ($label nav pass $i)"; break
     fi
-    if find_tap "$EV/jevlocal_vk_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
+    if find_tap "$EV/jevlocal_vk_nav_${label}_$i.xml" "^Virtual keyboard$|\u865a\u62df\u952e\u76d8|\u865b\u64ec\u9375\u76e4"; then
       vk_open=1; log "virtual keyboard page opened ($label nav pass $i)"; sleep 2; break
     fi
     marker="$(settings_subpage_marker "$EV/jevlocal_vk_nav_${label}_$i.xml")"
@@ -270,6 +346,7 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
         scroll_settings_toward_top "$CX" "$SH"
         continue
       fi
+      FS_CHECKED_BEFORE="$checked"
       log "scene switch row found ($label pass $i) checked=$checked want=$want"
       snap "jevlocal_switch_${label}_before"; shot_log "jevlocal_switch_${label}_before"
       if [ "$checked" = "$want" ]; then
@@ -300,28 +377,6 @@ set_switch() { # $1 title regex $2 en substring $3 true/false $4 label
 }
 
 
-# ---------- helpers ----------
-clear_comp() {
-  local i
-  for i in 1 2 3 4 5 6 7 8 9 10; do adb shell input keyevent KEYCODE_DEL >/dev/null 2>&1; sleep 0.2; done
-  sleep 1
-}
-
-tap_space() {
-  local xy
-  xy=$(jevlocal_pt "$SW" "$SH" 500 772)
-  tap_xy $xy
-  sleep 2
-}
-
-diag_total() { # $1 field name -> last value in stats: commit lines
-  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | \
-    grep -F "stats: commit" | tail -1 | \
-    sed -n "s/.*$1=\([0-9]*\).*/\1/p"
-}
-
-# Find a plain row (view/clear/self-test) on the Virtual keyboard
-# page by scrolling down, center it, tap it.
 tap_settings_row() { # $1 title regex $2 en needle $3 label
   local re="$1" needle="$2" label="$3" i
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
@@ -340,7 +395,7 @@ tap_settings_row() { # $1 title regex $2 en needle $3 label
         return 0
       fi
     fi
-    if find_tap "$EV/jevlocal_row_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
+    if find_tap "$EV/jevlocal_row_nav_${label}_$i.xml" "^Virtual keyboard$|\u865a\u62df\u952e\u76d8|\u865b\u64ec\u9375\u76e4"; then
       log "virtual keyboard page opened ($label nav pass $i)"
       sleep 2
       continue
@@ -352,44 +407,394 @@ tap_settings_row() { # $1 title regex $2 en needle $3 label
 }
 
 
-# ---------- phase 1: keyboard up ----------
-KB_OK=0
-JEVLOCAL_BEFORE=$(diag_count "jevlocal:")
-open_host_page text jevlocal_off
-if wait_kb jevlocal_off; then KB_OK=1; clear_comp; fi
-log "jevlocal diag before selftest: $JEVLOCAL_BEFORE"
-DEFAULT_OFF_OK=0
-[ "$JEVLOCAL_BEFORE" = "0" ] && DEFAULT_OFF_OK=1
 
-# ---------- phase 2: selftest row ----------
+# ---------- settings union + money switch helpers ----------
+# Collect visible settings texts while scrolling down the
+# current page; union file is the row-presence evidence
+# (settings rows are app-window nodes, unlike the IME panel).
+collect_union() { # $1 label $2 max scrolls $3 stop-regex
+  local label="$1" max="$2" stop="$3" i
+  : >"$EV/jevlocal_union_${label}.txt"
+  for i in $(seq 1 "$max"); do
+    dump_ui "jevlocal_union_${label}_$i"
+    $UI all-text "$EV/jevlocal_union_${label}_$i.xml" >>"$EV/jevlocal_union_${label}.txt" 2>/dev/null
+    if [ -n "$stop" ] && grep -qE "$stop" "$EV/jevlocal_union_${label}.txt"; then
+      log "union $label: stop pattern seen at pass $i"
+      return 0
+    fi
+    scroll_settings_toward_bottom "$CX" "$SH"
+  done
+  log "union $label: $max passes done"
+  return 0
+}
+union_has() { # $1 label $2 fixed string
+  grep -qF "$2" "$EV/jevlocal_union_$1.txt" 2>/dev/null
+}
+
+# Money-stance switch: descriptor label is long Chinese, so
+# match by prefix substring (switch_checked fullmatches).
+# Echoes true/false/unknown for the switch nearest the row.
+money_switch_state() { # $1 dump basename
+  python3 - "$EV/$1.xml" <<'PY' 2>/dev/null || echo unknown
+import re, sys, xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    print("unknown"); raise SystemExit
+needle = "\u6d89\u94b1\u7acb\u573a"
+def cy(n):
+    m = re.match(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.get("bounds") or "")
+    return (int(m.group(2)) + int(m.group(4))) // 2 if m else None
+ty = None
+for n in root.iter():
+    if needle in (n.get("text") or ""):
+        ty = cy(n); break
+if ty is None:
+    print("unknown"); raise SystemExit
+best = None
+for n in root.iter():
+    if (n.get("class") or "").endswith(("Switch", "CheckBox")):
+        y = cy(n)
+        if y is None: continue
+        d = abs(y - ty)
+        if best is None or d < best[0]:
+            best = (d, n.get("checked") or "unknown")
+print(best[1] if best and best[0] <= 220 else "unknown")
+PY
+}
+
+# ---------- panel flow (check_jev shape, route-anchored) ----------
+FIXTURE_URL="https://test.5202014.xyz/fixture/jev-chat/view#preset=types-mixed"
+open_fixture() { # $1 label -> 0 fixture marker seen
+  local label="$1" launch i t
+  reset_ime_process "jevlocal_$label"
+  for launch in 1 2 3; do
+    adb shell "am start -a android.intent.action.VIEW -d '$FIXTURE_URL' -n com.android.chrome/com.google.android.apps.chrome.Main" >/dev/null 2>&1
+    sleep 4
+    for i in 1 2 3 4 5 6; do
+      dump_ui "jevlocal_fixture_${label}_${launch}_$i"
+      if anr_present "$EV/jevlocal_fixture_${label}_${launch}_$i.xml"; then
+        clear_anr "$EV/jevlocal_fixture_${label}_${launch}_$i.xml" "jevlocal_fixture_${label}" || true
+      fi
+      for t in "Use without an account" "Accept & continue" "No thanks" "Not now"; do
+        if find_tap "$EV/jevlocal_fixture_${label}_${launch}_$i.xml" "$t"; then sleep 2; break; fi
+      done
+      if $UI find-text "$EV/jevlocal_fixture_${label}_${launch}_$i.xml" "\u660e\u5929\u8bb0\u5f97\u5e26\u7968|\u606d\u559c\u53d1\u8d22" >/dev/null 2>&1; then
+        log "jevlocal fixture marker seen ($label launch $launch pass $i)"
+        return 0
+      fi
+      sleep 2
+    done
+  done
+  snap "jevlocal_fixture_fail_$label"; shot_log "jevlocal_fixture_fail_$label"
+  log "jevlocal fixture marker NOT seen ($label fg=$(fg_package))"
+  return 1
+}
+focus_fixture_input() { # $1 label
+  dump_ui "jevlocal_input_$1"
+  if $UI find-text "$EV/jevlocal_input_$1.xml" "Chinese \(Simplified\)" >/dev/null 2>&1; then
+    tap_xy $((SW * 93 / 100)) $((SH - 133)); sleep 2
+    dump_ui "jevlocal_input_$1"
+  fi
+  local xy
+  xy=$($UI find-text "$EV/jevlocal_input_$1.xml" "\u53d1\u9001" 2>/dev/null || true)
+  if is_xy "$xy"; then
+    local sx sy; read -r sx sy <<<"$xy"
+    tap_xy $((SW * 42 / 100)) "$sy"
+  else
+    tap_xy $((SW * 42 / 100)) $((SH - 140))
+  fi
+  sleep 3
+}
+kb_visible_shot() { # $1 shot basename
+  assert_default_ime "jevlocal_kb:$1" || return 1
+  kb_locate_shot "$1" "$SH"
+}
+# Run one panel round and wait for the route diag line.
+# $1 label $2 expected route; sets PANEL_ROUTE_LINE.
+# rc 0 route seen, 2 not reached (bench/cloud), 3 wrong route.
+PANEL_ROUTE_LINE=""
+run_panel() {
+  local label="$1" expect="$2"
+  local base_route base_items0 base_local waited=0
+  base_route=$(diag_count "strategist route=")
+  base_items0=$(diag_count "draft group=strategist arrived")
+  base_local=$(diag_count "strategist local done")
+  PANEL_ROUTE_LINE=""
+  if ! open_fixture "$label"; then return 2; fi
+  local i kb=0
+  for i in 1 2 3 4 5; do
+    snap "jevlocal_kbprobe_${label}_$i"
+    if kb_visible_shot "jevlocal_kbprobe_${label}_$i"; then kb=1; break; fi
+    focus_fixture_input "${label}_$i"
+  done
+  if [ "$kb" != "1" ]; then
+    log "jevlocal panel $label: keyboard not verified visible"
+    return 2
+  fi
+  consent_pregrant "jevlocal_$label"
+  snap "jevlocal_fixture_$label"; shot_log "jevlocal_fixture_$label"
+  if ! tap_toolbar_pm "$SW" "$SH" 750 "jevlocal AI toolbar $label" "jevlocal_toolbar_probe_$label"; then
+    log "jevlocal panel $label: AI toolbar tap skipped (unstable keyboard)"
+    return 2
+  fi
+  while [ "$waited" -lt 150 ]; do
+    if [ "$(diag_count "strategist route=")" -gt "$base_route" ]; then
+      PANEL_ROUTE_LINE=$(diag_last "strategist route=")
+      log "jevlocal panel $label route line: $PANEL_ROUTE_LINE"
+      sleep 8
+      snap "jevlocal_panel_$label"; shot_log "jevlocal_panel_$label"
+      sleep 6
+      snap "jevlocal_panel_${label}_settled"; shot_log "jevlocal_panel_${label}_settled"
+      log "jevlocal panel $label strategist arrivals base=$base_items0 now=$(diag_count "draft group=strategist arrived") last=[$(diag_last "draft group=strategist arrived")] local_done base=$base_local now=$(diag_count "strategist local done")"
+      if [ "$(route_line_ok "$PANEL_ROUTE_LINE" "$expect")" = "1" ]; then
+        return 0
+      fi
+      return 3
+    fi
+    # Screen-capture consent dialog (first capture only):
+    # dump may be empty while it is up; tap Start now if seen.
+    dump_ui "jevlocal_consent_${label}"
+    if find_tap "$EV/jevlocal_consent_${label}.xml" "^Start now$|^\u5f00\u59cb$"; then
+      log "jevlocal panel $label: consent approved at ${waited}s"
+    fi
+    sleep 5; waited=$((waited + 5))
+  done
+  snap "jevlocal_panel_${label}_timeout"; shot_log "jevlocal_panel_${label}_timeout"
+  log "jevlocal panel $label: no route line in 150s (judge/vision/cloud never reached drafting, or AI tap missed)"
+  dump_diag "panel_${label}_timeout"
+  return 2
+}
+
+# ---------- phase 1: keyboard up (host page) ----------
+KB_OK=0
+open_host_page() {
+  local url="data:text/html,<meta name=viewport content=\"width=device-width\"><h1>SCENE%48OST</h1><input type=text placeholder=SCENE%5FINPUT autofocus style=\"display:block;font-size:40px;width:92%;height:250px\">"
+  adb shell "am start -a android.intent.action.VIEW -d '$url' -n com.android.chrome/com.google.android.apps.chrome.Main" >/dev/null 2>&1
+  sleep 4
+  tap_xy "$CX" $((SH / 4)); sleep 2
+}
+open_host_page
+if wait_kb jevlocal_off; then KB_OK=1; fi
+[ "$KB_OK" = "1" ] || add_inconc "keyboard-not-up"
+
+# ---------- phase 2: default switches off ----------
+DEFAULT_OFF_OK=0; FALLBACK_OFF_OK=0
+LOCAL_RE='^JEV local reply$|^JEV \u672c\u5730\u56de\u590d$'
+LOCAL_NEEDLE='JEV local reply|JEV \u672c\u5730\u56de\u590d'
+FB_RE='^JEV cloud fallback$|^JEV \u4e91\u7aef\u515c\u5e95$'
+FB_NEEDLE='JEV cloud fallback|JEV \u4e91\u7aef\u515c\u5e95'
+if set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" false local_off; then
+  log "jevlocal local switch before=$FS_CHECKED_BEFORE after=$FS_CHECKED_AFTER"
+  if [ "$FS_CHECKED_BEFORE" = "false" ]; then DEFAULT_OFF_OK=1
+  elif [ "$FS_CHECKED_BEFORE" = "true" ]; then add_fail "local-switch-default-on"
+  else add_inconc "local-switch-before-unknown"; fi
+else
+  add_inconc "local-switch-not-found"
+fi
+if set_switch "$FB_RE" "$FB_NEEDLE" false fallback_off; then
+  log "jevlocal fallback switch before=$FS_CHECKED_BEFORE after=$FS_CHECKED_AFTER"
+  if [ "$FS_CHECKED_BEFORE" = "false" ]; then FALLBACK_OFF_OK=1
+  elif [ "$FS_CHECKED_BEFORE" = "true" ]; then add_fail "fallback-switch-default-on"
+  else add_inconc "fallback-switch-before-unknown"; fi
+else
+  add_inconc "fallback-switch-not-found"
+fi
+
+# ---------- phase 3: model rows + no_url + delete dialog ----------
+SETTINGS_ROWS_OK=0; STATUS_OK=0; NO_URL_OK=0; DELETE_DIALOG_OK=0
+STATUS_RE='^JEV local strategist model$|^JEV \u672c\u5730\u519b\u5e08\u6a21\u578b$'
+DOWNLOAD_RE='^Download local strategist model$|^\u4e0b\u8f7d\u672c\u5730\u519b\u5e08\u6a21\u578b$'
+DELETE_RE='^Delete local strategist model$|^\u5220\u9664\u672c\u5730\u519b\u5e08\u6a21\u578b$'
+collect_union model 14 "Delete local strategist model|986 MB"
+if union_has model "JEV local strategist model" && \
+   union_has model "Download local strategist model" && \
+   union_has model "Delete local strategist model"; then
+  SETTINGS_ROWS_OK=1
+elif grep -q "986 MB" "$EV/jevlocal_union_model.txt" 2>/dev/null; then
+  # zh-locale titles: rows proven by the size summary line;
+  # adjudicator confirms titles on the shot.
+  SETTINGS_ROWS_OK=1
+  log "jevlocal model rows: zh titles, proven via 986 MB summary in union"
+else
+  add_inconc "model-rows-not-in-union"
+fi
+UNION_TEXT=$(cat "$EV/jevlocal_union_model.txt" 2>/dev/null)
+if [ "$(status_notdl_ok "$UNION_TEXT")" = "1" ]; then
+  STATUS_OK=1
+elif printf '%s' "$UNION_TEXT" | grep -q "986 MB" && \
+     printf '%s' "$UNION_TEXT" | grep -q "$(printf '\346\234\252\344\270\213\350\275\275')"; then
+  STATUS_OK=1
+  log "jevlocal status row: zh not-downloaded + 986 MB in union"
+else
+  log "jevlocal status row not proven not-downloaded/986MB in union"
+  add_inconc "status-row-not-proven"
+fi
+snap jevlocal_settings_model; shot_log jevlocal_settings_model
+
+DL_BASE=$(diag_count "jevlocal: download refused reason=no_url")
+if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_download; then
+  sleep 2
+  dump_ui jevlocal_no_url_after
+  $UI all-text "$EV/jevlocal_no_url_after.xml" >"$EV/jevlocal_no_url_after.txt" 2>/dev/null
+  snap jevlocal_settings_no_url; shot_log jevlocal_settings_no_url
+  if [ "$(diag_count "jevlocal: download refused reason=no_url")" -gt "$DL_BASE" ] && \
+     grep -q "no_url" "$EV/jevlocal_no_url_after.txt"; then
+    NO_URL_OK=1
+    log "jevlocal download refusal proven: diag no_url + summary wording"
+  else
+    log "jevlocal download tap: diag no_url base=$DL_BASE now=$(diag_count "jevlocal: download refused reason=no_url") summary_no_url=$(grep -c no_url "$EV/jevlocal_no_url_after.txt" 2>/dev/null)"
+    add_fail "download-no-url-refusal-missing"
+  fi
+else
+  add_inconc "download-row-not-tappable"
+fi
+
+DEL_BASE=$(diag_count "jevlocal: model files deleted")
+if tap_settings_row "$DELETE_RE" "Delete local strategist model" model_delete; then
+  sleep 2
+  dump_ui jevlocal_delete_dialog
+  snap jevlocal_delete_dialog; shot_log jevlocal_delete_dialog
+  if $UI find-text "$EV/jevlocal_delete_dialog.xml" "Delete the local strategist model\?|\u5220\u9664\u672c\u5730\u519b\u5e08\u6a21\u578b\uff1f" >/dev/null 2>&1; then
+    if find_tap "$EV/jevlocal_delete_dialog.xml" "^Cancel$|^\u53d6\u6d88$"; then
+      sleep 2
+      dump_ui jevlocal_delete_cancelled
+      if [ "$(diag_count "jevlocal: model files deleted")" = "$DEL_BASE" ]; then
+        DELETE_DIALOG_OK=1
+        log "jevlocal delete confirm dialog shown and cancelled, no delete diag"
+      else
+        add_fail "delete-happened-on-cancel"
+      fi
+    else
+      add_inconc "delete-dialog-cancel-not-found"
+      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
+    fi
+  else
+    add_fail "delete-confirm-dialog-missing"
+  fi
+else
+  add_inconc "delete-row-not-tappable"
+fi
+
+# ---------- phase 4: self-test flags ----------
 SELF_OK=0; ROUTE_OK=0; MONEY_OK=0; DL_OK=0; SHA_OK=0; MODEL_OK=0
-if tap_settings_row "^JEV local reply self-test$|^JEV 本地回复自检$|^JEV 本地回覆自檢$" "JEV local reply self-test|JEV 本地回复自检|JEV 本地回覆自檢" jevlocal; then
-  if wait_diag_count_gt "jevlocal: selftest" "$JEVLOCAL_BEFORE" 60 jevlocal; then
-    SELF_LINE=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "jevlocal: selftest" | tail -1)
+SELF_BASE=$(diag_count "jevlocal: selftest")
+if tap_settings_row "^JEV local reply self-test$|^JEV \u672c\u5730\u56de\u590d\u81ea\u68c0$" "JEV local reply self-test" jevlocal_selftest; then
+  waited=0
+  while [ "$waited" -lt 60 ] && [ "$(diag_count "jevlocal: selftest")" -le "$SELF_BASE" ]; do
+    sleep 5; waited=$((waited + 5))
+  done
+  if [ "$(diag_count "jevlocal: selftest")" -gt "$SELF_BASE" ]; then
+    SELF_LINE=$(diag_last "jevlocal: selftest")
     log "jevlocal selftest line: $SELF_LINE"
     case "$SELF_LINE" in *"noSilentCloud=1"*"localFirst=1"*"cloudOptIn=1"*"routeNone=1"*) ROUTE_OK=1 ;; esac
     case "$SELF_LINE" in *"moneyNever=1"*"moneyStance=1"*"moneyNormal=1"*) MONEY_OK=1 ;; esac
     case "$SELF_LINE" in *"dlGate=1"*) DL_OK=1 ;; esac
     case "$SELF_LINE" in *"shaRefuse=1"*) SHA_OK=1 ;; esac
     case "$SELF_LINE" in *"modelMissing=1"*) MODEL_OK=1 ;; esac
-    [ "$ROUTE_OK" = "1" ] && [ "$MONEY_OK" = "1" ] && SELF_OK=1
+    if [ "$(selftest_flags_ok "$SELF_LINE")" = "1" ]; then SELF_OK=1
+    else add_fail "selftest-flags-not-all-1"; fi
+  else
+    add_inconc "selftest-diag-not-seen"
   fi
+else
+  add_inconc "selftest-row-not-tappable"
 fi
 snap jevlocal_run; shot_log jevlocal_run
-PRIVACY_OK=1
-JEVLOCAL_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "jevlocal:" || true)
-for needle in synthetic nihao; do
-  case "$JEVLOCAL_LINES" in *"$needle"*) PRIVACY_OK=0; log "privacy leak in jevlocal diag: $needle" ;; esac
+
+# ---------- phase 5: money-stance switch (settings home) ----------
+MONEY_SWITCH_OK=0
+adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+sleep 3
+# Back out of any subpage toward the home list first.
+for i in 1 2 3; do
+  dump_ui "jevlocal_money_nav_$i"
+  marker="$(settings_subpage_marker "$EV/jevlocal_money_nav_$i.xml")"
+  [ -z "$marker" ] && break
+  adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
 done
+money_found=0
+for i in $(seq 1 25); do
+  dump_ui "jevlocal_money_$i"
+  if $UI find-text "$EV/jevlocal_money_$i.xml" "\u6d89\u94b1\u7acb\u573a" >/dev/null 2>&1; then
+    money_found=1
+    mstate=$(money_switch_state "jevlocal_money_$i")
+    log "jevlocal money switch found pass $i checked=$mstate"
+    snap jevlocal_money_switch; shot_log jevlocal_money_switch
+    if [ "$mstate" = "false" ]; then MONEY_SWITCH_OK=1
+    elif [ "$mstate" = "true" ]; then add_fail "money-switch-default-on"
+    else add_inconc "money-switch-state-unknown"; fi
+    break
+  fi
+  scroll_settings_toward_bottom "$CX" "$SH"
+done
+[ "$money_found" = "1" ] || add_inconc "money-switch-not-found-on-home"
+
+# ---------- phase 6: panel default, then degraded ----------
+PANEL_DEFAULT_OK=0; PANEL_DEGRADED_OK=0; DEGRADED_ITEMS0_OK=0
+run_panel default CLOUD_DEFAULT; rc=$?
+if [ "$rc" = "0" ]; then PANEL_DEFAULT_OK=1
+elif [ "$rc" = "3" ]; then add_fail "panel-default-route-wrong"
+else add_inconc "panel-default-not-reached"; fi
+
+LOCAL_ON_OK=0
+if set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" true local_on; then
+  [ "$FS_CHECKED_AFTER" = "true" ] && LOCAL_ON_OK=1
+fi
+if [ "$LOCAL_ON_OK" = "1" ]; then
+  ITEMS0_BASE=$(diag_count "draft group=strategist arrived")
+  run_panel degraded DEGRADED; rc=$?
+  if [ "$rc" = "0" ]; then
+    if [ "$(degraded_line_ok "$PANEL_ROUTE_LINE")" = "1" ]; then
+      PANEL_DEGRADED_OK=1
+    else
+      add_fail "panel-degraded-state-not-not-downloaded"
+    fi
+    last_arrival=$(diag_last "draft group=strategist arrived")
+    case "$last_arrival" in
+      *"items=0"*) DEGRADED_ITEMS0_OK=1 ;;
+      *) add_fail "degraded-strategist-items-not-0" ;;
+    esac
+    log "jevlocal degraded arrival: $last_arrival (zero-cloud anchor: route+items0+shot note/label; no per-group cloud counter in diag)"
+  elif [ "$rc" = "3" ]; then
+    add_fail "panel-degraded-route-wrong"
+  else
+    add_inconc "panel-degraded-not-reached"
+  fi
+else
+  add_inconc "local-switch-could-not-enable"
+fi
+# Restore default state whatever happened above.
+set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" false local_restore || \
+  log "jevlocal WARNING: local switch restore not confirmed"
+log "jevlocal local switch restored after=$FS_CHECKED_AFTER"
+
+# ---------- phase 7: privacy + sentinel + verdict ----------
+PRIVACY_OK=1
+DIAG_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "jevlocal:|strategist" || true)
+leak=$(privacy_leak_in "$DIAG_LINES")
+if [ -n "$leak" ]; then
+  PRIVACY_OK=0
+  add_fail "privacy-canary-in-diag"
+  log "jevlocal privacy leak needle present in jevlocal/strategist diag"
+fi
 SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
-dump_stats_diag final
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK privacy=$PRIVACY_OK"
+[ "$SENTINEL_OK" = "1" ] || add_inconc "sentinel-version-not-seen"
+dump_diag final
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_no_url=$NO_URL_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK local_gen=not_covered"
+log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
-if [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && [ "$DEFAULT_OFF_OK" = "1" ] && \
-   [ "$SELF_OK" = "1" ] && [ "$ROUTE_OK" = "1" ] && [ "$MONEY_OK" = "1" ] && \
-   [ "$DL_OK" = "1" ] && [ "$SHA_OK" = "1" ] && [ "$MODEL_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT jevlocal: PASS (interface routing, money filter, download gate, sha refuse, no silent cloud)"
+if [ -n "$FAIL_REASONS" ]; then
+  log "VERDICT jevlocal: FAIL (anchors contradicted:$FAIL_REASONS; see JEVLOCAL_FLAGS and shots)"
+elif [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && \
+   [ "$DEFAULT_OFF_OK" = "1" ] && [ "$FALLBACK_OFF_OK" = "1" ] && \
+   [ "$SETTINGS_ROWS_OK" = "1" ] && [ "$STATUS_OK" = "1" ] && \
+   [ "$NO_URL_OK" = "1" ] && [ "$DELETE_DIALOG_OK" = "1" ] && \
+   [ "$MONEY_SWITCH_OK" = "1" ] && [ "$SELF_OK" = "1" ] && \
+   [ "$PANEL_DEFAULT_OK" = "1" ] && [ "$PANEL_DEGRADED_OK" = "1" ] && \
+   [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
+  log "VERDICT jevlocal: PASS (default cloud route, degraded note route+items0, settings rows/no_url/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; LOCAL true generation NOT covered until downloader wired)"
 else
-  log "VERDICT jevlocal: FAIL (see JEVLOCAL_FLAGS and shots)"
+  log "VERDICT jevlocal: INCONCLUSIVE (bench/cloud did not reach every anchor:$INCONC_REASONS; no product anchor contradicted; see JEVLOCAL_FLAGS and shots)"
 fi
