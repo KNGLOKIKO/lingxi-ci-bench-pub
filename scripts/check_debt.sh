@@ -39,7 +39,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK debt (spike138/139 bench-debt screenshots) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.149 (20270238)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.150 (20270239)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && log "note: BENCH_SETUP_FAIL=1 - running anyway for evidence"
@@ -501,19 +501,22 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     sleep 2
     collect_scroll privacy debt_privacy "$EV/debt_privacy_union.txt" 10
     # Markers from PrivacyFragment.PRIVACY_TEXT (title, date,
-    # version, local_blind cloud-vision wording, spike149 local
-    # strategist no_url wording). The page is one big TextView,
-    # so the dump union carries the whole text even when only
-    # the top is in the shot; shots show the layout. spike149:
-    # date/version/no_url markers updated locally -- push this
-    # script together with the spike149 package, not before it
-    # (the 3.32.148 package still shows the 2026-12-28 text).
+    # version, local_blind cloud-vision wording, spike150 shard
+    # download wording). The page is one big TextView, so the
+    # dump union carries the whole text even when only the top
+    # is in the shot; shots show the layout. spike150: date
+    # 2026-12-30 / version 3.32.150 / shard-file-name markers
+    # updated locally -- push this script together with the
+    # spike150 package (sentinel flipped to 3.32.150
+    # (20270239) in the spike150 push round),
+    # not before it (the 3.32.149 package still shows the
+    # 2026-12-29 no_url text).
     p_title=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u7075\\u7280\\u8f93\\u5165\\u6cd5\\u9690\\u79c1\\u8bf4\\u660e" 2>/dev/null || echo 0)
-    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-29" 2>/dev/null || echo 0)
+    p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-30" 2>/dev/null || echo 0)
     p_cloud=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u4e91\\u7aef\\u89c6\\u89c9" 2>/dev/null || echo 0)
-    p_version=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "3\.32\.149" 2>/dev/null || echo 0)
-    p_local=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "no_url" 2>/dev/null || echo 0)
-    log "debt privacy markers title=$p_title date=$p_date version=$p_version cloud_vision=$p_cloud local_no_url=$p_local"
+    p_version=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "3\.32\.150" 2>/dev/null || echo 0)
+    p_local=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u5206\\u7247\\u6587\\u4ef6\\u540d" 2>/dev/null || echo 0)
+    log "debt privacy markers title=$p_title date=$p_date version=$p_version cloud_vision=$p_cloud local_shard=$p_local"
     if [ "${p_title:-0}" -ge 1 ] && [ "${p_date:-0}" -ge 1 ] && [ "${p_version:-0}" -ge 1 ] && [ "${p_cloud:-0}" -ge 1 ] && [ "${p_local:-0}" -ge 1 ]; then
       PRIVACY_OK=1
     fi
