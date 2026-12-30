@@ -7,7 +7,12 @@
 # to FAIL/INCONCLUSIVE. Do not push ahead of the package.
 # EXPECT_VERSION sentinel flipped to 3.32.149 (20270238) in
 # the spike149 push round (whole-script action, with the
-# spike149 package -- not ahead of it).
+# spike149 package -- not ahead of it). spike150 criteria
+# below are prepared locally with the spike150 tree: push
+# ONLY with the spike150 package; sentinel flipped to
+# 3.32.150 (20270239) in that push round; on a 3.32.149 package
+# the download-start anchors do not exist and this script
+# is EXPECTED to FAIL/INCONCLUSIVE.
 #
 # Criteria (anchors verified against product source):
 #  1. Default state: local-reply switch (keyboard_jev_local_
@@ -39,11 +44,22 @@
 #  3. Settings rows jev_local_model_status/_download/_delete
 #     (KeyboardSettingsFragment.kt): status summary states
 #     not-downloaded + about 986 MB (MODEL_BYTES=986054848,
-#     strings jev_local_model_not_downloaded/_size_mb);
-#     tapping download refuses explicitly: diag "jevlocal:
-#     download refused reason=no_url" plus the no_url summary
-#     wording (jev_local_model_no_url) in the dump union;
-#     tapping delete opens the confirm dialog
+#     strings jev_local_model_not_downloaded/_size_mb).
+#     spike150: tapping download starts the real 11-shard
+#     fetch -- the bench must NOT pull the full 986 MB, so
+#     the anchor is start+first-shard+cancel, not completion:
+#     diag "jevlocal: download start shards=11", then
+#     "jevlocal: shard start index=0", the download row
+#     retitles to Cancel (jev_local_model_cancel), tapping
+#     it yields "jevlocal: download cancel requested" and
+#     "jevlocal: download done ... reason=cancelled" with
+#     partial shards kept. A metered/storage refusal or a
+#     network failure on bench egress is INCONCLUSIVE (gate
+#     proven, fetch not), never a fake PASS; a no_url
+#     refusal is a FAIL (downloader regression). Afterwards
+#     delete confirm OK removes the partial (diag deleted=1)
+#     so later phases see NOT_DOWNLOADED again; when no
+#     download started, delete opens the confirm dialog
 #     (jev_local_model_confirm_delete) and Cancel closes it
 #     with no delete diag. Money-stance Switch (descriptor
 #     key strategist_money_willing, JevPlugin.kt/JevConfig.kt,
@@ -72,21 +88,22 @@
 #  4. Self-test row jev_local_selftest: diag "jevlocal:
 #     selftest" all ten flags =1 under current semantics
 #     (JevLocalSelfTest in ReplyEngine.kt: dlGate=1 means
-#     empty MODEL_URL refuses download, modelMissing=1 means
-#     model not ready; both flip only in the downloader
-#     round, together with this script).
+#     the pinned 11-shard manifest sums to the model, wifi
+#     may download and metered needs confirmation;
+#     modelMissing=1 means model not ready on this bench).
 #  5. Privacy: jevlocal:/strategist diag lines carry counts/
 #     timings only -- fixture marker words and the synthetic
 #     self-test tokens must not appear in them.
 #  6. Shots: jevlocal_settings_model.png (three rows),
-#     jevlocal_settings_no_url.png, jevlocal_delete_dialog
+#     jevlocal_settings_downloading.png, jevlocal_delete_dialog
 #     .png, jevlocal_money_switch.png, jevlocal_panel_
 #     default.png, jevlocal_panel_degraded.png. The visual
 #     15-shot gate is NOT duplicated here.
-# NOT covered (anchor only, enable after the downloader is
-# wired and MODEL_URL filled): route=LOCAL true generation,
-# "strategist local done ... loadMs= inferMs=" timing,
-# shard download/sha/resume, swap temperature batches.
+# NOT covered (anchor only): route=LOCAL true generation
+# (needs the full 986 MB download + install on bench or
+# device), "strategist local done ... loadMs= inferMs="
+# timing, full shard download/sha/assembly completion,
+# resume-after-kill, swap temperature batches.
 # Privacy-page markers live in check_debt (item 8); not
 # repeated here.
 # ASCII-only: Chinese anchors are \u escapes (check_debt
@@ -143,6 +160,13 @@ status_notdl_ok() { # $1 = settings dump-union text -> 1/0
     *"Not downloaded"*) echo 1 ;;
     *) echo 0 ;;
   esac
+}
+
+download_outcome_ok() { # $1 start line $2 shard line $3 done line -> 1/0
+  case "$1" in *"jevlocal: download start shards=11"*) ;; *) echo 0; return ;; esac
+  case "$2" in *"jevlocal: shard start index="*) ;; *) echo 0; return ;; esac
+  case "$3" in *"jevlocal: download done"*"reason=cancelled"*) ;; *) echo 0; return ;; esac
+  echo 1
 }
 
 money_page_kind() { # $1 = all-text of one dump -> vk/home/other
@@ -202,6 +226,10 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _mid=$(printf 'Virtual keyboard\nGeneral\nClipboard')
   _t page_home_mid_not_vk "$(money_page_kind "$_mid")" other
   _t page_other "$(money_page_kind "Chrome")" other
+  _t dl_ok "$(download_outcome_ok "jevlocal: download start shards=11 bytes=986054848" "jevlocal: shard start index=0 resume=0" "jevlocal: download done state=DOWNLOADING reason=cancelled")" 1
+  _t dl_no_start "$(download_outcome_ok "jevlocal: download refused reason=metered" "jevlocal: shard start index=0" "jevlocal: download done reason=cancelled")" 0
+  _t dl_network "$(download_outcome_ok "jevlocal: download start shards=11" "jevlocal: shard start index=0" "jevlocal: download done reason=network")" 0
+  _t dl_no_shard "$(download_outcome_ok "jevlocal: download start shards=11" "" "jevlocal: download done reason=cancelled")" 0
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -209,7 +237,7 @@ fi
 
 log ""
 log "=== CHECK jevlocal (spike149 item 9 local strategist) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.149 (20270238)}"
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.150 (20270239)}"
 log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike149 package, old package expected FAIL/INCONCLUSIVE)"
 log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
 log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
@@ -660,10 +688,11 @@ else
   add_inconc "fallback-switch-not-found"
 fi
 
-# ---------- phase 3: model rows + no_url + delete dialog ----------
-SETTINGS_ROWS_OK=0; STATUS_OK=0; NO_URL_OK=0; DELETE_DIALOG_OK=0
+# ---------- phase 3: model rows + download start/cancel + delete ----------
+SETTINGS_ROWS_OK=0; STATUS_OK=0; DOWNLOAD_OK=0; DELETE_DIALOG_OK=0
 STATUS_RE='^JEV local strategist model$|^JEV \u672c\u5730\u519b\u5e08\u6a21\u578b$'
 DOWNLOAD_RE='^Download local strategist model$|^\u4e0b\u8f7d\u672c\u5730\u519b\u5e08\u6a21\u578b$'
+CANCEL_DL_RE='^Cancel download$|^\u53d6\u6d88\u4e0b\u8f7d$'
 DELETE_RE='^Delete local strategist model$|^\u5220\u9664\u672c\u5730\u519b\u5e08\u6a21\u578b$'
 collect_union model 14 "Delete local strategist model|986 MB"
 if union_has model "JEV local strategist model" && \
@@ -691,19 +720,62 @@ else
 fi
 snap jevlocal_settings_model; shot_log jevlocal_settings_model
 
-DL_BASE=$(diag_count "jevlocal: download refused reason=no_url")
+# spike150: start the real shard download, prove the first
+# shard fetch begins, then cancel -- never pull all 986 MB
+# on the bench. Metered/storage refusal or bench-egress
+# network failure is INCONCLUSIVE; no_url is a FAIL.
+DL_START_BASE=$(diag_count "jevlocal: download start shards=11")
+DL_REFUSED_BASE=$(diag_count "jevlocal: download refused reason=")
+DL_DONE_BASE=$(diag_count "jevlocal: download done")
+DL_STARTED=0
 if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_download; then
-  sleep 2
-  dump_ui jevlocal_no_url_after
-  $UI all-text "$EV/jevlocal_no_url_after.xml" >"$EV/jevlocal_no_url_after.txt" 2>/dev/null
-  snap jevlocal_settings_no_url; shot_log jevlocal_settings_no_url
-  if [ "$(diag_count "jevlocal: download refused reason=no_url")" -gt "$DL_BASE" ] && \
-     grep -q "no_url" "$EV/jevlocal_no_url_after.txt"; then
-    NO_URL_OK=1
-    log "jevlocal download refusal proven: diag no_url + summary wording"
+  waited=0
+  while [ "$waited" -lt 30 ] && \
+        [ "$(diag_count "jevlocal: download start shards=11")" -le "$DL_START_BASE" ] && \
+        [ "$(diag_count "jevlocal: download refused reason=")" -le "$DL_REFUSED_BASE" ]; do
+    sleep 2; waited=$((waited + 2))
+  done
+  if [ "$(diag_count "jevlocal: download start shards=11")" -gt "$DL_START_BASE" ]; then
+    DL_STARTED=1
+    waited=0
+    while [ "$waited" -lt 30 ] && \
+          [ "$(diag_count "jevlocal: shard start index=")" -lt 1 ] && \
+          [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ]; do
+      sleep 2; waited=$((waited + 2))
+    done
+    dump_ui jevlocal_downloading_after
+    snap jevlocal_settings_downloading; shot_log jevlocal_settings_downloading
+    if tap_settings_row "$CANCEL_DL_RE" "Cancel download" model_cancel_dl; then
+      waited=0
+      while [ "$waited" -lt 60 ] && \
+            [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ]; do
+        sleep 2; waited=$((waited + 2))
+      done
+    else
+      add_inconc "cancel-download-row-not-tappable"
+    fi
+    DL_START_LINE=$(diag_last "jevlocal: download start shards=11")
+    DL_SHARD_LINE=$(diag_last "jevlocal: shard start index=")
+    DL_DONE_LINE=$(diag_last "jevlocal: download done")
+    log "jevlocal download lines start=[$DL_START_LINE] shard=[$DL_SHARD_LINE] done=[$DL_DONE_LINE]"
+    if [ "$(download_outcome_ok "$DL_START_LINE" "$DL_SHARD_LINE" "$DL_DONE_LINE")" = "1" ]; then
+      DOWNLOAD_OK=1
+      log "jevlocal download start+shard+cancel proven; partial shards kept for resume"
+    else
+      case "$DL_DONE_LINE" in
+        *"reason=network"*) add_inconc "download-network-failed-on-bench-egress" ;;
+        *) add_inconc "download-cancel-outcome-not-proven" ;;
+      esac
+    fi
+  elif [ "$(diag_count "jevlocal: download refused reason=no_url")" -ge 1 ]; then
+    add_fail "download-no-url-refusal-regression"
   else
-    log "jevlocal download tap: diag no_url base=$DL_BASE now=$(diag_count "jevlocal: download refused reason=no_url") summary_no_url=$(grep -c no_url "$EV/jevlocal_no_url_after.txt" 2>/dev/null)"
-    add_fail "download-no-url-refusal-missing"
+    DL_REFUSED_LINE=$(diag_last "jevlocal: download refused reason=")
+    log "jevlocal download refused on bench: $DL_REFUSED_LINE (metered dialog may be open; dismissing)"
+    dump_ui jevlocal_download_refused
+    find_tap "$EV/jevlocal_download_refused.xml" "^Cancel$|^\u53d6\u6d88$" >/dev/null 2>&1 || true
+    sleep 1
+    add_inconc "download-refused-on-bench-gate-only"
   fi
 else
   add_inconc "download-row-not-tappable"
@@ -715,7 +787,22 @@ if tap_settings_row "$DELETE_RE" "Delete local strategist model" model_delete; t
   dump_ui jevlocal_delete_dialog
   snap jevlocal_delete_dialog; shot_log jevlocal_delete_dialog
   if $UI find-text "$EV/jevlocal_delete_dialog.xml" "Delete the local strategist model\?|\u5220\u9664\u672c\u5730\u519b\u5e08\u6a21\u578b\uff1f" >/dev/null 2>&1; then
-    if find_tap "$EV/jevlocal_delete_dialog.xml" "^Cancel$|^\u53d6\u6d88$"; then
+    if [ "$DL_STARTED" = "1" ]; then
+      # Confirm delete: clears the partial shards so later
+      # phases see NOT_DOWNLOADED again.
+      if find_tap "$EV/jevlocal_delete_dialog.xml" "^OK$|^\u786e\u5b9a$"; then
+        sleep 2
+        if [ "$(diag_count "jevlocal: model files deleted=1")" -ge 1 ]; then
+          DELETE_DIALOG_OK=1
+          log "jevlocal delete confirm removed partial download"
+        else
+          add_inconc "delete-partial-not-proven"
+        fi
+      else
+        add_inconc "delete-dialog-ok-not-found"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 1
+      fi
+    elif find_tap "$EV/jevlocal_delete_dialog.xml" "^Cancel$|^\u53d6\u6d88$"; then
       sleep 2
       dump_ui jevlocal_delete_cancelled
       if [ "$(diag_count "jevlocal: model files deleted")" = "$DEL_BASE" ]; then
@@ -888,7 +975,7 @@ SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 [ "$SENTINEL_OK" = "1" ] || add_inconc "sentinel-version-not-seen"
 dump_diag final
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_no_url=$NO_URL_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK local_gen=not_covered"
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK local_gen=not_covered"
 log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
 if [ -n "$FAIL_REASONS" ]; then
@@ -896,11 +983,11 @@ if [ -n "$FAIL_REASONS" ]; then
 elif [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && \
    [ "$DEFAULT_OFF_OK" = "1" ] && [ "$FALLBACK_OFF_OK" = "1" ] && \
    [ "$SETTINGS_ROWS_OK" = "1" ] && [ "$STATUS_OK" = "1" ] && \
-   [ "$NO_URL_OK" = "1" ] && [ "$DELETE_DIALOG_OK" = "1" ] && \
+   [ "$DOWNLOAD_OK" = "1" ] && [ "$DELETE_DIALOG_OK" = "1" ] && \
    [ "$MONEY_SWITCH_OK" = "1" ] && [ "$SELF_OK" = "1" ] && \
    [ "$PANEL_DEFAULT_OK" = "1" ] && [ "$PANEL_DEGRADED_OK" = "1" ] && \
    [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT jevlocal: PASS (default cloud route, degraded note route+items0, settings rows/no_url/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; LOCAL true generation NOT covered until downloader wired)"
+  log "VERDICT jevlocal: PASS (default cloud route, degraded note route+items0, settings rows/download start+cancel/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; full 986 MB download/install + LOCAL true generation NOT covered)"
 else
   log "VERDICT jevlocal: INCONCLUSIVE (bench/cloud did not reach every anchor:$INCONC_REASONS; no product anchor contradicted; see JEVLOCAL_FLAGS and shots)"
 fi
