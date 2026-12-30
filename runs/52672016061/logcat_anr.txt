@@ -1,0 +1,22 @@
+12-30 03:37:18.255     0     0 I init    : Encryption policy of /data/anr set to db0e66609e6909019058c7f84e4e02f1 v2 modes 1/4 flags 0x2
+12-30 03:37:51.309   548   654 I WindowManager: ANR in ActivityRecord{b2a187c u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-30 03:37:51.413   548  3422 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_5838004689207365360.txt
+12-30 03:37:51.413   548  3422 I ActivityManager: Collecting stacks for pid 1178 into temporary file temp_anr_5838004689207365360.txt
+12-30 03:37:51.492   548  3423 I ActivityManager: Dumping to /data/anr/anr_2026-12-30-03-37-51-492
+12-30 03:37:51.841   548   567 W Looper  : Slow dispatch took 432ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@4316af5 m=0
+12-30 03:37:56.881   548  3423 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-30 03:37:56.881   548  3423 E ActivityManager:     5.9% 3430/AnrAuxiliaryTas: 1.9% user + 3.9% kernel
+12-30 03:37:56.934   548  3423 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 5591ms, latency 33ms
+12-30 03:37:57.089   548  3899 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-30 03:38:14.642  1793  3603 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-30 03:38:31.412   548  1871 W ScanResultUtil: Empty or null ScanResult list
+12-30 03:38:31.412   548  1871 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-30 03:38:31.439   548   985 W ScanResultUtil: Empty or null ScanResult list
+12-30 03:38:31.439   548   985 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-30 03:38:31.439   548   985 W ScanResultUtil: Empty or null ScanResult list
+12-30 03:38:31.439   548   985 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-30 03:38:31.439   548   985 W ScanResultUtil: Empty or null ScanResult list
+12-30 03:38:31.439   548   985 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-30 03:38:38.082  5638  5962 I NearbyDiscovery: FastPairScanner: eventType=SERVICE_INITIALIZE, intReq=false, scanning=false, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-30 03:38:44.107  5638  5962 I NearbyDiscovery: FastPairScanner: eventType=INTERNAL_DOWNGRADE_SCAN, intReq=true, scanning=true, scanAllowed=true, bleEnabled=true, bleScanAvailable=false, lockScanRate=false, startScanningByLowPowerMode=false [CONTEXT service_id=265 ]
+12-30 03:40:02.397   548   570 E BLASTSyncEngine: WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.

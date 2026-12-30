@@ -1,0 +1,624 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=11 bulk=9 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2930 mainStalls=4 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-30 03:54:23.274  ime service started: logging enabled version=3.32.150 (20270239)
+ocr: 2026-12-30 03:48:29.268  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-30 03:48:30.050  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-30 03:48:29.264  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+frame: 2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+hw: 2026-12-30 03:55:21.664  hw: panel close
+judge: 2026-12-30 03:48:30.050  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=775 provider=jev source=judge
+vision: 2026-12-30 03:48:29.268  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6996 source=vision
+draft: 2026-12-30 03:48:36.022  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5970 group=strategist
+types: 2026-12-30 03:48:29.271  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-30 03:48:29.273  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-30 03:48:27.376  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-30 03:48:29.249  [JevPlugin] vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-30 03:57:25.976  CaptureService teardown start (hadProjection=false hadDisplay=false)
+2026-12-30 03:57:25.977  CaptureService teardown done (one-shot session closed) at elapsed=1215237ms; next session may start only after this framesReceived=6 firstFrame=yes
+2026-12-30 03:57:25.980  CaptureService onDestroy
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.972  [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=9282ms
+2026-12-30 03:57:28.973  [JevPlugin] panel attach gen=1 viewHash=100914927
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.973  session state [site=flow-start] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.974  cursor monitor requested [flow-start]: ok=false
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.975  [JevPlugin] JEV_CACHE stored gen=1 t=9285ms
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:28.979  [JevPlugin] panel-added gen=1
+2026-12-30 03:57:28.980  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2026-12-30 03:57:28.980  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-open rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:28.981  session state [site=panel-open] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.981  ime window flags [panel-open]: flags=0x-7e7ffef8 FLAG_NOT_FOCUSABLE=true FLAG_ALT_FOCUSABLE_IM=false imeViewHasWindowFocus=false
+2026-12-30 03:57:29.036  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-30 03:57:29.037  glass square painter: none found above keyboardView
+2026-12-30 03:57:29.038  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.038  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:29.039  switch key: to=qwerty from=qwerty composing=false
+2026-12-30 03:57:29.040  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.150  switch key: already on qwerty (no-op)
+2026-12-30 03:57:29.151  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:45.853  [JevPlugin] panel teardown gen=1
+2026-12-30 03:57:45.854  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-close rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:45.855  session state [site=panel-close] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=true gen=13
+2026-12-30 03:57:45.855  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:52.810  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:52.939  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:56.133  editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:57.473  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-30 03:57:58.113  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:58:22.449  [JevPlugin] deadline: fired gen=1 epoch=2 (currentEpoch=2) total=62758ms stage=正在读取聊天 captureArrived=true uptimeMs=1271709 thread=jev-watchdog
+2026-12-30 03:58:22.450  [JevPlugin] deadline: skipped gen=1 (already terminal)
+2026-12-30 03:58:25.881  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-30 03:56:40.740  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-30 03:56:40.741  scriptclick: hop=registry plugin=translator found=true
+2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-30 03:56:53.814  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2026-12-30 03:56:53.815  scriptclick: hop=registry plugin=voice found=true
+2026-12-30 03:56:53.819  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2026-12-30 03:56:53.822  scriptclick: hop=render shown=true container=VISIBLE
+2026-12-30 03:57:16.216  ocr: idle release after 90s
+2026-12-30 03:57:19.685  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-30 03:57:19.685  scriptclick: hop=registry plugin=jev found=true
+2026-12-30 03:57:19.692  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:19.693  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-30 03:57:19.694  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:19.694  screen open: IME window panel (sink)
+2026-12-30 03:57:19.758  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:20.553  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-30 03:57:20.558  onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=8 icNull=false
+2026-12-30 03:57:21.571  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-30 03:57:21.619  onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.440  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2752ms
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture ok gen=1 bytes=35659
+2026-12-30 03:57:22.444  capture editor check: outcome=match waitedMs=1 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+2026-12-30 03:57:22.444  [JevPlugin] capture editor check gen=1: identity match
+2026-12-30 03:57:22.501  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:22.506  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:22.506  screen open: IME window panel (sink)
+2026-12-30 03:57:22.519  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2829ms
+2026-12-30 03:57:22.587  onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.600  onWindowShown [none]: gen=9 icNull=false
+2026-12-30 03:57:22.600  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=31669401
+2026-12-30 03:57:23.018  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:23.772  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:24.107  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-30 03:57:25.127  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.163  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-30 03:57:25.188  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.188  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:25.971  [JevPlugin] stage: re-capture ok gen=1 bytes=37766 t=6281ms
+2026-12-30 03:57:25.972  capture editor check: no real editor bound yet (TYPE_NULL), retrying up to 3000ms
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=11 bulk=9 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2930 mainStalls=4 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-30 03:54:23.274  ime service started: logging enabled version=3.32.150 (20270239)
+ocr: 2026-12-30 03:48:29.268  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-30 03:48:30.050  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-30 03:48:29.264  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+frame: 2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+hw: 2026-12-30 03:55:21.664  hw: panel close
+judge: 2026-12-30 03:48:30.050  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=775 provider=jev source=judge
+vision: 2026-12-30 03:48:29.268  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6996 source=vision
+draft: 2026-12-30 03:48:36.022  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5970 group=strategist
+types: 2026-12-30 03:48:29.271  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-30 03:48:29.273  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-30 03:48:27.376  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-30 03:48:29.249  [JevPlugin] vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-30 03:57:25.976  CaptureService teardown start (hadProjection=false hadDisplay=false)
+2026-12-30 03:57:25.977  CaptureService teardown done (one-shot session closed) at elapsed=1215237ms; next session may start only after this framesReceived=6 firstFrame=yes
+2026-12-30 03:57:25.980  CaptureService onDestroy
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.972  [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=9282ms
+2026-12-30 03:57:28.973  [JevPlugin] panel attach gen=1 viewHash=100914927
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.973  session state [site=flow-start] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.974  cursor monitor requested [flow-start]: ok=false
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.975  [JevPlugin] JEV_CACHE stored gen=1 t=9285ms
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:28.979  [JevPlugin] panel-added gen=1
+2026-12-30 03:57:28.980  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2026-12-30 03:57:28.980  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-open rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:28.981  session state [site=panel-open] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.981  ime window flags [panel-open]: flags=0x-7e7ffef8 FLAG_NOT_FOCUSABLE=true FLAG_ALT_FOCUSABLE_IM=false imeViewHasWindowFocus=false
+2026-12-30 03:57:29.036  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-30 03:57:29.037  glass square painter: none found above keyboardView
+2026-12-30 03:57:29.038  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.038  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:29.039  switch key: to=qwerty from=qwerty composing=false
+2026-12-30 03:57:29.040  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.150  switch key: already on qwerty (no-op)
+2026-12-30 03:57:29.151  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:45.853  [JevPlugin] panel teardown gen=1
+2026-12-30 03:57:45.854  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-close rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:45.855  session state [site=panel-close] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=true gen=13
+2026-12-30 03:57:45.855  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:52.810  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:52.939  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:56.133  editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:57.473  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-30 03:57:58.113  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:58:22.449  [JevPlugin] deadline: fired gen=1 epoch=2 (currentEpoch=2) total=62758ms stage=正在读取聊天 captureArrived=true uptimeMs=1271709 thread=jev-watchdog
+2026-12-30 03:58:22.450  [JevPlugin] deadline: skipped gen=1 (already terminal)
+2026-12-30 03:58:25.881  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-30 03:56:40.740  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-30 03:56:40.741  scriptclick: hop=registry plugin=translator found=true
+2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-30 03:56:53.814  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2026-12-30 03:56:53.815  scriptclick: hop=registry plugin=voice found=true
+2026-12-30 03:56:53.819  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2026-12-30 03:56:53.822  scriptclick: hop=render shown=true container=VISIBLE
+2026-12-30 03:57:16.216  ocr: idle release after 90s
+2026-12-30 03:57:19.685  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-30 03:57:19.685  scriptclick: hop=registry plugin=jev found=true
+2026-12-30 03:57:19.692  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:19.693  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-30 03:57:19.694  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:19.694  screen open: IME window panel (sink)
+2026-12-30 03:57:19.758  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:20.553  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-30 03:57:20.558  onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=8 icNull=false
+2026-12-30 03:57:21.571  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-30 03:57:21.619  onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.440  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2752ms
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture ok gen=1 bytes=35659
+2026-12-30 03:57:22.444  capture editor check: outcome=match waitedMs=1 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+2026-12-30 03:57:22.444  [JevPlugin] capture editor check gen=1: identity match
+2026-12-30 03:57:22.501  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:22.506  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:22.506  screen open: IME window panel (sink)
+2026-12-30 03:57:22.519  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2829ms
+2026-12-30 03:57:22.587  onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.600  onWindowShown [none]: gen=9 icNull=false
+2026-12-30 03:57:22.600  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=31669401
+2026-12-30 03:57:23.018  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:23.772  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:24.107  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-30 03:57:25.127  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.163  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-30 03:57:25.188  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.188  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:25.971  [JevPlugin] stage: re-capture ok gen=1 bytes=37766 t=6281ms
+2026-12-30 03:57:25.972  capture editor check: no real editor bound yet (TYPE_NULL), retrying up to 3000ms
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=11 bulk=9 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2930 mainStalls=4 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-30 03:54:23.274  ime service started: logging enabled version=3.32.150 (20270239)
+ocr: 2026-12-30 03:48:29.268  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-30 03:48:30.050  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-30 03:48:29.264  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+frame: 2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+hw: 2026-12-30 03:55:21.664  hw: panel close
+judge: 2026-12-30 03:48:30.050  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=775 provider=jev source=judge
+vision: 2026-12-30 03:48:29.268  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6996 source=vision
+draft: 2026-12-30 03:48:36.022  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5970 group=strategist
+types: 2026-12-30 03:48:29.271  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-30 03:48:29.273  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-30 03:48:27.376  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-30 03:48:29.249  [JevPlugin] vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-30 03:57:25.976  CaptureService teardown start (hadProjection=false hadDisplay=false)
+2026-12-30 03:57:25.977  CaptureService teardown done (one-shot session closed) at elapsed=1215237ms; next session may start only after this framesReceived=6 firstFrame=yes
+2026-12-30 03:57:25.980  CaptureService onDestroy
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.972  [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=9282ms
+2026-12-30 03:57:28.973  [JevPlugin] panel attach gen=1 viewHash=100914927
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.973  session state [site=flow-start] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.974  cursor monitor requested [flow-start]: ok=false
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.975  [JevPlugin] JEV_CACHE stored gen=1 t=9285ms
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:28.979  [JevPlugin] panel-added gen=1
+2026-12-30 03:57:28.980  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2026-12-30 03:57:28.980  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-open rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:28.981  session state [site=panel-open] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.981  ime window flags [panel-open]: flags=0x-7e7ffef8 FLAG_NOT_FOCUSABLE=true FLAG_ALT_FOCUSABLE_IM=false imeViewHasWindowFocus=false
+2026-12-30 03:57:29.036  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-30 03:57:29.037  glass square painter: none found above keyboardView
+2026-12-30 03:57:29.038  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.038  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:29.039  switch key: to=qwerty from=qwerty composing=false
+2026-12-30 03:57:29.040  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.150  switch key: already on qwerty (no-op)
+2026-12-30 03:57:29.151  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:45.853  [JevPlugin] panel teardown gen=1
+2026-12-30 03:57:45.854  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-close rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:45.855  session state [site=panel-close] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=true gen=13
+2026-12-30 03:57:45.855  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:52.810  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:52.939  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:56.133  editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:57.473  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-30 03:57:58.113  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:58:22.449  [JevPlugin] deadline: fired gen=1 epoch=2 (currentEpoch=2) total=62758ms stage=正在读取聊天 captureArrived=true uptimeMs=1271709 thread=jev-watchdog
+2026-12-30 03:58:22.450  [JevPlugin] deadline: skipped gen=1 (already terminal)
+2026-12-30 03:58:25.881  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-30 03:56:40.740  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-30 03:56:40.741  scriptclick: hop=registry plugin=translator found=true
+2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-30 03:56:53.814  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2026-12-30 03:56:53.815  scriptclick: hop=registry plugin=voice found=true
+2026-12-30 03:56:53.819  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2026-12-30 03:56:53.822  scriptclick: hop=render shown=true container=VISIBLE
+2026-12-30 03:57:16.216  ocr: idle release after 90s
+2026-12-30 03:57:19.685  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-30 03:57:19.685  scriptclick: hop=registry plugin=jev found=true
+2026-12-30 03:57:19.692  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:19.693  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-30 03:57:19.694  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:19.694  screen open: IME window panel (sink)
+2026-12-30 03:57:19.758  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:20.553  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-30 03:57:20.558  onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=8 icNull=false
+2026-12-30 03:57:21.571  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-30 03:57:21.619  onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.440  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2752ms
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture ok gen=1 bytes=35659
+2026-12-30 03:57:22.444  capture editor check: outcome=match waitedMs=1 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+2026-12-30 03:57:22.444  [JevPlugin] capture editor check gen=1: identity match
+2026-12-30 03:57:22.501  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:22.506  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:22.506  screen open: IME window panel (sink)
+2026-12-30 03:57:22.519  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2829ms
+2026-12-30 03:57:22.587  onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.600  onWindowShown [none]: gen=9 icNull=false
+2026-12-30 03:57:22.600  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=31669401
+2026-12-30 03:57:23.018  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:23.772  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:24.107  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-30 03:57:25.127  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.163  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-30 03:57:25.188  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.188  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:25.971  [JevPlugin] stage: re-capture ok gen=1 bytes=37766 t=6281ms
+2026-12-30 03:57:25.972  capture editor check: no real editor bound yet (TYPE_NULL), retrying up to 3000ms
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=11 bulk=9 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2930 mainStalls=4 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-30 03:54:23.274  ime service started: logging enabled version=3.32.150 (20270239)
+ocr: 2026-12-30 03:48:29.268  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-30 03:48:30.050  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-30 03:48:29.264  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+frame: 2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+interrupted: (none)
+layout: (none)
+stage: 2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+hw: 2026-12-30 03:55:21.664  hw: panel close
+judge: 2026-12-30 03:48:30.050  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=775 provider=jev source=judge
+vision: 2026-12-30 03:48:29.268  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6996 source=vision
+draft: 2026-12-30 03:48:36.022  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5970 group=strategist
+types: 2026-12-30 03:48:29.271  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-30 03:48:29.273  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-30 03:48:27.376  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-30 03:48:29.249  [JevPlugin] vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-30 03:57:25.976  CaptureService teardown start (hadProjection=false hadDisplay=false)
+2026-12-30 03:57:25.977  CaptureService teardown done (one-shot session closed) at elapsed=1215237ms; next session may start only after this framesReceived=6 firstFrame=yes
+2026-12-30 03:57:25.980  CaptureService onDestroy
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.972  [JevPlugin] flow terminal funnel gen=1 site=failOnFlowPanel fail=true silent=false t=9282ms
+2026-12-30 03:57:28.973  [JevPlugin] panel attach gen=1 viewHash=100914927
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.973  session state [site=flow-start] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.974  cursor monitor requested [flow-start]: ok=false
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.975  [JevPlugin] JEV_CACHE stored gen=1 t=9285ms
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:28.979  [JevPlugin] panel-added gen=1
+2026-12-30 03:57:28.980  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2026-12-30 03:57:28.980  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-open rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:28.981  session state [site=panel-open] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=false gen=13
+2026-12-30 03:57:28.981  ime window flags [panel-open]: flags=0x-7e7ffef8 FLAG_NOT_FOCUSABLE=true FLAG_ALT_FOCUSABLE_IM=false imeViewHasWindowFocus=false
+2026-12-30 03:57:29.036  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2026-12-30 03:57:29.037  glass square painter: none found above keyboardView
+2026-12-30 03:57:29.038  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.038  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:29.039  switch key: to=qwerty from=qwerty composing=false
+2026-12-30 03:57:29.040  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.150  switch key: already on qwerty (no-op)
+2026-12-30 03:57:29.151  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:45.853  [JevPlugin] panel teardown gen=1
+2026-12-30 03:57:45.854  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=screen-panel-close rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:45.855  session state [site=panel-close] icHash=27105616 icClass=RemoteInputConnection started=true viewShown=true gen=13
+2026-12-30 03:57:45.855  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:52.810  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:52.939  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:56.133  editor dump [onStartInput]: pkg=com.google.android.apps.nexuslauncher inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:57:57.473  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2026-12-30 03:57:58.113  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-30 03:58:22.449  [JevPlugin] deadline: fired gen=1 epoch=2 (currentEpoch=2) total=62758ms stage=正在读取聊天 captureArrived=true uptimeMs=1271709 thread=jev-watchdog
+2026-12-30 03:58:22.450  [JevPlugin] deadline: skipped gen=1 (already terminal)
+2026-12-30 03:58:25.881  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-30 03:56:40.740  scriptclick: hop=bar plugin=translator item=translator.open dispatched
+2026-12-30 03:56:40.741  scriptclick: hop=registry plugin=translator found=true
+2026-12-30 03:56:40.741  TB_SLOT visible=false mode=HIDDEN heightDp=0
+2026-12-30 03:56:53.814  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2026-12-30 03:56:53.815  scriptclick: hop=registry plugin=voice found=true
+2026-12-30 03:56:53.819  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2026-12-30 03:56:53.822  scriptclick: hop=render shown=true container=VISIBLE
+2026-12-30 03:57:16.216  ocr: idle release after 90s
+2026-12-30 03:57:19.685  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-30 03:57:19.685  scriptclick: hop=registry plugin=jev found=true
+2026-12-30 03:57:19.692  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:19.693  [JevPlugin] stage: capture requested gen=1 t=2ms
+2026-12-30 03:57:19.694  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:19.694  screen open: IME window panel (sink)
+2026-12-30 03:57:19.758  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:20.553  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=7 icNull=false
+2026-12-30 03:57:20.558  onStartInput [none] restarting=true pkg=null inputType=0x880a1 fieldId=-1 gen=8 icNull=false
+2026-12-30 03:57:21.571  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-30 03:57:21.619  onStartInput [none] restarting=false pkg=null inputType=0x880a1 fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.440  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2752ms
+2026-12-30 03:57:22.443  [JevPlugin] stage: capture ok gen=1 bytes=35659
+2026-12-30 03:57:22.444  capture editor check: outcome=match waitedMs=1 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=4->4 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x880a1 field=-1 site=first
+2026-12-30 03:57:22.444  [JevPlugin] capture editor check gen=1: identity match
+2026-12-30 03:57:22.501  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-30 03:57:22.506  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:22.506  screen open: IME window panel (sink)
+2026-12-30 03:57:22.519  [JevPlugin] stage: blank message area, re-capture 1/2 gen=1 t=2829ms
+2026-12-30 03:57:22.587  onStartInputView [none] restarting=false pkg=null inputType=0x880a1 AUTO_CORRECT fieldId=-1 gen=9 icNull=false
+2026-12-30 03:57:22.600  onWindowShown [none]: gen=9 icNull=false
+2026-12-30 03:57:22.600  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=31669401
+2026-12-30 03:57:23.018  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:23.772  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-30 03:57:24.107  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-30 03:57:25.127  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.163  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2026-12-30 03:57:25.188  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:25.188  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:25.968  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-30 03:57:25.971  [JevPlugin] stage: re-capture ok gen=1 bytes=37766 t=6281ms
+2026-12-30 03:57:25.972  capture editor check: no real editor bound yet (TYPE_NULL), retrying up to 3000ms
+2026-12-30 03:57:28.971  capture editor check: outcome=unbound-timeout waitedMs=3000 budgetMs=3000 retries=394 wakes=0 eventWoken=false startGen=10->10 goneGen=6->6 gone=false snapshot=pkg=com.android.chrome type=0x880a1 field=-1 session=0 finish=1 current=TYPE_NULL site=recapture-blank
+2026-12-30 03:57:28.972  [JevPlugin] re-capture discarded gen=1: no real editor bound after capture (current EditorInfo is TYPE_NULL)
+2026-12-30 03:57:28.973  screen editor snapshot (pkg=com.android.chrome field=0)
+2026-12-30 03:57:28.974  screen launch requested from live IME session (BAL exception path)
+2026-12-30 03:57:28.975  screen open: IME window panel (sink)
+2026-12-30 03:57:28.975  [JevPlugin] stage: terminal gen=1 fail t=9285ms uptimeMs=1218236 thread=main
+2026-12-30 03:57:28.976  screen visibility [ensureScreenVisible]: imeShown=false carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=false keyboardPageVisible=true
+2026-12-30 03:57:29.038  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=13 icNull=false
+2026-12-30 03:57:29.040  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.040  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.041  onWindowShown [none]: gen=13 icNull=false
+2026-12-30 03:57:29.042  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=13 connHash=27105616
+2026-12-30 03:57:29.379  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:29.386  window show request: before=false after=true inputStarted=true
+2026-12-30 03:57:52.803  onWindowHidden [none]: pkg=com.android.chrome fieldId=0 icNull=false
+2026-12-30 03:57:56.130  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-30 03:57:56.132  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=15 icNull=false
+2026-12-30 03:57:58.108  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2026-12-30 03:57:58.111  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
