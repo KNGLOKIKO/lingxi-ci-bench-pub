@@ -693,11 +693,16 @@ for c in "${LIST[@]}"; do
     # Split parts each get their own budget so one stuck
     # segment cannot eat the others: kb+settings 480s,
     # overlay 300s, panels 660s (internal budgets 420/240/600).
+    # jevlocalfull = jevlocal criteria + full 986 MB download
+    # (660s wait cap) + LOCAL generation (240s wait cap):
+    # 1800s so the opt-in segment cannot eat the 50-min job
+    # wall when dispatched with ocr only.
     case "$c" in
       visual) _tmo=840 ;;
       visual_kb) _tmo=600 ;;
       visual_overlay) _tmo=300 ;;
       visual_panels) _tmo=780 ;;
+      jevlocalfull) _tmo=1800 ;;
       *) _tmo=900 ;;
     esac
     log "check $c starting (timeout ${_tmo}s)"

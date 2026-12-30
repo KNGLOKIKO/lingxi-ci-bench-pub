@@ -120,11 +120,43 @@
 #     .png, jevlocal_money_switch.png, jevlocal_panel_
 #     default.png, jevlocal_panel_degraded.png. The visual
 #     15-shot gate is NOT duplicated here.
-# NOT covered (anchor only): route=LOCAL true generation
-# (needs the full 986 MB download + install on bench or
-# device), "strategist local done ... loadMs= inferMs="
-# timing, full shard download/sha/assembly completion,
-# resume-after-kill, swap temperature batches.
+#  7. FULL mode only (check name jevlocalfull, wrapper sets
+#     JEVLOCAL_FULL=1; default jevlocal never pulls the full
+#     986 MB): after the default phases (which cancel+delete
+#     the partial, so the full fetch starts resume=0), tap
+#     download again and wait for completion -- diag
+#     "jevlocal: download start shards=11 bytes=986054848",
+#     shard starts for all 11 indices (fresh fetch), then
+#     "jevlocal: model verifying bytes=986054848" (whole-file
+#     sha256 in assembleAndInstall), "jevlocal: model
+#     installed=1 bytes=986054848", "jevlocal: download done
+#     state=READY reason=ok bytes=986054848"
+#     (JevLocalModelManager). Settings status then reads
+#     Ready + 986 MB. Then local switch on and the fixture
+#     panel must route "strategist route=LOCAL state=READY"
+#     (JevPlugin startDraftRun; STATE_READY="READY") and
+#     finish "strategist local done gen= items=N fallback=0
+#     filtered= loadMs= inferMs=" with N>=1 plus a NEW
+#     "draft group=strategist arrived ... items=N" N>=1 --
+#     fallback=1 is the explicit safe-fallback line (not a
+#     model candidate, StrategistPanelLogic.localGroup) and
+#     stays INCONCLUSIVE, never a fake PASS. Shots:
+#     jevlocalfull_downloading.png, jevlocalfull_settings_
+#     ready.png, jevlocal_panel_local.png (+settled).
+#     Budgets: download wait 660s (run #92/#93 measured
+#     ~94 MB/9.5s, full fetch ~100s order + assembly/sha),
+#     local done wait 240s (product tiers: load 45s,
+#     generate 90s, StrategistTimeouts); run_checks gives
+#     jevlocalfull 1800s. Network/storage failure on bench
+#     egress = INCONCLUSIVE; no_url refusal or checksum/
+#     sha_mismatch = FAIL; local failed reason native/
+#     not_wired/model_missing after READY = FAIL, timeout/
+#     oom/process_died/metered/cancelled = INCONCLUSIVE
+#     (x86 emulator load/infer speed unproven). The model
+#     is left READY (not deleted) at the end.
+# NOT covered: resume-after-kill, swap temperature
+# batches, arm64 device load/infer timing (bench is the
+# x86_64 twin; LOCAL timing here does not prove Vivo).
 # Privacy-page markers live in check_debt (item 8); not
 # repeated here.
 # ASCII-only: Chinese anchors are \u escapes (check_debt
@@ -211,6 +243,73 @@ download_outcome_ok() { # $1 start line $2 shard line $3 done line -> 1/0
   echo 1
 }
 
+full_download_ok() {
+  # $1 start line $2 done line $3 installed line
+  # $4 distinct shard-start indices $5 verifying-new 1/0
+  # -> 1/0. Fresh fetch (resume=0) must show all 11 shard
+  # starts; a resumed fetch legitimately skips shards that
+  # were already verified on disk, so >=1 plus the whole-
+  # file verifying/installed/done anchors prove completion.
+  case "$1" in
+    *"jevlocal: download start shards=11 bytes=986054848"*) ;;
+    *) echo 0; return ;;
+  esac
+  case "$2" in
+    *"jevlocal: download done state=READY reason=ok bytes=986054848"*) ;;
+    *) echo 0; return ;;
+  esac
+  case "$3" in
+    *"jevlocal: model installed=1 bytes=986054848"*) ;;
+    *) echo 0; return ;;
+  esac
+  [ "$5" = "1" ] || { echo 0; return; }
+  case "$4" in ''|*[!0-9]*) echo 0; return ;; esac
+  case "$1" in
+    *"resume=0 "*) [ "$4" = "11" ] && echo 1 || echo 0 ;;
+    *) [ "$4" -ge 1 ] && echo 1 || echo 0 ;;
+  esac
+}
+download_done_class() { # $1 done line -> ok/fail/inconc
+  case "$1" in
+    *"reason=ok"*) echo ok ;;
+    *"reason=checksum"*) echo fail ;;
+    *) echo inconc ;;
+  esac
+}
+status_ready_ok() { # $1 = settings dump-union text -> 1/0
+  local ready_zh
+  ready_zh=$(printf '\345\267\262\345\260\261\347\273\252')
+  case "$1" in *"986 MB"*) ;; *) echo 0; return ;; esac
+  case "$1" in
+    *"Ready"*|*"$ready_zh"*) echo 1 ;;
+    *) echo 0 ;;
+  esac
+}
+local_done_class() { # $1 local done line -> ok/fallback/empty/bad
+  local items fallback
+  if [[ "$1" =~ items=([0-9]+)\ fallback=([01])\ filtered=[0-9]+\ loadMs=[0-9]+\ inferMs=[0-9]+ ]]; then
+    items="${BASH_REMATCH[1]}"; fallback="${BASH_REMATCH[2]}"
+  else
+    echo bad; return
+  fi
+  if [ "$fallback" = "1" ]; then echo fallback; return; fi
+  if [ "$items" -ge 1 ]; then echo ok; else echo empty; fi
+}
+local_failed_class() { # $1 local failed line -> fail/inconc
+  case "$1" in
+    *"reason=native"*|*"reason=not_wired"*|*"reason=model_missing"*)
+      echo fail ;;
+    *) echo inconc ;;
+  esac
+}
+arrival_items_ok() { # $1 strategist arrival line -> 1/0
+  if [[ "$1" =~ draft\ group=strategist\ arrived\ \+[0-9]+ms\ items=([0-9]+) ]]; then
+    [ "${BASH_REMATCH[1]}" -ge 1 ] && echo 1 || echo 0
+  else
+    echo 0
+  fi
+}
+
 money_page_kind() { # $1 = all-text of one dump -> vk/home/other
   # Direct page classification for the money-switch search.
   # lib is_settings_home must NOT be used here: it matches
@@ -283,20 +382,45 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t panel_dark_only "$(panel_shot_corroborates 2090 0 1 0 500)" 1
   _t panel_no_pre_top "$(panel_shot_corroborates "" "" 1 3551 849)" 1
   _t panel_kb_no_tops "$(panel_shot_corroborates "" "" 0 4668 902)" 0
+  _fs="jevlocal: download start shards=11 bytes=986054848 resume=0 metered=0"
+  _fd="jevlocal: download done state=READY reason=ok bytes=986054848"
+  _fi="jevlocal: model installed=1 bytes=986054848"
+  _t full_dl_ok "$(full_download_ok "$_fs" "$_fd" "$_fi" 11 1)" 1
+  _t full_dl_missing_shard "$(full_download_ok "$_fs" "$_fd" "$_fi" 10 1)" 0
+  _t full_dl_no_verify "$(full_download_ok "$_fs" "$_fd" "$_fi" 11 0)" 0
+  _t full_dl_resume_ok "$(full_download_ok "${_fs/resume=0/resume=210791315}" "$_fd" "$_fi" 9 1)" 1
+  _t full_dl_cancelled "$(full_download_ok "$_fs" "jevlocal: download done state=DOWNLOADING reason=cancelled bytes=210791315" "$_fi" 11 1)" 0
+  _t full_dl_no_install "$(full_download_ok "$_fs" "$_fd" "jevlocal: model installed=0" 11 1)" 0
+  _t done_class_ok "$(download_done_class "$_fd")" ok
+  _t done_class_checksum "$(download_done_class "jevlocal: download done state=DOWNLOADING reason=checksum bytes=986054848")" fail
+  _t done_class_network "$(download_done_class "jevlocal: download done state=DOWNLOADING reason=network bytes=123")" inconc
+  _t ready_ok "$(status_ready_ok "Ready - about 986 MB")" 1
+  _t ready_notdl "$(status_ready_ok "Not downloaded - about 986 MB")" 0
+  _t local_done_ok "$(local_done_class "strategist local done gen=1 items=2 fallback=0 filtered=0 loadMs=3200 inferMs=8400")" ok
+  _t local_done_fallback "$(local_done_class "strategist local done gen=1 items=1 fallback=1 filtered=2 loadMs=3200 inferMs=8400")" fallback
+  _t local_done_empty "$(local_done_class "strategist local done gen=1 items=0 fallback=0 filtered=0 loadMs=3200 inferMs=8400")" empty
+  _t local_done_bad "$(local_done_class "strategist local done gen=1 items=2")" bad
+  _t local_failed_native "$(local_failed_class "strategist local failed gen=1 reason=native")" fail
+  _t local_failed_timeout "$(local_failed_class "strategist local failed gen=1 reason=timeout")" inconc
+  _t arrival_ok "$(arrival_items_ok "draft group=strategist arrived +12345ms items=2")" 1
+  _t arrival_zero "$(arrival_items_ok "draft group=strategist arrived +12345ms items=0")" 0
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
 fi
 
 log ""
-log "=== CHECK jevlocal (spike149 item 9 local strategist) ==="
+FULL_MODE="${JEVLOCAL_FULL:-0}"
+CHECK_NAME="jevlocal"
+[ "$FULL_MODE" = "1" ] && CHECK_NAME="jevlocalfull"
+log "=== CHECK $CHECK_NAME (spike149 item 9 local strategist, full=$FULL_MODE) ==="
 EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.150 (20270239)}"
 log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike149 package, old package expected FAIL/INCONCLUSIVE)"
 log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
 log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
 VERDICT_DONE=0
 _jevlocal_on_exit() {
-  [ "${VERDICT_DONE:-0}" = "1" ] || log "VERDICT jevlocal: INCONCLUSIVE (script aborted before verdict section; see log above)"
+  [ "${VERDICT_DONE:-0}" = "1" ] || log "VERDICT $CHECK_NAME: INCONCLUSIVE (script aborted before verdict section; see log above)"
 }
 trap _jevlocal_on_exit EXIT
 
@@ -1058,7 +1182,188 @@ set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" false local_restore || \
   log "jevlocal WARNING: local switch restore not confirmed"
 log "jevlocal local switch restored after=$FS_CHECKED_AFTER"
 
-# ---------- phase 7: privacy + sentinel + verdict ----------
+# ---------- phase 7: FULL download + LOCAL generation ----------
+# Only under check name jevlocalfull (JEVLOCAL_FULL=1).
+# Runs last: default phases above already proved start/
+# cancel/delete and the degraded panel on NOT_DOWNLOADED,
+# so the full fetch cannot disturb their order. The model
+# is left READY afterwards (no delete cleanup).
+FULL_DL_OK=0; FULL_READY_OK=0; FULL_ROUTE_OK=0; FULL_GEN_OK=0
+FULL_DL_FLAG="na"; FULL_READY_FLAG="na"
+FULL_ROUTE_FLAG="na"; FULL_GEN_FLAG="na"
+if [ "$FULL_MODE" = "1" ]; then
+  log "jevlocalfull: full 986 MB download + LOCAL generation segment starting"
+  F_START_BASE=$(diag_count "jevlocal: download start shards=11")
+  F_DONE_BASE=$(diag_count "jevlocal: download done")
+  F_REFUSED_BASE=$(diag_count "jevlocal: download refused reason=")
+  F_VERIFY_BASE=$(diag_count "jevlocal: model verifying")
+  F_INSTALL_BASE=$(diag_count "jevlocal: model installed=1")
+  F_SHA_BASE=$(diag_count "jevlocal: model sha_mismatch=1")
+  F_SHARD_SHA_BASE=$(diag_count "jevlocal: shard sha_mismatch=1")
+  F_SHARD_BASE=()
+  for si in 0 1 2 3 4 5 6 7 8 9 10; do
+    F_SHARD_BASE[$si]=$(diag_count "jevlocal: shard start index=$si ")
+  done
+  F_STARTED=0
+  if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_download_full; then
+    waited=0
+    while [ "$waited" -lt 60 ] && \
+          [ "$(diag_count "jevlocal: download start shards=11")" -le "$F_START_BASE" ] && \
+          [ "$(diag_count "jevlocal: download refused reason=")" -le "$F_REFUSED_BASE" ]; do
+      sleep 2; waited=$((waited + 2))
+    done
+    if [ "$(diag_count "jevlocal: download start shards=11")" -gt "$F_START_BASE" ]; then
+      F_STARTED=1
+      log "jevlocalfull download started: $(diag_last "jevlocal: download start shards=11")"
+      waited=0; shot_taken=0
+      while [ "$waited" -lt 660 ] && \
+            [ "$(diag_count "jevlocal: download done")" -le "$F_DONE_BASE" ]; do
+        sleep 10; waited=$((waited + 10))
+        if [ "$shot_taken" = "0" ] && [ "$waited" -ge 30 ]; then
+          shot_taken=1
+          snap jevlocalfull_downloading; shot_log jevlocalfull_downloading
+        fi
+        if [ $((waited % 60)) = "0" ]; then
+          log "jevlocalfull download waiting ${waited}s last_shard=[$(diag_last "jevlocal: shard start index=")]"
+        fi
+      done
+      if [ "$(diag_count "jevlocal: download done")" -le "$F_DONE_BASE" ]; then
+        add_inconc "full-download-timeout-660s"
+        dump_diag full_download_timeout
+      else
+        F_START_LINE=$(diag_last "jevlocal: download start shards=11")
+        F_DONE_LINE=$(diag_last "jevlocal: download done")
+        F_INSTALL_LINE=$(diag_last "jevlocal: model installed=1")
+        F_VERIFY_NEW=0
+        [ "$(diag_count "jevlocal: model verifying")" -gt "$F_VERIFY_BASE" ] && F_VERIFY_NEW=1
+        F_DISTINCT=0
+        for si in 0 1 2 3 4 5 6 7 8 9 10; do
+          [ "$(diag_count "jevlocal: shard start index=$si ")" -gt "${F_SHARD_BASE[$si]}" ] && \
+            F_DISTINCT=$((F_DISTINCT + 1))
+        done
+        log "jevlocalfull download lines start=[$F_START_LINE] done=[$F_DONE_LINE] installed=[$F_INSTALL_LINE] verifying_new=$F_VERIFY_NEW distinct_shards=$F_DISTINCT waited=${waited}s"
+        if [ "$(diag_count "jevlocal: model sha_mismatch=1")" -gt "$F_SHA_BASE" ] || \
+           [ "$(diag_count "jevlocal: shard sha_mismatch=1")" -gt "$F_SHARD_SHA_BASE" ]; then
+          add_fail "full-download-sha-mismatch"
+        fi
+        if [ "$(full_download_ok "$F_START_LINE" "$F_DONE_LINE" "$F_INSTALL_LINE" "$F_DISTINCT" "$F_VERIFY_NEW")" = "1" ]; then
+          FULL_DL_OK=1
+          log "jevlocalfull full download+assembly+whole-file sha+install proven"
+        else
+          case "$(download_done_class "$F_DONE_LINE")" in
+            fail) add_fail "full-download-checksum" ;;
+            ok) add_fail "full-download-anchors-incomplete" ;;
+            *) add_inconc "full-download-not-completed" ;;
+          esac
+        fi
+      fi
+    elif [ "$(diag_count "jevlocal: download refused reason=no_url")" -gt "$F_REFUSED_BASE" ]; then
+      add_fail "full-download-no-url-refusal-regression"
+    else
+      log "jevlocalfull download refused on bench: $(diag_last "jevlocal: download refused reason=")"
+      dump_ui jevlocalfull_download_refused
+      find_tap "$EV/jevlocalfull_download_refused.xml" "^Cancel$|^\u53d6\u6d88$" >/dev/null 2>&1 || true
+      sleep 1
+      add_inconc "full-download-refused-on-bench"
+    fi
+  else
+    add_inconc "full-download-row-not-tappable"
+  fi
+  FULL_DL_FLAG="$FULL_DL_OK"
+
+  if [ "$FULL_DL_OK" = "1" ]; then
+    # Settings status must now read Ready + 986 MB.
+    for i in 1 2 3 4; do scroll_settings_toward_top "$CX" "$SH"; done
+    collect_union modelfull 14 "986 MB"
+    UNION_FULL=$(cat "$EV/jevlocal_union_modelfull.txt" 2>/dev/null)
+    if [ "$(status_ready_ok "$UNION_FULL")" = "1" ]; then
+      FULL_READY_OK=1
+    else
+      add_inconc "full-status-ready-not-proven"
+    fi
+    snap jevlocalfull_settings_ready; shot_log jevlocalfull_settings_ready
+  fi
+  FULL_READY_FLAG="$FULL_READY_OK"
+
+  if [ "$FULL_DL_OK" = "1" ]; then
+    LOCAL_ON_FULL_OK=0
+    if set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" true local_on_full; then
+      [ "$FS_CHECKED_AFTER" = "true" ] && LOCAL_ON_FULL_OK=1
+    fi
+    if [ "$LOCAL_ON_FULL_OK" = "1" ]; then
+      F_ARRIVAL_BASE=$(diag_count "draft group=strategist arrived")
+      F_LOCAL_DONE_BASE=$(diag_count "strategist local done")
+      F_LOCAL_FAILED_BASE=$(diag_count "strategist local failed")
+      run_panel local LOCAL; rc=$?
+      if [ "$rc" = "0" ]; then
+        case "$PANEL_ROUTE_LINE" in
+          *"strategist route=LOCAL state=READY swap="*) FULL_ROUTE_OK=1 ;;
+          *) add_fail "full-route-local-state-not-ready" ;;
+        esac
+        log "jevlocalfull route line: $PANEL_ROUTE_LINE"
+        waited=0
+        while [ "$waited" -lt 240 ] && \
+              [ "$(diag_count "strategist local done")" -le "$F_LOCAL_DONE_BASE" ] && \
+              [ "$(diag_count "strategist local failed")" -le "$F_LOCAL_FAILED_BASE" ]; do
+          sleep 5; waited=$((waited + 5))
+        done
+        snap jevlocalfull_panel_local_settled
+        shot_log jevlocalfull_panel_local_settled
+        if [ "$(diag_count "strategist local done")" -gt "$F_LOCAL_DONE_BASE" ]; then
+          F_LOCAL_LINE=$(diag_last "strategist local done")
+          log "jevlocalfull local done line: $F_LOCAL_LINE waited=${waited}s"
+          case "$(local_done_class "$F_LOCAL_LINE")" in
+            ok)
+              # Arrival must be a NEW strategist group items>=1.
+              waited=0
+              while [ "$waited" -lt 30 ] && \
+                    [ "$(diag_count "draft group=strategist arrived")" -le "$F_ARRIVAL_BASE" ]; do
+                sleep 2; waited=$((waited + 2))
+              done
+              F_ARRIVAL_LINE=$(diag_last "draft group=strategist arrived")
+              log "jevlocalfull strategist arrival: $F_ARRIVAL_LINE"
+              if [ "$(diag_count "draft group=strategist arrived")" -gt "$F_ARRIVAL_BASE" ] && \
+                 [ "$(arrival_items_ok "$F_ARRIVAL_LINE")" = "1" ]; then
+                FULL_GEN_OK=1
+                log "jevlocalfull LOCAL true generation proven (items>=1 fallback=0, local-source header on panel shots for adjudicator)"
+              else
+                add_inconc "full-local-arrival-not-proven"
+              fi
+              ;;
+            fallback) add_inconc "full-local-fallback-only" ;;
+            empty) add_inconc "full-local-empty" ;;
+            *) add_fail "full-local-done-malformed" ;;
+          esac
+        elif [ "$(diag_count "strategist local failed")" -gt "$F_LOCAL_FAILED_BASE" ]; then
+          F_LOCAL_LINE=$(diag_last "strategist local failed")
+          log "jevlocalfull local failed line: $F_LOCAL_LINE waited=${waited}s"
+          if [ "$(local_failed_class "$F_LOCAL_LINE")" = "fail" ]; then
+            add_fail "full-local-generation-failed"
+          else
+            add_inconc "full-local-generation-failed-bench"
+          fi
+        else
+          add_inconc "full-local-done-timeout-240s"
+          dump_diag full_local_timeout
+        fi
+      elif [ "$rc" = "3" ]; then
+        add_fail "full-panel-route-not-local"
+        log "jevlocalfull wrong route line: $PANEL_ROUTE_LINE"
+      else
+        add_inconc "full-panel-local-not-reached"
+      fi
+    else
+      add_inconc "full-local-switch-could-not-enable"
+    fi
+    set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" false local_restore_full || \
+      log "jevlocalfull WARNING: local switch restore not confirmed"
+    log "jevlocalfull local switch restored after=$FS_CHECKED_AFTER model left READY"
+  fi
+  FULL_ROUTE_FLAG="$FULL_ROUTE_OK"
+  FULL_GEN_FLAG="$FULL_GEN_OK"
+fi
+
+# ---------- phase 8: privacy + sentinel + verdict ----------
 PRIVACY_OK=1
 DIAG_LINES=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -E "jevlocal:|strategist" || true)
 leak=$(privacy_leak_in "$DIAG_LINES")
@@ -1071,19 +1376,34 @@ SENTINEL_OK=0
 [ "$(diag_count "logging enabled version=$EXPECT_VERSION")" -ge 1 ] && SENTINEL_OK=1
 [ "$SENTINEL_OK" = "1" ] || add_inconc "sentinel-version-not-seen"
 dump_diag final
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK local_gen=not_covered"
+LOCAL_GEN_FLAG="not_covered"
+[ "$FULL_MODE" = "1" ] && LOCAL_GEN_FLAG="$FULL_GEN_OK"
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG local_gen=$LOCAL_GEN_FLAG"
 log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
+FULL_PASS_OK=1
+if [ "$FULL_MODE" = "1" ]; then
+  FULL_PASS_OK=0
+  if [ "$FULL_DL_OK" = "1" ] && [ "$FULL_READY_OK" = "1" ] && \
+     [ "$FULL_ROUTE_OK" = "1" ] && [ "$FULL_GEN_OK" = "1" ]; then
+    FULL_PASS_OK=1
+  fi
+fi
 if [ -n "$FAIL_REASONS" ]; then
-  log "VERDICT jevlocal: FAIL (anchors contradicted:$FAIL_REASONS; see JEVLOCAL_FLAGS and shots)"
+  log "VERDICT $CHECK_NAME: FAIL (anchors contradicted:$FAIL_REASONS; see JEVLOCAL_FLAGS and shots)"
 elif [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && \
    [ "$DEFAULT_OFF_OK" = "1" ] && [ "$FALLBACK_OFF_OK" = "1" ] && \
    [ "$SETTINGS_ROWS_OK" = "1" ] && [ "$STATUS_OK" = "1" ] && \
    [ "$DOWNLOAD_OK" = "1" ] && [ "$DELETE_DIALOG_OK" = "1" ] && \
    [ "$MONEY_SWITCH_OK" = "1" ] && [ "$SELF_OK" = "1" ] && \
    [ "$PANEL_DEFAULT_OK" = "1" ] && [ "$PANEL_DEGRADED_OK" = "1" ] && \
-   [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ]; then
-  log "VERDICT jevlocal: PASS (default cloud route, degraded note route+items0, settings rows/download start+cancel/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; full 986 MB download/install + LOCAL true generation NOT covered)"
+   [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ] && \
+   [ "$FULL_PASS_OK" = "1" ]; then
+  if [ "$FULL_MODE" = "1" ]; then
+    log "VERDICT $CHECK_NAME: PASS (default+degraded criteria plus full 986 MB shard download/assembly/whole-file sha/install READY and route=LOCAL true generation items>=1 fallback=0; adjudicator eyeballs panel shots for local-source header label and settings Ready shot; x86 twin timing does not prove arm64 device)"
+  else
+    log "VERDICT $CHECK_NAME: PASS (default cloud route, degraded note route+items0, settings rows/download start+cancel/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; full 986 MB download/install + LOCAL true generation NOT covered, run jevlocalfull)"
+  fi
 else
-  log "VERDICT jevlocal: INCONCLUSIVE (bench/cloud did not reach every anchor:$INCONC_REASONS; no product anchor contradicted; see JEVLOCAL_FLAGS and shots)"
+  log "VERDICT $CHECK_NAME: INCONCLUSIVE (bench/cloud did not reach every anchor:$INCONC_REASONS; no product anchor contradicted; see JEVLOCAL_FLAGS and shots)"
 fi
