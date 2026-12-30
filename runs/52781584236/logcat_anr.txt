@@ -1,0 +1,27 @@
+12-30 15:35:48.921     0     0 I init    : Encryption policy of /data/anr set to 01c702094dd0626f8bfee7f8d59ef630 v2 modes 1/4 flags 0x2
+12-30 15:36:12.553  1120  1339 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-30 15:36:13.807   550   842 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-30 15:36:13.808   550   842 I WifiScanRequestProxy: Scanning is enabled
+12-30 15:36:13.808   550   842 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-30 15:36:21.513  2546  2791 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-30 15:36:23.833   550   656 I WindowManager: ANR in ActivityRecord{3dd6eb1 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-30 15:36:23.942   550  3202 I ActivityManager: Dumping to /data/anr/anr_2026-12-30-15-36-23-940
+12-30 15:36:24.000   550  3200 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_6674580900577579169.txt
+12-30 15:36:24.000   550  3200 I ActivityManager: Collecting stacks for pid 1191 into temporary file temp_anr_6674580900577579169.txt
+12-30 15:36:30.509   550  3202 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-30 15:36:30.509   550  3202 E ActivityManager:     5.8% 3203/AnrAuxiliaryTas: 2.3% user + 3.5% kernel
+12-30 15:36:30.521   550  3202 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 6598ms, latency 4ms
+12-30 15:36:30.565   550  3813 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-30 15:36:42.401  1802  2484 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-30 15:36:45.933  1802  3874 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-30 15:37:07.101   550  1002 W ScanResultUtil: Empty or null ScanResult list
+12-30 15:37:07.101   550  1002 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-30 15:37:07.128   550  2467 W ScanResultUtil: Empty or null ScanResult list
+12-30 15:37:07.128   550  2467 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-30 15:37:07.129   550  2451 W ScanResultUtil: Empty or null ScanResult list
+12-30 15:37:07.129   550  2451 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-30 15:37:07.129   550  2467 W ScanResultUtil: Empty or null ScanResult list
+12-30 15:37:07.129   550  2467 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-30 15:37:44.152   550   836 W ScanResultUtil: Empty or null ScanResult list
+12-30 15:37:44.152   550   836 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-30 15:38:39.099   550   572 E BLASTSyncEngine: WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.
