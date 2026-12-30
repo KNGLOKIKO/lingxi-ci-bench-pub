@@ -39,7 +39,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK debt (spike138/139 bench-debt screenshots) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.150 (20270239)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.151 (20270240)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 [ "${BENCH_SETUP_FAIL:-0}" = "1" ] && log "note: BENCH_SETUP_FAIL=1 - running anyway for evidence"
@@ -510,7 +510,12 @@ if tap_home_row "^About$|^\\u5173\\u4e8e$" about; then
     # spike150 package (sentinel flipped to 3.32.150
     # (20270239) in the spike150 push round),
     # not before it (the 3.32.149 package still shows the
-    # 2026-12-29 no_url text).
+    # 2026-12-29 no_url text). spike151: sentinel flipped to
+    # 3.32.151 (20270240) in the spike151 push round, but the
+    # privacy markers deliberately STAY 2026-12-30 / 3.32.150:
+    # spike151 adds no new network surface, so the page still
+    # reads "applies from 3.32.150" -- do not fake a 3.32.151
+    # privacy marker here.
     p_title=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u7075\\u7280\\u8f93\\u5165\\u6cd5\\u9690\\u79c1\\u8bf4\\u660e" 2>/dev/null || echo 0)
     p_date=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "2026-12-30" 2>/dev/null || echo 0)
     p_cloud=$(python3 "$HELPER" distinct-count "$EV/debt_privacy_union.txt" "\\u4e91\\u7aef\\u89c6\\u89c9" 2>/dev/null || echo 0)
