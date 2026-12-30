@@ -463,6 +463,19 @@ infer_rate_class() { # $1 stage line -> ok/slow/small/missing
   if [ "$actual" -lt 100 ]; then echo small; return; fi
   [ "$rate" -ge 10 ] && echo ok || echo slow
 }
+# Run #96 bench fix: the warmup needle MUST end with a
+# space. The product logs the stage=warmup line (carrying
+# warmupPrefillMs) immediately followed by a stage=warmup-done
+# ok=1 line (no anchor, by design); a needle without the
+# trailing space matches both, so diag_last picked the
+# warmup-done line and false-FAILed the anchor check.
+WARMUP_NEEDLE="jevlocal: strategist stage=warmup "
+diag_pick_last() { # $1 fixed string, stdin lines -> last match
+  grep -F "$1" | tail -1
+}
+diag_pick_count() { # $1 fixed string, stdin lines -> match count
+  grep -cF "$1" || true
+}
 warmup_diag_ok() { # $1 stage=warmup line -> 1/0
   # ok=1 line must carry the dummy-prefill timing anchor.
   case "$1" in
@@ -622,6 +635,13 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t warmup_diag_ok "$(warmup_diag_ok "$_wu")" 1
   _t warmup_diag_missing_ms "$(warmup_diag_ok "jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason=")" 0
   _t warmup_diag_not_ok "$(warmup_diag_ok "${_wu/ok=1/ok=0}")" 0
+  # Run #96 regression: warmup line then warmup-done line;
+  # the needle must count/pick only the true warmup line.
+  _wd="jevlocal: strategist stage=warmup-done ok=1"
+  _t warmup_needle_count_excludes_done "$(printf '%s\n%s\n' "$_wu" "$_wd" | diag_pick_count "$WARMUP_NEEDLE")" 1
+  _t warmup_pick_last_true_line "$(printf '%s\n%s\n' "$_wu" "$_wd" | diag_pick_last "$WARMUP_NEEDLE")" "$_wu"
+  _t warmup_pick_last_diag_ok "$(warmup_diag_ok "$(printf '%s\n%s\n' "$_wu" "$_wd" | diag_pick_last "$WARMUP_NEEDLE")")" 1
+  _t warmup_done_alone_no_match "$(printf '%s\n' "$_wd" | diag_pick_count "$WARMUP_NEEDLE")" 0
   _t cache_hit_shrunk "$(cache_class 400 97 497 0)" ok
   _t cache_no_hit_resident "$(cache_class 0 497 497 0)" fail
   _t cache_no_hit_reloaded "$(cache_class 0 497 497 553)" inconc
@@ -664,12 +684,12 @@ shot_log() {
 }
 diag_count() {
   local n
-  n=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -cF "$1" || true)
+  n=$(adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | diag_pick_count "$1")
   case "$n" in ''|*[!0-9]*) n=0 ;; esac
   echo "$n"
 }
 diag_last() { # $1 fixed string -> last matching line
-  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | grep -F "$1" | tail -1
+  adb shell cat "$STATUS_FILE" 2>/dev/null | tr -d '\r' | diag_pick_last "$1"
 }
 dump_diag() { # $1 label
   log "JEVLOCAL_DIAG_DUMP begin ($1)"
@@ -1575,7 +1595,7 @@ if [ "$FULL_MODE" = "1" ]; then
       F_ARRIVAL_BASE=$(diag_count "draft group=strategist arrived")
       F_LOCAL_DONE_BASE=$(diag_count "strategist local done")
       F_LOCAL_FAILED_BASE=$(diag_count "strategist local failed")
-      F_WARMUP_BASE=$(diag_count "jevlocal: strategist stage=warmup")
+      F_WARMUP_BASE=$(diag_count "$WARMUP_NEEDLE")
       F_STAGE_DONE_BASE=$(diag_count "jevlocal: strategist stage=done")
       F_STAGE_FAILED_BASE=$(diag_count "jevlocal: strategist stage=failed")
       F_FT_TIMEOUT_BASE=$(diag_count "jevlocal: strategist stage=timeout tier=first_token")
@@ -1637,8 +1657,8 @@ if [ "$FULL_MODE" = "1" ]; then
         # not reached (INCONCLUSIVE); ok=1 without the
         # warmupPrefillMs anchor = diag regression (FAIL,
         # sentinel proves the 3.32.151 package).
-        if [ "$(diag_count "jevlocal: strategist stage=warmup")" -gt "$F_WARMUP_BASE" ]; then
-          F_WARMUP_LINE=$(diag_last "jevlocal: strategist stage=warmup")
+        if [ "$(diag_count "$WARMUP_NEEDLE")" -gt "$F_WARMUP_BASE" ]; then
+          F_WARMUP_LINE=$(diag_last "$WARMUP_NEEDLE")
           log "jevlocalfull warmup line: $F_WARMUP_LINE"
           if [ "$(warmup_diag_ok "$F_WARMUP_LINE")" = "1" ]; then
             FULL_WARMUP_OK=1
