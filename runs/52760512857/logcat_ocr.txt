@@ -1,0 +1,15 @@
+12-30 13:35:16.366  5435  6299 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:35:16.369  5435  6299 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:35:18.718  5435  6102 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:35:18.720  5435  6102 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:35:22.584  5435  6397 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:35:22.585  5435  6397 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-30 13:36:12.144  4595  4595 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-30 13:36:14.555  6852  6852 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-30 13:36:14.556  6852  6852 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-30 13:36:14.556  6852  6852 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-30 13:36:14.558  6852  6852 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-30 13:36:14.594  6852  6870 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-30 13:36:14.932  6852  6870 I [ocr-engine]: ocr: det done ms=98 boxes=2 img=642x206
+12-30 13:36:15.003  6852  6870 I [ocr-engine]: ocr: rec done ms=70 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-30 13:36:15.004  6852  6870 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=98 recMs=70
