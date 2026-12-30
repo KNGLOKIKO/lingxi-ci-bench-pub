@@ -74,8 +74,21 @@
 #     retitles to Cancel (jev_local_model_cancel), tapping
 #     it yields "jevlocal: download cancel requested" and
 #     "jevlocal: download done ... reason=cancelled" with
-#     partial shards kept. A metered/storage refusal or a
-#     network failure on bench egress is INCONCLUSIVE (gate
+#     partial shards kept. Run #94: the bench network read
+#     as metered (isMetered unknown=metered), so tapping
+#     download logged "download refused reason=metered" and
+#     raised the product confirm dialog ("Metered network:
+#     the ~986 MB model will not download without
+#     confirmation", KeyboardSettingsFragment
+#     attemptModelDownload; OK re-attempts with
+#     allowMetered=true) -- the script then dismissed it as
+#     INCONCLUSIVE and never started the fetch. The wait
+#     now polls both paths: a direct download start (runs
+#     #92/#93, non-metered) continues untouched, a metered
+#     dialog is confirmed with OK (the real product flow)
+#     and the wait resumes for download start. A storage
+#     refusal, a refusal after confirmation, or a network
+#     failure on bench egress stays INCONCLUSIVE (gate
 #     proven, fetch not), never a fake PASS; a no_url
 #     refusal is a FAIL (downloader regression). Afterwards
 #     delete confirm OK removes the partial (diag deleted=1)
@@ -143,6 +156,8 @@
 #     stays INCONCLUSIVE, never a fake PASS. Shots:
 #     jevlocalfull_downloading.png, jevlocalfull_settings_
 #     ready.png, jevlocal_panel_local.png (+settled).
+#     The phase-7 download tap uses the same metered-dialog
+#     confirm wait as phase 3 (run #94 blocked both taps).
 #     Budgets: download wait 660s (run #92/#93 measured
 #     ~94 MB/9.5s, full fetch ~100s order + assembly/sha),
 #     local done wait 240s (product tiers: load 45s,
@@ -241,6 +256,45 @@ download_outcome_ok() { # $1 start line $2 shard line $3 done line -> 1/0
   case "$2" in *"jevlocal: shard start index="*) ;; *) echo 0; return ;; esac
   case "$3" in *"jevlocal: download done"*"reason=cancelled"*) ;; *) echo 0; return ;; esac
   echo 1
+}
+
+metered_dialog_text_ok() { # $1 = all-text of one dump -> 1/0
+  # Product confirm dialog (jev_local_model_metered): title
+  # is the download row title, message names the metered
+  # network and the ~986 MB model, buttons OK/Cancel. Match
+  # the message, never a bare OK (delete dialog has OK too).
+  local zh_cn zh_tw ja
+  zh_cn=$(printf '\345\275\223\345\211\215\347\275\221\347\273\234\350\256\241\350\264\271\357\274\214\346\234\252\347\241\256\350\256\244\345\211\215\344\270\215\344\270\213\350\275\275\347\272\246')
+  zh_tw=$(printf '\347\233\256\345\211\215\347\266\262\350\267\257\350\250\210\350\262\273\357\274\214\346\234\252\347\242\272\350\252\215\345\211\215\344\270\215\344\270\213\350\274\211\347\264\204')
+  ja=$(printf '\345\276\223\351\207\217\345\210\266\343\203\215\343\203\203\343\203\210\343\203\257\343\203\274\343\202\257\343\201\256\343\201\237\343\202\201')
+  case "$1" in
+    *"Metered network"*"986 MB"*) echo 1 ;;
+    *"$zh_cn"*"986 MB"*) echo 1 ;;
+    *"$zh_tw"*"986 MB"*) echo 1 ;;
+    *"$ja"*"986"*) echo 1 ;;
+    *) echo 0 ;;
+  esac
+}
+refused_reason_of() { # $1 = refused diag line -> reason or empty
+  case "$1" in
+    *"jevlocal: download refused reason="*)
+      local r="${1##*jevlocal: download refused reason=}"
+      echo "${r%% *}" ;;
+    *) echo "" ;;
+  esac
+}
+download_wait_decision() {
+  # $1 start-new 1/0 $2 refused-new 1/0 $3 refused reason
+  # $4 metered-confirmed 1/0 $5 metered-dialog-visible 1/0
+  # -> started/confirm/refused/wait. A metered refusal with
+  # no dialog seen yet keeps waiting (the dialog follows
+  # the diag line); only a non-metered refusal, or any
+  # refusal after OK confirmation, ends the wait refused.
+  if [ "$1" = "1" ]; then echo started; return; fi
+  if [ "$5" = "1" ] && [ "$4" != "1" ]; then echo confirm; return; fi
+  if [ "$2" = "1" ] && [ "$3" != "metered" ]; then echo refused; return; fi
+  if [ "$2" = "1" ] && [ "$4" = "1" ]; then echo refused; return; fi
+  echo wait
 }
 
 full_download_ok() {
@@ -371,6 +425,21 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t dl_no_start "$(download_outcome_ok "jevlocal: download refused reason=metered" "jevlocal: shard start index=0" "jevlocal: download done reason=cancelled")" 0
   _t dl_network "$(download_outcome_ok "jevlocal: download start shards=11" "jevlocal: shard start index=0" "jevlocal: download done reason=network")" 0
   _t dl_no_shard "$(download_outcome_ok "jevlocal: download start shards=11" "" "jevlocal: download done reason=cancelled")" 0
+  _t metered_dialog_en "$(metered_dialog_text_ok "Download local strategist model Metered network: the ~986 MB model will not download without confirmation CANCEL OK")" 1
+  _t metered_dialog_delete_not "$(metered_dialog_text_ok "Delete local strategist model Delete the local strategist model? CANCEL OK")" 0
+  _t metered_dialog_no_size "$(metered_dialog_text_ok "Metered network CANCEL OK")" 0
+  _t metered_dialog_zh "$(metered_dialog_text_ok "$(printf '\345\275\223\345\211\215\347\275\221\347\273\234\350\256\241\350\264\271\357\274\214\346\234\252\347\241\256\350\256\244\345\211\215\344\270\215\344\270\213\350\275\275\347\272\246 986 MB')")" 1
+  _t refused_reason_metered "$(refused_reason_of "jevlocal: download refused reason=metered")" metered
+  _t refused_reason_storage "$(refused_reason_of "[Jev] jevlocal: download refused reason=storage bytes=1")" storage
+  _t refused_reason_none "$(refused_reason_of "jevlocal: download start shards=11")" ""
+  _t wait_direct_start "$(download_wait_decision 1 0 "" 0 0)" started
+  _t wait_metered_dialog "$(download_wait_decision 0 1 metered 0 1)" confirm
+  _t wait_metered_no_dialog_yet "$(download_wait_decision 0 1 metered 0 0)" wait
+  _t wait_storage_refused "$(download_wait_decision 0 1 storage 0 0)" refused
+  _t wait_no_url_refused "$(download_wait_decision 0 1 no_url 0 0)" refused
+  _t wait_refused_after_confirm "$(download_wait_decision 0 1 metered 1 0)" refused
+  _t wait_nothing_yet "$(download_wait_decision 0 0 "" 0 0)" wait
+  _t wait_start_after_confirm "$(download_wait_decision 1 1 metered 1 0)" started
   # Run #92 degraded panel shot: pre-tap blue_top=2090,
   # panel blue_n=3551 blue_top=1584 dark_n=849, kb_locate
   # rc=1 (cluster height 76px, not keyboard-shaped).
@@ -454,6 +523,72 @@ dump_diag() { # $1 label
     grep -E "jevlocal:|strategist route=|strategist local|draft group=" | tail -40 | \
     while IFS= read -r line; do log "JEVLOCAL_DIAG $line"; done
   log "JEVLOCAL_DIAG_DUMP end ($1)"
+}
+# Wait for a download tap to start, confirming the metered
+# dialog with OK when it appears (run #94: both the phase-3
+# and phase-7 taps were blocked by it). Direct start (runs
+# #92/#93) never dumps UI: the dialog probe only runs after
+# a NEW refused diag line, which the product logs before
+# showing the dialog. Confirmation grants a fresh budget
+# (it is a new attemptModelDownload(allowMetered=true)).
+# Sets DL_WAIT_RESULT=started/refused/timeout and
+# METERED_CONFIRMED=0/1. Criteria unchanged: callers keep
+# their started / no_url-FAIL / refused-INCONCLUSIVE split.
+DL_WAIT_RESULT="timeout"
+METERED_CONFIRMED=0
+wait_download_start() { # $1 label $2 start-base $3 refused-base $4 budget-s
+  local label="$1" start_base="$2" refused_base="$3" budget="$4"
+  local waited=0 decision start_new refused_new reason dialog txt pre_refused
+  DL_WAIT_RESULT="timeout"; METERED_CONFIRMED=0
+  while [ "$waited" -lt "$budget" ]; do
+    start_new=0; refused_new=0; reason=""; dialog=0
+    [ "$(diag_count "jevlocal: download start shards=11")" -gt "$start_base" ] && start_new=1
+    if [ "$(diag_count "jevlocal: download refused reason=")" -gt "$refused_base" ]; then
+      refused_new=1
+      reason="$(refused_reason_of "$(diag_last "jevlocal: download refused reason=")")"
+    fi
+    if [ "$start_new" != "1" ] && [ "$refused_new" = "1" ] && \
+       [ "$reason" = "metered" ] && [ "$METERED_CONFIRMED" != "1" ]; then
+      dump_ui "${label}_metered_probe"
+      txt="$($UI all-text "$EV/${label}_metered_probe.xml" 2>/dev/null)"
+      dialog="$(metered_dialog_text_ok "$txt")"
+    fi
+    decision="$(download_wait_decision "$start_new" "$refused_new" \
+      "$reason" "$METERED_CONFIRMED" "$dialog")"
+    case "$decision" in
+      started)
+        DL_WAIT_RESULT="started"
+        log "jevlocal download wait ($label): started metered_confirmed=$METERED_CONFIRMED waited=${waited}s"
+        return 0 ;;
+      refused)
+        DL_WAIT_RESULT="refused"
+        log "jevlocal download wait ($label): refused reason=$reason metered_confirmed=$METERED_CONFIRMED waited=${waited}s"
+        return 0 ;;
+      confirm)
+        snap "${label}_metered_dialog"; shot_log "${label}_metered_dialog"
+        # Capture the refused count BEFORE tapping OK: the
+        # metered line stays in diag forever, and a fast
+        # post-OK refusal must not be baselined over.
+        pre_refused=$(diag_count "jevlocal: download refused reason=")
+        if find_tap "$EV/${label}_metered_probe.xml" "^OK$|^\u786e\u5b9a$"; then
+          METERED_CONFIRMED=1
+          refused_base="$pre_refused"
+          waited=0
+          log "jevlocal download wait ($label): metered dialog confirmed with OK (allowMetered=true), waiting again for download start"
+          sleep 2
+          continue
+        fi
+        log "jevlocal download wait ($label): metered dialog visible but OK not tappable, retrying"
+        ;;
+    esac
+    sleep 2; waited=$((waited + 2))
+  done
+  # Budget spent: one last start check before timeout.
+  if [ "$(diag_count "jevlocal: download start shards=11")" -gt "$start_base" ]; then
+    DL_WAIT_RESULT="started"
+  fi
+  log "jevlocal download wait ($label): result=$DL_WAIT_RESULT metered_confirmed=$METERED_CONFIRMED budget=${budget}s"
+  return 0
 }
 wait_kb() {
   local i fr h
@@ -941,12 +1076,7 @@ DL_REFUSED_BASE=$(diag_count "jevlocal: download refused reason=")
 DL_DONE_BASE=$(diag_count "jevlocal: download done")
 DL_STARTED=0
 if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_download; then
-  waited=0
-  while [ "$waited" -lt 30 ] && \
-        [ "$(diag_count "jevlocal: download start shards=11")" -le "$DL_START_BASE" ] && \
-        [ "$(diag_count "jevlocal: download refused reason=")" -le "$DL_REFUSED_BASE" ]; do
-    sleep 2; waited=$((waited + 2))
-  done
+  wait_download_start jevlocal_download "$DL_START_BASE" "$DL_REFUSED_BASE" 30
   if [ "$(diag_count "jevlocal: download start shards=11")" -gt "$DL_START_BASE" ]; then
     DL_STARTED=1
     waited=0
@@ -1206,12 +1336,7 @@ if [ "$FULL_MODE" = "1" ]; then
   done
   F_STARTED=0
   if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_download_full; then
-    waited=0
-    while [ "$waited" -lt 60 ] && \
-          [ "$(diag_count "jevlocal: download start shards=11")" -le "$F_START_BASE" ] && \
-          [ "$(diag_count "jevlocal: download refused reason=")" -le "$F_REFUSED_BASE" ]; do
-      sleep 2; waited=$((waited + 2))
-    done
+    wait_download_start jevlocalfull_download "$F_START_BASE" "$F_REFUSED_BASE" 60
     if [ "$(diag_count "jevlocal: download start shards=11")" -gt "$F_START_BASE" ]; then
       F_STARTED=1
       log "jevlocalfull download started: $(diag_last "jevlocal: download start shards=11")"
