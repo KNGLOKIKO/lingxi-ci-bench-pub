@@ -18,7 +18,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK userdict (spike118 candidate userdictmark) ==="
-EXPECT_VERSION="${USERDICT_EXPECT_VERSION:-3.32.149 (20270238)}"
+EXPECT_VERSION="${USERDICT_EXPECT_VERSION:-3.32.150 (20270239)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _userdict_on_exit() {
