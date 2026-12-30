@@ -12,7 +12,14 @@
 # ONLY with the spike150 package; sentinel flipped to
 # 3.32.150 (20270239) in that push round; on a 3.32.149 package
 # the download-start anchors do not exist and this script
-# is EXPECTED to FAIL/INCONCLUSIVE.
+# is EXPECTED to FAIL/INCONCLUSIVE. spike151 criteria below
+# (infer diag anchors + KV prefix-cache second request) are
+# prepared with the spike151 tree: push ONLY with the
+# spike151 package; sentinel flipped to 3.32.151 (20270240)
+# in that push round; on a 3.32.150 package the infer diag
+# suffix does not exist and full mode is EXPECTED to
+# FAIL/INCONCLUSIVE (run #95 shape: first token over the
+# product 30s tier, no rate anchors to attribute it).
 #
 # Criteria (anchors verified against product source):
 #  1. Default state: local-reply switch (keyboard_jev_local_
@@ -169,6 +176,55 @@
 #     oom/process_died/metered/cancelled = INCONCLUSIVE
 #     (x86 emulator load/infer speed unproven). The model
 #     is left READY (not deleted) at the end.
+#     spike151 diag anchors (source-verified verbatim):
+#     process diag "jevlocal: strategist stage=done gen=
+#     epoch= outLen= loadMs= inferMs=" + StrategistPerf.
+#     formatInferStats suffix "prefillMs= prefillTokS=
+#     ttftMs= decodeTokS= prefixCachedTokens=
+#     prefillTokensActual= threadsUsed=batch/decode"
+#     (ttftMs=-1 = no first token sampled); stage=failed
+#     carries the same suffix only when the engine outcome
+#     exists (early fail paths log stats=null, no suffix);
+#     warmup line "jevlocal: strategist stage=warmup epoch=
+#     ok= loadMs= reason= warmupPrefillMs= warmupReason="
+#     (dummy prefill timed apart, dummy failure never flips
+#     warmup ok). Product FIRST_TOKEN tier stays 30s; the
+#     bench functional tier is the rate anchor: prefillTokS
+#     >=10 on a >=100-token actual prefill (dual-AI consult
+#     2026-12-30; smaller suffixes are rate-noisy and only
+#     logged). First token still over 30s with anchors
+#     present = INCONCLUSIVE attributed by prefillTokS/
+#     threadsUsed (bench-slow vs product), never a fake
+#     PASS and never a FAIL for emulator speed alone.
+#     Missing anchors: stage=done without the suffix is a
+#     FAIL (the sentinel proves the 3.32.151 package and
+#     source always appends the suffix on done, so absence
+#     is a diag regression, not an old package); stage=
+#     failed without the suffix stays INCONCLUSIVE (early
+#     fail paths legitimately have no stats); no new
+#     warmup line stays INCONCLUSIVE (warmup not reached),
+#     a warmup ok=1 line without warmupPrefillMs is FAIL.
+#     KV prefix cache: after a first LOCAL done, a second
+#     same-fixture request is triggered by closing the
+#     panel (BACK) and re-tapping the AI toolbar WITHOUT
+#     force-stop (run_panel/open_fixture force-stops the
+#     package, which would kill the :strategist process
+#     and legitimately cold-clear the KV cache; the swap
+#     button has no bench tap precedent and the IME window
+#     has no uiautomator nodes). Second stage=done must
+#     show prefixCachedTokens>0 and prefillTokensActual
+#     below the first request's; cached=0 with loadMs=0
+#     (no reload) is a FAIL (cache not hitting on a near-
+#     identical prompt), cached=0 after a reload (loadMs>0,
+#     idle release is 120s) or any second-trigger failure
+#     is INCONCLUSIVE, never a whole-segment fake FAIL.
+#     Output equivalence (same input, greedy, cache on/off
+#     byte-identical) is NOT closed on this bench: panel
+#     candidate text is not in diag and the IME window has
+#     no nodes, so only prefixCachedTokens>0 + shrunken
+#     actual prefill are judged; the settled panel shot is
+#     for the adjudicator's eyeball only. Do not claim
+#     true equivalence from this check.
 # NOT covered: resume-after-kill, swap temperature
 # batches, arm64 device load/infer timing (bench is the
 # x86_64 twin; LOCAL timing here does not prove Vivo).
@@ -364,6 +420,79 @@ arrival_items_ok() { # $1 strategist arrival line -> 1/0
   fi
 }
 
+# ---- spike151 infer diag helpers (offline-testable) ----
+# Anchors verbatim from StrategistPerf.formatInferStats and
+# StrategistProcessService stage=done/failed/warmup lines.
+infer_field() { # $1 line $2 field -> integer value or empty
+  if [[ "$1" =~ (^|[[:space:]])$2=(-?[0-9]+)([[:space:]]|$) ]]; then
+    echo "${BASH_REMATCH[2]}"
+  else
+    echo ""
+  fi
+}
+infer_stats_ok() { # $1 stage=done/failed line -> 1/0
+  # All seven suffix anchors present and sane. threadsUsed
+  # is batch/decode and must be >=1/1: 0/0 is the unmeasured
+  # default (not_wired stats), not a real generation.
+  local v
+  for v in prefillMs prefillTokS decodeTokS \
+      prefixCachedTokens prefillTokensActual; do
+    case "$(infer_field "$1" "$v")" in
+      ''|*[!0-9]*) echo 0; return ;;
+    esac
+  done
+  v=$(infer_field "$1" ttftMs)
+  case "$v" in ''|*[!0-9-]*) echo 0; return ;; esac
+  [ "$v" -ge -1 ] || { echo 0; return; }
+  if [[ "$1" =~ threadsUsed=([0-9]+)/([0-9]+) ]]; then
+    [ "${BASH_REMATCH[1]}" -ge 1 ] && \
+      [ "${BASH_REMATCH[2]}" -ge 1 ] && echo 1 || echo 0
+  else
+    echo 0
+  fi
+}
+infer_rate_class() { # $1 stage line -> ok/slow/small/missing
+  # Bench functional tier (dual-AI consult 2026-12-30):
+  # prefillTokS>=10, judged only on a >=100-token actual
+  # prefill; a short cached suffix makes the rate noisy
+  # (small = anchors present, rate logged not gated).
+  local rate actual
+  [ "$(infer_stats_ok "$1")" = "1" ] || { echo missing; return; }
+  rate=$(infer_field "$1" prefillTokS)
+  actual=$(infer_field "$1" prefillTokensActual)
+  if [ "$actual" -lt 100 ]; then echo small; return; fi
+  [ "$rate" -ge 10 ] && echo ok || echo slow
+}
+warmup_diag_ok() { # $1 stage=warmup line -> 1/0
+  # ok=1 line must carry the dummy-prefill timing anchor.
+  case "$1" in
+    *"jevlocal: strategist stage=warmup "*" ok=1 "*) ;;
+    *) echo 0; return ;;
+  esac
+  case "$(infer_field "$1" warmupPrefillMs)" in
+    ''|*[!0-9]*) echo 0; return ;;
+  esac
+  case "$1" in *" warmupReason="*) echo 1 ;; *) echo 0 ;; esac
+}
+cache_class() {
+  # $1 cached2 $2 actual2 $3 actual1 $4 loadMs2
+  # -> ok/fail/inconc. Second near-identical request: a
+  # prefix hit with shrunken actual prefill proves reuse.
+  # cached=0 after a reload (loadMs2>0: idle release or
+  # process restart legitimately cold-clears KV) is
+  # inconclusive; cached=0 with the model resident
+  # (loadMs2=0) means the cache did not hit = FAIL.
+  # Non-numeric input (anchors unparsed) is inconclusive,
+  # never a fabricated verdict.
+  local a
+  for a in "$1" "$2" "$3" "$4"; do
+    case "$a" in ''|*[!0-9]*) echo inconc; return ;; esac
+  done
+  if [ "$1" -gt 0 ] && [ "$2" -lt "$3" ]; then echo ok; return; fi
+  if [ "$1" -eq 0 ] && [ "$4" -eq 0 ]; then echo fail; return; fi
+  echo inconc
+}
+
 money_page_kind() { # $1 = all-text of one dump -> vk/home/other
   # Direct page classification for the money-switch search.
   # lib is_settings_home must NOT be used here: it matches
@@ -473,6 +602,31 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t local_failed_timeout "$(local_failed_class "strategist local failed gen=1 reason=timeout")" inconc
   _t arrival_ok "$(arrival_items_ok "draft group=strategist arrived +12345ms items=2")" 1
   _t arrival_zero "$(arrival_items_ok "draft group=strategist arrived +12345ms items=0")" 0
+  # spike151 infer diag: stage=done shape verbatim from
+  # StrategistProcessService + formatInferStats suffix.
+  _sd="jevlocal: strategist stage=done gen=3 epoch=1 outLen=120 loadMs=0 inferMs=12400 prefillMs=2000 prefillTokS=48 ttftMs=2050 decodeTokS=10 prefixCachedTokens=400 prefillTokensActual=97 threadsUsed=4/3"
+  _t infer_stats_done_ok "$(infer_stats_ok "$_sd")" 1
+  _t infer_field_rate "$(infer_field "$_sd" prefillTokS)" 48
+  _t infer_field_ttft "$(infer_field "$_sd" ttftMs)" 2050
+  _t infer_field_absent "$(infer_field "$_sd" nosuchField)" ""
+  _t infer_stats_missing_suffix "$(infer_stats_ok "jevlocal: strategist stage=done gen=3 epoch=1 outLen=120 loadMs=0 inferMs=12400")" 0
+  _t infer_stats_threads_zero "$(infer_stats_ok "${_sd/threadsUsed=4\/3/threadsUsed=0/0}")" 0
+  _sf="jevlocal: strategist stage=failed gen=3 epoch=1 reason=cancelled loadMs=0 inferMs=40700 prefillMs=39000 prefillTokS=12 ttftMs=-1 decodeTokS=0 prefixCachedTokens=0 prefillTokensActual=497 threadsUsed=2/2"
+  _t infer_stats_failed_ttft_neg "$(infer_stats_ok "$_sf")" 1
+  _t infer_rate_ok "$(infer_rate_class "${_sd/prefillTokensActual=97/prefillTokensActual=497}")" ok
+  _t infer_rate_slow "$(infer_rate_class "${_sf/prefillTokS=12/prefillTokS=6}")" slow
+  _t infer_rate_floor_edge "$(infer_rate_class "${_sf/prefillTokS=12/prefillTokS=10}")" ok
+  _t infer_rate_small_suffix "$(infer_rate_class "$_sd")" small
+  _t infer_rate_missing "$(infer_rate_class "jevlocal: strategist stage=failed gen=3 reason=native loadMs=0 inferMs=0")" missing
+  _wu="jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason= warmupPrefillMs=812 warmupReason="
+  _t warmup_diag_ok "$(warmup_diag_ok "$_wu")" 1
+  _t warmup_diag_missing_ms "$(warmup_diag_ok "jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason=")" 0
+  _t warmup_diag_not_ok "$(warmup_diag_ok "${_wu/ok=1/ok=0}")" 0
+  _t cache_hit_shrunk "$(cache_class 400 97 497 0)" ok
+  _t cache_no_hit_resident "$(cache_class 0 497 497 0)" fail
+  _t cache_no_hit_reloaded "$(cache_class 0 497 497 553)" inconc
+  _t cache_hit_not_shrunk "$(cache_class 10 497 497 0)" inconc
+  _t cache_unparsed "$(cache_class "" 97 497 0)" inconc
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -483,8 +637,8 @@ FULL_MODE="${JEVLOCAL_FULL:-0}"
 CHECK_NAME="jevlocal"
 [ "$FULL_MODE" = "1" ] && CHECK_NAME="jevlocalfull"
 log "=== CHECK $CHECK_NAME (spike149 item 9 local strategist, full=$FULL_MODE) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.150 (20270239)}"
-log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike149 package, old package expected FAIL/INCONCLUSIVE)"
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.151 (20270240)}"
+log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike151 package, old package expected FAIL/INCONCLUSIVE)"
 log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
 log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
 VERDICT_DONE=0
@@ -1319,8 +1473,10 @@ log "jevlocal local switch restored after=$FS_CHECKED_AFTER"
 # so the full fetch cannot disturb their order. The model
 # is left READY afterwards (no delete cleanup).
 FULL_DL_OK=0; FULL_READY_OK=0; FULL_ROUTE_OK=0; FULL_GEN_OK=0
+FULL_WARMUP_OK=0; FULL_INFER_OK=0; FULL_CACHE_OK=0
 FULL_DL_FLAG="na"; FULL_READY_FLAG="na"
 FULL_ROUTE_FLAG="na"; FULL_GEN_FLAG="na"
+FULL_WARMUP_FLAG="na"; FULL_INFER_FLAG="na"; FULL_CACHE_FLAG="na"
 if [ "$FULL_MODE" = "1" ]; then
   log "jevlocalfull: full 986 MB download + LOCAL generation segment starting"
   F_START_BASE=$(diag_count "jevlocal: download start shards=11")
@@ -1419,6 +1575,10 @@ if [ "$FULL_MODE" = "1" ]; then
       F_ARRIVAL_BASE=$(diag_count "draft group=strategist arrived")
       F_LOCAL_DONE_BASE=$(diag_count "strategist local done")
       F_LOCAL_FAILED_BASE=$(diag_count "strategist local failed")
+      F_WARMUP_BASE=$(diag_count "jevlocal: strategist stage=warmup")
+      F_STAGE_DONE_BASE=$(diag_count "jevlocal: strategist stage=done")
+      F_STAGE_FAILED_BASE=$(diag_count "jevlocal: strategist stage=failed")
+      F_FT_TIMEOUT_BASE=$(diag_count "jevlocal: strategist stage=timeout tier=first_token")
       run_panel local LOCAL; rc=$?
       if [ "$rc" = "0" ]; then
         case "$PANEL_ROUTE_LINE" in
@@ -1471,6 +1631,175 @@ if [ "$FULL_MODE" = "1" ]; then
           add_inconc "full-local-done-timeout-240s"
           dump_diag full_local_timeout
         fi
+        # spike151 warmup diag: plugin init after the
+        # force-stop in open_fixture warm-ups when the local
+        # switch is on and the model is READY. No new line =
+        # not reached (INCONCLUSIVE); ok=1 without the
+        # warmupPrefillMs anchor = diag regression (FAIL,
+        # sentinel proves the 3.32.151 package).
+        if [ "$(diag_count "jevlocal: strategist stage=warmup")" -gt "$F_WARMUP_BASE" ]; then
+          F_WARMUP_LINE=$(diag_last "jevlocal: strategist stage=warmup")
+          log "jevlocalfull warmup line: $F_WARMUP_LINE"
+          if [ "$(warmup_diag_ok "$F_WARMUP_LINE")" = "1" ]; then
+            FULL_WARMUP_OK=1
+          else
+            case "$F_WARMUP_LINE" in
+              *" ok=1 "*) add_fail "full-warmup-diag-anchor-missing" ;;
+              *) add_inconc "full-warmup-not-ok" ;;
+            esac
+          fi
+        else
+          add_inconc "full-warmup-not-reached"
+        fi
+        # spike151 infer diag anchors. The process stage
+        # line can lag the panel local-failed line (first-
+        # token timeout cancels native prefill, run #95
+        # infer ran 40.7s), so wait bounded for it.
+        waited=0
+        while [ "$waited" -lt 60 ] && \
+              [ "$(diag_count "jevlocal: strategist stage=done")" -le "$F_STAGE_DONE_BASE" ] && \
+              [ "$(diag_count "jevlocal: strategist stage=failed")" -le "$F_STAGE_FAILED_BASE" ]; do
+          sleep 5; waited=$((waited + 5))
+        done
+        F_STAGE_LINE=""; F_STAGE_KIND=""
+        if [ "$(diag_count "jevlocal: strategist stage=done")" -gt "$F_STAGE_DONE_BASE" ]; then
+          F_STAGE_KIND="done"
+          F_STAGE_LINE=$(diag_last "jevlocal: strategist stage=done")
+        elif [ "$(diag_count "jevlocal: strategist stage=failed")" -gt "$F_STAGE_FAILED_BASE" ]; then
+          F_STAGE_KIND="failed"
+          F_STAGE_LINE=$(diag_last "jevlocal: strategist stage=failed")
+        fi
+        F_FT_TIMEOUT_NEW=0
+        [ "$(diag_count "jevlocal: strategist stage=timeout tier=first_token")" -gt "$F_FT_TIMEOUT_BASE" ] && F_FT_TIMEOUT_NEW=1
+        log "jevlocalfull infer stage kind=${F_STAGE_KIND:-none} first_token_timeout_new=$F_FT_TIMEOUT_NEW line=[$F_STAGE_LINE]"
+        F_ACTUAL1=""
+        if [ "$F_STAGE_KIND" = "done" ]; then
+          if [ "$(infer_stats_ok "$F_STAGE_LINE")" = "1" ]; then
+            FULL_INFER_OK=1
+            F_ACTUAL1=$(infer_field "$F_STAGE_LINE" prefillTokensActual)
+            F_RATE_CLASS=$(infer_rate_class "$F_STAGE_LINE")
+            log "jevlocalfull infer diag prefillTokS=$(infer_field "$F_STAGE_LINE" prefillTokS) ttftMs=$(infer_field "$F_STAGE_LINE" ttftMs) decodeTokS=$(infer_field "$F_STAGE_LINE" decodeTokS) prefixCachedTokens=$(infer_field "$F_STAGE_LINE" prefixCachedTokens) prefillTokensActual=$F_ACTUAL1 threadsUsed=$(printf '%s' "$F_STAGE_LINE" | sed -n 's/.*threadsUsed=\([0-9]*\/[0-9]*\).*/\1/p') rate_class=$F_RATE_CLASS (bench functional tier prefillTokS>=10 on >=100-token prefill; product first-token tier stays 30s)"
+            if [ "$F_RATE_CLASS" = "slow" ]; then
+              # Generation finished but under the consult
+              # rate floor: bench-slow attribution, not a
+              # product FAIL and not a fake PASS.
+              add_inconc "full-prefill-rate-below-floor-bench"
+            fi
+          else
+            # stage=done always appends formatInferStats in
+            # spike151 source; absence on the sentinel-
+            # proven package is a diag regression.
+            add_fail "full-infer-diag-anchors-missing"
+          fi
+        elif [ "$F_STAGE_KIND" = "failed" ]; then
+          if [ "$(infer_stats_ok "$F_STAGE_LINE")" = "1" ]; then
+            FULL_INFER_OK=1
+            F_ACTUAL1=$(infer_field "$F_STAGE_LINE" prefillTokensActual)
+            log "jevlocalfull infer diag (failed) prefillTokS=$(infer_field "$F_STAGE_LINE" prefillTokS) ttftMs=$(infer_field "$F_STAGE_LINE" ttftMs) prefixCachedTokens=$(infer_field "$F_STAGE_LINE" prefixCachedTokens) prefillTokensActual=$F_ACTUAL1 threadsUsed=$(printf '%s' "$F_STAGE_LINE" | sed -n 's/.*threadsUsed=\([0-9]*\/[0-9]*\).*/\1/p') rate_class=$(infer_rate_class "$F_STAGE_LINE") first_token_timeout_new=$F_FT_TIMEOUT_NEW (rate/threads attribute bench-slow vs product; generation verdict already recorded above)"
+          else
+            # Early fail paths log stats=null legitimately.
+            add_inconc "full-infer-diag-not-reached"
+          fi
+        elif [ "$(diag_count "strategist local done")" -gt "$F_LOCAL_DONE_BASE" ]; then
+          add_fail "full-infer-diag-anchors-missing"
+        else
+          add_inconc "full-infer-diag-not-reached"
+        fi
+        # spike151 KV prefix cache: second same-fixture
+        # request WITHOUT force-stop (run_panel would kill
+        # the :strategist process and cold-clear KV; swap
+        # button has no bench tap precedent). Close panel
+        # with BACK, recover keyboard, re-tap AI toolbar.
+        # Any trigger failure = INCONCLUSIVE, never a
+        # whole-segment fake FAIL. Output equivalence is
+        # NOT judged here (candidate text is not in diag,
+        # IME window has no nodes): only cached>0 plus
+        # shrunken actual prefill.
+        if [ "$FULL_GEN_OK" = "1" ] && [ "$FULL_INFER_OK" = "1" ]; then
+          F2_ROUTE_BASE=$(diag_count "strategist route=")
+          F2_LOCAL_DONE_BASE=$(diag_count "strategist local done")
+          F2_LOCAL_FAILED_BASE=$(diag_count "strategist local failed")
+          F2_STAGE_DONE_BASE=$(diag_count "jevlocal: strategist stage=done")
+          adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1
+          sleep 3
+          snap jevlocalfull_panel_closed; shot_log jevlocalfull_panel_closed
+          kb=0
+          for i in 1 2 3 4 5; do
+            snap "jevlocalfull_kbprobe_cache_$i"
+            if kb_visible_shot "jevlocalfull_kbprobe_cache_$i"; then kb=1; break; fi
+            focus_fixture_input "cache_$i"
+          done
+          if [ "$kb" != "1" ]; then
+            add_inconc "full-cache-keyboard-not-recovered"
+          else
+            consent_pregrant "jevlocalfull_cache"
+            tap_toolbar_pm "$SW" "$SH" 750 "jevlocalfull AI toolbar cache" "jevlocalfull_cache_toolbar_probe" || \
+              log "jevlocalfull cache toolbar tap unverified - waiting for route diag anyway"
+            waited=0
+            while [ "$waited" -lt 90 ] && \
+                  [ "$(diag_count "strategist route=")" -le "$F2_ROUTE_BASE" ]; do
+              dump_ui "jevlocalfull_cache_consent"
+              if find_tap "$EV/jevlocalfull_cache_consent.xml" "^Start now$|^\u5f00\u59cb$"; then
+                log "jevlocalfull cache consent approved at ${waited}s"
+              fi
+              sleep 5; waited=$((waited + 5))
+            done
+            F2_ROUTE_LINE=""
+            [ "$(diag_count "strategist route=")" -gt "$F2_ROUTE_BASE" ] && \
+              F2_ROUTE_LINE=$(diag_last "strategist route=")
+            log "jevlocalfull cache second route line: [$F2_ROUTE_LINE] waited=${waited}s"
+            case "$F2_ROUTE_LINE" in
+              *"strategist route=LOCAL state=READY swap="*)
+                waited=0
+                while [ "$waited" -lt 240 ] && \
+                      [ "$(diag_count "strategist local done")" -le "$F2_LOCAL_DONE_BASE" ] && \
+                      [ "$(diag_count "strategist local failed")" -le "$F2_LOCAL_FAILED_BASE" ]; do
+                  sleep 5; waited=$((waited + 5))
+                done
+                snap jevlocalfull_panel_cache_settled
+                shot_log jevlocalfull_panel_cache_settled
+                if [ "$(diag_count "strategist local done")" -gt "$F2_LOCAL_DONE_BASE" ]; then
+                  F2_LOCAL_LINE=$(diag_last "strategist local done")
+                  waited=0
+                  while [ "$waited" -lt 60 ] && \
+                        [ "$(diag_count "jevlocal: strategist stage=done")" -le "$F2_STAGE_DONE_BASE" ]; do
+                    sleep 5; waited=$((waited + 5))
+                  done
+                  if [ "$(diag_count "jevlocal: strategist stage=done")" -gt "$F2_STAGE_DONE_BASE" ]; then
+                    F2_STAGE_LINE=$(diag_last "jevlocal: strategist stage=done")
+                    log "jevlocalfull cache second local done: $F2_LOCAL_LINE class=$(local_done_class "$F2_LOCAL_LINE")"
+                    log "jevlocalfull cache second stage line: $F2_STAGE_LINE"
+                    if [ "$(infer_stats_ok "$F2_STAGE_LINE")" != "1" ]; then
+                      add_fail "full-infer-diag-anchors-missing"
+                    else
+                      F2_CACHED=$(infer_field "$F2_STAGE_LINE" prefixCachedTokens)
+                      F2_ACTUAL=$(infer_field "$F2_STAGE_LINE" prefillTokensActual)
+                      F2_LOADMS=$(infer_field "$F2_STAGE_LINE" loadMs)
+                      F2_CACHE_CLASS=$(cache_class "$F2_CACHED" "$F2_ACTUAL" "$F_ACTUAL1" "$F2_LOADMS")
+                      log "jevlocalfull cache judged cached2=$F2_CACHED actual2=$F2_ACTUAL actual1=$F_ACTUAL1 loadMs2=$F2_LOADMS class=$F2_CACHE_CLASS (true output equivalence NOT closed on bench: candidate text not in diag, IME window has no nodes; settled shot is eyeball-only)"
+                      case "$F2_CACHE_CLASS" in
+                        ok) FULL_CACHE_OK=1 ;;
+                        fail) add_fail "full-cache-no-prefix-hit" ;;
+                        *) add_inconc "full-cache-inconclusive" ;;
+                      esac
+                    fi
+                  else
+                    add_inconc "full-cache-second-stage-not-seen"
+                  fi
+                elif [ "$(diag_count "strategist local failed")" -gt "$F2_LOCAL_FAILED_BASE" ]; then
+                  log "jevlocalfull cache second local failed: $(diag_last "strategist local failed")"
+                  add_inconc "full-cache-second-generation-failed"
+                else
+                  add_inconc "full-cache-second-timeout-240s"
+                  dump_diag full_cache_timeout
+                fi
+                ;;
+              *) add_inconc "full-cache-second-not-reached" ;;
+            esac
+          fi
+        else
+          log "jevlocalfull cache segment not attempted (first generation/diag not proven gen=$FULL_GEN_OK infer_diag=$FULL_INFER_OK); cache unproven, verdict already recorded above"
+        fi
       elif [ "$rc" = "3" ]; then
         add_fail "full-panel-route-not-local"
         log "jevlocalfull wrong route line: $PANEL_ROUTE_LINE"
@@ -1486,6 +1815,9 @@ if [ "$FULL_MODE" = "1" ]; then
   fi
   FULL_ROUTE_FLAG="$FULL_ROUTE_OK"
   FULL_GEN_FLAG="$FULL_GEN_OK"
+  FULL_WARMUP_FLAG="$FULL_WARMUP_OK"
+  FULL_INFER_FLAG="$FULL_INFER_OK"
+  FULL_CACHE_FLAG="$FULL_CACHE_OK"
 fi
 
 # ---------- phase 8: privacy + sentinel + verdict ----------
@@ -1503,14 +1835,16 @@ SENTINEL_OK=0
 dump_diag final
 LOCAL_GEN_FLAG="not_covered"
 [ "$FULL_MODE" = "1" ] && LOCAL_GEN_FLAG="$FULL_GEN_OK"
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG local_gen=$LOCAL_GEN_FLAG"
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG full_warmup_diag=$FULL_WARMUP_FLAG full_infer_diag=$FULL_INFER_FLAG full_cache=$FULL_CACHE_FLAG local_gen=$LOCAL_GEN_FLAG"
 log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
 FULL_PASS_OK=1
 if [ "$FULL_MODE" = "1" ]; then
   FULL_PASS_OK=0
   if [ "$FULL_DL_OK" = "1" ] && [ "$FULL_READY_OK" = "1" ] && \
-     [ "$FULL_ROUTE_OK" = "1" ] && [ "$FULL_GEN_OK" = "1" ]; then
+     [ "$FULL_ROUTE_OK" = "1" ] && [ "$FULL_GEN_OK" = "1" ] && \
+     [ "$FULL_WARMUP_OK" = "1" ] && [ "$FULL_INFER_OK" = "1" ] && \
+     [ "$FULL_CACHE_OK" = "1" ]; then
     FULL_PASS_OK=1
   fi
 fi
@@ -1525,7 +1859,7 @@ elif [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && \
    [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ] && \
    [ "$FULL_PASS_OK" = "1" ]; then
   if [ "$FULL_MODE" = "1" ]; then
-    log "VERDICT $CHECK_NAME: PASS (default+degraded criteria plus full 986 MB shard download/assembly/whole-file sha/install READY and route=LOCAL true generation items>=1 fallback=0; adjudicator eyeballs panel shots for local-source header label and settings Ready shot; x86 twin timing does not prove arm64 device)"
+    log "VERDICT $CHECK_NAME: PASS (default+degraded criteria plus full 986 MB shard download/assembly/whole-file sha/install READY, route=LOCAL true generation items>=1 fallback=0, spike151 warmup/infer diag anchors with prefill rate tier, and KV prefix-cache hit on second same-fixture request; true output equivalence NOT closed on bench; adjudicator eyeballs panel shots for local-source header label and settings Ready shot; x86 twin timing does not prove arm64 device)"
   else
     log "VERDICT $CHECK_NAME: PASS (default cloud route, degraded note route+items0, settings rows/download start+cancel/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; full 986 MB download/install + LOCAL true generation NOT covered, run jevlocalfull)"
   fi
