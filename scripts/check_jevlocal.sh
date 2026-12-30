@@ -41,6 +41,27 @@
 #     (draftAndRank includeStrategist=false is code-only), so
 #     this is anchored by route=DEGRADED + items=0 + note/
 #     label on the shot; the counter gap is stated, not faked.
+#     Run #92 tap race: the first toolbar tap DID open the
+#     degraded panel (route=DEGRADED + strategist items=0 +
+#     persona items=2 in diag), but lib tap_toolbar_pm shot
+#     immediately, still saw the keyboard, judged
+#     NO_TRANSITION, then its attempt-2 measures all read
+#     the open panel (blue_n=3551 blue_top=1584) as invalid
+#     and it skipped the second tap; run_panel returned
+#     not-reached without waiting for diag or snapping the
+#     panel. run_panel now treats an unverified tap as
+#     "maybe open": it waits (90s) for a NEW route diag line
+#     since the pre-tap baseline, snaps the panel twice
+#     (route+8s, +14s), and only then accepts the round if
+#     a panel shot corroborates (panel_shot_corroborates:
+#     shot has content and the keyboard blue key is gone or
+#     shifted >200px vs pre-tap). No new route line, or a
+#     shot still showing the plain keyboard, stays
+#     INCONCLUSIVE not-reached -- never a fake PASS, and
+#     the route/items0 criteria above are unchanged. The
+#     degraded items=0 flag additionally requires a NEW
+#     strategist arrival since phase 6 baseline, so a stale
+#     arrival line can neither pass nor fail the round.
 #  3. Settings rows jev_local_model_status/_download/_delete
 #     (KeyboardSettingsFragment.kt): status summary states
 #     not-downloaded + about 986 MB (MODEL_BYTES=986054848,
@@ -147,6 +168,27 @@ degraded_line_ok() { # $1 = diag line -> 1/0 (current state)
     *) echo 0 ;;
   esac
 }
+panel_shot_corroborates() {
+  # $1 pre-tap blue_top $2 panel-shot blue_top $3 kb_locate rc
+  # (0 = keyboard blue key located as keyboard) $4 blue_n
+  # $5 dark_n -> 1/0. Run #92 recovery corroboration: the
+  # panel shot must have real content (blue cluster or dark
+  # texture; a blank/black shot corroborates nothing) AND
+  # must not still show the plain keyboard (blue key gone,
+  # or its top shifted >200px from pre-tap, the same shift
+  # lib tap_toolbar_pm accepts as a panel transition).
+  local pre="$1" post="$2" rc="$3" blue="$4" dark="$5" d
+  case "$blue" in ''|*[!0-9]*) blue=0 ;; esac
+  case "$dark" in ''|*[!0-9]*) dark=0 ;; esac
+  if [ "$blue" -lt 800 ] && [ "$dark" -lt 200 ]; then
+    echo 0; return
+  fi
+  if [ "$rc" != "0" ]; then echo 1; return; fi
+  case "$pre" in ''|*[!0-9-]*) echo 0; return ;; esac
+  case "$post" in ''|*[!0-9-]*) echo 0; return ;; esac
+  d=$((post - pre)); [ "$d" -lt 0 ] && d=$((-d))
+  if [ "$d" -gt 200 ]; then echo 1; else echo 0; fi
+}
 privacy_leak_in() { # $1 = diag text -> leaking needle or empty
   local n
   for n in synthetic nihao "$CANARY_FIXTURE_1" "$CANARY_FIXTURE_2"; do
@@ -230,6 +272,17 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t dl_no_start "$(download_outcome_ok "jevlocal: download refused reason=metered" "jevlocal: shard start index=0" "jevlocal: download done reason=cancelled")" 0
   _t dl_network "$(download_outcome_ok "jevlocal: download start shards=11" "jevlocal: shard start index=0" "jevlocal: download done reason=network")" 0
   _t dl_no_shard "$(download_outcome_ok "jevlocal: download start shards=11" "" "jevlocal: download done reason=cancelled")" 0
+  # Run #92 degraded panel shot: pre-tap blue_top=2090,
+  # panel blue_n=3551 blue_top=1584 dark_n=849, kb_locate
+  # rc=1 (cluster height 76px, not keyboard-shaped).
+  _t panel_run92 "$(panel_shot_corroborates 2090 1584 1 3551 849)" 1
+  _t panel_still_kb "$(panel_shot_corroborates 2090 2090 0 4668 902)" 0
+  _t panel_kb_small_shift "$(panel_shot_corroborates 2090 2000 0 4668 902)" 0
+  _t panel_kb_big_shift "$(panel_shot_corroborates 2090 1800 0 4668 902)" 1
+  _t panel_blank_shot "$(panel_shot_corroborates 2090 0 1 0 0)" 0
+  _t panel_dark_only "$(panel_shot_corroborates 2090 0 1 0 500)" 1
+  _t panel_no_pre_top "$(panel_shot_corroborates "" "" 1 3551 849)" 1
+  _t panel_kb_no_tops "$(panel_shot_corroborates "" "" 0 4668 902)" 0
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -604,6 +657,8 @@ PANEL_ROUTE_LINE=""
 run_panel() {
   local label="$1" expect="$2"
   local base_route base_items0 base_local waited=0
+  local pre_tap_top="" tap_verified=1 route_deadline=150
+  local kb_rc corroborated
   base_route=$(diag_count "strategist route=")
   base_items0=$(diag_count "draft group=strategist arrived")
   base_local=$(diag_count "strategist local done")
@@ -621,11 +676,20 @@ run_panel() {
   fi
   consent_pregrant "jevlocal_$label"
   snap "jevlocal_fixture_$label"; shot_log "jevlocal_fixture_$label"
+  pre_tap_top="${KB_LOC_TOP:-}"
+  log "jevlocal panel $label pre-tap blue_top=${pre_tap_top:-none} base_route=$base_route"
   if ! tap_toolbar_pm "$SW" "$SH" 750 "jevlocal AI toolbar $label" "jevlocal_toolbar_probe_$label"; then
-    log "jevlocal panel $label: AI toolbar tap skipped (unstable keyboard)"
-    return 2
+    # Run #92: an unverified tap may already have opened the
+    # panel (immediate shot still keyboard -> NO_TRANSITION,
+    # later measures read the open panel as invalid). Do not
+    # abandon the round here and do not tap again blindly:
+    # wait for a NEW route diag line, then require panel
+    # shot corroboration below. If the tap truly missed, no
+    # route line appears and the round stays not-reached.
+    tap_verified=0; route_deadline=90
+    log "jevlocal panel $label: AI toolbar tap unverified - delayed diag+shot recheck up to ${route_deadline}s (run92 recovery; no second blind tap)"
   fi
-  while [ "$waited" -lt 150 ]; do
+  while [ "$waited" -lt "$route_deadline" ]; do
     if [ "$(diag_count "strategist route=")" -gt "$base_route" ]; then
       PANEL_ROUTE_LINE=$(diag_last "strategist route=")
       log "jevlocal panel $label route line: $PANEL_ROUTE_LINE"
@@ -634,6 +698,30 @@ run_panel() {
       sleep 6
       snap "jevlocal_panel_${label}_settled"; shot_log "jevlocal_panel_${label}_settled"
       log "jevlocal panel $label strategist arrivals base=$base_items0 now=$(diag_count "draft group=strategist arrived") last=[$(diag_last "draft group=strategist arrived")] local_done base=$base_local now=$(diag_count "strategist local done")"
+      if [ "$tap_verified" != "1" ]; then
+        # Recovery corroboration: diag route alone does not
+        # pass the round; a panel shot (first, else settled
+        # re-shot 6s later) must show the panel replaced the
+        # keyboard. Still-keyboard shots -> not-reached.
+        corroborated=0
+        kb_locate_shot "jevlocal_panel_$label" "$SH"; kb_rc=$?
+        log "jevlocal panel $label recovery shot1 kb_rc=$kb_rc blue_n=${KB_LOC_N:-} blue_top=${KB_LOC_TOP:-} dark_n=${KB_LOC_DARK:-} pre_tap_top=${pre_tap_top:-none}"
+        if [ "$(panel_shot_corroborates "$pre_tap_top" "${KB_LOC_TOP:-}" "$kb_rc" "${KB_LOC_N:-}" "${KB_LOC_DARK:-}")" = "1" ]; then
+          corroborated=1
+        else
+          kb_locate_shot "jevlocal_panel_${label}_settled" "$SH"; kb_rc=$?
+          log "jevlocal panel $label recovery shot2 kb_rc=$kb_rc blue_n=${KB_LOC_N:-} blue_top=${KB_LOC_TOP:-} dark_n=${KB_LOC_DARK:-} pre_tap_top=${pre_tap_top:-none}"
+          if [ "$(panel_shot_corroborates "$pre_tap_top" "${KB_LOC_TOP:-}" "$kb_rc" "${KB_LOC_N:-}" "${KB_LOC_DARK:-}")" = "1" ]; then
+            corroborated=1
+          fi
+        fi
+        if [ "$corroborated" != "1" ]; then
+          log "jevlocal panel $label: route diag seen after unverified tap but panel shots still show plain keyboard - not corroborated, not-reached"
+          dump_diag "panel_${label}_uncorroborated"
+          return 2
+        fi
+        log "jevlocal panel $label: unverified tap recovered - new route diag + panel shot corroborate panel open"
+      fi
       if [ "$(route_line_ok "$PANEL_ROUTE_LINE" "$expect")" = "1" ]; then
         return 0
       fi
@@ -648,7 +736,7 @@ run_panel() {
     sleep 5; waited=$((waited + 5))
   done
   snap "jevlocal_panel_${label}_timeout"; shot_log "jevlocal_panel_${label}_timeout"
-  log "jevlocal panel $label: no route line in 150s (judge/vision/cloud never reached drafting, or AI tap missed)"
+  log "jevlocal panel $label: no new route line in ${route_deadline}s tap_verified=$tap_verified (judge/vision/cloud never reached drafting, or AI tap missed)"
   dump_diag "panel_${label}_timeout"
   return 2
 }
@@ -944,11 +1032,19 @@ if [ "$LOCAL_ON_OK" = "1" ]; then
       add_fail "panel-degraded-state-not-not-downloaded"
     fi
     last_arrival=$(diag_last "draft group=strategist arrived")
-    case "$last_arrival" in
-      *"items=0"*) DEGRADED_ITEMS0_OK=1 ;;
-      *) add_fail "degraded-strategist-items-not-0" ;;
-    esac
-    log "jevlocal degraded arrival: $last_arrival (zero-cloud anchor: route+items0+shot note/label; no per-group cloud counter in diag)"
+    arrival_now=$(diag_count "draft group=strategist arrived")
+    if [ "$arrival_now" -le "$ITEMS0_BASE" ]; then
+      # No NEW strategist arrival this round: a stale line
+      # (e.g. default panel items=2) must neither pass nor
+      # fail degraded items0.
+      add_inconc "degraded-arrival-not-seen"
+    else
+      case "$last_arrival" in
+        *"items=0"*) DEGRADED_ITEMS0_OK=1 ;;
+        *) add_fail "degraded-strategist-items-not-0" ;;
+      esac
+    fi
+    log "jevlocal degraded arrival: $last_arrival arrivals base=$ITEMS0_BASE now=$arrival_now (zero-cloud anchor: route+items0+shot note/label; no per-group cloud counter in diag)"
   elif [ "$rc" = "3" ]; then
     add_fail "panel-degraded-route-wrong"
   else
