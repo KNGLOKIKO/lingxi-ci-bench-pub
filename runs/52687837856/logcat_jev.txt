@@ -1,0 +1,227 @@
+12-30 05:38:28.926  4854  4854 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-30 05:38:28.928  4854  6811 I [jev-http]: [JevPlugin] ppocr warmup state=NOT_DOWNLOADED
+12-30 05:42:31.635  8846  8846 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-30 05:42:31.683  8846  9120 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-30 05:42:40.275  8846  8846 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-30 05:42:40.276  8846  8846 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798609420276 stage=正在捕获 captureArrived=false
+12-30 05:42:40.277  8846  8846 I [main]  : [JevPlugin] panel attach gen=1 viewHash=176874119
+12-30 05:42:40.277  8846  9321 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=4
+12-30 05:42:40.278  8846  9321 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=3ms
+12-30 05:42:40.282  8846  8846 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:42:43.154  8846  9322 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=2879ms
+12-30 05:42:43.155  8846  9322 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=129352
+12-30 05:42:43.157  8846  9322 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-30 05:42:43.157  8846  9322 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798609423157 stage=正在读取聊天 captureArrived=true
+12-30 05:42:43.195  8846  8846 I [main]  : [JevPlugin] panel attach gen=1 viewHash=176874119
+12-30 05:42:43.201  8846  9321 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=14.4% dark=1.1% mean=228.3 stddev=31.6 blank=false
+12-30 05:42:43.231  8846  9321 I [jev-flow]: [JevPlugin] frame: 1080x1436
+12-30 05:42:43.232  8846  9321 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=2957ms
+12-30 05:42:43.396  8846  8846 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:42:43.511  8846  8846 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:42:43.519  8846  8846 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:42:44.656  8846  9321 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=18 chars=64 msgs=10
+12-30 05:42:44.657  8846  9321 I [jev-flow]: [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[22,34,127,193,196,276,343,403,408,470,526,655,662,725,801,854,931,936] confAvg=794
+12-30 05:42:44.669  8846  9321 I [jev-flow]: [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=10 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:42:44.669  8846  9321 I [jev-flow]: [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=1423 guardMs=12 totalMs=1437
+12-30 05:42:44.845  8846  9321 I [jev-flow]: [JevPlugin] ocr(ppocr title): present len=1
+12-30 05:42:44.846  8846  9321 I [jev-flow]: [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=10 chars=64 types=1 -> vision
+12-30 05:42:44.853  8846  9120 I [jev-http]: vision upload: bytes=77992 dims=1080x1436 q=80 src=1080x1436
+12-30 05:42:44.853  8846  9120 I [jev-http]: [JevPlugin] vision upload: bytes=77992 dims=1080x1436 q=80 src=1080x1436
+12-30 05:42:44.853  8846  9120 I [jev-http]: [JevPlugin] stage: vision request sent t=4578ms
+12-30 05:42:47.030  8846  9120 I [jev-http]: vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+12-30 05:42:47.030  8846  9120 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+12-30 05:42:47.050  8846  9120 I [jev-http]: vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+12-30 05:42:47.050  8846  9120 I [jev-http]: [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+12-30 05:42:47.052  8846  9120 I [jev-http]: vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:42:47.052  8846  9120 I [jev-http]: [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:42:48.836  8846  9120 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3983
+12-30 05:42:48.836  8846  9120 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3983
+12-30 05:42:54.006  8846  9120 I [jev-http]: vision completeness: declared=9 parsed=9 marker=1 tail=0 head=1 trigger=head action=retry-keep retry_msgs=5 retry_typed=4 merge_appended=0 merge_prepended=0 crop=0x0 headcrop=1620x1183 retry_channel=0 retry_ms=5168 retry_err=-
+12-30 05:42:54.006  8846  9120 I [jev-http]: [JevPlugin] vision completeness: declared=9 parsed=9 marker=1 tail=0 head=1 trigger=head action=retry-keep retry_msgs=5 retry_typed=4 merge_appended=0 merge_prepended=0 crop=0x0 headcrop=1620x1183 retry_channel=0 retry_ms=5168 retry_err=-
+12-30 05:42:54.007  8846  9120 I [jev-http]: [JevPlugin] ocr(vision): msgs=9 title=present t=13732ms
+12-30 05:42:54.015  8846  9120 I [jev-http]: [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=9 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:42:54.019  8846  9120 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=9162 source=vision
+12-30 05:42:54.019  8846  9120 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=9162 source=vision
+12-30 05:42:54.020  8846  9321 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=86 msgs=9 other=6 latest=other
+12-30 05:42:54.020  8846  9321 I [jev-flow]: [JevPlugin] ocr(ppocr): vision-compare localMsgs=10 visionMsgs=9 localTypes=1 visionTypes=8 pick=vision
+12-30 05:42:54.020  8846  9321 I [jev-flow]: [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798609434020 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+12-30 05:42:54.022  8846  9321 I [jev-flow]: dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-30 05:42:54.022  8846  9321 I [jev-flow]: [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+12-30 05:42:54.022  8846  9321 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,system=1,text=2,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-30 05:42:54.022  8846  9321 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,system=1,text=2,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-30 05:42:54.022  8846  9321 I [jev-flow]: [JevPlugin] attribution: msgs=9 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=9
+12-30 05:42:54.023  8846  9321 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:42:54.023  8846  9321 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:42:54.024  8846  9321 I [jev-flow]: [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+12-30 05:42:54.024  8846  9321 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:42:54.024  8846  9321 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:42:54.025  8846  9321 I [jev-flow]: [JevPlugin] stage: judge request sent t=13750ms
+12-30 05:42:54.810  8846  9120 I [jev-http]: [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=785
+12-30 05:42:54.811  8846  9321 I [jev-flow]: [JevPlugin] judge done: error=false intent=request_action danger=1.4 latencyMs=785 t=14536ms
+12-30 05:42:54.811  8846  9321 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=786 provider=jev source=judge
+12-30 05:42:54.811  8846  9321 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=786 provider=jev source=judge
+12-30 05:42:54.811  8846  9321 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=9
+12-30 05:42:55.277  8846  9320 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+12-30 05:42:56.156  8846  9442 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1344
+12-30 05:42:56.156  8846  9442 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1344 group=persona
+12-30 05:42:56.156  8846  9442 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1344 group=persona
+12-30 05:42:56.157  8846  9442 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-30 05:42:56.157  8846  9442 I [jev-draft]: [JevPlugin] draft group=persona arrived +2133ms items=2
+12-30 05:43:00.120  8846  9443 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5308
+12-30 05:43:00.121  8846  9443 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5309 group=strategist
+12-30 05:43:00.121  8846  9443 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5309 group=strategist
+12-30 05:43:00.121  8846  9443 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-30 05:43:00.121  8846  9443 I [jev-draft]: [JevPlugin] draft group=strategist arrived +6097ms items=2
+12-30 05:43:00.122  8846  8846 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=19847ms uptimeMs=395307 thread=main
+12-30 05:43:00.122  8846  8846 I [main]  : [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=19847ms
+12-30 05:43:00.123  8846  8846 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=19848ms
+12-30 05:43:54.021  8846  9320 I [jev-watchdog]: [JevPlugin] deadline: fired gen=1 epoch=3 (currentEpoch=3) total=73746ms stage=正在生成回复（Agnes 生成中） captureArrived=true uptimeMs=449206 thread=jev-watchdog
+12-30 05:43:54.022  8846  9320 I [jev-watchdog]: [JevPlugin] deadline: skipped gen=1 (already terminal)
+12-30 05:44:11.268  9835  9835 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-30 05:44:11.319  9835  9992 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-30 05:44:19.554  9835  9835 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-30 05:44:19.554  9835  9835 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798609519554 stage=正在捕获 captureArrived=false
+12-30 05:44:19.555  9835  9835 I [main]  : [JevPlugin] panel attach gen=1 viewHash=162315713
+12-30 05:44:19.555  9835 10090 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1
+12-30 05:44:19.555  9835 10090 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=1ms
+12-30 05:44:19.564  9835  9835 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:44:23.959  9835 10091 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4405ms
+12-30 05:44:23.959  9835 10091 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=153329
+12-30 05:44:23.960  9835 10091 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-30 05:44:23.961  9835 10091 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798609523961 stage=正在读取聊天 captureArrived=true
+12-30 05:44:24.004  9835 10090 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=8.6% dark=0.7% mean=231.7 stddev=24.9 blank=false
+12-30 05:44:24.029  9835 10090 I [jev-flow]: [JevPlugin] frame: 1080x2400
+12-30 05:44:24.030  9835 10090 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4476ms
+12-30 05:44:24.124  9835  9835 I [main]  : [JevPlugin] panel attach gen=1 viewHash=162315713
+12-30 05:44:24.134  9835  9835 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:44:24.143  9835  9835 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:44:24.154  9835  9835 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:44:24.323  9835  9835 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:44:25.407  9835 10090 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=18 chars=84 msgs=11
+12-30 05:44:25.407  9835 10090 I [jev-flow]: [JevPlugin] ocr(ppocr) geometry: region=288..2015 frameH=2400 tops=[13,20,77,116,118,167,210,246,286,321,400,404,442,489,490,521,568,570] confAvg=975
+12-30 05:44:25.426  9835 10090 I [jev-flow]: [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=11 frame=1080x2400 band=-1..-1 excised=1076 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:44:25.426  9835 10090 I [jev-flow]: [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=1376 guardMs=18 totalMs=1396
+12-30 05:44:25.631  9835 10090 I [jev-flow]: [JevPlugin] ocr(ppocr title): present len=1
+12-30 05:44:25.632  9835 10090 I [jev-flow]: [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=11 chars=84 types=4 -> vision
+12-30 05:44:25.642  9835  9992 I [jev-http]: vision upload: bytes=95193 dims=1080x2400 q=80 src=1080x2400
+12-30 05:44:25.642  9835  9992 I [jev-http]: [JevPlugin] vision upload: bytes=95193 dims=1080x2400 q=80 src=1080x2400
+12-30 05:44:25.643  9835  9992 I [jev-http]: [JevPlugin] stage: vision request sent t=6089ms
+12-30 05:44:31.037  9835  9992 I [jev-http]: vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=1076 dims=1080x2400 sides=unknown,other,system,other types: pat=1,text=2 latest=text latest_side=other msgs=3 last_kind=text tail_system=0
+12-30 05:44:31.037  9835  9992 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=1076 dims=1080x2400 sides=unknown,other,system,other types: pat=1,text=2 latest=text latest_side=other msgs=3 last_kind=text tail_system=0
+12-30 05:44:31.049  9835  9992 I [jev-http]: vision shards: band count bands=4 excised=1076 dims=1080x2400 recycled=false (spike89)
+12-30 05:44:31.049  9835  9992 I [jev-http]: [JevPlugin] vision shards: band count bands=4 excised=1076 dims=1080x2400 recycled=false (spike89)
+12-30 05:44:31.050  9835  9992 I [jev-http]: vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:44:31.050  9835  9992 I [jev-http]: [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:44:32.145  9835  9992 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=6502
+12-30 05:44:32.145  9835  9992 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=6502
+12-30 05:44:32.146  9835  9992 I [jev-http]: vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+12-30 05:44:32.146  9835  9992 I [jev-http]: [JevPlugin] vision completeness: declared=7 parsed=8 marker=1 head=0 action=accept
+12-30 05:44:32.147  9835  9992 I [jev-http]: [JevPlugin] ocr(vision): msgs=8 title=present t=12593ms
+12-30 05:44:32.156  9835  9992 I [jev-http]: [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x2400 band=-1..-1 excised=1076 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:44:32.159  9835  9992 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6514 source=vision
+12-30 05:44:32.159  9835  9992 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=6514 source=vision
+12-30 05:44:32.159  9835 10090 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+12-30 05:44:32.159  9835 10090 I [jev-flow]: [JevPlugin] ocr(ppocr): vision-compare localMsgs=11 visionMsgs=8 localTypes=4 visionTypes=7 pick=vision
+12-30 05:44:32.160  9835 10090 I [jev-flow]: [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798609532160 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+12-30 05:44:32.161  9835 10090 I [jev-flow]: dossier: state=hit form=solo entries=4 added=0 filtered=0 title=present
+12-30 05:44:32.161  9835 10090 I [jev-flow]: [JevPlugin] dossier: state=hit form=solo entries=4 added=0 filtered=0 title=present
+12-30 05:44:32.161  9835 10090 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-30 05:44:32.161  9835 10090 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+12-30 05:44:32.162  9835 10090 I [jev-flow]: [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+12-30 05:44:32.162  9835 10090 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:44:32.162  9835 10090 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:44:32.163  9835 10090 I [jev-flow]: [JevPlugin] strategist route=DEGRADED state=NOT_DOWNLOADED swap=0
+12-30 05:44:32.163  9835 10090 I [jev-flow]: [JevPlugin] draft group=strategist arrived +0ms items=0
+12-30 05:44:32.163  9835 10090 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:44:32.164  9835 10090 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:44:32.164  9835 10090 I [jev-flow]: [JevPlugin] stage: judge request sent t=12610ms
+12-30 05:44:32.903  9835  9992 I [jev-http]: [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=739
+12-30 05:44:32.904  9835 10090 I [jev-flow]: [JevPlugin] judge done: error=false intent=request_action danger=1.42 latencyMs=739 t=13350ms
+12-30 05:44:32.904  9835 10090 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=740 provider=jev source=judge
+12-30 05:44:32.904  9835 10090 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=740 provider=jev source=judge
+12-30 05:44:32.905  9835 10090 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+12-30 05:44:34.554  9835 10089 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15000ms panelUp=true t=15000ms
+12-30 05:44:38.906  9835 10173 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=6000
+12-30 05:44:38.907  9835 10173 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=6001 group=persona
+12-30 05:44:38.907  9835 10173 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=6001 group=persona
+12-30 05:44:38.907  9835 10173 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-30 05:44:38.908  9835 10173 I [jev-draft]: [JevPlugin] draft group=persona arrived +6745ms items=2
+12-30 05:44:38.908  9835  9835 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=2 t=19354ms uptimeMs=494094 thread=main
+12-30 05:44:38.909  9835  9835 I [main]  : [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=2 fail=false silent=false t=19355ms
+12-30 05:44:38.909  9835  9835 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=19355ms
+12-30 05:45:38.974 10521 10521 I [main]  : [JevPlugin] JEV plugin loaded (real pipeline, uncaught handler installed)
+12-30 05:45:39.057 10521 10688 I [jev-http]: [JevPlugin] ppocr warmup state=READY
+12-30 05:45:54.594 10521 10521 I [main]  : [JevPlugin] entry clicked, flow start gen=1
+12-30 05:45:54.595 10521 10521 I [main]  : [JevPlugin] deadline: scheduled gen=1 epoch=1 dueIn=60000ms dueAtWall=1798609614595 stage=正在捕获 captureArrived=false
+12-30 05:45:54.595 10521 10521 I [main]  : [JevPlugin] panel attach gen=1 viewHash=88086594
+12-30 05:45:54.595 10521 10856 I [jev-flow]: [JevPlugin] editor identity snapshot gen=1 (waited 0ms): pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1
+12-30 05:45:54.596 10521 10856 I [jev-flow]: [JevPlugin] stage: capture requested gen=1 t=2ms
+12-30 05:45:54.602 10521 10521 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:45:58.901 10521 10857 I [jev-host-capture]: [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4307ms
+12-30 05:45:58.902 10521 10857 I [jev-host-capture]: [JevPlugin] stage: capture ok gen=1 bytes=153416
+12-30 05:45:58.902 10521 10857 I [jev-host-capture]: [JevPlugin] capture editor check gen=1: identity match
+12-30 05:45:58.902 10521 10857 I [jev-host-capture]: [JevPlugin] deadline: scheduled gen=1 epoch=2 dueIn=60000ms dueAtWall=1798609618902 stage=正在读取聊天 captureArrived=true
+12-30 05:45:58.992 10521 10856 I [jev-flow]: [JevPlugin] blank check: attempt=0 content=8.6% dark=0.7% mean=231.7 stddev=24.9 blank=false
+12-30 05:45:59.025 10521 10521 I [main]  : [JevPlugin] panel attach gen=1 viewHash=88086594
+12-30 05:45:59.054 10521 10856 I [jev-flow]: [JevPlugin] frame: 1080x2400
+12-30 05:45:59.058 10521 10856 I [jev-flow]: [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4463ms
+12-30 05:45:59.165 10521 10521 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:45:59.168 10521 10521 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:45:59.172 10521 10521 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:45:59.191 10521 10521 I [main]  : [JevPlugin] panel-added gen=1
+12-30 05:46:00.260 10521 10856 I [jev-flow]: [JevPlugin] ocr(ppocr): lines=18 chars=84 msgs=11
+12-30 05:46:00.261 10521 10856 I [jev-flow]: [JevPlugin] ocr(ppocr) geometry: region=288..2015 frameH=2400 tops=[13,20,77,116,118,167,210,246,286,321,400,404,442,489,490,521,568,570] confAvg=975
+12-30 05:46:00.278 10521 10856 I [jev-flow]: [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=11 frame=1080x2400 band=-1..-1 excised=1076 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:46:00.279 10521 10856 I [jev-flow]: [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=1198 guardMs=18 totalMs=1218
+12-30 05:46:00.471 10521 10856 I [jev-flow]: [JevPlugin] ocr(ppocr title): present len=1
+12-30 05:46:00.472 10521 10856 I [jev-flow]: [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=11 chars=84 types=4 -> vision
+12-30 05:46:00.482 10521 10688 I [jev-http]: vision upload: bytes=95220 dims=1080x2400 q=80 src=1080x2400
+12-30 05:46:00.482 10521 10688 I [jev-http]: [JevPlugin] vision upload: bytes=95220 dims=1080x2400 q=80 src=1080x2400
+12-30 05:46:00.482 10521 10688 I [jev-http]: [JevPlugin] stage: vision request sent t=5888ms
+12-30 05:46:06.341 10521 10688 I [jev-http]: vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=1076 dims=1080x2400 sides=unknown,other,system,other types: pat=1,text=2 latest=text latest_side=other msgs=3 last_kind=text tail_system=0
+12-30 05:46:06.341 10521 10688 I [jev-http]: [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=1076 dims=1080x2400 sides=unknown,other,system,other types: pat=1,text=2 latest=text latest_side=other msgs=3 last_kind=text tail_system=0
+12-30 05:46:06.351 10521 10688 I [jev-http]: vision shards: band count bands=4 excised=1076 dims=1080x2400 recycled=false (spike89)
+12-30 05:46:06.351 10521 10688 I [jev-http]: [JevPlugin] vision shards: band count bands=4 excised=1076 dims=1080x2400 recycled=false (spike89)
+12-30 05:46:06.352 10521 10688 I [jev-http]: vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:46:06.352 10521 10688 I [jev-http]: [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+12-30 05:46:08.201 10521 10688 I [jev-http]: model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=7718
+12-30 05:46:08.201 10521 10688 I [jev-http]: [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=7718
+12-30 05:46:09.595 10521 10855 I [jev-watchdog]: [JevPlugin] stage: still waiting gen=1 stage=正在读取聊天（Agnes 识别中） total=15001ms panelUp=true t=15001ms
+12-30 05:46:10.858 10521 10688 I [jev-http]: vision completeness: declared=9 parsed=9 marker=1 tail=0 head=1 trigger=head action=retry-keep retry_msgs=7 retry_typed=6 merge_appended=0 merge_prepended=0 crop=0x0 headcrop=1620x1980 retry_channel=0 retry_ms=2655 retry_err=-
+12-30 05:46:10.858 10521 10688 I [jev-http]: [JevPlugin] vision completeness: declared=9 parsed=9 marker=1 tail=0 head=1 trigger=head action=retry-keep retry_msgs=7 retry_typed=6 merge_appended=0 merge_prepended=0 crop=0x0 headcrop=1620x1980 retry_channel=0 retry_ms=2655 retry_err=-
+12-30 05:46:10.859 10521 10688 I [jev-http]: [JevPlugin] ocr(vision): msgs=9 title=present t=16265ms
+12-30 05:46:10.869 10521 10688 I [jev-http]: [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=9 frame=1080x2400 band=-1..-1 excised=1076 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+12-30 05:46:10.871 10521 10688 I [jev-http]: vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=10387 source=vision
+12-30 05:46:10.871 10521 10688 I [jev-http]: [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=10387 source=vision
+12-30 05:46:10.871 10521 10856 I [jev-flow]: [JevPlugin] ocr summary: path=vision chars=86 msgs=9 other=6 latest=other
+12-30 05:46:10.872 10521 10856 I [jev-flow]: [JevPlugin] ocr(ppocr): vision-compare localMsgs=11 visionMsgs=9 localTypes=4 visionTypes=8 pick=vision
+12-30 05:46:10.872 10521 10856 I [jev-flow]: [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798609630872 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+12-30 05:46:10.873 10521 10856 I [jev-flow]: dossier: state=hit form=solo entries=4 added=0 filtered=0 title=present
+12-30 05:46:10.873 10521 10856 I [jev-flow]: [JevPlugin] dossier: state=hit form=solo entries=4 added=0 filtered=0 title=present
+12-30 05:46:10.874 10521 10856 I [jev-flow]: types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,system=1,text=2,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-30 05:46:10.874 10521 10856 I [jev-flow]: [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,system=1,text=2,voice=1 latest=text latest_side=other msgs=9 last_kind=text tail_system=0
+12-30 05:46:10.874 10521 10856 I [jev-flow]: [JevPlugin] attribution: msgs=9 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=9
+12-30 05:46:10.874 10521 10856 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:46:10.874 10521 10856 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:46:10.875 10521 10856 I [jev-flow]: [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+12-30 05:46:10.875 10521 10856 I [jev-flow]: dossier: injected entries=4 form=solo
+12-30 05:46:10.875 10521 10856 I [jev-flow]: [JevPlugin] dossier: injected entries=4 form=solo
+12-30 05:46:10.875 10521 10856 I [jev-flow]: [JevPlugin] stage: judge request sent t=16281ms
+12-30 05:46:11.671 10521 10688 I [jev-http]: [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=795
+12-30 05:46:11.672 10521 10856 I [jev-flow]: [JevPlugin] judge done: error=false intent=request_action danger=1.36 latencyMs=795 t=17078ms
+12-30 05:46:11.672 10521 10856 I [jev-flow]: judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=797 provider=jev source=judge
+12-30 05:46:11.672 10521 10856 I [jev-flow]: [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=797 provider=jev source=judge
+12-30 05:46:11.672 10521 10856 I [jev-flow]: [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=9
+12-30 05:46:13.199 10521 10976 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1522
+12-30 05:46:13.200 10521 10976 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1524 group=persona
+12-30 05:46:13.200 10521 10976 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1524 group=persona
+12-30 05:46:13.200 10521 10976 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-30 05:46:13.201 10521 10976 I [jev-draft]: [JevPlugin] draft group=persona arrived +2326ms items=2
+12-30 05:46:17.392 10521 10977 I [jev-draft]: [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5714
+12-30 05:46:17.392 10521 10977 I [jev-draft]: draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5714 group=strategist
+12-30 05:46:17.392 10521 10977 I [jev-draft]: [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5714 group=strategist
+12-30 05:46:17.393 10521 10977 I [jev-draft]: [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+12-30 05:46:17.393 10521 10977 I [jev-draft]: [JevPlugin] draft group=strategist arrived +6518ms items=2
+12-30 05:46:17.394 10521 10521 I [main]  : [JevPlugin] stage: terminal gen=1 draft-done total=4 t=22800ms uptimeMs=592579 thread=main
+12-30 05:46:17.394 10521 10521 I [main]  : [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=22800ms
+12-30 05:46:17.395 10521 10521 I [main]  : [JevPlugin] JEV_CACHE stored gen=1 t=22801ms
