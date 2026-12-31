@@ -107,7 +107,17 @@
 #     refusal, a refusal after confirmation, or a network
 #     failure on bench egress stays INCONCLUSIVE (gate
 #     proven, fetch not), never a fake PASS; a no_url
-#     refusal is a FAIL (downloader regression). Afterwards
+#     refusal is a FAIL (downloader regression). Run #98:
+#     the fetch outran the cancel tap (shard index=10 at
+#     tap time, done READY full bytes, no cancel diag) --
+#     download_cancel_class records that as INCONCLUSIVE
+#     download-cancel-raced-ready with the flag still 0
+#     (READY/delete evidence never substitutes for cancel
+#     proof; only reason=cancelled passes), and the cancel
+#     tap now takes a fast path from one fresh dump so the
+#     cancellable window is reached earlier. A cancel
+#     tapped at shard index<=8 ending READY is NOT excused
+#     as a race. Afterwards
 #     delete confirm OK removes the partial (diag deleted=1)
 #     so later phases see NOT_DOWNLOADED again; when no
 #     download started, delete opens the confirm dialog
@@ -322,6 +332,46 @@ download_outcome_ok() { # $1 start line $2 shard line $3 done line -> 1/0
   case "$2" in *"jevlocal: shard start index="*) ;; *) echo 0; return ;; esac
   case "$3" in *"jevlocal: download done"*"reason=cancelled"*) ;; *) echo 0; return ;; esac
   echo 1
+}
+
+download_cancel_class() {
+  # $1 start line $2 shard line AT CANCEL-TAP TIME
+  # $3 done line -> ok/raced_ready/network/not_proven.
+  # Run #98 race: the default-phase fetch finished before
+  # the cancel tap could land (shard index=10 at tap time,
+  # done READY reason=ok full bytes ~9s later, no cancel
+  # requested diag) -- the cancellable window closed, so
+  # true cancel was never exercised. That is INCONCLUSIVE
+  # raced_ready, never a PASS: download_start_cancel stays
+  # 0 and only reason=cancelled proves cancel. The shard
+  # index must be the one captured BEFORE the tap attempt:
+  # a cancel tapped early (index<=8) that still ends READY
+  # means cancel was ignored or lost, which stays generic
+  # not_proven, not excused as a race. Index>=9 (last two
+  # shards / assembly+verify, where cancelRequested no
+  # longer stops completion) + READY full bytes is the
+  # race signature. READY with short bytes, a missing
+  # start, or an unparsed shard index is not_proven.
+  if [ "$(download_outcome_ok "$1" "$2" "$3")" = "1" ]; then
+    echo ok; return
+  fi
+  case "$3" in
+    *"jevlocal: download done"*"reason=network"*)
+      echo network; return ;;
+  esac
+  case "$1" in
+    *"jevlocal: download start shards=11 bytes=986054848"*) ;;
+    *) echo not_proven; return ;;
+  esac
+  case "$3" in
+    *"jevlocal: download done state=READY reason=ok bytes=986054848"*) ;;
+    *) echo not_proven; return ;;
+  esac
+  if [[ "$2" =~ shard\ start\ index=([0-9]+) ]]; then
+    [ "${BASH_REMATCH[1]}" -ge 9 ] && echo raced_ready || echo not_proven
+  else
+    echo not_proven
+  fi
 }
 
 metered_dialog_text_ok() { # $1 = all-text of one dump -> 1/0
@@ -602,6 +652,19 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t dl_no_start "$(download_outcome_ok "jevlocal: download refused reason=metered" "jevlocal: shard start index=0" "jevlocal: download done reason=cancelled")" 0
   _t dl_network "$(download_outcome_ok "jevlocal: download start shards=11" "jevlocal: shard start index=0" "jevlocal: download done reason=network")" 0
   _t dl_no_shard "$(download_outcome_ok "jevlocal: download start shards=11" "" "jevlocal: download done reason=cancelled")" 0
+  # Run #98 cancel race: shard index=10 already at tap
+  # time, done READY full bytes, no cancelled outcome.
+  _ds="jevlocal: download start shards=11 bytes=986054848 resume=0 metered=1"
+  _dr="jevlocal: download done state=READY reason=ok bytes=986054848"
+  _t dl_cancel_ok "$(download_cancel_class "$_ds" "jevlocal: shard start index=1 resume=0 append=0" "jevlocal: download done state=DOWNLOADING reason=cancelled bytes=210791315")" ok
+  _t dl_cancel_raced10 "$(download_cancel_class "$_ds" "jevlocal: shard start index=10 resume=0 append=0" "$_dr")" raced_ready
+  _t dl_cancel_raced9 "$(download_cancel_class "$_ds" "jevlocal: shard start index=9 resume=0 append=0" "$_dr")" raced_ready
+  _t dl_cancel_early_ready_not_race "$(download_cancel_class "$_ds" "jevlocal: shard start index=2 resume=0 append=0" "$_dr")" not_proven
+  _t dl_cancel_ready_short_bytes "$(download_cancel_class "$_ds" "jevlocal: shard start index=10 resume=0 append=0" "jevlocal: download done state=READY reason=ok bytes=123")" not_proven
+  _t dl_cancel_no_start_ready "$(download_cancel_class "jevlocal: download refused reason=metered" "jevlocal: shard start index=10" "$_dr")" not_proven
+  _t dl_cancel_shard_unparsed "$(download_cancel_class "$_ds" "" "$_dr")" not_proven
+  _t dl_cancel_network "$(download_cancel_class "$_ds" "jevlocal: shard start index=3 resume=0 append=0" "jevlocal: download done state=DOWNLOADING reason=network bytes=123")" network
+  _t dl_cancel_checksum_not_proven "$(download_cancel_class "$_ds" "jevlocal: shard start index=10 resume=0 append=0" "jevlocal: download done state=DOWNLOADING reason=checksum bytes=986054848")" not_proven
   _t metered_dialog_en "$(metered_dialog_text_ok "Download local strategist model Metered network: the ~986 MB model will not download without confirmation CANCEL OK")" 1
   _t metered_dialog_delete_not "$(metered_dialog_text_ok "Delete local strategist model Delete the local strategist model? CANCEL OK")" 0
   _t metered_dialog_no_size "$(metered_dialog_text_ok "Metered network CANCEL OK")" 0
@@ -1301,30 +1364,62 @@ if tap_settings_row "$DOWNLOAD_RE" "Download local strategist model" model_downl
           [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ]; do
       sleep 2; waited=$((waited + 2))
     done
+    # Cancel fast path (run #98 race): the settings page is
+    # already foreground, so tap Cancel from one fresh dump
+    # instead of tap_settings_row (activity relaunch + 3s
+    # sleep + nav dump), and snap only after the tap
+    # attempt -- every pre-tap second shrinks the
+    # cancellable window on a fast bench network. Capture
+    # the shard line BEFORE tapping: download_cancel_class
+    # excuses READY as a race only when the fetch was
+    # already at index>=9 at tap time. Fall back to the
+    # row search only if the fast tap misses and the
+    # download has not already finished.
     dump_ui jevlocal_downloading_after
-    snap jevlocal_settings_downloading; shot_log jevlocal_settings_downloading
-    if tap_settings_row "$CANCEL_DL_RE" "Cancel download" model_cancel_dl; then
-      waited=0
-      while [ "$waited" -lt 60 ] && \
-            [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ]; do
-        sleep 2; waited=$((waited + 2))
-      done
+    DL_SHARD_AT_CANCEL=$(diag_last "jevlocal: shard start index=")
+    DL_CANCEL_TAPPED=0
+    if find_tap "$EV/jevlocal_downloading_after.xml" "$CANCEL_DL_RE"; then
+      DL_CANCEL_TAPPED=1
+      log "jevlocal cancel tapped via fast path; shard at tap=[$DL_SHARD_AT_CANCEL]"
+    elif [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ] && \
+         tap_settings_row "$CANCEL_DL_RE" "Cancel download" model_cancel_dl; then
+      DL_CANCEL_TAPPED=1
+      log "jevlocal cancel tapped via row search; shard at tap=[$DL_SHARD_AT_CANCEL]"
     else
-      add_inconc "cancel-download-row-not-tappable"
+      log "jevlocal cancel row not tappable (already finished or row gone); shard at tap=[$DL_SHARD_AT_CANCEL]"
     fi
+    snap jevlocal_settings_downloading; shot_log jevlocal_settings_downloading
+    waited=0
+    while [ "$waited" -lt 60 ] && \
+          [ "$(diag_count "jevlocal: download done")" -le "$DL_DONE_BASE" ]; do
+      sleep 2; waited=$((waited + 2))
+    done
     DL_START_LINE=$(diag_last "jevlocal: download start shards=11")
     DL_SHARD_LINE=$(diag_last "jevlocal: shard start index=")
     DL_DONE_LINE=$(diag_last "jevlocal: download done")
-    log "jevlocal download lines start=[$DL_START_LINE] shard=[$DL_SHARD_LINE] done=[$DL_DONE_LINE]"
-    if [ "$(download_outcome_ok "$DL_START_LINE" "$DL_SHARD_LINE" "$DL_DONE_LINE")" = "1" ]; then
-      DOWNLOAD_OK=1
-      log "jevlocal download start+shard+cancel proven; partial shards kept for resume"
-    else
-      case "$DL_DONE_LINE" in
-        *"reason=network"*) add_inconc "download-network-failed-on-bench-egress" ;;
-        *) add_inconc "download-cancel-outcome-not-proven" ;;
-      esac
-    fi
+    log "jevlocal download lines start=[$DL_START_LINE] shard=[$DL_SHARD_LINE] shard_at_cancel=[$DL_SHARD_AT_CANCEL] cancel_tapped=$DL_CANCEL_TAPPED done=[$DL_DONE_LINE]"
+    DL_CANCEL_CLASS=$(download_cancel_class "$DL_START_LINE" "$DL_SHARD_AT_CANCEL" "$DL_DONE_LINE")
+    log "jevlocal download cancel class=$DL_CANCEL_CLASS"
+    case "$DL_CANCEL_CLASS" in
+      ok)
+        DOWNLOAD_OK=1
+        log "jevlocal download start+shard+cancel proven; partial shards kept for resume" ;;
+      raced_ready)
+        # Fetch completed inside the cancellable window's
+        # tail before cancel could take effect. Explicit
+        # INCONCLUSIVE race, flag stays 0: READY+delete
+        # evidence (delete phase below, full phase later)
+        # proves download/delete, never cancel.
+        add_inconc "download-cancel-raced-ready" ;;
+      network)
+        add_inconc "download-network-failed-on-bench-egress" ;;
+      *)
+        if [ "$DL_CANCEL_TAPPED" != "1" ]; then
+          add_inconc "cancel-download-row-not-tappable"
+        else
+          add_inconc "download-cancel-outcome-not-proven"
+        fi ;;
+    esac
   elif [ "$(diag_count "jevlocal: download refused reason=no_url")" -ge 1 ]; then
     add_fail "download-no-url-refusal-regression"
   else
