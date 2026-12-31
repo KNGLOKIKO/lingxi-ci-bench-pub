@@ -24,7 +24,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK typing (spike79 typing stress + numeric face + pinyin strip) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.152 (20270241)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.153 (20270242)}"
 log "expected version: $EXPECT_VERSION"
 VERDICT_DONE=0
 _bench_on_exit() {
