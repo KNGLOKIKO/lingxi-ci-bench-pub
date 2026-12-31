@@ -1,0 +1,51 @@
+Virtual keyboard
+Append mined phrases after native candidates (never first, at most 2); off by default, shadow judgement only
+Scene categories
+Learn per scene category (chat, work, search and similar); only the app category is recorded, never the app name; off by default, shadow first
+Apply scene ordering
+Let scene categories nudge phrase, continuation and correction append order (never native candidates); off by default
+JEV local reply
+One candidate group (strategist) is generated on this device; screenshot recognition and the other group still use the network. Model not bundled, off by default
+JEV cloud fallback
+Allow the strategist group to use cloud generation only when local is unavailable; never used silently, off by default
+Statistics and learning data
+chars=0 keys=0 commits=0 words=0 corrections=0 continuations=0 phrases=0
+Clear statistics and learning data
+Clears host statistics and learning only; the Rime user dictionary is separate and untouched
+Statistics self-test
+Phrase library
+View mined phrases on this device; tap one to delete it
+Virtual keyboard
+JEV cloud fallback
+Allow the strategist group to use cloud generation only when local is unavailable; never used silently, off by default
+Statistics and learning data
+chars=0 keys=0 commits=0 words=0 corrections=0 continuations=0 phrases=0
+Clear statistics and learning data
+Clears host statistics and learning only; the Rime user dictionary is separate and untouched
+Statistics self-test
+Phrase library
+View mined phrases on this device; tap one to delete it
+Clear phrase library
+Clears mined phrases only; statistics, learning and the Rime user dictionary are separate and untouched
+Scene category samples
+0
+Clear scene category data
+Clears scene scores only; phrases, statistics, learning and the Rime user dictionary are separate and untouched
+Plugin store self-test
+Virtual keyboard
+Clear scene category data
+Clears scene scores only; phrases, statistics, learning and the Rime user dictionary are separate and untouched
+Plugin store self-test
+Candidate quality benchmark
+JEV local reply self-test
+JEV local strategist model
+Not downloaded · about 986 MB
+Download local strategist model
+About 986 MB in 11 shards from the Lingxi download station, Wi-Fi recommended; resumable, verified by sha256 before install
+Delete local strategist model
+Delete the on-device model file; cloud groups are unaffected
+JEV local strategist cache self-test
+Runs three short synthetic prompts on this device to verify KV prefix-cache reuse; no network, no chat content
+User dictionary and clipboard self-test
+Short-swipe matrix self-test
+Physical keyboard candidates self-test
