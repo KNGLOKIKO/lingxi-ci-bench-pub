@@ -1,0 +1,624 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 06:56:00.939  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: 2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+frame: 2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+hw: 2026-12-31 06:44:41.232  hw: panel close
+judge: 2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+vision: 2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+draft: 2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+types: 2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-31 06:46:05.487  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:45.916  [JevPlugin] ocr(ppocr): lines=18 chars=64 msgs=10
+2026-12-31 06:56:45.917  [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[22,34,127,193,196,276,343,403,408,470,526,655,662,725,801,854,931,936] confAvg=794
+2026-12-31 06:56:45.961  [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=10 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:45.965  [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=2777 guardMs=44 totalMs=2827
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.551  [JevPlugin] ocr(ppocr title): present len=2
+2026-12-31 06:56:46.552  [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=10 chars=64 types=1 -> vision
+2026-12-31 06:56:46.566  [JevPlugin] vision upload: bytes=79014 dims=1080x1436 q=80 src=1080x1436
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.868  [JevPlugin] ocr(vision): msgs=8 title=present t=11566ms
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.889  [JevPlugin] ocr(ppocr): vision-compare localMsgs=10 visionMsgs=8 localTypes=1 visionTypes=7 pick=vision
+2026-12-31 06:56:49.890  [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798700269889 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+2026-12-31 06:56:49.892  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.894  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.894  [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.247  [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=347
+2026-12-31 06:56:50.249  [JevPlugin] judge done: error=false intent=request_action danger=1.4 latencyMs=347 t=11946ms
+2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:52.091  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1838
+2026-12-31 06:56:52.092  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1840 group=persona
+2026-12-31 06:56:52.097  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=4
+2026-12-31 06:56:52.097  [JevPlugin] draft group=persona arrived +2203ms items=2
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.026  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5773
+2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+2026-12-31 06:56:56.027  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+2026-12-31 06:56:56.028  [JevPlugin] draft group=strategist arrived +6134ms items=2
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.030  [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=17728ms
+2026-12-31 06:56:56.030  [JevPlugin] JEV_CACHE stored gen=1 t=17728ms
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:21.107  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:21.252  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:21.775  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-31 06:57:21.823  typing: stall mainDriftMs=647 typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+2026-12-31 06:57:21.830  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 1100] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-31 06:57:22.470  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:44.940  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 06:56:18.924  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.929  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.929  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.930  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:19.621  ocrver: sessions tier=ppocrv5-mobile-ocr-v1 xnnpack=true
+2026-12-31 06:56:19.622  ocr: warmup done
+2026-12-31 06:56:19.642  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 06:56:38.294  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-31 06:56:38.294  scriptclick: hop=registry plugin=jev found=true
+2026-12-31 06:56:38.305  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:38.307  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:38.313  screen open: IME window panel (sink)
+2026-12-31 06:56:38.314  [JevPlugin] stage: capture requested gen=1 t=4ms
+2026-12-31 06:56:39.815  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:56:39.818  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-31 06:56:39.822  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-31 06:56:41.594  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.601  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=7 icNull=false
+2026-12-31 06:56:41.613  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.617  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-31 06:56:42.948  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4646ms
+2026-12-31 06:56:42.949  [JevPlugin] stage: capture ok gen=1 bytes=131615
+2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-31 06:56:42.950  [JevPlugin] capture editor check gen=1: identity match
+2026-12-31 06:56:43.030  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:43.044  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:43.046  screen open: IME window panel (sink)
+2026-12-31 06:56:43.132  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4829ms
+2026-12-31 06:56:43.229  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:43.239  onWindowShown [none]: gen=8 icNull=false
+2026-12-31 06:56:43.239  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=8 connHash=93740183
+2026-12-31 06:56:43.472  window show request: before=false after=true inputStarted=true
+2026-12-31 06:56:45.092  ocr: det done ms=1469 boxes=19 img=1080x1028
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 06:56:00.939  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: 2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+frame: 2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+hw: 2026-12-31 06:44:41.232  hw: panel close
+judge: 2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+vision: 2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+draft: 2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+types: 2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-31 06:46:05.487  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:45.916  [JevPlugin] ocr(ppocr): lines=18 chars=64 msgs=10
+2026-12-31 06:56:45.917  [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[22,34,127,193,196,276,343,403,408,470,526,655,662,725,801,854,931,936] confAvg=794
+2026-12-31 06:56:45.961  [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=10 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:45.965  [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=2777 guardMs=44 totalMs=2827
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.551  [JevPlugin] ocr(ppocr title): present len=2
+2026-12-31 06:56:46.552  [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=10 chars=64 types=1 -> vision
+2026-12-31 06:56:46.566  [JevPlugin] vision upload: bytes=79014 dims=1080x1436 q=80 src=1080x1436
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.868  [JevPlugin] ocr(vision): msgs=8 title=present t=11566ms
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.889  [JevPlugin] ocr(ppocr): vision-compare localMsgs=10 visionMsgs=8 localTypes=1 visionTypes=7 pick=vision
+2026-12-31 06:56:49.890  [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798700269889 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+2026-12-31 06:56:49.892  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.894  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.894  [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.247  [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=347
+2026-12-31 06:56:50.249  [JevPlugin] judge done: error=false intent=request_action danger=1.4 latencyMs=347 t=11946ms
+2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:52.091  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1838
+2026-12-31 06:56:52.092  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1840 group=persona
+2026-12-31 06:56:52.097  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=4
+2026-12-31 06:56:52.097  [JevPlugin] draft group=persona arrived +2203ms items=2
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.026  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5773
+2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+2026-12-31 06:56:56.027  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+2026-12-31 06:56:56.028  [JevPlugin] draft group=strategist arrived +6134ms items=2
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.030  [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=17728ms
+2026-12-31 06:56:56.030  [JevPlugin] JEV_CACHE stored gen=1 t=17728ms
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:21.107  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:21.252  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:21.775  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-31 06:57:21.823  typing: stall mainDriftMs=647 typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+2026-12-31 06:57:21.830  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 1100] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-31 06:57:22.470  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:44.940  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 06:56:18.924  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.929  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.929  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.930  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:19.621  ocrver: sessions tier=ppocrv5-mobile-ocr-v1 xnnpack=true
+2026-12-31 06:56:19.622  ocr: warmup done
+2026-12-31 06:56:19.642  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 06:56:38.294  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-31 06:56:38.294  scriptclick: hop=registry plugin=jev found=true
+2026-12-31 06:56:38.305  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:38.307  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:38.313  screen open: IME window panel (sink)
+2026-12-31 06:56:38.314  [JevPlugin] stage: capture requested gen=1 t=4ms
+2026-12-31 06:56:39.815  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:56:39.818  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-31 06:56:39.822  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-31 06:56:41.594  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.601  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=7 icNull=false
+2026-12-31 06:56:41.613  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.617  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-31 06:56:42.948  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4646ms
+2026-12-31 06:56:42.949  [JevPlugin] stage: capture ok gen=1 bytes=131615
+2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-31 06:56:42.950  [JevPlugin] capture editor check gen=1: identity match
+2026-12-31 06:56:43.030  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:43.044  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:43.046  screen open: IME window panel (sink)
+2026-12-31 06:56:43.132  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4829ms
+2026-12-31 06:56:43.229  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:43.239  onWindowShown [none]: gen=8 icNull=false
+2026-12-31 06:56:43.239  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=8 connHash=93740183
+2026-12-31 06:56:43.472  window show request: before=false after=true inputStarted=true
+2026-12-31 06:56:45.092  ocr: det done ms=1469 boxes=19 img=1080x1028
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 06:56:00.939  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: 2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+frame: 2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+hw: 2026-12-31 06:44:41.232  hw: panel close
+judge: 2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+vision: 2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+draft: 2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+types: 2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-31 06:46:05.487  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:45.916  [JevPlugin] ocr(ppocr): lines=18 chars=64 msgs=10
+2026-12-31 06:56:45.917  [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[22,34,127,193,196,276,343,403,408,470,526,655,662,725,801,854,931,936] confAvg=794
+2026-12-31 06:56:45.961  [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=10 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:45.965  [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=2777 guardMs=44 totalMs=2827
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.551  [JevPlugin] ocr(ppocr title): present len=2
+2026-12-31 06:56:46.552  [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=10 chars=64 types=1 -> vision
+2026-12-31 06:56:46.566  [JevPlugin] vision upload: bytes=79014 dims=1080x1436 q=80 src=1080x1436
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.868  [JevPlugin] ocr(vision): msgs=8 title=present t=11566ms
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.889  [JevPlugin] ocr(ppocr): vision-compare localMsgs=10 visionMsgs=8 localTypes=1 visionTypes=7 pick=vision
+2026-12-31 06:56:49.890  [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798700269889 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+2026-12-31 06:56:49.892  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.894  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.894  [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.247  [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=347
+2026-12-31 06:56:50.249  [JevPlugin] judge done: error=false intent=request_action danger=1.4 latencyMs=347 t=11946ms
+2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:52.091  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1838
+2026-12-31 06:56:52.092  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1840 group=persona
+2026-12-31 06:56:52.097  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=4
+2026-12-31 06:56:52.097  [JevPlugin] draft group=persona arrived +2203ms items=2
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.026  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5773
+2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+2026-12-31 06:56:56.027  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+2026-12-31 06:56:56.028  [JevPlugin] draft group=strategist arrived +6134ms items=2
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.030  [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=17728ms
+2026-12-31 06:56:56.030  [JevPlugin] JEV_CACHE stored gen=1 t=17728ms
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:21.107  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:21.252  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:21.775  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-31 06:57:21.823  typing: stall mainDriftMs=647 typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+2026-12-31 06:57:21.830  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 1100] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-31 06:57:22.470  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:44.940  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 06:56:18.924  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.929  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.929  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.930  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:19.621  ocrver: sessions tier=ppocrv5-mobile-ocr-v1 xnnpack=true
+2026-12-31 06:56:19.622  ocr: warmup done
+2026-12-31 06:56:19.642  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 06:56:38.294  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-31 06:56:38.294  scriptclick: hop=registry plugin=jev found=true
+2026-12-31 06:56:38.305  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:38.307  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:38.313  screen open: IME window panel (sink)
+2026-12-31 06:56:38.314  [JevPlugin] stage: capture requested gen=1 t=4ms
+2026-12-31 06:56:39.815  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:56:39.818  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-31 06:56:39.822  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-31 06:56:41.594  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.601  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=7 icNull=false
+2026-12-31 06:56:41.613  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.617  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-31 06:56:42.948  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4646ms
+2026-12-31 06:56:42.949  [JevPlugin] stage: capture ok gen=1 bytes=131615
+2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-31 06:56:42.950  [JevPlugin] capture editor check gen=1: identity match
+2026-12-31 06:56:43.030  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:43.044  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:43.046  screen open: IME window panel (sink)
+2026-12-31 06:56:43.132  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4829ms
+2026-12-31 06:56:43.229  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:43.239  onWindowShown [none]: gen=8 icNull=false
+2026-12-31 06:56:43.239  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=8 connHash=93740183
+2026-12-31 06:56:43.472  window show request: before=false after=true inputStarted=true
+2026-12-31 06:56:45.092  ocr: det done ms=1469 boxes=19 img=1080x1028
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 06:56:00.939  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: 2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+attribution: 2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+guard: 2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+terminal: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+frame: 2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+identity: 2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+hw: 2026-12-31 06:44:41.232  hw: panel close
+judge: 2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+vision: 2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+draft: 2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+types: 2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+dossier: 2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+shards: 2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+completeness: 2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+tb: 2026-12-31 06:46:05.487  TB_SLOT visible=false mode=HIDDEN heightDp=0
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:45.916  [JevPlugin] ocr(ppocr): lines=18 chars=64 msgs=10
+2026-12-31 06:56:45.917  [JevPlugin] ocr(ppocr) geometry: region=288..1316 frameH=1436 tops=[22,34,127,193,196,276,343,403,408,470,526,655,662,725,801,854,931,936] confAvg=794
+2026-12-31 06:56:45.961  [JevPlugin] attribution guard: path=ppocr parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=10 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:45.965  [JevPlugin] ocr timing: path=ppocr outcome=ok ppocrMs=2777 guardMs=44 totalMs=2827
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.551  [JevPlugin] ocr(ppocr title): present len=2
+2026-12-31 06:56:46.552  [JevPlugin] ocr(ppocr): insufficient reason=local_blind msgs=10 chars=64 types=1 -> vision
+2026-12-31 06:56:46.566  [JevPlugin] vision upload: bytes=79014 dims=1080x1436 q=80 src=1080x1436
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.868  [JevPlugin] ocr(vision): msgs=8 title=present t=11566ms
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.888  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3317 source=vision
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.889  [JevPlugin] ocr(ppocr): vision-compare localMsgs=10 visionMsgs=8 localTypes=1 visionTypes=7 pick=vision
+2026-12-31 06:56:49.890  [JevPlugin] deadline: scheduled gen=1 epoch=3 dueIn=60000ms dueAtWall=1798700269889 stage=正在读取聊天（Agnes 识别中） captureArrived=true
+2026-12-31 06:56:49.892  [JevPlugin] dossier: state=new form=solo entries=4 added=4 filtered=0 title=present
+2026-12-31 06:56:49.893  [JevPlugin] types: pat=1,quote=1,recall=1,redpacket=1,sticker=1,text=2,voice=1 latest=text latest_side=other msgs=8 last_kind=text tail_system=0
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.894  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.894  [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+2026-12-31 06:56:49.897  [JevPlugin] dossier: injected entries=4 form=solo
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.247  [JevPlugin] model call route=judge status=200 ex=- attempts=1 latencyMs=347
+2026-12-31 06:56:50.249  [JevPlugin] judge done: error=false intent=request_action danger=1.4 latencyMs=347 t=11946ms
+2026-12-31 06:56:50.249  [JevPlugin] judge: outcome=ok kind=- status=200 ex=- attempts=1 latencyMs=350 provider=jev source=judge
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:52.091  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=1838
+2026-12-31 06:56:52.092  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1840 group=persona
+2026-12-31 06:56:52.097  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=4
+2026-12-31 06:56:52.097  [JevPlugin] draft group=persona arrived +2203ms items=2
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.026  [JevPlugin] model call route=reply provider=agnes status=200 ex=- attempts=1 latencyMs=5773
+2026-12-31 06:56:56.027  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=5774 group=strategist
+2026-12-31 06:56:56.027  [JevPlugin] model call route=rank status=transport ex=IllegalArgumentException attempts=1 latencyMs=0
+2026-12-31 06:56:56.028  [JevPlugin] draft group=strategist arrived +6134ms items=2
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.030  [JevPlugin] flow terminal funnel gen=1 site=onPanelTerminal:draft-done total=4 fail=false silent=false t=17728ms
+2026-12-31 06:56:56.030  [JevPlugin] JEV_CACHE stored gen=1 t=17728ms
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:21.107  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x0 imeOptions=0x12000000 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:21.252  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:21.775  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2026-12-31 06:57:21.823  typing: stall mainDriftMs=647 typing: touch=0 press=0 rel=0 comp=6 bulk=5 commit=0 rimeKeyPeakMs=0 rimeKeySlow=0 mainDriftPeakMs=2468 mainStalls=6 jevlogDropped=0
+2026-12-31 06:57:21.830  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 1100] attrs=g81 x0 y0 w-1 h964
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
+2026-12-31 06:57:22.470  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 06:57:44.940  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 06:56:18.924  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.929  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.929  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:18.930  onWindowShown [none]: gen=3 icNull=false
+2026-12-31 06:56:18.930  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=3 connHash=188634977
+2026-12-31 06:56:19.621  ocrver: sessions tier=ppocrv5-mobile-ocr-v1 xnnpack=true
+2026-12-31 06:56:19.622  ocr: warmup done
+2026-12-31 06:56:19.642  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 06:56:38.294  scriptclick: hop=bar plugin=jev item=jev.open dispatched
+2026-12-31 06:56:38.294  scriptclick: hop=registry plugin=jev found=true
+2026-12-31 06:56:38.305  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:38.307  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:38.313  screen open: IME window panel (sink)
+2026-12-31 06:56:38.314  [JevPlugin] stage: capture requested gen=1 t=4ms
+2026-12-31 06:56:39.815  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:56:39.818  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=5 icNull=false
+2026-12-31 06:56:39.822  onStartInput [none] restarting=true pkg=null inputType=0x8c0a1 fieldId=-1 gen=6 icNull=false
+2026-12-31 06:56:41.594  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.601  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=7 icNull=false
+2026-12-31 06:56:41.613  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=-1 icNull=false)
+2026-12-31 06:56:41.617  onStartInput [none] restarting=false pkg=null inputType=0x8c0a1 fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:42.936  capture: frame ready (no-hide cropped 1080x1436 of 2400, band=288..1316, cropTop=1436 docked=true)
+2026-12-31 06:56:42.948  [JevPlugin] stage: capture result received gen=1 (CaptureResult$Success) t=4646ms
+2026-12-31 06:56:42.949  [JevPlugin] stage: capture ok gen=1 bytes=131615
+2026-12-31 06:56:42.950  capture editor check: outcome=match waitedMs=0 budgetMs=3000 retries=0 wakes=0 eventWoken=false startGen=7->7 goneGen=2->2 gone=false snapshot=pkg=com.android.chrome type=0x8c0a1 field=-1 session=0 finish=1 current=pkg=com.android.chrome type=0x8c0a1 field=-1 site=first
+2026-12-31 06:56:42.950  [JevPlugin] capture editor check gen=1: identity match
+2026-12-31 06:56:43.030  screen editor snapshot (pkg=com.android.chrome field=-1)
+2026-12-31 06:56:43.044  screen launch requested from live IME session (BAL exception path)
+2026-12-31 06:56:43.046  screen open: IME window panel (sink)
+2026-12-31 06:56:43.132  [JevPlugin] stage: screen shown (loading) (reused startFlow panel) gen=1 t=4829ms
+2026-12-31 06:56:43.229  onStartInputView [none] restarting=false pkg=null inputType=0x8c0a1 CAP_SENTENCES AUTO_CORRECT fieldId=-1 gen=8 icNull=false
+2026-12-31 06:56:43.239  onWindowShown [none]: gen=8 icNull=false
+2026-12-31 06:56:43.239  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=8 connHash=93740183
+2026-12-31 06:56:43.472  window show request: before=false after=true inputStarted=true
+2026-12-31 06:56:45.092  ocr: det done ms=1469 boxes=19 img=1080x1028
+2026-12-31 06:56:45.903  ocr: rec done ms=809 blocks=18 chars=64 lowconf=4 confAvg=794 cls=off
+2026-12-31 06:56:45.907  ocr: done gen=1 blocks=18 chars=64
+2026-12-31 06:56:46.341  ocr: det done ms=330 boxes=6 img=1080x288
+2026-12-31 06:56:46.548  ocr: rec done ms=205 blocks=5 chars=40 lowconf=1 confAvg=714 cls=off
+2026-12-31 06:56:46.549  ocr: done gen=2 blocks=5 chars=40
+2026-12-31 06:56:46.566  [JevPlugin] stage: vision request sent t=8264ms
+2026-12-31 06:56:47.962  [JevPlugin] vision shards: slots (spike97) channel=0 bands=4 slots=4 chrome=1 folded=0 (spike97) quote_recheck=0 bottomGap=7 excised=112 dims=1080x1436 sides=unknown,other,system,other types: pat=1,redpacket=1,text=1 latest=redpacket latest_side=other msgs=3 last_kind=redpacket tail_system=0
+2026-12-31 06:56:47.995  [JevPlugin] vision shards: band count bands=4 excised=112 dims=1080x1436 recycled=false (spike89)
+2026-12-31 06:56:47.997  [JevPlugin] vision shards: channel=0 bands=4 shards=1 legacy
+2026-12-31 06:56:49.865  [JevPlugin] model call route=vision provider=agnes status=200 ex=- attempts=1 latencyMs=3298
+2026-12-31 06:56:49.868  [JevPlugin] vision completeness: declared=8 parsed=8 marker=1 head=0 action=accept
+2026-12-31 06:56:49.883  [JevPlugin] attribution guard: path=vision parsed_latest=other geo_latest=other action=accept chrome=0 gate=pass bands=5 parsed=8 frame=1080x1436 band=288..1316 excised=112 scan=120x400 bands=[s=-2,l=2,r=53] cap=0 low=399/400 barTop=1324 susp=0
+2026-12-31 06:56:49.889  [JevPlugin] ocr summary: path=vision chars=75 msgs=8 other=6 latest=other
+2026-12-31 06:56:49.893  [JevPlugin] attribution: msgs=8 other=6 latest=other path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:49.899  [JevPlugin] stage: judge request sent t=11596ms
+2026-12-31 06:56:50.250  [JevPlugin] attribution: latest=other awaiting=false path=vision guard=accept chrome=0 gate=pass bands=5 parsed=8
+2026-12-31 06:56:50.250  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:56:53.304  [JevPlugin] stage: still waiting gen=1 stage=正在生成回复（Agnes 生成中） total=15001ms panelUp=true t=15001ms
+2026-12-31 06:56:56.030  [JevPlugin] stage: terminal gen=1 draft-done total=4 t=17727ms uptimeMs=1333208 thread=main
+2026-12-31 06:56:56.031  screen visibility [ensureScreenVisible]: imeShown=true carrier=FOREGROUND surface=ime sinkBound=true sinkShowing=true keyboardPageVisible=false
+2026-12-31 06:57:21.104  onWindowHidden [none]: pkg=com.android.chrome fieldId=-1 icNull=false
+2026-12-31 06:57:21.106  onStartInput [none] restarting=true pkg=null inputType=0x0 fieldId=0 gen=10 icNull=false
+2026-12-31 06:57:22.464  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2026-12-31 06:57:22.468  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=11 icNull=false
