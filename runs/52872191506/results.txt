@@ -1,0 +1,294 @@
+=== lingxi-ci-bench ===
+run_id: 52872191506  checks: ocr,jevlocalfull
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=19s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check ocr starting (timeout 900s)
+
+=== CHECK ocr (spike62 OCR selftest) ===
+expected sentinel: logging enabled version=3.32.152 (20270241)
+screen 1080x2400
+settings nav pass 1: settings root marker seen
+ocr hiding keyboard before row search frame=[0 1436 1080 2400] h=964
+settings nav pass 1: settings root marker seen
+ocr row pass 2: settings top reached after 1 toward-top pass(es) - searching downward
+ocr selftest row tapped on pass 10
+ROW_TAPPED: 1 top_passes=1
+ocr poll 1 (15s) last ocr line: 12-31 00:43:49.318  7310  7329 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=92 recMs=95
+ocr terminal line after 15s: 12-31 00:43:49.318  7310  7329 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=92 recMs=95
+--- ocr lines (verbatim) ---
+12-31 00:41:59.416  5706  6235 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-31 00:41:59.417  5706  6235 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-31 00:42:07.723  5706  6443 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-31 00:42:07.724  5706  6443 W Vision  : Error loading optional module com.google.android.gms.vision.ocr: ahbb: No acceptable module com.google.android.gms.vision.ocr found. Local version is 0 and remote version is 0.
+12-31 00:43:46.049  4658  4658 I [main]  : ocr: selftest start state=NOT_DOWNLOADED
+12-31 00:43:48.914  7310  7310 I inputmethod:ocr: Using CollectorTypeCC GC.
+12-31 00:43:48.915  7310  7310 W inputmethod:ocr: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-31 00:43:48.915  7310  7310 W inputmethod:ocr: Unexpected CPU variant for x86: x86_64.
+12-31 00:43:48.916  7310  7310 E inputmethod:ocr: Not starting debugger since process cannot load the jdwp agent.
+12-31 00:43:48.949  7310  7329 I [ocr-engine]: ocr: selftest requested proc=:ocr
+12-31 00:43:49.221  7310  7329 I [ocr-engine]: ocr: det done ms=92 boxes=2 img=642x206
+12-31 00:43:49.317  7310  7329 I [ocr-engine]: ocr: rec done ms=95 blocks=2 chars=35 lowconf=0 confAvg=895 cls=off
+12-31 00:43:49.318  7310  7329 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=92 recMs=95
+--- end ocr lines ---
+OCR_FLAGS sentinel=0 row_tapped=1 selftest_pass=1 det=1 rec=1
+VERDICT ocr: PASS (model READY, det+rec done, selftest PASS; terminal: 12-31 00:43:49.318  7310  7329 I [ocr-engine]: ocr: selftest PASS blocks=2 chars=35 detMs=92 recMs=95)
+settings scrolled back to top (ocr_end, 12 toward-top swipes)
+check jevlocalfull starting (timeout 1800s)
+
+=== CHECK jevlocalfull (spike149 item 9 local strategist, full=1) ===
+expected version: 3.32.152 (20270241) (sentinel flip is a push-round whole-script action; new criteria need the spike151 package, old package expected FAIL/INCONCLUSIVE)
+JEVLOCAL_EXPECT_DEGRADED 本地军师模型尚未下载，这组没有生成。下载后可在本机生成；没有联网生成。
+JEVLOCAL_EXPECT_LABELS persona_cloud=[小空版 · 云端生成] strategist_local=[狗头军师版 · 本机生成] strategist_cloud=[狗头军师版 · 云端生成] (default panel: no source labels)
+keyboard ready (jevlocal_off): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (local_off nav pass 1)
+scene row center (local_off pass 1): cy=2325 delta=1125 - small swipe
+scene row centered (local_off pass 2): cy=1300 band=[600,1800]
+scene switch row found (local_off pass 7) checked=false want=false
+JEVLOCAL_SHOT jevlocal_switch_local_off_before.png bytes=272730 sha256=5f795cfc216464095ca695f06ed6529b902bf3da5d841f35a4a0cfa723d9da8b
+scene switch already false (local_off) - not tapping
+jevlocal local switch before=false after=false
+scene switch row visible (fallback_off nav pass 1)
+scene row centered (fallback_off pass 1): cy=1621 band=[600,1800]
+scene switch row found (fallback_off pass 1) checked=false want=false
+JEVLOCAL_SHOT jevlocal_switch_fallback_off_before.png bytes=272730 sha256=5f795cfc216464095ca695f06ed6529b902bf3da5d841f35a4a0cfa723d9da8b
+scene switch already false (fallback_off) - not tapping
+jevlocal fallback switch before=false after=false
+union model: stop pattern seen at pass 3
+jevlocal model rows: zh titles, proven via 986 MB summary in union
+JEVLOCAL_SHOT jevlocal_settings_model.png bytes=188088 sha256=bedcb8e40200b0ae0034d1d1aa712f27815ee060113252708ee953d555662c96
+scene row centered (model_download pass 1): cy=1511 band=[600,1800]
+settings row tapped (model_download pass 2)
+JEVLOCAL_SHOT jevlocal_row_model_download.png bytes=256406 sha256=f902002909d50f67cda8dbfe860d4ad6f43ad37a3671463ddeb1ac33f944f15e
+jevlocal download wait (jevlocal_download): started metered_confirmed=0 waited=0s
+jevlocal cancel tapped via fast path; shard at tap=[2026-12-31 00:45:34.018  jevlocal: shard start index=1 resume=0 append=0]
+JEVLOCAL_SHOT jevlocal_settings_downloading.png bytes=265905 sha256=be9b3e56b91ea6643bfd5916626db45d6098c6bc96f06fc5e0609ca0f5124218
+jevlocal download lines start=[2026-12-31 00:45:27.817  jevlocal: download start shards=11 bytes=986054848 resume=0 metered=0] shard=[2026-12-31 00:45:34.018  jevlocal: shard start index=1 resume=0 append=0] shard_at_cancel=[2026-12-31 00:45:34.018  jevlocal: shard start index=1 resume=0 append=0] cancel_tapped=1 done=[2026-12-31 00:45:35.191  jevlocal: download done state=DOWNLOADING reason=cancelled bytes=114348511]
+jevlocal download cancel class=ok
+jevlocal download start+shard+cancel proven; partial shards kept for resume
+scene row center (model_delete pass 1): cy=1875 delta=675 - small swipe
+scene row centered (model_delete pass 2): cy=1259 band=[600,1800]
+settings row tapped (model_delete pass 1)
+JEVLOCAL_SHOT jevlocal_row_model_delete.png bytes=196662 sha256=e3ab30cc6895dd50b25a7646e75b580dfd2e5e9e52403dd4f9a6f199be7ff393
+JEVLOCAL_SHOT jevlocal_delete_dialog.png bytes=196662 sha256=e3ab30cc6895dd50b25a7646e75b580dfd2e5e9e52403dd4f9a6f199be7ff393
+jevlocal delete confirm removed partial download
+scene row center (jevlocal_selftest pass 1): cy=562 delta=-638 - small swipe
+scene row centered (jevlocal_selftest pass 2): cy=1136 band=[600,1800]
+settings row tapped (jevlocal_selftest pass 1)
+JEVLOCAL_SHOT jevlocal_row_jevlocal_selftest.png bytes=267895 sha256=95fb01f1922e8822a8349eca8b167dd102164271b43f4b5cc3303c6e34b3e901
+jevlocal selftest line: 2026-12-31 00:46:01.804  jevlocal: selftest noSilentCloud=1 localFirst=1 cloudOptIn=1 moneyNever=1 moneyStance=1 moneyNormal=1 dlGate=1 shaRefuse=1 modelMissing=1 routeNone=1
+JEVLOCAL_SHOT jevlocal_run.png bytes=267895 sha256=95fb01f1922e8822a8349eca8b167dd102164271b43f4b5cc3303c6e34b3e901
+jevlocal money nav pass 1: Virtual keyboard subpage (direct kind=vk) - Back to home root (1/4)
+jevlocal money nav pass 4: home top reached after 2 toward-top pass(es) - searching downward for plugin category
+jevlocal money switch found pass 7 checked=false
+JEVLOCAL_SHOT jevlocal_money_switch.png bytes=299264 sha256=a78378342a3b39a76ae296cd897dd8008a0b0d48786d48e793516480c9dd56bb
+ime process reset (jevlocal_default): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:jevlocal_default): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jevlocal fixture marker seen (default launch 1 pass 4)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_default_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_default_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_default_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_default_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+consent pregrant (jevlocal_default): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+JEVLOCAL_SHOT jevlocal_fixture_default.png bytes=738648 sha256=98399964196ea0cde14af7c06ddd34d18ffcc8dbbc6574741164610a26b1b107
+jevlocal panel default pre-tap blue_top=2090 base_route=0
+kb_locate jevlocal_toolbar_probe_default: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jevlocal AI toolbar default (attempt 1 measure 1)
+kb_locate jevlocal_toolbar_probe_default: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jevlocal AI toolbar default at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jevlocal_toolbar_probe_default_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jevlocal AI toolbar default attempt 1: blue key gone after tap (panel transition)
+jevlocal panel default route line: 2026-12-31 00:47:28.379  [JevPlugin] strategist route=CLOUD_DEFAULT state=- swap=0
+JEVLOCAL_SHOT jevlocal_panel_default.png bytes=306664 sha256=d6407325b6daeba34e6a28382b828805d628b15067f6a8e9f808f3651ef30b6c
+JEVLOCAL_SHOT jevlocal_panel_default_settled.png bytes=306640 sha256=e94d7009e86da591e4284cddf7e036ea364ba9e22bbd3ebaaef4af28d9a3df61
+jevlocal panel default strategist arrivals base=0 now=1 last=[2026-12-31 00:47:34.283  [JevPlugin] draft group=strategist arrived +5904ms items=2] local_done base=0 now=0
+virtual keyboard page opened (local_on nav pass 1)
+scene row centered (local_on pass 1): cy=1290 band=[600,1800]
+scene switch row found (local_on pass 9) checked=false want=true
+JEVLOCAL_SHOT jevlocal_switch_local_on_before.png bytes=267652 sha256=81fe34f41fcc3e88ecd8a29d0ab53e1f835eebc523f562c4aa911ef2c98e4d53
+scene row centered (local_on_after pass 1): cy=1290 band=[600,1800]
+scene switch after tap (local_on readback 1) checked=true want=true
+JEVLOCAL_SHOT jevlocal_switch_local_on_after.png bytes=322144 sha256=49fe9a4c9f7d5514cc6e254af06c8c0438531785a47b955773aa8b2f7ed0da8c
+ime process reset (jevlocal_degraded): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:jevlocal_degraded): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jevlocal fixture marker seen (degraded launch 1 pass 1)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_degraded_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_degraded_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_degraded_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_degraded_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+consent pregrant (jevlocal_degraded): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+JEVLOCAL_SHOT jevlocal_fixture_degraded.png bytes=739353 sha256=8f74c372521e8e864aaccef657be88bedc8b13234fbd0b32a3324cd2013f7582
+jevlocal panel degraded pre-tap blue_top=2090 base_route=1
+kb_locate jevlocal_toolbar_probe_degraded: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jevlocal AI toolbar degraded (attempt 1 measure 1)
+kb_locate jevlocal_toolbar_probe_degraded: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jevlocal AI toolbar degraded at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jevlocal_toolbar_probe_degraded_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jevlocal AI toolbar degraded attempt 1: blue key gone after tap (panel transition)
+jevlocal panel degraded route line: 2026-12-31 00:49:10.770  [JevPlugin] strategist route=DEGRADED state=NOT_DOWNLOADED swap=0
+JEVLOCAL_SHOT jevlocal_panel_degraded.png bytes=332881 sha256=0b80ecc9b18deadea739e15b1da27d6915df2b3a3d60cb784b7d4f8f566aa4f7
+JEVLOCAL_SHOT jevlocal_panel_degraded_settled.png bytes=332881 sha256=0b80ecc9b18deadea739e15b1da27d6915df2b3a3d60cb784b7d4f8f566aa4f7
+jevlocal panel degraded strategist arrivals base=1 now=2 last=[2026-12-31 00:49:10.771  [JevPlugin] draft group=strategist arrived +0ms items=0] local_done base=0 now=0
+jevlocal degraded arrival: 2026-12-31 00:49:10.771  [JevPlugin] draft group=strategist arrived +0ms items=0 arrivals base=1 now=2 (zero-cloud anchor: route+items0+shot note/label; no per-group cloud counter in diag)
+virtual keyboard page opened (local_restore nav pass 1)
+scene row center (local_restore pass 1): cy=2215 delta=1015 - small swipe
+scene row centered (local_restore pass 2): cy=851 band=[600,1800]
+scene switch row found (local_restore pass 8) checked=true want=false
+JEVLOCAL_SHOT jevlocal_switch_local_restore_before.png bytes=253796 sha256=39010ed9e974b4d2c8cf01d1fcdc70b8e64a02d63708a871c86b8928d9338c0d
+scene row centered (local_restore_after pass 1): cy=851 band=[600,1800]
+scene switch after tap (local_restore readback 1) checked=false want=false
+JEVLOCAL_SHOT jevlocal_switch_local_restore_after.png bytes=300959 sha256=6acdd090e59450f47c668a75903e8b687f17f2bfad5eea1043d90ff2d443294c
+jevlocal local switch restored after=false
+jevlocalfull: full 986 MB download + LOCAL generation segment starting
+scene row centered (model_download_full pass 1): cy=1072 band=[600,1800]
+settings row tapped (model_download_full pass 3)
+JEVLOCAL_SHOT jevlocal_row_model_download_full.png bytes=254552 sha256=6ba64a0f2899830b39e4913abb1c9196e0701dada727288f2940e4c5cfcfe972
+jevlocal download wait (jevlocalfull_download): started metered_confirmed=0 waited=0s
+jevlocalfull download started: 2026-12-31 00:50:24.517  jevlocal: download start shards=11 bytes=986054848 resume=0 metered=0
+JEVLOCAL_SHOT jevlocalfull_downloading.png bytes=255276 sha256=d46784fa9989190256ed7ce07b234f205480dd3e619fa0d2f4afe5a781702b05
+jevlocalfull download waiting 60s last_shard=[2026-12-31 00:51:21.718  jevlocal: shard start index=10 resume=0 append=0]
+jevlocalfull download lines start=[2026-12-31 00:50:24.517  jevlocal: download start shards=11 bytes=986054848 resume=0 metered=0] done=[2026-12-31 00:51:29.403  jevlocal: download done state=READY reason=ok bytes=986054848] installed=[2026-12-31 00:51:29.402  jevlocal: model installed=1 bytes=986054848] verifying_new=1 distinct_shards=11 waited=70s
+jevlocalfull full download+assembly+whole-file sha+install proven
+union modelfull: stop pattern seen at pass 5
+JEVLOCAL_SHOT jevlocalfull_settings_ready.png bytes=211300 sha256=e2e2cca3aed209e5d2d3a8458d23dad219c4baded864cb4769c259e342f219ba
+scene switch row visible (local_on_full nav pass 3)
+scene row centered (local_on_full pass 1): cy=1282 band=[600,1800]
+scene switch row found (local_on_full pass 1) checked=false want=true
+JEVLOCAL_SHOT jevlocal_switch_local_on_full_before.png bytes=315609 sha256=0246592810f81f54f02d1bcabfa75173c021d5a34e3743a17deb7fcc65557080
+scene row centered (local_on_full_after pass 1): cy=1282 band=[600,1800]
+scene switch after tap (local_on_full readback 1) checked=true want=true
+JEVLOCAL_SHOT jevlocal_switch_local_on_full_after.png bytes=316904 sha256=194de16495173762b618b672f8f15d5d8a4bb7af5a1bafdf8e2268faef2fc5d7
+ime process reset (jevlocal_local): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:jevlocal_local): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+jevlocal fixture marker seen (local launch 1 pass 1)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_local_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_local_1: frame=[] frame_ok=0 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (jevlocal_kb:jevlocal_kbprobe_local_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate jevlocal_kbprobe_local_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+consent pregrant (jevlocal_local): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+JEVLOCAL_SHOT jevlocal_fixture_local.png bytes=739035 sha256=15c776be48fe0153925e6249ab3ff6e95a8a5e462a99bd31b524e4c024fb58ca
+jevlocal panel local pre-tap blue_top=2090 base_route=2
+kb_locate jevlocal_toolbar_probe_local: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jevlocal AI toolbar local (attempt 1 measure 1)
+kb_locate jevlocal_toolbar_probe_local: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jevlocal AI toolbar local at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate jevlocal_toolbar_probe_local_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jevlocal AI toolbar local attempt 1: blue key gone after tap (panel transition)
+jevlocal panel local route line: 2026-12-31 00:52:58.276  [JevPlugin] strategist route=LOCAL state=READY swap=0
+JEVLOCAL_SHOT jevlocal_panel_local.png bytes=340294 sha256=70bba943cb687f92f70f7318544b0967f04a2901751c84cc62956d5238c6177a
+JEVLOCAL_SHOT jevlocal_panel_local_settled.png bytes=343751 sha256=9139c8974e85cab0025d6d4408df4cbc696c93fd50e0dbcf7628cc87685e1a8b
+jevlocal panel local strategist arrivals base=2 now=2 last=[2026-12-31 00:49:10.771  [JevPlugin] draft group=strategist arrived +0ms items=0] local_done base=0 now=0
+jevlocalfull route line: 2026-12-31 00:52:58.276  [JevPlugin] strategist route=LOCAL state=READY swap=0
+JEVLOCAL_SHOT jevlocalfull_panel_local_settled.png bytes=334659 sha256=7468da092000fc78096ed67bdb69dce613db44bbaddd6c7791edeea926fdb4d0
+jevlocalfull local failed line: 2026-12-31 00:53:28.354  [JevPlugin] strategist local failed gen=1 reason=timeout waited=10s
+jevlocal INCONCLUSIVE anchor: full-local-generation-failed-bench
+jevlocalfull warmup line: 2026-12-31 00:52:41.023  jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=656 reason= warmupPrefillMs=2694 warmupReason=
+jevlocalfull infer stage kind=failed first_token_timeout_new=1 line=[2026-12-31 00:54:00.545  jevlocal: strategist stage=failed gen=1 epoch=1 reason=cancelled loadMs=0 inferMs=62263 prefillMs=62246 prefillTokS=8 ttftMs=-1 decodeTokS=0 prefixCachedTokens=0 prefillTokensActual=501 threadsUsed=2/2]
+jevlocalfull infer diag (failed) prefillTokS=8 ttftMs=-1 prefixCachedTokens=0 prefillTokensActual=501 threadsUsed=2/2 rate_class=slow first_token_timeout_new=1 (rate/threads attribute bench-slow vs product; generation verdict already recorded above)
+jevlocalfull cache segment not attempted (first generation/diag not proven gen=0 infer_diag=1)
+jevlocalfull cache_verified=false reason=first-generation-not-proven gate=full_diag_cache
+virtual keyboard page opened (local_restore_full nav pass 1)
+scene row center (local_restore_full pass 1): cy=1992 delta=792 - small swipe
+scene row centered (local_restore_full pass 2): cy=973 band=[600,1800]
+scene switch row found (local_restore_full pass 9) checked=true want=false
+JEVLOCAL_SHOT jevlocal_switch_local_restore_full_before.png bytes=249990 sha256=2b2404075305a36154c7f89beb519b1e242afdadda0409ac592451b9620921c1
+scene row centered (local_restore_full_after pass 1): cy=973 band=[600,1800]
+scene switch after tap (local_restore_full readback 1) checked=false want=false
+JEVLOCAL_SHOT jevlocal_switch_local_restore_full_after.png bytes=296552 sha256=80f62d3d1a9c8c10f80473bf15c17c383e26d8dcd24391752eec371d0c7f4ca9
+jevlocalfull local switch restored after=false model left READY
+scene row centered (jevlocal_diag_cache pass 1): cy=1672 band=[600,1800]
+settings row tapped (jevlocal_diag_cache pass 3)
+JEVLOCAL_SHOT jevlocal_row_jevlocal_diag_cache.png bytes=245662 sha256=c6ff0808e7f482313325d28ad02b0ef2ff063619efdbb8b8b3024857b9a33982
+JEVLOCAL_SHOT jevlocalfull_diag_cache_settled.png bytes=249992 sha256=b6d27df367a316003aefcf5ac5ab75b2e24934f78bb6c842ec9a33a17c96295d
+jevlocalfull diag-cache done waited=15s line=[2026-12-31 00:55:17.368  jevlocal: strategist stage=diag-cache-done ok=1 reason=]
+jevlocalfull diag-cache run1=[2026-12-31 00:55:12.120  jevlocal: strategist stage=diag-cache run=1 epoch=1 ok=1 promptTokens=43 cached=0 actual=43 outLen=10 outHash=1cf8aee55f7bfef8 inferMs=6161]
+jevlocalfull diag-cache run2=[2026-12-31 00:55:13.459  jevlocal: strategist stage=diag-cache run=2 epoch=1 ok=1 promptTokens=43 cached=42 actual=1 outLen=10 outHash=1cf8aee55f7bfef8 inferMs=1338]
+jevlocalfull diag-cache run3=[2026-12-31 00:55:17.368  jevlocal: strategist stage=diag-cache run=3 epoch=1 ok=1 promptTokens=41 cached=18 actual=23 outLen=12 outHash=da7837f55b8441e8 inferMs=3908]
+jevlocalfull diag-cache judged class=ok hashEq=1
+JEVLOCAL_DIAG_DUMP begin (final)
+JEVLOCAL_DIAG 2026-12-31 00:50:36.727  jevlocal: shard start index=2 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:50:42.247  jevlocal: shard start index=3 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:50:47.873  jevlocal: shard start index=4 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:50:53.412  jevlocal: shard start index=5 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:50:59.001  jevlocal: strategist stage=idle-release-request
+JEVLOCAL_DIAG 2026-12-31 00:50:59.290  jevlocal: shard start index=6 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:51:04.776  jevlocal: shard start index=7 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:51:10.385  jevlocal: shard start index=8 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:51:16.046  jevlocal: shard start index=9 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:51:21.718  jevlocal: shard start index=10 resume=0 append=0
+JEVLOCAL_DIAG 2026-12-31 00:51:26.521  jevlocal: model verifying bytes=986054848
+JEVLOCAL_DIAG 2026-12-31 00:51:29.402  jevlocal: model installed=1 bytes=986054848
+JEVLOCAL_DIAG 2026-12-31 00:51:29.403  jevlocal: download done state=READY reason=ok bytes=986054848
+JEVLOCAL_DIAG 2026-12-31 00:52:35.445  jevlocal: warmup ready=1
+JEVLOCAL_DIAG 2026-12-31 00:52:36.772  jevlocal: strategist stage=bind-start
+JEVLOCAL_DIAG 2026-12-31 00:52:37.128  jevlocal: strategist stage=svc-create engine=llama-v1.2.0-7b923e6
+JEVLOCAL_DIAG 2026-12-31 00:52:37.664  jevlocal: strategist stage=bind-connected epoch=1 bindMs=882
+JEVLOCAL_DIAG 2026-12-31 00:52:41.023  jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=656 reason= warmupPrefillMs=2694 warmupReason=
+JEVLOCAL_DIAG 2026-12-31 00:52:41.026  jevlocal: strategist stage=warmup-done epoch=1 ok=1 loadMs=656 reason=
+JEVLOCAL_DIAG 2026-12-31 00:52:58.276  [JevPlugin] strategist route=LOCAL state=READY swap=0
+JEVLOCAL_DIAG 2026-12-31 00:52:58.276  [JevPlugin] strategist local gen=1 tokens~755 truncated=0 latest=text
+JEVLOCAL_DIAG 2026-12-31 00:52:58.277  jevlocal: strategist stage=dispatch gen=1 epoch=1
+JEVLOCAL_DIAG 2026-12-31 00:52:58.278  jevlocal: strategist stage=infer-queued gen=1 epoch=1 relLen=207 bgLen=205 otherLen=9 willing=0
+JEVLOCAL_DIAG 2026-12-31 00:52:58.281  jevlocal: strategist stage=infer-start gen=1 epoch=1 promptChars=755 estTokens=755 realTokens=501 loadMs=0
+JEVLOCAL_DIAG 2026-12-31 00:52:58.290  jevlocal: strategist stage=loaded gen=1 epoch=1 loadMs=0
+JEVLOCAL_DIAG 2026-12-31 00:53:00.441  [JevPlugin] draft group=persona arrived +2160ms items=2
+JEVLOCAL_DIAG 2026-12-31 00:53:28.352  jevlocal: strategist stage=timeout tier=first_token gen=1 epoch=1
+JEVLOCAL_DIAG 2026-12-31 00:53:28.352  jevlocal: strategist stage=client-failed gen=1 epoch=1 reason=timeout
+JEVLOCAL_DIAG 2026-12-31 00:53:28.354  jevlocal: strategist stage=cancel gen=1
+JEVLOCAL_DIAG 2026-12-31 00:53:28.354  [JevPlugin] strategist local failed gen=1 reason=timeout
+JEVLOCAL_DIAG 2026-12-31 00:53:28.356  [JevPlugin] draft group=strategist arrived +30078ms items=0
+JEVLOCAL_DIAG 2026-12-31 00:54:00.545  jevlocal: strategist stage=failed gen=1 epoch=1 reason=cancelled loadMs=0 inferMs=62263 prefillMs=62246 prefillTokS=8 ttftMs=-1 decodeTokS=0 prefixCachedTokens=0 prefillTokensActual=501 threadsUsed=2/2
+JEVLOCAL_DIAG 2026-12-31 00:54:00.546  jevlocal: strategist stage=late-drop what=failed gen=1 epoch=1 currentEpoch=1
+JEVLOCAL_DIAG 2026-12-31 00:54:58.366  jevlocal: strategist idle release after 120s
+JEVLOCAL_DIAG 2026-12-31 00:55:05.957  jevlocal: strategist stage=diag-cache-reset epoch=1 loadMs=361 warmupPrefillMs=2262 warmupReason=
+JEVLOCAL_DIAG 2026-12-31 00:55:12.120  jevlocal: strategist stage=diag-cache run=1 epoch=1 ok=1 promptTokens=43 cached=0 actual=43 outLen=10 outHash=1cf8aee55f7bfef8 inferMs=6161
+JEVLOCAL_DIAG 2026-12-31 00:55:13.459  jevlocal: strategist stage=diag-cache run=2 epoch=1 ok=1 promptTokens=43 cached=42 actual=1 outLen=10 outHash=1cf8aee55f7bfef8 inferMs=1338
+JEVLOCAL_DIAG 2026-12-31 00:55:17.368  jevlocal: strategist stage=diag-cache run=3 epoch=1 ok=1 promptTokens=41 cached=18 actual=23 outLen=12 outHash=da7837f55b8441e8 inferMs=3908
+JEVLOCAL_DIAG 2026-12-31 00:55:17.368  jevlocal: strategist stage=diag-cache-done ok=1 reason=
+JEVLOCAL_DIAG 2026-12-31 00:55:17.369  jevlocal: strategist stage=diag-cache-callback epoch=1 ok=1 reason=
+JEVLOCAL_DIAG_DUMP end (final)
+JEVLOCAL_FLAGS sentinel=1 kb=1 default_off=1 fallback_off=1 settings_rows=1 status_notdl=1 download_start_cancel=1 delete_dialog=1 money_switch=1 selftest=1 route=1 money=1 dl_gate=1 sha_refuse=1 model_missing=1 panel_default=1 panel_degraded=1 degraded_items0=1 privacy=1 full_download=1 full_ready=1 full_route_local=1 full_local_gen=0 full_warmup_diag=1 full_infer_diag=1 full_cache_record=0 full_diag_cache=1 local_gen=0
+JEVLOCAL_REASONS fail=[] inconclusive=[ full-local-generation-failed-bench]
+VERDICT jevlocalfull: INCONCLUSIVE (bench/cloud did not reach every anchor: full-local-generation-failed-bench; no product anchor contradicted; see JEVLOCAL_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
