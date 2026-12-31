@@ -20,6 +20,16 @@
 # suffix does not exist and full mode is EXPECTED to
 # FAIL/INCONCLUSIVE (run #95 shape: first token over the
 # product 30s tier, no rate anchors to attribute it).
+# spike152 criteria below (D+E, user picked 2026-12-31):
+# diag three-run cache probe (cold/hot/forked negative
+# control, greedy hash equal) as full_diag_cache PASS
+# gate; real-fixture second request demoted to record-only
+# full_cache_record with explicit cache_verified=false
+# when the first generation is unproven. Prepared locally
+# with the spike152 tree: push ONLY with the spike152
+# package, sentinel flip to 3.32.152 (20270241) in that
+# push round; on a 3.32.151 package the diag row does not
+# exist and full mode is EXPECTED INCONCLUSIVE.
 #
 # Criteria (anchors verified against product source):
 #  1. Default state: local-reply switch (keyboard_jev_local_
@@ -506,6 +516,31 @@ cache_class() {
   echo inconc
 }
 
+diag_cache_class() {
+  # spike152 D+E: $1 cached1 $2 actual1 $3 prompt1
+  # $4 cached2 $5 actual2 $6 hashEq(0/1) $7 cached3
+  # $8 prompt3 -> ok/fail/inconc. Probe expectations
+  # measured offline on the shipped GGUF tokenizer:
+  # A=43 tokens, B=41, token common prefix=18. Run1 cold
+  # after warmupPrefill reset: cached=0 actual=43 hard.
+  # Run2 same probe hot: cached>=41 actual<=2 and greedy
+  # output hash equal to Run1. Run3 forked: cached in
+  # 16..20 (a faked full-length or zero hit is caught).
+  # prompt1!=43 or prompt3!=41 = tokenizer drift = fail.
+  # Non-numeric input is inconclusive, never fabricated.
+  local a
+  for a in "$1" "$2" "$3" "$4" "$5" "$6" "$7" "$8"; do
+    case "$a" in ''|*[!0-9]*) echo inconc; return ;; esac
+  done
+  if [ "$3" -ne 43 ] || [ "$8" -ne 41 ]; then echo fail; return; fi
+  if [ "$1" -eq 0 ] && [ "$2" -eq 43 ] && \
+     [ "$4" -ge 41 ] && [ "$5" -le 2 ] && [ "$6" -eq 1 ] && \
+     [ "$7" -ge 16 ] && [ "$7" -le 20 ]; then
+    echo ok; return
+  fi
+  echo fail
+}
+
 money_page_kind() { # $1 = all-text of one dump -> vk/home/other
   # Direct page classification for the money-switch search.
   # lib is_settings_home must NOT be used here: it matches
@@ -647,6 +682,13 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t cache_no_hit_reloaded "$(cache_class 0 497 497 553)" inconc
   _t cache_hit_not_shrunk "$(cache_class 10 497 497 0)" inconc
   _t cache_unparsed "$(cache_class "" 97 497 0)" inconc
+  _t diag_cache_ok "$(diag_cache_class 0 43 43 42 1 1 18 41)" ok
+  _t diag_cache_cold_not_cold "$(diag_cache_class 5 38 43 42 1 1 18 41)" fail
+  _t diag_cache_hash_diff "$(diag_cache_class 0 43 43 42 1 0 18 41)" fail
+  _t diag_cache_fork_fake_full "$(diag_cache_class 0 43 43 42 1 1 41 41)" fail
+  _t diag_cache_fork_zero "$(diag_cache_class 0 43 43 42 1 1 0 41)" fail
+  _t diag_cache_tokenizer_drift "$(diag_cache_class 0 40 40 39 1 1 18 41)" fail
+  _t diag_cache_unparsed "$(diag_cache_class "" 43 43 42 1 1 18 41)" inconc
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -657,7 +699,7 @@ FULL_MODE="${JEVLOCAL_FULL:-0}"
 CHECK_NAME="jevlocal"
 [ "$FULL_MODE" = "1" ] && CHECK_NAME="jevlocalfull"
 log "=== CHECK $CHECK_NAME (spike149 item 9 local strategist, full=$FULL_MODE) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.151 (20270240)}"
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.152 (20270241)}"
 log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike151 package, old package expected FAIL/INCONCLUSIVE)"
 log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
 log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
@@ -1493,10 +1535,12 @@ log "jevlocal local switch restored after=$FS_CHECKED_AFTER"
 # so the full fetch cannot disturb their order. The model
 # is left READY afterwards (no delete cleanup).
 FULL_DL_OK=0; FULL_READY_OK=0; FULL_ROUTE_OK=0; FULL_GEN_OK=0
-FULL_WARMUP_OK=0; FULL_INFER_OK=0; FULL_CACHE_OK=0
+FULL_WARMUP_OK=0; FULL_INFER_OK=0; FULL_CACHE_RECORD=0
+FULL_DIAG_CACHE_OK=0
 FULL_DL_FLAG="na"; FULL_READY_FLAG="na"
 FULL_ROUTE_FLAG="na"; FULL_GEN_FLAG="na"
-FULL_WARMUP_FLAG="na"; FULL_INFER_FLAG="na"; FULL_CACHE_FLAG="na"
+FULL_WARMUP_FLAG="na"; FULL_INFER_FLAG="na"
+FULL_CACHE_FLAG="na"; FULL_DIAG_CACHE_FLAG="na"
 if [ "$FULL_MODE" = "1" ]; then
   log "jevlocalfull: full 986 MB download + LOCAL generation segment starting"
   F_START_BASE=$(diag_count "jevlocal: download start shards=11")
@@ -1725,7 +1769,13 @@ if [ "$FULL_MODE" = "1" ]; then
         else
           add_inconc "full-infer-diag-not-reached"
         fi
-        # spike151 KV prefix cache: second same-fixture
+        # spike151 KV prefix cache second request, demoted
+        # spike152 (D) to record-only: the PASS gate is the
+        # diag three-run below (full_diag_cache). This
+        # segment still attempts when the first generation
+        # succeeded and logs its class, but never add_fail /
+        # add_inconc and never gates the verdict.
+        # Second same-fixture
         # request WITHOUT force-stop (run_panel would kill
         # the :strategist process and cold-clear KV; swap
         # button has no bench tap precedent). Close panel
@@ -1750,7 +1800,7 @@ if [ "$FULL_MODE" = "1" ]; then
             focus_fixture_input "cache_$i"
           done
           if [ "$kb" != "1" ]; then
-            add_inconc "full-cache-keyboard-not-recovered"
+            log "jevlocalfull cache record-only: keyboard not recovered"
           else
             consent_pregrant "jevlocalfull_cache"
             tap_toolbar_pm "$SW" "$SH" 750 "jevlocalfull AI toolbar cache" "jevlocalfull_cache_toolbar_probe" || \
@@ -1798,27 +1848,28 @@ if [ "$FULL_MODE" = "1" ]; then
                       F2_CACHE_CLASS=$(cache_class "$F2_CACHED" "$F2_ACTUAL" "$F_ACTUAL1" "$F2_LOADMS")
                       log "jevlocalfull cache judged cached2=$F2_CACHED actual2=$F2_ACTUAL actual1=$F_ACTUAL1 loadMs2=$F2_LOADMS class=$F2_CACHE_CLASS (true output equivalence NOT closed on bench: candidate text not in diag, IME window has no nodes; settled shot is eyeball-only)"
                       case "$F2_CACHE_CLASS" in
-                        ok) FULL_CACHE_OK=1 ;;
-                        fail) add_fail "full-cache-no-prefix-hit" ;;
-                        *) add_inconc "full-cache-inconclusive" ;;
+                        ok) FULL_CACHE_RECORD=1 ;;
+                        *) FULL_CACHE_RECORD=0 ;;
                       esac
+                      log "jevlocalfull cache record-only class=$F2_CACHE_CLASS full_cache_record=$FULL_CACHE_RECORD (PASS gate is full_diag_cache)"
                     fi
                   else
-                    add_inconc "full-cache-second-stage-not-seen"
+                    log "jevlocalfull cache record-only: second stage not seen"
                   fi
                 elif [ "$(diag_count "strategist local failed")" -gt "$F2_LOCAL_FAILED_BASE" ]; then
                   log "jevlocalfull cache second local failed: $(diag_last "strategist local failed")"
-                  add_inconc "full-cache-second-generation-failed"
+                  log "jevlocalfull cache record-only: second generation failed"
                 else
-                  add_inconc "full-cache-second-timeout-240s"
+                  log "jevlocalfull cache record-only: second timeout 240s"
                   dump_diag full_cache_timeout
                 fi
                 ;;
-              *) add_inconc "full-cache-second-not-reached" ;;
+              *) log "jevlocalfull cache record-only: second not reached" ;;
             esac
           fi
         else
-          log "jevlocalfull cache segment not attempted (first generation/diag not proven gen=$FULL_GEN_OK infer_diag=$FULL_INFER_OK); cache unproven, verdict already recorded above"
+          log "jevlocalfull cache segment not attempted (first generation/diag not proven gen=$FULL_GEN_OK infer_diag=$FULL_INFER_OK)"
+          log "jevlocalfull cache_verified=false reason=first-generation-not-proven gate=full_diag_cache"
         fi
       elif [ "$rc" = "3" ]; then
         add_fail "full-panel-route-not-local"
@@ -1832,12 +1883,71 @@ if [ "$FULL_MODE" = "1" ]; then
     set_switch "$LOCAL_RE" "$LOCAL_NEEDLE" false local_restore_full || \
       log "jevlocalfull WARNING: local switch restore not confirmed"
     log "jevlocalfull local switch restored after=$FS_CHECKED_AFTER model left READY"
+    # spike152 (E): diag three-run cache probe, last in
+    # the full segment so its reset cannot disturb the
+    # warmup/infer anchors above. Tap the settings row,
+    # wait for a NEW diag-cache-done line (120s), judge
+    # the three run lines with diag_cache_class. Row not
+    # tappable / timeout / unparsed = INCONCLUSIVE, never
+    # a fake PASS; parsed-but-wrong numbers = FAIL.
+    DIAG_DONE_BASE=$(diag_count "stage=diag-cache-done")
+    if tap_settings_row "^JEV local strategist cache self-test$|^JEV \u672c\u5730\u519b\u5e08\u7f13\u5b58\u81ea\u68c0$" "JEV local strategist cache self-test" jevlocal_diag_cache; then
+      waited=0
+      while [ "$waited" -lt 120 ] && \
+            [ "$(diag_count "stage=diag-cache-done")" -le "$DIAG_DONE_BASE" ]; do
+        sleep 5; waited=$((waited + 5))
+      done
+      snap jevlocalfull_diag_cache_settled
+      shot_log jevlocalfull_diag_cache_settled
+      if [ "$(diag_count "stage=diag-cache-done")" -gt "$DIAG_DONE_BASE" ]; then
+        D_DONE_LINE=$(diag_last "stage=diag-cache-done")
+        D_RUN1=$(diag_last "stage=diag-cache run=1 ")
+        D_RUN2=$(diag_last "stage=diag-cache run=2 ")
+        D_RUN3=$(diag_last "stage=diag-cache run=3 ")
+        log "jevlocalfull diag-cache done waited=${waited}s line=[$D_DONE_LINE]"
+        log "jevlocalfull diag-cache run1=[$D_RUN1]"
+        log "jevlocalfull diag-cache run2=[$D_RUN2]"
+        log "jevlocalfull diag-cache run3=[$D_RUN3]"
+        D_HASH1=$(printf '%s' "$D_RUN1" | sed -n 's/.*outHash=\([0-9a-f]*\).*/\1/p')
+        D_HASH2=$(printf '%s' "$D_RUN2" | sed -n 's/.*outHash=\([0-9a-f]*\).*/\1/p')
+        D_HASHEQ=0
+        if [ -n "$D_HASH1" ] && [ "$D_HASH1" = "$D_HASH2" ]; then
+          D_HASHEQ=1
+        fi
+        D_CLASS=$(diag_cache_class \
+          "$(infer_field "$D_RUN1" cached)" \
+          "$(infer_field "$D_RUN1" actual)" \
+          "$(infer_field "$D_RUN1" promptTokens)" \
+          "$(infer_field "$D_RUN2" cached)" \
+          "$(infer_field "$D_RUN2" actual)" \
+          "$D_HASHEQ" \
+          "$(infer_field "$D_RUN3" cached)" \
+          "$(infer_field "$D_RUN3" promptTokens)")
+        log "jevlocalfull diag-cache judged class=$D_CLASS hashEq=$D_HASHEQ"
+        case "$D_DONE_LINE" in
+          *"ok=1"*)
+            case "$D_CLASS" in
+              ok) FULL_DIAG_CACHE_OK=1 ;;
+              fail) add_fail "full-diag-cache-mismatch" ;;
+              *) add_inconc "full-diag-cache-not-proven" ;;
+            esac
+            ;;
+          *) add_inconc "full-diag-cache-not-proven" ;;
+        esac
+      else
+        add_inconc "full-diag-cache-not-proven"
+        dump_diag full_diag_cache_timeout
+      fi
+    else
+      add_inconc "full-diag-cache-not-proven"
+    fi
   fi
   FULL_ROUTE_FLAG="$FULL_ROUTE_OK"
   FULL_GEN_FLAG="$FULL_GEN_OK"
   FULL_WARMUP_FLAG="$FULL_WARMUP_OK"
   FULL_INFER_FLAG="$FULL_INFER_OK"
-  FULL_CACHE_FLAG="$FULL_CACHE_OK"
+  FULL_CACHE_FLAG="$FULL_CACHE_RECORD"
+  FULL_DIAG_CACHE_FLAG="$FULL_DIAG_CACHE_OK"
 fi
 
 # ---------- phase 8: privacy + sentinel + verdict ----------
@@ -1855,7 +1965,7 @@ SENTINEL_OK=0
 dump_diag final
 LOCAL_GEN_FLAG="not_covered"
 [ "$FULL_MODE" = "1" ] && LOCAL_GEN_FLAG="$FULL_GEN_OK"
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG full_warmup_diag=$FULL_WARMUP_FLAG full_infer_diag=$FULL_INFER_FLAG full_cache=$FULL_CACHE_FLAG local_gen=$LOCAL_GEN_FLAG"
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG full_warmup_diag=$FULL_WARMUP_FLAG full_infer_diag=$FULL_INFER_FLAG full_cache_record=$FULL_CACHE_FLAG full_diag_cache=$FULL_DIAG_CACHE_FLAG local_gen=$LOCAL_GEN_FLAG"
 log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
 FULL_PASS_OK=1
@@ -1864,7 +1974,7 @@ if [ "$FULL_MODE" = "1" ]; then
   if [ "$FULL_DL_OK" = "1" ] && [ "$FULL_READY_OK" = "1" ] && \
      [ "$FULL_ROUTE_OK" = "1" ] && [ "$FULL_GEN_OK" = "1" ] && \
      [ "$FULL_WARMUP_OK" = "1" ] && [ "$FULL_INFER_OK" = "1" ] && \
-     [ "$FULL_CACHE_OK" = "1" ]; then
+     [ "$FULL_DIAG_CACHE_OK" = "1" ]; then
     FULL_PASS_OK=1
   fi
 fi
@@ -1879,7 +1989,7 @@ elif [ "$SENTINEL_OK" = "1" ] && [ "$KB_OK" = "1" ] && \
    [ "$DEGRADED_ITEMS0_OK" = "1" ] && [ "$PRIVACY_OK" = "1" ] && \
    [ "$FULL_PASS_OK" = "1" ]; then
   if [ "$FULL_MODE" = "1" ]; then
-    log "VERDICT $CHECK_NAME: PASS (default+degraded criteria plus full 986 MB shard download/assembly/whole-file sha/install READY, route=LOCAL true generation items>=1 fallback=0, spike151 warmup/infer diag anchors with prefill rate tier, and KV prefix-cache hit on second same-fixture request; true output equivalence NOT closed on bench; adjudicator eyeballs panel shots for local-source header label and settings Ready shot; x86 twin timing does not prove arm64 device)"
+    log "VERDICT $CHECK_NAME: PASS (default+degraded criteria plus full 986 MB shard download/assembly/whole-file sha/install READY, route=LOCAL true generation items>=1 fallback=0, spike151 warmup/infer diag anchors with prefill rate tier, and KV prefix-cache proven by diag three-run (cold/hot/negative-control, greedy hash equal); real-fixture second request record-only cache_verified as logged; adjudicator eyeballs panel shots for local-source header label and settings Ready shot; x86 twin timing does not prove arm64 device)"
   else
     log "VERDICT $CHECK_NAME: PASS (default cloud route, degraded note route+items0, settings rows/download start+cancel/delete dialog, money switch off, selftest flags, privacy canary clean; adjudicator eyeballs panel/settings shots for verbatim note and header labels; full 986 MB download/install + LOCAL true generation NOT covered, run jevlocalfull)"
   fi
