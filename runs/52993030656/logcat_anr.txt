@@ -1,0 +1,27 @@
+12-31 15:45:14.443     0     0 I init    : Encryption policy of /data/anr set to a6123927f52c8dc5877cde7e6c6ce98a v2 modes 1/4 flags 0x2
+12-31 15:45:33.485  1112  1388 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+12-31 15:45:33.884   548   831 D WifiScanRequestProxy: Sending scan available broadcast: true
+12-31 15:45:33.884   548   831 I WifiScanRequestProxy: Scanning is enabled
+12-31 15:45:33.884   548   831 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+12-31 15:45:43.751  2998  3245 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+12-31 15:45:43.878   548   650 I WindowManager: ANR in ActivityRecord{fe5c757 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+12-31 15:45:43.957   548  3342 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_7034781571384581440.txt
+12-31 15:45:43.957   548  3342 I ActivityManager: Collecting stacks for pid 1183 into temporary file temp_anr_7034781571384581440.txt
+12-31 15:45:44.059   548   565 W Looper  : Slow dispatch took 105ms android.fg h=android.os.Handler c=com.android.server.wm.AnrController$$ExternalSyntheticLambda2@8ef3cb8 m=0
+12-31 15:45:44.413   548  3347 I ActivityManager: Dumping to /data/anr/anr_2026-12-31-15-45-44-366
+12-31 15:45:48.844   548  3347 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+12-31 15:45:48.844   548  3347 E ActivityManager:     5.7% 3376/AnrAuxiliaryTas: 1.9% user + 3.8% kernel
+12-31 15:45:48.845   548  3347 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 4639ms, latency 283ms
+12-31 15:45:49.005   548  3852 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+12-31 15:45:49.067   548   639 W system_server: Long monitor contention with owner android.ui (566) at void com.android.server.am.AppErrors.handleShowAnrUi(android.os.Message)(AppErrors.java:1136) waiters=0 in void com.android.server.am.CachedAppOptimizer$MemCompactionHandler.handleMessage(android.os.Message) for 142ms
+12-31 15:46:02.177  1791  2546 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-31 15:46:12.247   548   983 W ScanResultUtil: Empty or null ScanResult list
+12-31 15:46:12.247   548   983 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-31 15:46:12.263   548  2127 W ScanResultUtil: Empty or null ScanResult list
+12-31 15:46:12.263   548  2127 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+12-31 15:46:12.264   548  2127 W ScanResultUtil: Empty or null ScanResult list
+12-31 15:46:12.264   548  2127 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+12-31 15:46:12.265   548   983 W ScanResultUtil: Empty or null ScanResult list
+12-31 15:46:12.265   548   983 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
+12-31 15:46:12.793  1791  3911 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+12-31 16:01:53.427   548   568 E BLASTSyncEngine: WM sent Transaction to organized, but never received commit callback. Application ANR likely to follow.

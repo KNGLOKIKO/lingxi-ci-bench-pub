@@ -1,0 +1,474 @@
+=== lingxi-ci-bench ===
+run_id: 52993030656  checks: phrase,stats,scene,userdict,macro,emptykey
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=20s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check phrase starting (timeout 900s)
+
+=== CHECK phrase (spike115 phrase mining V2) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (phrase_off pass 3)
+keyboard ready (phrase_off): frame=[0 1436 1080 2400] h=964
+PHRASE_SHOT phrase_default_off.png bytes=655169 sha256=8469a942c9d9a28b3b8fa26a92adeba3c6d5653caf41b217f8b308cd652abc8c
+default-off phrase diag 0->0
+virtual keyboard page opened (stats_on nav pass 1)
+phrase row center (stats_on pass 1): cy=1879 delta=679 - small swipe
+phrase row centered (stats_on pass 2): cy=1272 band=[600,1800]
+phrase switch row found (stats_on pass 7) checked=false want=true
+PHRASE_SHOT phrase_switch_stats_on_before.png bytes=257564 sha256=cb50dfa62ab35941ae0f1bfb0aa0658a1b8249f85ee563952d534ba9dce21568
+phrase row centered (stats_on_after pass 1): cy=1272 band=[600,1800]
+phrase switch after tap (stats_on readback 1) checked=true want=true
+PHRASE_SHOT phrase_switch_stats_on_after.png bytes=306158 sha256=550104eb3333ab5a4c62d9e482957fdcb7f0b24ce712ff15c256aa1747c55a48
+phrase nav (mining_on): settings top reached - searching downward
+phrase switch row visible (mining_on nav pass 19)
+phrase row centered (mining_on pass 1): cy=702 band=[600,1800]
+phrase switch row found (mining_on pass 1) checked=false want=true
+PHRASE_SHOT phrase_switch_mining_on_before.png bytes=334990 sha256=c56b515d51b7807dba38184dc086bad29b09aa8fcb2f8ef237aaaba9a0a48dc9
+phrase row centered (mining_on_after pass 1): cy=702 band=[600,1800]
+phrase switch after tap (mining_on readback 1) checked=true want=true
+PHRASE_SHOT phrase_switch_mining_on_after.png bytes=336036 sha256=a48df06facc68c61de27958a097f6168e16bc7e2042ae2c213df68f6b05ada49
+phrase switch row visible (show_on nav pass 1)
+phrase row centered (show_on pass 1): cy=980 band=[600,1800]
+phrase switch row found (show_on pass 1) checked=false want=true
+PHRASE_SHOT phrase_switch_show_on_before.png bytes=336036 sha256=a48df06facc68c61de27958a097f6168e16bc7e2042ae2c213df68f6b05ada49
+phrase row centered (show_on_after pass 1): cy=980 band=[600,1800]
+phrase switch after tap (show_on readback 1) checked=true want=true
+PHRASE_SHOT phrase_switch_show_on_after.png bytes=336690 sha256=0204d8ebcaa0a80c84d303b1d1e480d6f6e093b9ea53a832790c9d1ec9de50bd
+switches on readback on_ok=1
+phrase row center (selftest pass 1): cy=1953 delta=753 - small swipe
+phrase row centered (selftest pass 2): cy=1309 band=[600,1800]
+settings row tapped (selftest pass 2)
+PHRASE_SHOT phrase_row_selftest.png bytes=285013 sha256=62e453f024bd6e55c387427fca6eb7c5923183cfb9896ca25f25fa1a5b3dea4d
+diag wait (seed): phrase: selftest seeded=1 baseline=0 timeout=15s
+diag proven (seed): phrase: selftest seeded=1
+phrase selftest line: 2026-12-31 15:50:31.987  phrase: selftest shadowOk=1 activeOk=1 sessionOk=1 filterOk=1 decayOk=1 dedupOk=1 appendOk=1
+host page marker seen (phrase_on pass 1)
+keyboard ready (phrase_on): frame=[0 1436 1080 2400] h=964
+collect diag 0->1
+PHRASE_SHOT phrase_append.png bytes=699054 sha256=d2b7c2275a2da8da63d668586394e8c5fef4597a34e5568012a0ea5850dbac2b
+append shadow line: 2026-12-31 15:50:56.908  phrase: shadow wouldAppend=1 appended=1
+PHRASE_SHOT phrase_dedup.png bytes=696006 sha256=d60dfe2a0de7ef8a24190977eacb78fedb81739a13642598c822e8129d2279c3
+dedup shadow line: 2026-12-31 15:51:06.379  phrase: shadow wouldAppend=0 appended=0
+host page marker seen (phrase_pw pass 1)
+keyboard ready (phrase_pw): frame=[0 1436 1080 2400] h=964
+PHRASE_SHOT phrase_password.png bytes=655641 sha256=e9bdbcd85c1196e4bac0d276365df4bdd894a89053fd8d379f12440ccb5812d6
+password phrase diag 54->54
+phrase row center (clear pass 1): cy=1822 delta=622 - small swipe
+phrase row centered (clear pass 2): cy=1250 band=[600,1800]
+settings row tapped (clear pass 1)
+PHRASE_SHOT phrase_row_clear.png bytes=252699 sha256=0f4bc9ee77d23eaca5f6b2c6f42b2e316802aa2d49a787e1cbe9d0e1cde070fc
+diag wait (clear): phrase: cleared baseline=0 timeout=15s
+diag proven (clear): phrase: cleared
+host page marker seen (phrase_clear pass 1)
+keyboard ready (phrase_clear): frame=[0 1436 1080 2400] h=964
+PHRASE_SHOT phrase_after_clear.png bytes=699194 sha256=069f9ac9b534558cf5cb5af6392240edb44d62a4c1c2883e7478bb22ea13604f
+after-clear shadow line: 2026-12-31 15:51:56.724  phrase: shadow wouldAppend=0 appended=0
+after-clear stats commit diag 1->2 (stats untouched)
+phrase switch row visible (show_restore nav pass 3)
+phrase row centered (show_restore pass 1): cy=1078 band=[600,1800]
+phrase switch row found (show_restore pass 1) checked=true want=false
+PHRASE_SHOT phrase_switch_show_restore_before.png bytes=350316 sha256=0c146bc4d60ec469f1d881cd4935bcad46fe7a472833ae2da55c001abc186d7f
+phrase row centered (show_restore_after pass 1): cy=1078 band=[600,1800]
+phrase switch after tap (show_restore readback 1) checked=false want=false
+PHRASE_SHOT phrase_switch_show_restore_after.png bytes=349779 sha256=779efa0cfeb257972f95928fb5c39c3ba0033c011e42ea30113ca21e49900479
+phrase switch row visible (mining_restore nav pass 1)
+phrase row centered (mining_restore pass 1): cy=800 band=[600,1800]
+phrase switch row found (mining_restore pass 1) checked=true want=false
+PHRASE_SHOT phrase_switch_mining_restore_before.png bytes=349779 sha256=779efa0cfeb257972f95928fb5c39c3ba0033c011e42ea30113ca21e49900479
+phrase row centered (mining_restore_after pass 1): cy=800 band=[600,1800]
+phrase switch after tap (mining_restore readback 1) checked=false want=false
+PHRASE_SHOT phrase_switch_mining_restore_after.png bytes=348772 sha256=14f3ae7d3630e51aa166c88cfef19aadcaf8ca4b9842c898de1908eab04784f4
+phrase switch row visible (stats_restore nav pass 2)
+phrase row center (stats_restore pass 1): cy=401 delta=-799 - small swipe
+phrase row centered (stats_restore pass 2): cy=1106 band=[600,1800]
+phrase switch row found (stats_restore pass 1) checked=true want=false
+PHRASE_SHOT phrase_switch_stats_restore_before.png bytes=307583 sha256=c9c8a6db5d0a31bf6b3ebb58b4a50d80df942a13515adad3389f1ab352f45f00
+phrase row centered (stats_restore_after pass 1): cy=1106 band=[600,1800]
+phrase switch after tap (stats_restore readback 1) checked=false want=false
+PHRASE_SHOT phrase_switch_stats_restore_after.png bytes=306406 sha256=dfa35869fccb6c4bf8564783ba279f76c05b16c21f1bf33d632fb6b3420fe1ef
+host page marker seen (phrase_restore pass 1)
+keyboard ready (phrase_restore): frame=[0 1436 1080 2400] h=964
+restore-off phrase diag 92->92
+PHRASE_DIAG_DUMP begin (final)
+PHRASE_DIAG 2026-12-31 15:51:12.122  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:42.887  phrase: cleared rows=2 stats=untouched rimeUserDict=untouched
+PHRASE_DIAG 2026-12-31 15:51:53.458  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:53.784  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:54.110  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:54.434  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:54.762  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:55.088  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:55.415  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:55.739  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:56.065  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:56.395  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:51:56.724  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:01.565  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:01.567  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:01.786  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:01.787  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.006  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.008  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.228  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.230  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.447  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.451  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.678  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.679  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.905  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:02.909  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.128  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.130  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.349  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.351  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.575  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:03.578  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:04.836  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:05.161  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:05.491  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:05.848  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:06.174  phrase: shadow wouldAppend=0 appended=0
+PHRASE_DIAG 2026-12-31 15:52:08.492  stats: commit source=commit chars=3 totalChars=3 totalKeys=117 totalCommits=1
+PHRASE_DIAG 2026-12-31 15:52:08.495  phrase: collect len=3 count=1 days=1 status=shadow rows=1
+PHRASE_DIAG_DUMP end (final)
+PHRASE_FLAGS sentinel=1 kb=1 default_off=1 on=1 shadow_count=1 session_conc=1 filter_zero=1 collect=1 append_pos=1 dedup=1 pw_zero=1 canary=1 clear=1 decay=1 restore_off=1 privacy=1
+VERDICT phrase: PASS (default off zero, switches on, selftest shadow/session/filter/decay/dedup, collect, seeded append after native, dedup zero, password zero, canary clean, clear phrases only, restore off zero; shots for append/dedup/clear adjudication)
+check stats starting (timeout 900s)
+
+=== CHECK stats (spike114 input stats + auto-learn V1) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (stats_off pass 1)
+keyboard ready (stats_off): frame=[0 1436 1080 2400] h=964
+STATS_SHOT stats_default_off.png bytes=655702 sha256=70a868a87ba5127367c61b24cc386ed9d372f393f8098dae36e4a60b86b6522a
+default-off stats diag 3->3 learn 0->0
+stats switch row visible (stats_on nav pass 1)
+stats row centered (stats_on pass 1): cy=1106 band=[600,1800]
+stats switch row found (stats_on pass 1) checked=false want=true
+STATS_SHOT stats_switch_stats_on_before.png bytes=306372 sha256=682657f2513208301905037169e373ea3485be9a3b028737d5d831258f66bfdc
+stats row centered (stats_on_after pass 1): cy=1106 band=[600,1800]
+stats switch after tap (stats_on readback 1) checked=true want=true
+STATS_SHOT stats_switch_stats_on_after.png bytes=307549 sha256=ac32161a31292f02ea1b75a5f7ba09a0928bb6cd3f12ff7fba6025380a354b28
+host page marker seen (stats_on pass 1)
+keyboard ready (stats_on): frame=[0 1436 1080 2400] h=964
+STATS_SHOT stats_exact.png bytes=695425 sha256=1712d81fb30d4379eede4737d14c4e9f4a82868f1a0339961d46aede650c99f9
+on-count totalChars=5 totalKeys=144
+exact-first inject diag 0->0 (inject default off)
+stats row center (selftest pass 1): cy=2050 delta=850 - small swipe
+stats row centered (selftest pass 2): cy=917 band=[600,1800]
+settings row tapped (selftest pass 4)
+STATS_SHOT stats_row_selftest.png bytes=216148 sha256=9dadbd5c6698ba2bcd8bbe5e33754cb31d6071369a94ea6f8ce7f09758eda039
+diag wait (selftest): stats: selftest baseline=1 timeout=15s
+diag proven (selftest): stats: selftest
+selftest line: 2026-12-31 15:54:38.469  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+host page marker seen (stats_pw pass 1)
+keyboard ready (stats_pw): frame=[0 1436 1080 2400] h=964
+STATS_SHOT stats_password.png bytes=656889 sha256=ac4b3f8e28494c643483d656ff17001e6543983347967b6ce366cc64d8b2d048
+password stats diag 5->5 learn 0->0
+stats row centered (clear pass 1): cy=682 band=[600,1800]
+settings row tapped (clear pass 1)
+STATS_SHOT stats_row_clear.png bytes=254804 sha256=1066d4c31f24928d2856df0852576b0b48c372988fd9db6ddb323e866895d01c
+diag wait (clear): stats: cleared baseline=0 timeout=15s
+diag proven (clear): stats: cleared
+host page marker seen (stats_clear pass 1)
+keyboard ready (stats_clear): frame=[0 1436 1080 2400] h=964
+STATS_SHOT stats_after_clear.png bytes=695354 sha256=9400621b496a116d100f68d8411878915baa67f8d1040eb386e7cbfa77b2db9b
+stats switch row visible (stats_restore nav pass 4)
+stats row centered (stats_restore pass 1): cy=1006 band=[600,1800]
+stats switch row found (stats_restore pass 1) checked=true want=false
+STATS_SHOT stats_switch_stats_restore_before.png bytes=305740 sha256=7097757048d7d74485c9076606d642e2fdd3ac7c8a7373f8032e159401b667a9
+stats row centered (stats_restore_after pass 1): cy=1006 band=[600,1800]
+stats switch after tap (stats_restore readback 1) checked=false want=false
+STATS_SHOT stats_switch_stats_restore_after.png bytes=304491 sha256=a9f73da67c1379e50af1277c5fde6d21d0f262ea318b6e3a03fc034a266cb898
+host page marker seen (stats_restore pass 1)
+keyboard ready (stats_restore): frame=[0 1436 1080 2400] h=964
+restore-off stats diag 6->6
+STATS_DIAG_DUMP begin (final)
+STATS_DIAG 2026-12-31 15:50:31.986  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+STATS_DIAG 2026-12-31 15:50:46.238  stats: commit source=commit chars=2 totalChars=2 totalKeys=5 totalCommits=1
+STATS_DIAG 2026-12-31 15:52:08.492  stats: commit source=commit chars=3 totalChars=3 totalKeys=117 totalCommits=1
+STATS_DIAG 2026-12-31 15:54:05.469  stats: commit source=commit chars=2 totalChars=5 totalKeys=144 totalCommits=2
+STATS_DIAG 2026-12-31 15:54:38.469  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+STATS_DIAG 2026-12-31 15:55:00.288  stats: cleared rows=1 rimeUserDict=untouched
+STATS_DIAG_DUMP end (final)
+STATS_FLAGS sentinel=1 kb=1 default_off=1 on=1 on_count=1 panel_zero=1 polish_no_inflate=1 pw_zero=1 canary=1 clear=1 exact_first=1 restore_off=1 privacy=1
+VERDICT stats: PASS (default off zero, on counts, exact first no inject, selftest panel/polish zero, password zero, canary clean, clear keeps Rime, restore off zero; shots for switch/exact/clear adjudication)
+check scene starting (timeout 900s)
+
+=== CHECK scene (spike116 scene-category buckets) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (scene_off pass 1)
+keyboard ready (scene_off): frame=[0 1436 1080 2400] h=964
+SCENE_SHOT scene_default_off.png bytes=654181 sha256=e7307f52a09557aa202936448519c5c4ec7dca56b2c1aea1be3218550b8a6320
+default-off scene diag 2->2
+scene switch row visible (stats_on nav pass 1)
+scene row centered (stats_on pass 1): cy=1006 band=[600,1800]
+scene switch row found (stats_on pass 1) checked=false want=true
+SCENE_SHOT scene_switch_stats_on_before.png bytes=305429 sha256=1e6b1a49b8c1a53c651bb806f74e81e10945833bad42b7415ebb2d46aea7f5ec
+scene row centered (stats_on_after pass 1): cy=1006 band=[600,1800]
+scene switch after tap (stats_on readback 1) checked=true want=true
+SCENE_SHOT scene_switch_stats_on_after.png bytes=306646 sha256=2bc8bc6b7e072411b0721b6b58d377a957e3708ceae8c346fe09ac6ee5e9f782
+phrase nav (scene_on): settings top reached - searching downward
+scene switch row visible (scene_on nav pass 16)
+scene row centered (scene_on pass 1): cy=1477 band=[600,1800]
+scene switch row found (scene_on pass 1) checked=false want=true
+SCENE_SHOT scene_switch_scene_on_before.png bytes=320655 sha256=5abd60bf246ce4a8b35184bd35658fd505f04fd986d862214f1252ccb0feca4f
+scene row centered (scene_on_after pass 1): cy=1477 band=[600,1800]
+scene switch after tap (scene_on readback 1) checked=true want=true
+SCENE_SHOT scene_switch_scene_on_after.png bytes=321621 sha256=aacf869a6d48e069a8c653aca54a614ac0e041a3ab5eede47a6ad329d625e8d0
+switches on readback on_ok=1 (apply switch left off: shadow)
+scene row center (selftest pass 1): cy=2199 delta=999 - small swipe
+scene row centered (selftest pass 2): cy=806 band=[600,1800]
+settings row tapped (selftest pass 2)
+SCENE_SHOT scene_row_selftest.png bytes=209624 sha256=a51a9c22bd7335eafa0f9c1568549e3972c77cf8cf4f21b8e95249df17d4e13b
+diag wait (seed): scene: selftest seeded=1 baseline=0 timeout=15s
+diag proven (seed): scene: selftest seeded=1
+scene selftest line: 2026-12-31 15:57:50.738  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+host page marker seen (scene_on pass 1)
+keyboard ready (scene_on): frame=[0 1436 1080 2400] h=964
+bucket diag 0->1 line: 2026-12-31 15:57:54.108  scene: bucket=work categoryKnown=1
+SCENE_SHOT scene_exact.png bytes=693489 sha256=26c7df0e204f8eaa9c93106afff631945740dd571c9082a989e73b89f0863cc0
+collect diag 0->1
+scene applied=1 lines: 0 (shadow only)
+host page marker seen (scene_pw pass 1)
+keyboard ready (scene_pw): frame=[0 1436 1080 2400] h=964
+SCENE_SHOT scene_password.png bytes=654890 sha256=a0b6c31c9f05a43ec97b476ff00ee41a0cffe8976a6683d0245bbaf629546d0d
+password scene diag 6->6
+scene row centered (clear pass 1): cy=1789 band=[600,1800]
+settings row tapped (clear pass 1)
+SCENE_SHOT scene_row_clear.png bytes=251452 sha256=f06ee837a90fce10635541d4627a0d188d8dd7c54b87a375b5fd71218f1221eb
+diag wait (clear): scene: cleared baseline=0 timeout=15s
+diag proven (clear): scene: cleared
+clear line: 2026-12-31 15:58:39.670  scene: cleared rows=2 phrases=untouched stats=untouched rimeUserDict=untouched
+host page marker seen (scene_clear pass 1)
+keyboard ready (scene_clear): frame=[0 1436 1080 2400] h=964
+after-clear stats commit diag 4->5 (stats untouched)
+scene switch row visible (scene_restore nav pass 3)
+scene row centered (scene_restore pass 1): cy=965 band=[600,1800]
+scene switch row found (scene_restore pass 1) checked=true want=false
+SCENE_SHOT scene_switch_scene_restore_before.png bytes=319137 sha256=19bbeee9ffabf9aeaec859702eec4d235b53007f37c1a8c5ccc07abf34ac9b26
+scene row centered (scene_restore_after pass 1): cy=965 band=[600,1800]
+scene switch after tap (scene_restore readback 1) checked=false want=false
+SCENE_SHOT scene_switch_scene_restore_after.png bytes=318192 sha256=ee574326b0a475a925b3ce919f9597eb410ecedac97fa37f37561056469ef02b
+scene switch row visible (stats_restore nav pass 3)
+scene row centered (stats_restore pass 1): cy=967 band=[600,1800]
+scene switch row found (stats_restore pass 1) checked=true want=false
+SCENE_SHOT scene_switch_stats_restore_before.png bytes=308864 sha256=1e374fed786859152c66783ef099b5b6f71ae4b0c608ea2f0d2bebefa62f4156
+scene row centered (stats_restore_after pass 1): cy=967 band=[600,1800]
+scene switch after tap (stats_restore readback 1) checked=false want=false
+SCENE_SHOT scene_switch_stats_restore_after.png bytes=307610 sha256=90dca191bdad94de48f16b42ff0cc033966b10b2e4efddace0bd82a1c01accf0
+host page marker seen (scene_restore pass 1)
+keyboard ready (scene_restore): frame=[0 1436 1080 2400] h=964
+restore-off scene diag 8->8
+SCENE_DIAG_DUMP begin (final)
+SCENE_DIAG 2026-12-31 15:50:31.986  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:50:31.988  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:50:46.238  stats: commit source=commit chars=2 totalChars=2 totalKeys=5 totalCommits=1
+SCENE_DIAG 2026-12-31 15:52:08.492  stats: commit source=commit chars=3 totalChars=3 totalKeys=117 totalCommits=1
+SCENE_DIAG 2026-12-31 15:54:05.469  stats: commit source=commit chars=2 totalChars=5 totalKeys=144 totalCommits=2
+SCENE_DIAG 2026-12-31 15:54:38.469  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:54:38.474  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:55:00.288  stats: cleared rows=1 rimeUserDict=untouched
+SCENE_DIAG 2026-12-31 15:57:50.736  stats: selftest panelChars=0 polishChars=0 decayOk=1 shadowOk=1 activeOk=1 signalOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:57:50.738  scene: selftest classifyOk=1 sensitiveOk=1 coldOk=1 alphaOk=1 clampOk=1 decayOk=1 exactGuardOk=1
+SCENE_DIAG 2026-12-31 15:57:50.740  scene: selftest seeded=1
+SCENE_DIAG 2026-12-31 15:57:54.108  scene: bucket=work categoryKnown=1
+SCENE_DIAG 2026-12-31 15:58:09.528  stats: commit source=commit chars=2 totalChars=2 totalKeys=30 totalCommits=1
+SCENE_DIAG 2026-12-31 15:58:09.530  scene: collect kind=phrase bucket=work count=1 days=1 rows=2
+SCENE_DIAG 2026-12-31 15:58:39.670  scene: cleared rows=2 phrases=untouched stats=untouched rimeUserDict=untouched
+SCENE_DIAG 2026-12-31 15:58:42.962  scene: bucket=work categoryKnown=1
+SCENE_DIAG 2026-12-31 15:58:53.925  stats: commit source=commit chars=2 totalChars=4 totalKeys=57 totalCommits=2
+SCENE_DIAG_DUMP end (final)
+SCENE_FLAGS sentinel=1 kb=1 default_off=1 on=1 classify=1 cold_start=1 alpha_cap=1 exact_first=1 pw_zero=1 canary_pkg=1 clear=1 decay=1 restore_off=1 privacy=1
+VERDICT scene: PASS (default off zero, switches on shadow, selftest classify/cold/alpha/decay/exact, bucket+collect diag, exact first applied=0, password zero, canary clean, clear scene only, restore off zero; shots for exact adjudication)
+check userdict starting (timeout 900s)
+
+=== CHECK userdict (spike118 candidate userdictmark) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (userdict_off pass 1)
+keyboard ready (userdict_off): frame=[0 1436 1080 2400] h=964
+userdict diag before selftest: 0
+scene row center (userdict pass 1): cy=1963 delta=763 - small swipe
+scene row centered (userdict pass 2): cy=1314 band=[600,1800]
+settings row tapped (userdict pass 7)
+USERDICT_SHOT userdict_row_userdict.png bytes=290717 sha256=73b6724ca1811b1ecb2acfa954d0ba070e428e109e9b43070fcbd2fdce57f39f
+diag wait (userdict): userdict: selftest baseline=0 timeout=60s
+diag proven (userdict): userdict: selftest
+userdict selftest line: 2026-12-31 16:00:37.386  userdict: selftest tsvParse=1 tsvDedupMax=1 tsvSkipNoCode=1 tsvErrors=1 tsvPreview=1 tsvRoundtrip=1 sensitiveExpire=1 pinnedExempt=1 retention=1 search=1
+USERDICT_SHOT userdict_run.png bytes=290717 sha256=73b6724ca1811b1ecb2acfa954d0ba070e428e109e9b43070fcbd2fdce57f39f
+USERDICT_DIAG_DUMP begin (final)
+USERDICT_DIAG 2026-12-31 16:00:37.386  userdict: selftest tsvParse=1 tsvDedupMax=1 tsvSkipNoCode=1 tsvErrors=1 tsvPreview=1 tsvRoundtrip=1 sensitiveExpire=1 pinnedExempt=1 retention=1 search=1
+USERDICT_DIAG_DUMP end (final)
+USERDICT_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 tsv=1 clip=1 search=1 privacy=1
+VERDICT userdict: PASS (TSV dedup/preview/roundtrip, sensitive TTL, retention, search)
+check macro starting (timeout 900s)
+
+=== CHECK macro (spike129 macro actions) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (macro_off pass 1)
+keyboard ready (macro_off): frame=[0 1436 1080 2400] h=964
+macro diag before: selftest=0 start=0
+MACRO_SHOT macro_kb.png bytes=662479 sha256=bc07459c0c6ea35d4b2972c8b155b01a8a90eaf8c07ec3d61013b17454c24b46
+hiding keyboard before settings interaction (macro): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (macro nav pass 1)
+scene row centered (macro pass 1): cy=2062 band=[600,2100]
+settings row tapped (macro pass 13)
+MACRO_SHOT macro_row_macro.png bytes=249549 sha256=cc6c425aef319538fa7186574ca01710053003d764f7aa5e45c586c4347819d4
+diag wait (macro): macro: selftest baseline=0 timeout=60s
+diag proven (macro): macro: selftest
+macro selftest line: 2026-12-31 16:01:46.137  macro: selftest roundtrip=1 limits=1 unknownRejected=1 deleteDisabled=1 sensitiveTable=1 placeholder=1 steps8=1 exec=1 order=1 abort=1 clipboard=1 guard=1
+hiding keyboard before settings interaction (macro_page): frame=[0 1436 1080 2400] h=964
+macro list page opened (pass 1)
+MACRO_SHOT macro_page.png bytes=97846 sha256=bf3ff6427603d20d541264493110bf93e8c3e0681dc67efeb09744d57053d60b
+host page marker seen (macro_pw pass 1)
+keyboard ready (macro_pw): frame=[0 1436 1080 2400] h=964
+MACRO_SHOT macro_pw.png bytes=662916 sha256=164be067623ff949ca70cbd00bf2b98fa074e417ecb6e9f8e650acc82e3969fd
+host page marker seen (macro_restore pass 1)
+keyboard ready (macro_restore): frame=[0 1436 1080 2400] h=964
+MACRO_SHOT macro_run.png bytes=662884 sha256=4c31ec2cf3c9b10173c7ccf2cda7af40ceffd74f2b34e1826b3798d9f19d88b9
+MACRO_DIAG_DUMP begin (final)
+MACRO_DIAG 2026-12-31 16:01:46.137  macro: selftest roundtrip=1 limits=1 unknownRejected=1 deleteDisabled=1 sensitiveTable=1 placeholder=1 steps8=1 exec=1 order=1 abort=1 clipboard=1 guard=1
+MACRO_DIAG_DUMP end (final)
+MACRO_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 roundtrip=1 exec=1 order=1 abort=1 sensitive=1 clipboard=1 guard=1 privacy=1 restore_off=1
+VERDICT macro: PASS (default off, selftest codec/limits/sensitive, page, restore)
+check emptykey starting (timeout 900s)
+
+=== CHECK emptykey (spike145 formal empty-key first use) ===
+expected version: 3.32.153 (20270242)
+ime process reset (emptykey_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.android.chrome
+assert_default_ime (reset:emptykey_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+fixture marker seen (launch 1 pass 1)
+EMPTYKEY_SHOT emptykey_fixture.png bytes=156071 sha256=aa09912298909653a47611323be2a552e330b414d86cc7b1f94bb8402690a7d6
+assert_default_ime (emptykey_kb:emptykey_kbprobe_guide_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_guide_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_guide_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_guide_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+consent pregrant (emptykey_before_jev): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+assert_default_ime (emptykey_kb:emptykey_toolbar_guide_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_toolbar_guide_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar guide try1 (attempt 1 measure 1)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar guide try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate emptykey_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar guide try1 attempt 1: blue key gone after tap (panel transition)
+tap_jev (guide try 1): tapped
+EMPTYKEY_SHOT emptykey_guide.png bytes=265209 sha256=bbf587841d77fcbe0be7ee949dea25b17a658c3ddd874394bfc9eac9d746b995
+guide diag: 
+guide deltas guard=0 capture=18 vision=1
+settings row (judge_row): top reached after 2 toward-top pass(es) - searching downward
+settings row found (judge_row pass 5 dir=down): 判断服务 API Key
+EMPTYKEY_SHOT emptykey_settings_judge.png bytes=239123 sha256=173d015c2d36794ba979eefc01095688ceee2f566893faa0c8fded9a9b72a478
+settings row found (row_回复_识别服务 API Key pass 1 dir=up): 回复/识别服务 API Key
+settings row found (row_智谱视觉 API Key pass 1 dir=up): 智谱视觉 API Key
+settings row (row_云端翻译 API Key): top reached after 4 toward-top pass(es) - searching downward
+settings row found (row_云端翻译 API Key pass 10 dir=down): 云端翻译 API Key
+settings row found (judge_fill pass 2 dir=up): 判断服务 API Key
+EMPTYKEY_SHOT emptykey_secret_dialog.png bytes=274258 sha256=0e353438672c6efa4eef7487d7eed4a3e00bbe0b9eca84ae7470e15e342cebdd
+EMPTYKEY_SHOT emptykey_secret_typed.png bytes=809674 sha256=722f4a5d5fa564d2466add8454fb9f31d1f3e33b0e37e37504212a5596db90ce
+secret dialog dump does not expose fake key
+EMPTYKEY_SHOT emptykey_secret_saved.png bytes=310258 sha256=b4951d88d3fb016ba7c011b83787942458089615ed91a3447de7577e4937db5d
+secret summary shows last4 0000
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_cross_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_cross_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_cross_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_cross_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_toolbar_cross_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_toolbar_cross_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for jev AI toolbar cross try1 (attempt 1 measure 1)
+kb_locate emptykey_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped jev AI toolbar cross try1 at 810 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 750, fg=com.android.chrome)
+kb_locate emptykey_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=3551 blue_cx=929 blue_top=1584 blue_bot=1660 dark_n=1038 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED jev AI toolbar cross try1 attempt 1: blue key gone after tap (panel transition)
+tap_jev (cross try 1): tapped
+EMPTYKEY_SHOT emptykey_cross.png bytes=311564 sha256=6acb0057badca68ca0447d9a8340ce286ca5e2327156c3733fb6f69505fa9046
+degrade diag: 
+vision diag: 2026-12-31 16:03:01.546  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3723 source=vision
+draft diag: 2026-12-31 16:03:23.854  [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=21589 group=strategist
+cross counts degrade 0->0 primary_nokey 0->0 agnes_judge 0->0
+assert_default_ime (emptykey_kb:emptykey_kbprobe_dict_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_dict_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+EMPTYKEY_SHOT emptykey_dict.png bytes=772148 sha256=511fa45dc217c6b17a0a39dc9f7af31d45d7b54556a011aa507cf1c2c2fdc74a
+no fake key in candidates or diag (dict file itself run-as denied on bench)
+settings row (cloud_switch): top reached after 6 toward-top pass(es) - searching downward
+settings row found (cloud_switch pass 12 dir=down): 本地模型未就绪时用云端翻译
+EMPTYKEY_SHOT emptykey_cloud_on.png bytes=251384 sha256=dfc65f174d99b005f6975a2d2953f5d8ddfb9f1e9cbdb349cae3c8a13e2c1194
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_translate_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_translate_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_translate_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_translate_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_translate_toolbar): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_translate_toolbar: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+EMPTYKEY_SHOT emptykey_translate_cloud.png bytes=837712 sha256=ce367ceb120e1e642e31deaf2d4f3b830fd30f2f3ee1fe1cd4a476c197e5be1b
+tb diag: 2026-12-31 16:08:17.228  [Translator] TB_RESULT gen=1 status=ok engine=cloud outLen=5 elapsedMs=1315 attempts=1 budgetMs=15000 loadMs=0 inferMs=0
+settings row found (cloud_off pass 1 dir=up): 本地模型未就绪时用云端翻译
+cloud fallback switched back off
+fixture marker seen (launch 1 pass 1)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+assert_default_ime (emptykey_kb:emptykey_kbprobe_polish_2): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate emptykey_kbprobe_polish_2: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid emptykey polish try1 (attempt 1 measure 1)
+kb_locate emptykey_polish_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid emptykey polish try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate emptykey_polish_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid emptykey polish try1 attempt 1: blue key gone after tap (panel transition)
+EMPTYKEY_SHOT emptykey_polish.png bytes=709260 sha256=2e4285e2ba2226c64edd70661a9616a4964bb5647e954634704dde1e35f5d315
+settings row (about): top reached after 6 toward-top pass(es) - searching downward
+settings row found (about pass 17 dir=down): ^About$|^关于$
+EMPTYKEY_SHOT emptykey_privacy.png bytes=683067 sha256=fd4a82715111b69fc1ba00a25463765b3c72352c3f7cc2d18b1da38a0df5d34e
+privacy copy states unfilled-key behaviour, no built-in key claim
+diag pinned lines:
+  2026-12-31 15:46:01.815  ime service started: logging enabled version=3.32.153 (20270242)
+  2026-12-31 16:02:25.064  ime service started: logging enabled version=3.32.153 (20270242)
+  2026-12-31 16:03:01.546  [JevPlugin] vision: provider=agnes outcome=ok kind=- status=- ex=- latencyMs=3723 source=vision
+  2026-12-31 16:03:03.705  [JevPlugin] draft: provider=agnes outcome=ok kind=- status=- source=reply ex=- latencyMs=1438 group=persona
+  2026-12-31 16:03:23.854  [JevPlugin] draft: provider=openrouter-text outcome=ok-after-fallback primary=timeout kind=- status=- source=judge ex=- latencyMs=21589 group=strategist
+  2026-12-31 16:08:17.228  [Translator] TB_RESULT gen=1 status=ok engine=cloud outLen=5 elapsedMs=1315 attempts=1 budgetMs=15000 loadMs=0 inferMs=0
+EMPTYKEY_FLAGS sentinel=1 jev_guide=0 jev_settings=1 summary_last4=1 cross_supplier=0 dict_no_learn=1 translate_cloud=0 polish_regress=1 privacy_copy=1
+VERDICT emptykey: FAIL (see EMPTYKEY_FLAGS and shots)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
