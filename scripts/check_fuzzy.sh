@@ -183,10 +183,27 @@ print("unknown")
 PY
 }
 
+# run102: MainActivity is singleTask, so am start resumes the
+# settings task wherever the previous check left it (home
+# scrolled to the bottom after glide/swipe). Scrolling toward
+# the top then showed the home list's own Clipboard row with
+# no home marker co-visible, settings_subpage_marker read it
+# as the clipboard subpage, Back exited settings to Chrome,
+# and the direction flip then searched downward outside the
+# app for the rest of the loop (retro_off never opened the
+# Virtual keyboard page; rl_on/retro_reon later passed only
+# because the page was already open). Guards: never Back
+# while home-list destination rows are visible; after a real
+# Back reset the search upward (Virtual keyboard entry sits
+# near the home top) and relaunch if Back left the app.
+settings_home_list_evidence() { # $1 dump file; 0 if home rows visible
+  $UI find-text "$1" "^Candidates window$|^User dictionary$|^Profile$|^Advanced$|^Plugin store$|^Script plugins$|^About$|^候选窗口$|^候選視窗$|^用户词典$|^使用者詞典$|^高级$|^進階$|^插件商店$|^脚本插件$|^腳本插件$|^关于$|^關於$" >/dev/null 2>&1
+}
+
 FS_CHECKED_AFTER="unknown"
 set_fuzzy_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   local re="$1" needle="$2" want="$3" label="$4"
-  local i marker dir="up" top_passes=0 prev_hash="" hash checked
+  local i marker dir="up" top_passes=0 prev_hash="" hash checked fg
   FS_CHECKED_AFTER="unknown"
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
@@ -200,10 +217,25 @@ set_fuzzy_switch() { # $1 title regex $2 en substring $3 true/false $4 label
       vk_open=1; log "virtual keyboard page opened ($label nav pass $i)"; sleep 2; break
     fi
     marker="$(settings_subpage_marker "$EV/fuzzy_vk_nav_${label}_$i.xml")"
-    if [ -n "$marker" ] && [ "$marker" != "virtual-keyboard" ] && [ "$backs" -lt 4 ]; then
-      backs=$((backs + 1))
-      log "fuzzy nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
-      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+    if [ "$marker" = "virtual-keyboard" ]; then
+      vk_open=1; log "already on virtual keyboard page ($label nav pass $i)"; break
+    fi
+    if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+      if settings_home_list_evidence "$EV/fuzzy_vk_nav_${label}_$i.xml"; then
+        log "fuzzy nav ($label pass $i): marker=$marker but home-list rows visible - not Back, searching upward"
+      else
+        backs=$((backs + 1))
+        log "fuzzy nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+        dir="up"; top_passes=0; prev_hash=""
+        fg="$(fg_package)"
+        if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+          log "fuzzy nav ($label): Back left settings (fg=$fg) - relaunching MainActivity"
+          adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+          sleep 3
+        fi
+        continue
+      fi
     fi
     hash="$(sha256sum "$EV/fuzzy_vk_nav_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
     if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
@@ -219,7 +251,11 @@ set_fuzzy_switch() { # $1 title regex $2 en substring $3 true/false $4 label
   if [ "$vk_open" != "1" ]; then
     log "virtual keyboard page NOT opened ($label)"; return 1
   fi
-  for i in $(seq 1 30); do
+  # Row search: downward first (switch rows sit deep in the
+  # page), flip upward when the dump stops changing at the
+  # bottom (page resumed scrolled past the row, run102).
+  local rdir="down" rprev="" rhash
+  for i in $(seq 1 45); do
     dump_ui "fuzzy_vk_row_${label}_$i"
     if $UI find-text "$EV/fuzzy_vk_row_${label}_$i.xml" "$re" >/dev/null 2>&1; then
       checked=$(switch_checked "fuzzy_vk_row_${label}_$i" "$needle")
@@ -240,7 +276,16 @@ set_fuzzy_switch() { # $1 title regex $2 en substring $3 true/false $4 label
       fi
       log "fuzzy switch row tap failed ($label pass $i)"; return 1
     fi
-    scroll_settings_toward_bottom "$CX" "$SH"
+    rhash="$(sha256sum "$EV/fuzzy_vk_row_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$rdir" = "down" ] && [ -n "$rhash" ] && [ "$rhash" = "$rprev" ]; then
+      rdir="up"; log "fuzzy row search ($label): page bottom reached - searching upward"
+    fi
+    rprev="$rhash"
+    if [ "$rdir" = "down" ]; then
+      scroll_settings_toward_bottom "$CX" "$SH"
+    else
+      scroll_settings_toward_top "$CX" "$SH"
+    fi
   done
   log "fuzzy switch row NOT found on virtual keyboard page ($label)"
   return 1

@@ -320,32 +320,102 @@ diag_total() { # $1 field name -> last value in stats: commit lines
     sed -n "s/.*$1=\([0-9]*\).*/\1/p"
 }
 
+# run102: MainActivity is singleTask, so am start resumes the
+# settings task wherever the previous check left it (glide ended
+# on the settings home scrolled to the bottom, JevLog row). The
+# old tap_settings_row only scrolled toward the bottom, so the
+# Virtual keyboard entry above the viewport was never seen and
+# the self-test row was NOT found. It now uses the same nav
+# shape as set_switch above (search toward top first, then
+# downward; Back out of a foreign subpage), plus two guards:
+# (1) settings_subpage_marker reads the home list's own
+# Clipboard row as the clipboard subpage when no home marker
+# co-visible (run102 fuzzy) - never Back while home-list
+# destination rows are visible, that Back exits settings;
+# (2) after a real Back, reset the search direction upward
+# (the Virtual keyboard entry sits near the home top) and
+# relaunch if Back left the app anyway.
+settings_home_list_evidence() { # $1 dump file; 0 if home rows visible
+  $UI find-text "$1" "^Candidates window$|^User dictionary$|^Profile$|^Advanced$|^Plugin store$|^Script plugins$|^About$|^候选窗口$|^候選視窗$|^用户词典$|^使用者詞典$|^高级$|^進階$|^插件商店$|^脚本插件$|^腳本插件$|^关于$|^關於$" >/dev/null 2>&1
+}
+
 # Find a plain row (view/clear/self-test) on the Virtual keyboard
-# page by scrolling down, center it, tap it.
+# page, center it, tap it.
 tap_settings_row() { # $1 title regex $2 en needle $3 label
-  local re="$1" needle="$2" label="$3" i
+  local re="$1" needle="$2" label="$3"
+  local i marker dir="up" top_passes=0 prev_hash="" hash fg
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
-  # Reuse switch navigation shape: if the row is not visible, open
-  # Virtual keyboard first (same search as set_switch, condensed
-  # by searching for the row while scrolling both pages).
+  local vk_open=0 backs=0
   for i in $(seq 1 40); do
     dump_ui "swipe_row_nav_${label}_$i"
     if $UI find-text "$EV/swipe_row_nav_${label}_$i.xml" "$re" >/dev/null 2>&1; then
-      center_row "swipe_row_nav_${label}_$i" "$needle" "$label" || true
-      if find_tap "$EV/swipe_row_nav_${label}_$i.xml" "$re"; then
+      vk_open=1; log "settings row visible ($label nav pass $i)"; break
+    fi
+    if find_tap "$EV/swipe_row_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
+      vk_open=1; log "virtual keyboard page opened ($label nav pass $i)"; sleep 2; break
+    fi
+    marker="$(settings_subpage_marker "$EV/swipe_row_nav_${label}_$i.xml")"
+    if [ "$marker" = "virtual-keyboard" ]; then
+      vk_open=1; log "already on virtual keyboard page ($label nav pass $i)"; break
+    fi
+    if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+      if settings_home_list_evidence "$EV/swipe_row_nav_${label}_$i.xml"; then
+        log "phrase nav ($label pass $i): marker=$marker but home-list rows visible - not Back, searching upward"
+      else
+        backs=$((backs + 1))
+        log "phrase nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+        dir="up"; top_passes=0; prev_hash=""
+        fg="$(fg_package)"
+        if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+          log "phrase nav ($label): Back left settings (fg=$fg) - relaunching MainActivity"
+          adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+          sleep 3
+        fi
+        continue
+      fi
+    fi
+    hash="$(sha256sum "$EV/swipe_row_nav_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
+      dir="down"; log "phrase nav ($label): settings top reached - searching downward"
+    fi
+    prev_hash="$hash"
+    if [ "$dir" = "up" ]; then
+      top_passes=$((top_passes + 1)); scroll_settings_toward_top "$CX" "$SH"
+    else
+      scroll_settings_toward_bottom "$CX" "$SH"
+    fi
+  done
+  if [ "$vk_open" != "1" ]; then
+    log "virtual keyboard page NOT opened ($label)"; return 1
+  fi
+  # Row search on the Virtual keyboard page: downward first
+  # (rows sit deep in the page), flip upward when the dump
+  # stops changing at the bottom (page resumed scrolled past
+  # the row by an earlier check).
+  local rdir="down" rprev="" rhash
+  for i in $(seq 1 60); do
+    dump_ui "swipe_row_find_${label}_$i"
+    if $UI find-text "$EV/swipe_row_find_${label}_$i.xml" "$re" >/dev/null 2>&1; then
+      center_row "swipe_row_find_${label}_$i" "$needle" "$label" || true
+      if find_tap "$EV/swipe_row_find_${label}_$i.xml" "$re"; then
         log "settings row tapped ($label pass $i)"
         sleep 2
         snap "swipe_row_${label}"; shot_log "swipe_row_${label}"
         return 0
       fi
     fi
-    if find_tap "$EV/swipe_row_nav_${label}_$i.xml" "^Virtual keyboard$|虚拟键盘|虛擬鍵盤"; then
-      log "virtual keyboard page opened ($label nav pass $i)"
-      sleep 2
-      continue
+    rhash="$(sha256sum "$EV/swipe_row_find_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$rdir" = "down" ] && [ -n "$rhash" ] && [ "$rhash" = "$rprev" ]; then
+      rdir="up"; log "settings row search ($label): page bottom reached - searching upward"
     fi
-    scroll_settings_toward_bottom "$CX" "$SH"
+    rprev="$rhash"
+    if [ "$rdir" = "down" ]; then
+      scroll_settings_toward_bottom "$CX" "$SH"
+    else
+      scroll_settings_toward_top "$CX" "$SH"
+    fi
   done
   log "settings row NOT found ($label)"
   return 1
