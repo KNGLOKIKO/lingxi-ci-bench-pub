@@ -238,6 +238,22 @@
 #     identical prompt), cached=0 after a reload (loadMs>0,
 #     idle release is 120s) or any second-trigger failure
 #     is INCONCLUSIVE, never a whole-segment fake FAIL.
+#     spike153 first-request prefill cost (local only until
+#     the push round flips the sentinel to 3.32.153): the
+#     mapper caps relation at 16 chars and background at
+#     120 chars (training-distribution alignment), and the
+#     fixed SYS prefix (175 tokens measured) is pre-filled
+#     at warmup / before onLoaded and kept in KV. Anchors:
+#     warmup line gains warmupPrefixTokens= (ok=1 line must
+#     carry >=170), stage=prefix line carries
+#     warmupPrefixTokens=/warmupPrefixMs=/prefixSkipped=,
+#     stage=infer-start carries realTokens=. First real
+#     request judged by first_request_class: prefixCached
+#     Tokens>=170, realTokens<=340, prefillTokensActual
+#     <=170, warmupPrefixTokens>=170 (full_prefix flag in
+#     the PASS gate; full_local_gen items>=1 unchanged).
+#     Values present but violating = FAIL (slimming/prefix
+#     anchor contradicted); unparsed/negative = INCONCLUSIVE.
 #     Output equivalence (same input, greedy, cache on/off
 #     byte-identical) is NOT closed on this bench: panel
 #     candidate text is not in diag and the IME window has
@@ -537,7 +553,9 @@ diag_pick_count() { # $1 fixed string, stdin lines -> match count
   grep -cF "$1" || true
 }
 warmup_diag_ok() { # $1 stage=warmup line -> 1/0
-  # ok=1 line must carry the dummy-prefill timing anchor.
+  # ok=1 line must carry the dummy-prefill timing anchor
+  # and, spike153, the fixed-prefix token anchor (>=170 of
+  # the measured 175; tokenizer-boundary slack).
   case "$1" in
     *"jevlocal: strategist stage=warmup "*" ok=1 "*) ;;
     *) echo 0; return ;;
@@ -545,7 +563,32 @@ warmup_diag_ok() { # $1 stage=warmup line -> 1/0
   case "$(infer_field "$1" warmupPrefillMs)" in
     ''|*[!0-9]*) echo 0; return ;;
   esac
+  local pt
+  pt=$(infer_field "$1" warmupPrefixTokens)
+  case "$pt" in ''|*[!0-9]*) echo 0; return ;; esac
+  [ "$pt" -ge 170 ] || { echo 0; return; }
   case "$1" in *" warmupReason="*) echo 1 ;; *) echo 0 ;; esac
+}
+first_request_class() {
+  # spike153: $1 prefixCachedTokens $2 realTokens
+  # $3 prefillTokensActual $4 warmupPrefixTokens
+  # -> ok/fail/inconc. Slimmed fixture prompt must stay
+  # <=340 real tokens, the resident SYS prefix must be
+  # reused (>=170 cached of 175 measured), and only the
+  # variable suffix may pre-fill (actual <=170). Numeric
+  # violations are a contradicted product anchor (fail);
+  # unparsed or negative (tokenCount unavailable) is
+  # inconclusive, never fabricated.
+  local a
+  for a in "$1" "$2" "$3" "$4"; do
+    case "$a" in ''|*[!0-9-]*) echo inconc; return ;; esac
+    case "$a" in -*) echo inconc; return ;; esac
+  done
+  if [ "$1" -ge 170 ] && [ "$2" -le 340 ] && \
+     [ "$3" -le 170 ] && [ "$4" -ge 170 ]; then
+    echo ok; return
+  fi
+  echo fail
 }
 cache_class() {
   # $1 cached2 $2 actual2 $3 actual1 $4 loadMs2
@@ -729,7 +772,7 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t infer_rate_floor_edge "$(infer_rate_class "${_sf/prefillTokS=12/prefillTokS=10}")" ok
   _t infer_rate_small_suffix "$(infer_rate_class "$_sd")" small
   _t infer_rate_missing "$(infer_rate_class "jevlocal: strategist stage=failed gen=3 reason=native loadMs=0 inferMs=0")" missing
-  _wu="jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason= warmupPrefillMs=812 warmupReason="
+  _wu="jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason= warmupPrefillMs=812 warmupPrefixTokens=175 warmupReason="
   _t warmup_diag_ok "$(warmup_diag_ok "$_wu")" 1
   _t warmup_diag_missing_ms "$(warmup_diag_ok "jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason=")" 0
   _t warmup_diag_not_ok "$(warmup_diag_ok "${_wu/ok=1/ok=0}")" 0
@@ -752,6 +795,16 @@ if [ "${JEVLOCAL_OFFLINE_TEST:-0}" = "1" ]; then
   _t diag_cache_fork_zero "$(diag_cache_class 0 43 43 42 1 1 0 41)" fail
   _t diag_cache_tokenizer_drift "$(diag_cache_class 0 40 40 39 1 1 18 41)" fail
   _t diag_cache_unparsed "$(diag_cache_class "" 43 43 42 1 1 18 41)" inconc
+  _t warmup_prefix_missing "$(warmup_diag_ok "jevlocal: strategist stage=warmup epoch=1 ok=1 loadMs=553 reason= warmupPrefillMs=812 warmupReason=")" 0
+  _t warmup_prefix_low "$(warmup_diag_ok "${_wu/warmupPrefixTokens=175/warmupPrefixTokens=0}")" 0
+  _t first_req_ok "$(first_request_class 175 297 122 175)" ok
+  _t first_req_edge "$(first_request_class 170 340 170 170)" ok
+  _t first_req_cached_low "$(first_request_class 0 297 297 175)" fail
+  _t first_req_real_high "$(first_request_class 175 501 326 175)" fail
+  _t first_req_actual_high "$(first_request_class 175 340 171 175)" fail
+  _t first_req_prefix_low "$(first_request_class 175 297 122 0)" fail
+  _t first_req_unparsed "$(first_request_class "" 297 122 175)" inconc
+  _t first_req_real_neg "$(first_request_class 175 -1 122 175)" inconc
   echo "JEVLOCAL_OFFLINE pass=$_pass fail=$_fail"
   [ "$_fail" = "0" ]
   exit $?
@@ -762,7 +815,7 @@ FULL_MODE="${JEVLOCAL_FULL:-0}"
 CHECK_NAME="jevlocal"
 [ "$FULL_MODE" = "1" ] && CHECK_NAME="jevlocalfull"
 log "=== CHECK $CHECK_NAME (spike149 item 9 local strategist, full=$FULL_MODE) ==="
-EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.152 (20270241)}"
+EXPECT_VERSION="${JEVLOCAL_EXPECT_VERSION:-3.32.153 (20270242)}"
 log "expected version: $EXPECT_VERSION (sentinel flip is a push-round whole-script action; new criteria need the spike151 package, old package expected FAIL/INCONCLUSIVE)"
 log "JEVLOCAL_EXPECT_DEGRADED $ANCHOR_DEGRADED"
 log "JEVLOCAL_EXPECT_LABELS persona_cloud=[$ANCHOR_LABEL_PERSONA_CLOUD] strategist_local=[$ANCHOR_LABEL_STRATEGIST_LOCAL] strategist_cloud=[$ANCHOR_LABEL_STRATEGIST_CLOUD] (default panel: no source labels)"
@@ -1631,11 +1684,12 @@ log "jevlocal local switch restored after=$FS_CHECKED_AFTER"
 # is left READY afterwards (no delete cleanup).
 FULL_DL_OK=0; FULL_READY_OK=0; FULL_ROUTE_OK=0; FULL_GEN_OK=0
 FULL_WARMUP_OK=0; FULL_INFER_OK=0; FULL_CACHE_RECORD=0
-FULL_DIAG_CACHE_OK=0
+FULL_DIAG_CACHE_OK=0; FULL_PREFIX_OK=0
 FULL_DL_FLAG="na"; FULL_READY_FLAG="na"
 FULL_ROUTE_FLAG="na"; FULL_GEN_FLAG="na"
 FULL_WARMUP_FLAG="na"; FULL_INFER_FLAG="na"
 FULL_CACHE_FLAG="na"; FULL_DIAG_CACHE_FLAG="na"
+FULL_PREFIX_FLAG="na"
 if [ "$FULL_MODE" = "1" ]; then
   log "jevlocalfull: full 986 MB download + LOCAL generation segment starting"
   F_START_BASE=$(diag_count "jevlocal: download start shards=11")
@@ -1738,6 +1792,8 @@ if [ "$FULL_MODE" = "1" ]; then
       F_STAGE_DONE_BASE=$(diag_count "jevlocal: strategist stage=done")
       F_STAGE_FAILED_BASE=$(diag_count "jevlocal: strategist stage=failed")
       F_FT_TIMEOUT_BASE=$(diag_count "jevlocal: strategist stage=timeout tier=first_token")
+      F_INFER_START_BASE=$(diag_count "jevlocal: strategist stage=infer-start")
+      F_PREFIX_BASE=$(diag_count "jevlocal: strategist stage=prefix")
       run_panel local LOCAL; rc=$?
       if [ "$rc" = "0" ]; then
         case "$PANEL_ROUTE_LINE" in
@@ -1864,6 +1920,28 @@ if [ "$FULL_MODE" = "1" ]; then
         else
           add_inconc "full-infer-diag-not-reached"
         fi
+        # spike153 first-request prefill cost: judge the
+        # first real request's cached/real/actual anchors
+        # plus the prefix line, whatever the generation
+        # outcome was (a timeout with anchors met still
+        # proves slimming+prefix; anchors violated is a
+        # product FAIL even if generation also timed out).
+        F_PREFIX_LINE=""; F_INFER_START_LINE=""
+        [ "$(diag_count "jevlocal: strategist stage=prefix")" -gt "$F_PREFIX_BASE" ] && \
+          F_PREFIX_LINE=$(diag_last "jevlocal: strategist stage=prefix")
+        [ "$(diag_count "jevlocal: strategist stage=infer-start")" -gt "$F_INFER_START_BASE" ] && \
+          F_INFER_START_LINE=$(diag_last "jevlocal: strategist stage=infer-start")
+        F_FIRST_CLASS=$(first_request_class \
+          "$(infer_field "$F_STAGE_LINE" prefixCachedTokens)" \
+          "$(infer_field "$F_INFER_START_LINE" realTokens)" \
+          "$(infer_field "$F_STAGE_LINE" prefillTokensActual)" \
+          "$(infer_field "$F_PREFIX_LINE" warmupPrefixTokens)")
+        log "jevlocalfull first-request prefix class=$F_FIRST_CLASS cached=$(infer_field "$F_STAGE_LINE" prefixCachedTokens) realTokens=$(infer_field "$F_INFER_START_LINE" realTokens) actual=$(infer_field "$F_STAGE_LINE" prefillTokensActual) warmupPrefixTokens=$(infer_field "$F_PREFIX_LINE" warmupPrefixTokens) prefix_line=[$F_PREFIX_LINE]"
+        case "$F_FIRST_CLASS" in
+          ok) FULL_PREFIX_OK=1 ;;
+          fail) add_fail "full-first-request-prefix-mismatch" ;;
+          *) add_inconc "full-first-request-prefix-not-proven" ;;
+        esac
         # spike151 KV prefix cache second request, demoted
         # spike152 (D) to record-only: the PASS gate is the
         # diag three-run below (full_diag_cache). This
@@ -2043,6 +2121,7 @@ if [ "$FULL_MODE" = "1" ]; then
   FULL_INFER_FLAG="$FULL_INFER_OK"
   FULL_CACHE_FLAG="$FULL_CACHE_RECORD"
   FULL_DIAG_CACHE_FLAG="$FULL_DIAG_CACHE_OK"
+  FULL_PREFIX_FLAG="$FULL_PREFIX_OK"
 fi
 
 # ---------- phase 8: privacy + sentinel + verdict ----------
@@ -2060,7 +2139,7 @@ SENTINEL_OK=0
 dump_diag final
 LOCAL_GEN_FLAG="not_covered"
 [ "$FULL_MODE" = "1" ] && LOCAL_GEN_FLAG="$FULL_GEN_OK"
-log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG full_warmup_diag=$FULL_WARMUP_FLAG full_infer_diag=$FULL_INFER_FLAG full_cache_record=$FULL_CACHE_FLAG full_diag_cache=$FULL_DIAG_CACHE_FLAG local_gen=$LOCAL_GEN_FLAG"
+log "JEVLOCAL_FLAGS sentinel=$SENTINEL_OK kb=$KB_OK default_off=$DEFAULT_OFF_OK fallback_off=$FALLBACK_OFF_OK settings_rows=$SETTINGS_ROWS_OK status_notdl=$STATUS_OK download_start_cancel=$DOWNLOAD_OK delete_dialog=$DELETE_DIALOG_OK money_switch=$MONEY_SWITCH_OK selftest=$SELF_OK route=$ROUTE_OK money=$MONEY_OK dl_gate=$DL_OK sha_refuse=$SHA_OK model_missing=$MODEL_OK panel_default=$PANEL_DEFAULT_OK panel_degraded=$PANEL_DEGRADED_OK degraded_items0=$DEGRADED_ITEMS0_OK privacy=$PRIVACY_OK full_download=$FULL_DL_FLAG full_ready=$FULL_READY_FLAG full_route_local=$FULL_ROUTE_FLAG full_local_gen=$FULL_GEN_FLAG full_warmup_diag=$FULL_WARMUP_FLAG full_infer_diag=$FULL_INFER_FLAG full_cache_record=$FULL_CACHE_FLAG full_diag_cache=$FULL_DIAG_CACHE_FLAG full_prefix=$FULL_PREFIX_FLAG local_gen=$LOCAL_GEN_FLAG"
 log "JEVLOCAL_REASONS fail=[$FAIL_REASONS] inconclusive=[$INCONC_REASONS]"
 VERDICT_DONE=1
 FULL_PASS_OK=1
@@ -2069,7 +2148,8 @@ if [ "$FULL_MODE" = "1" ]; then
   if [ "$FULL_DL_OK" = "1" ] && [ "$FULL_READY_OK" = "1" ] && \
      [ "$FULL_ROUTE_OK" = "1" ] && [ "$FULL_GEN_OK" = "1" ] && \
      [ "$FULL_WARMUP_OK" = "1" ] && [ "$FULL_INFER_OK" = "1" ] && \
-     [ "$FULL_DIAG_CACHE_OK" = "1" ]; then
+     [ "$FULL_DIAG_CACHE_OK" = "1" ] && \
+     [ "$FULL_PREFIX_OK" = "1" ]; then
     FULL_PASS_OK=1
   fi
 fi
