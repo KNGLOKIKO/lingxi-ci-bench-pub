@@ -1,0 +1,468 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=7 press=7 rel=7 comp=127 bulk=121 commit=0 rimeKeyPeakMs=3 rimeKeySlow=0 mainDriftPeakMs=3176 mainStalls=23 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 16:50:44.259  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.261  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.261  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.262  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.263  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.264  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.265  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.266  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.266  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.267  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.268  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.271  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.274  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.278  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.278  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.280  calc key: value=0x20 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.289  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.289  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.293  calc key: value=0x20 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.295  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.296  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.297  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.300  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.301  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.303  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.309  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.313  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.316  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.319  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.324  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.325  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.326  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.327  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.332  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.334  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.335  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.336  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.339  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.340  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.341  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.342  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.346  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.347  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.348  calc key: value=0x64 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.351  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.353  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.354  calc key: value=0x64 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.356  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.357  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.666  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false
+2026-12-31 16:50:59.825  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 16:50:59.900  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:51:04.279  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 16:47:02.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=50 icNull=false
+2026-12-31 16:47:38.859  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:47:38.888  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.111  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+2026-12-31 16:47:39.129  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:39.132  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:45.125  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:45.126  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:50.790  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:47:52.330  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:47:52.338  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=53 icNull=false
+2026-12-31 16:48:13.051  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:13.051  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=54 icNull=false
+2026-12-31 16:48:17.624  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:17.629  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.835  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.841  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:17.843  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:24.509  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:24.509  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:30.375  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:48:31.961  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:48:31.966  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=57 icNull=false
+2026-12-31 16:49:12.972  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:12.981  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=58 icNull=false
+2026-12-31 16:49:28.228  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:28.234  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.355  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.360  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:28.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:33.940  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:33.940  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:41.685  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-31 16:49:42.693  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 16:50:00.250  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:00.251  del gesture: host delete_word fired
+2026-12-31 16:50:00.252  del gesture: delete_word result=ok deleted=5
+2026-12-31 16:50:00.253  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:05.351  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:05.351  del gesture: host delete_word fired
+2026-12-31 16:50:05.355  del gesture: delete_word result=ok deleted=6
+2026-12-31 16:50:05.355  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:09.822  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:09.849  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:09.850  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=61 icNull=false
+2026-12-31 16:50:15.184  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:15.195  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=62 icNull=false
+2026-12-31 16:50:28.222  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:28.233  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.439  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.444  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:28.444  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:34.459  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:34.459  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=7 press=7 rel=7 comp=127 bulk=121 commit=0 rimeKeyPeakMs=3 rimeKeySlow=0 mainDriftPeakMs=3176 mainStalls=23 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 16:50:44.259  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.261  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.261  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.262  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.263  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.264  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.265  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.266  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.266  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.267  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.268  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.271  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.274  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.278  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.278  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.280  calc key: value=0x20 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.289  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.289  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.293  calc key: value=0x20 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.295  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.296  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.297  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.300  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.301  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.303  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.309  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.313  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.316  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.319  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.324  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.325  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.326  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.327  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.332  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.334  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.335  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.336  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.339  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.340  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.341  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.342  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.346  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.347  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.348  calc key: value=0x64 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.351  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.353  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.354  calc key: value=0x64 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.356  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.357  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.666  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false
+2026-12-31 16:50:59.825  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 16:50:59.900  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:51:04.279  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 16:47:02.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=50 icNull=false
+2026-12-31 16:47:38.859  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:47:38.888  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.111  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+2026-12-31 16:47:39.129  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:39.132  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:45.125  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:45.126  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:50.790  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:47:52.330  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:47:52.338  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=53 icNull=false
+2026-12-31 16:48:13.051  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:13.051  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=54 icNull=false
+2026-12-31 16:48:17.624  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:17.629  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.835  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.841  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:17.843  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:24.509  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:24.509  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:30.375  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:48:31.961  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:48:31.966  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=57 icNull=false
+2026-12-31 16:49:12.972  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:12.981  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=58 icNull=false
+2026-12-31 16:49:28.228  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:28.234  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.355  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.360  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:28.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:33.940  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:33.940  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:41.685  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-31 16:49:42.693  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 16:50:00.250  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:00.251  del gesture: host delete_word fired
+2026-12-31 16:50:00.252  del gesture: delete_word result=ok deleted=5
+2026-12-31 16:50:00.253  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:05.351  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:05.351  del gesture: host delete_word fired
+2026-12-31 16:50:05.355  del gesture: delete_word result=ok deleted=6
+2026-12-31 16:50:05.355  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:09.822  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:09.849  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:09.850  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=61 icNull=false
+2026-12-31 16:50:15.184  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:15.195  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=62 icNull=false
+2026-12-31 16:50:28.222  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:28.233  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.439  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.444  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:28.444  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:34.459  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:34.459  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=7 press=7 rel=7 comp=127 bulk=121 commit=0 rimeKeyPeakMs=3 rimeKeySlow=0 mainDriftPeakMs=3176 mainStalls=23 jevlogDropped=0
+
+=== last run ===
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+hw: (none)
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2026-12-31 16:50:44.259  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.261  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.261  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.262  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.263  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.264  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.265  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.266  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.266  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.267  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.268  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.271  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.274  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.278  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.278  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.280  calc key: value=0x20 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.289  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.289  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.293  calc key: value=0x20 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.295  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.296  calc key: value=0x20 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.297  calc key: value=0x77 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.300  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.301  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.303  calc key: value=0x77 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.309  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.313  calc key: value=0x77 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.316  calc key: value=0x6f modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.319  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.324  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.325  calc key: value=0x6f modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.326  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.327  calc key: value=0x6f rawLenAfter=0 armed=false
+2026-12-31 16:50:44.332  calc key: value=0x72 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.334  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.335  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.336  calc key: value=0x72 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.339  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.340  calc key: value=0x72 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.341  calc key: value=0x6c modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.342  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.343  calc key: value=0x6c modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.346  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.347  calc key: value=0x6c rawLenAfter=0 armed=false
+2026-12-31 16:50:44.348  calc key: value=0x64 modifiers=0 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.351  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.353  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:44.354  calc key: value=0x64 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2026-12-31 16:50:44.356  calc arm: rawLen=0 armed=false
+2026-12-31 16:50:44.357  calc key: value=0x64 rawLenAfter=0 armed=false
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.666  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false
+2026-12-31 16:50:59.825  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2026-12-31 16:50:59.900  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2026-12-31 16:51:04.279  jevlog diag opened
+
+=== last_commit_diag.log ===
+2026-12-31 16:47:02.366  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=50 icNull=false
+2026-12-31 16:47:38.859  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:47:38.888  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.111  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=51 icNull=false
+2026-12-31 16:47:39.116  stage: first-start-input proc=com.lingxi.inputmethod pid=3494
+2026-12-31 16:47:39.129  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:39.132  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:45.125  onWindowShown [none]: gen=51 icNull=false
+2026-12-31 16:47:45.126  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=51 connHash=1855708
+2026-12-31 16:47:50.790  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:47:52.330  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:47:52.338  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=53 icNull=false
+2026-12-31 16:48:13.051  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:13.051  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=54 icNull=false
+2026-12-31 16:48:17.624  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:48:17.629  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.835  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=55 icNull=false
+2026-12-31 16:48:17.841  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:17.843  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:24.509  onWindowShown [none]: gen=55 icNull=false
+2026-12-31 16:48:24.509  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=55 connHash=64988027
+2026-12-31 16:48:30.375  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:48:31.961  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:48:31.966  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=57 icNull=false
+2026-12-31 16:49:12.972  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:12.981  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=58 icNull=false
+2026-12-31 16:49:28.228  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:49:28.234  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.355  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=59 icNull=false
+2026-12-31 16:49:28.360  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:28.363  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:33.940  onWindowShown [none]: gen=59 icNull=false
+2026-12-31 16:49:33.940  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=59 connHash=34205373
+2026-12-31 16:49:41.685  PY_STRIP visible=true heightDp=16 barDp=62
+2026-12-31 16:49:42.693  PY_STRIP visible=false heightDp=16 barDp=46
+2026-12-31 16:50:00.250  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:00.251  del gesture: host delete_word fired
+2026-12-31 16:50:00.252  del gesture: delete_word result=ok deleted=5
+2026-12-31 16:50:00.253  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:05.351  swipe: behavior=SWIPE_LEFT src=default
+2026-12-31 16:50:05.351  del gesture: host delete_word fired
+2026-12-31 16:50:05.355  del gesture: delete_word result=ok deleted=6
+2026-12-31 16:50:05.355  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:09.822  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:09.849  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:09.850  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=61 icNull=false
+2026-12-31 16:50:15.184  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:15.195  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=62 icNull=false
+2026-12-31 16:50:28.222  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2026-12-31 16:50:28.233  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.439  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=63 icNull=false
+2026-12-31 16:50:28.444  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:28.444  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:34.459  onWindowShown [none]: gen=63 icNull=false
+2026-12-31 16:50:34.459  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=63 connHash=69868641
+2026-12-31 16:50:50.483  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:55.400  swipe: behavior=SWIPE_LEFT src=none
+2026-12-31 16:50:59.547  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2026-12-31 16:50:59.817  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2026-12-31 16:50:59.821  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=65 icNull=false

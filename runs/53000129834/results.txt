@@ -1,0 +1,305 @@
+=== lingxi-ci-bench ===
+run_id: 53000129834  checks: float,monet,theme,layout,backspace
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=22s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check float starting (timeout 900s)
+
+=== CHECK float (spike126 floating keyboard) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (float_off pass 3)
+keyboard ready (float_off): frame=[0 1436 1080 2400] h=964
+float diag before: selftest=0 mode_on=0
+virtual keyboard page opened (float nav pass 1)
+scene row centered (float pass 1): cy=1545 band=[600,1800]
+settings row tapped (float pass 16)
+FLOAT_SHOT float_row_float.png bytes=265973 sha256=eb055b939700038cbb35d01ec885e7d2e81fa09d13d54c6cd7d45cf25a5e458d
+diag wait (float): float: selftest baseline=0 timeout=60s
+diag proven (float): float: selftest
+float selftest line: 2026-12-31 16:36:07.218  float: selftest clamp=1 snap=1 fraction=1 scaleClamp=1 modeTable=1 defaultPos=1 bucket=1 portraitPref=0 touch48=1 minWidth=1 landscapeMin=1 narrowFit=1 heightFloor=1 keyFloor=1 boundsClamp=1
+scene switch row visible (float_on nav pass 1)
+scene row centered (float_on pass 1): cy=1075 band=[600,1800]
+scene switch row found (float_on pass 1) checked=false want=true
+FLOAT_SHOT float_switch_float_on_before.png bytes=266025 sha256=9f565736646b9191ce60812fbcd236c88253853d2ba37960b5450f9e3da78516
+scene row centered (float_on_after pass 1): cy=1075 band=[600,1800]
+scene switch after tap (float_on readback 1) checked=true want=true
+FLOAT_SHOT float_switch_float_on_after.png bytes=267333 sha256=5e86bd8fb92c97738a31643147bb1b1e2e36bdd12b806a537c57587c24c24919
+host page marker seen (float_on_host pass 1)
+keyboard NOT ready (float_on_host): frame=[none]
+FLOAT_SHOT float_on.png bytes=822999 sha256=0c4c36f984e03fd91fa1f7befaf6f8f4d3bb99188a005f28a7760c82bd3dcca4
+FLOAT_CARD portrait rects=2 union=[0 1310 1111 2400] screen=1080x2400
+FLOAT_POPUP attempt pm=(500,480) xy=(555,1833) baseline rects=2 union=[0 1310 1111 2400]
+FLOAT_POPUP after rects=2 union=[0 1211 1111 2400]
+FLOAT_SHOT float_popup_attempt_500_480.png bytes=898274 sha256=98399d4e257fbf53bb47e40719568ac81b7a450d444727c752c81bba47faa586
+FLOAT_POPUP proven: touchable expanded beyond card (rects 2->2)
+FLOAT_CARD refocus try 1 rects=2 union=[0 1310 1111 2400]
+FLOAT_LANDSCAPE probe 1 shot=2400x1080
+FLOAT_LANDSCAPE card probe 1 rects=1 union=[136 954 2400 1080] display=2400x1080 shown=false
+FLOAT_LANDSCAPE card probe 2 rects=2 union=[136 116 2431 1080] display=2400x1080 shown=true
+FLOAT_SHOT float_landscape_on.png bytes=1002498 sha256=f688432116536021a05f421b9f59dacdcaba758361ad39bfb574e9ad56274a64
+FLOAT_LANDSCAPE restore probe 1 shot=1080x2400
+FLOAT_SHOT float_landscape_restored.png bytes=60821 sha256=d92d0e8f4532793560f35f2fcdaace5cdd930a736e2c9019df9946bc97c18fec
+FLOAT_CARD restored portrait try 1 rects=2 union=[0 1310 1111 2400] screen=1080x2400 shown=true
+FLOAT_SHOT float_landscape_restored_after.png bytes=822999 sha256=0c4c36f984e03fd91fa1f7befaf6f8f4d3bb99188a005f28a7760c82bd3dcca4
+scene row centered (float_reset pass 1): cy=1310 band=[600,1800]
+settings row tapped (float_reset pass 1)
+FLOAT_SHOT float_row_float_reset.png bytes=225888 sha256=7923ff17a260bf360a8e16e05e8f8fa1a45319007107d71d16da408431c8b55a
+diag wait (float_reset): float: reset baseline=0 timeout=30s
+diag proven (float_reset): float: reset
+scene switch row visible (float_off2 nav pass 1)
+scene row centered (float_off2 pass 1): cy=1075 band=[600,1800]
+scene switch row found (float_off2 pass 1) checked=true want=false
+FLOAT_SHOT float_switch_float_off2_before.png bytes=225888 sha256=7923ff17a260bf360a8e16e05e8f8fa1a45319007107d71d16da408431c8b55a
+scene row centered (float_off2_after pass 1): cy=1075 band=[600,1800]
+scene switch after tap (float_off2 readback 1) checked=false want=false
+FLOAT_SHOT float_switch_float_off2_after.png bytes=265448 sha256=6845a7ec4897e27be79ffc6b62b90e72c34b35ed0da8e31e9e0cf5733cc8886c
+FLOAT_SHOT float_run.png bytes=265448 sha256=6845a7ec4897e27be79ffc6b62b90e72c34b35ed0da8e31e9e0cf5733cc8886c
+FLOAT_DIAG_DUMP begin (final)
+FLOAT_DIAG 2026-12-31 16:36:07.218  float: selftest clamp=1 snap=1 fraction=1 scaleClamp=1 modeTable=1 defaultPos=1 bucket=1 portraitPref=0 touch48=1 minWidth=1 landscapeMin=1 narrowFit=1 heightFloor=1 keyFloor=1 boundsClamp=1
+FLOAT_DIAG 2026-12-31 16:36:17.561  float: mode=on landscape=0 scale=100
+FLOAT_DIAG 2026-12-31 16:37:28.070  float: reset scale=100 collapsed=0
+FLOAT_DIAG 2026-12-31 16:37:38.178  float: mode=off landscape=0 scale=100
+FLOAT_DIAG_DUMP end (final)
+FLOAT_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 geometry=1 mode=1 bucket=1 touch48=1 floors=1 toggle=1 popup_touchable=1 landscape_card=1 landscape_restore=1 reset=1 restore_off=1 privacy=1
+VERDICT float: PASS (default off, geometry/mode selftest, toggle, popup touchable, landscape card, reset, restore)
+check monet starting (timeout 900s)
+
+=== CHECK monet (spike127 Monet dynamic colour) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (monet_off pass 1)
+keyboard ready (monet_off): frame=[0 1436 1080 2400] h=964
+monet diag before: selftest=0 mode_on=0
+hiding keyboard before settings interaction (monet): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet nav pass 1)
+scene row centered (monet pass 1): cy=1921 band=[600,2100]
+settings row tapped (monet pass 18)
+MONET_SHOT monet_row_monet.png bytes=257371 sha256=a5cb8ab2d48f9e93c0f9177e5892c22cae4c1e430a758d1be02240d3c0883cf3
+diag wait (monet): monet: selftest baseline=0 timeout=60s
+diag proven (monet): monet: selftest
+monet selftest line: 2026-12-31 16:39:07.656  monet: selftest sixSlots=1 textContrast=1 accentVisible=1 alphaKept=1 identity=1 nameMap=1 darkLight=1 available=1 enabledPref=0 wallpaperListener=1 wallpaperBump=1 wallpaperGate=1
+hiding keyboard before settings interaction (monet_on): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet_on nav pass 1)
+scene row centered (monet_on pass 1): cy=1686 band=[600,2100]
+scene switch row found (monet_on pass 15) checked=false want=true
+MONET_SHOT monet_switch_monet_on_before.png bytes=190317 sha256=98407e301870ccc204786b033a07928cec18bb469fa8aca59486ce36eff83a78
+scene row centered (monet_on_after pass 1): cy=1686 band=[600,2100]
+scene switch after tap (monet_on readback 1) checked=true want=true
+MONET_SHOT monet_switch_monet_on_after.png bytes=225412 sha256=b32b4ee07c1dd0df7b7a7d8a5b0d1b16926ccd31e98adfb4bc0a150706377e91
+host page marker seen (monet_on_host pass 1)
+keyboard ready (monet_on_host): frame=[0 1436 1080 2400] h=964
+MONET_SHOT monet_on.png bytes=662870 sha256=ea711ec084037fbdd7e637b4bb28c9636c721a26e729d0c19a16cb30502bdad9
+hiding keyboard before settings interaction (monet_off2): frame=[0 1436 1080 2400] h=964
+virtual keyboard page opened (monet_off2 nav pass 1)
+scene row centered (monet_off2 pass 1): cy=1773 band=[600,2100]
+scene switch row found (monet_off2 pass 17) checked=true want=false
+MONET_SHOT monet_switch_monet_off2_before.png bytes=190906 sha256=293de2e090f005177e81b03c65fcfd387dc4aee404a5a2bd4102b07943a96f07
+scene row centered (monet_off2_after pass 1): cy=1773 band=[600,2100]
+scene switch after tap (monet_off2 readback 1) checked=false want=false
+MONET_SHOT monet_switch_monet_off2_after.png bytes=224043 sha256=d1df028e21442b6ef32342024cd4a97a54d762acf784c7e86aae130970cbae94
+MONET_SHOT monet_run.png bytes=224043 sha256=d1df028e21442b6ef32342024cd4a97a54d762acf784c7e86aae130970cbae94
+MONET_DIAG_DUMP begin (final)
+MONET_DIAG 2026-12-31 16:33:28.349  monet: listener registered=1 api=34
+MONET_DIAG 2026-12-31 16:33:35.021  monet: wallpaper refreshed=0 simulated=0 epoch=0
+MONET_DIAG 2026-12-31 16:39:07.651  monet: wallpaper refreshed=1 simulated=1 epoch=1
+MONET_DIAG 2026-12-31 16:39:07.653  monet: wallpaper refreshed=0 simulated=1 epoch=1
+MONET_DIAG 2026-12-31 16:39:07.656  monet: selftest sixSlots=1 textContrast=1 accentVisible=1 alphaKept=1 identity=1 nameMap=1 darkLight=1 available=1 enabledPref=0 wallpaperListener=1 wallpaperBump=1 wallpaperGate=1
+MONET_DIAG 2026-12-31 16:40:15.864  monet: mode=on available=1 slots=6 epoch=2
+MONET_DIAG 2026-12-31 16:41:44.125  monet: mode=off available=1 slots=6 epoch=3
+MONET_DIAG_DUMP end (final)
+MONET_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 slots=1 contrast=1 alpha=1 wallpaper=1 toggle=1 mode_diag=1 restore_off=1 privacy=1
+VERDICT monet: PASS (default off, six-slot/contrast selftest, toggle, restore)
+check theme starting (timeout 900s)
+
+=== CHECK theme (spike47 owed items, on spike54) ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+screen: 1080x2400
+open_theme_editor attempt 1: unknown page, foreground=com.lingxi.inputmethod
+settings home -> tapped Keyboard style at 326 445 (attempt 2)
+scroll_tap [Full theme editor]: tapped at 198 2054 after 0 scroll(s)
+theme_editor_top screenshot: theme_editor_top.png 235369 bytes sha256=685b5d8229c9da9a20deec78f69d9a7ea144d4f663c84efd9c00d7977bcc26da
+scroll_tap [@VINTAGE@]: tapped at 697 1703 after 0 scroll(s)
+scroll_find [@VINTAGE@.*Active]: present after 0 scroll(s) (vintage_active_0.xml)
+VINTAGE_ACTIVE=1 (row shows Active mark)
+theme_vintage_editor screenshot: theme_vintage_editor.png 267613 bytes sha256=88a591ced3114d2e867f42d8902d528dd0f470f112c51c0de355e1a18f9ec9a8
+theme_vintage_kb screenshot: theme_vintage_kb.png 651496 bytes sha256=96801720aa2058cbf9e852bb7d377e50179b52168ec6adb7396e6c730229c797
+theme editor open (attempt 1)
+scroll_find [Corner radius]: present after 8 scroll(s) (radius_label_8.xml)
+corner radius seekbar bounds: [42 946 1038 993]
+radius_after screenshot: radius_after.png 215591 bytes sha256=7db09c8adf0cccb9bc27a0eb2300636c2b88cc19d1cf90c14b0a2f4fc1bf3e87
+RADIUS_24=1 (label reads Corner radius 24dp)
+theme_radius24_kb screenshot: theme_radius24_kb.png 791028 bytes sha256=374dcfef802092b333234900b56b95339f6cb5b8c82565be2ea708be7b809d5d
+theme editor open (attempt 1)
+scroll_tap [Corner style]: tapped at 469 1795 after 0 scroll(s)
+corner_dialog screenshot: corner_dialog.png 185741 bytes sha256=f171b3be60bd51ced2ec574e5534cb7aed1c3f02609508324c955028641e5b94
+scroll_tap [^Square$]: tapped at 540 1224 after 0 scroll(s)
+scroll_find [Corner style]: present after 0 scroll(s) (square_row_0.xml)
+square_after screenshot: square_after.png 199000 bytes sha256=28afca1acc1f1c346311e1db1c7dc3c48375e3ce15080b53ff09f010d372d59b
+SQUARE_ROW=1 (corner style row reads Square)
+theme_square_kb screenshot: theme_square_kb.png 610823 bytes sha256=3e7390bde83f1730de981a937983a57d000b609e4c09a2ba741b8664ce06468e
+theme editor open (attempt 1)
+scroll_find [My themes]: present after 5 scroll(s) (my_themes_before_5.xml)
+vintage-named rows visible near My themes before import: 5
+scroll_tap [Export theme package]: tapped at 291 2076 after 1 scroll(s)
+export_picker screenshot: export_picker.png 66797 bytes sha256=b97795527447b966568f3556668d41b01b005897838c53ffaf268a385a52e329
+export picker visible texts:
+Downloads
+Files in Downloads
+Downloads
+No items
+复古广告·完整版· Custom.lingxi-theme.zip
+SAVE
+scroll_tap [^(SAVE|Save)$]: tapped at 927 2274 after 0 scroll(s)
+export_after screenshot: export_after.png 169485 bytes sha256=47e6f6c409d11c17147fc5059915a48b4feeee2fac82a17e1a8304421cf69d65
+EXPORT_RETURNED=1 (back from SAF, no failure dialog)
+download dir listing (best effort):
+total 8
+-rw-rw---- 1 u0_a179 media_rw 773 2026-12-31 16:45 复古广告·完整版· Custom.lingxi-theme.zip
+open_theme_editor attempt 1: unknown page, foreground=com.lingxi.inputmethod
+theme settings -> tapped Full theme editor at 198 2054 (attempt 2)
+scroll_tap [Import theme package]: tapped at 789 2076 after 9 scroll(s)
+import_picker screenshot: import_picker.png 79072 bytes sha256=74c5926e3eca12177599d26cf96176aeaacdb63ba602a250c4fe9a653105b238
+import picker visible texts:
+Downloads
+Images
+Audio
+Videos
+Documents
+Files in Downloads
+Downloads
+复古广告·完整版· Custom.lingxi-theme.zip
+773 B
+4:45 PM
+scroll_tap [lingxi-theme]: tapped at 346 1196 after 0 scroll(s)
+import_dialog screenshot: import_dialog.png 179201 bytes sha256=76105f49935042c4866a76d10ed2c76ff9dfc735db1cc5a01c5089e72a6e4e32
+import result dialog texts (verbatim):
+Import complete
+Theme:复古广告·完整版· Custom
+
+Notes:
+· 已作为新的用户主题导入
+OK
+IMPORT_DIALOG=complete
+scroll_tap [^OK$]: tapped at 894 1416 after 0 scroll(s)
+scroll_find [My themes]: present after 5 scroll(s) (my_themes_after_5.xml)
+vintage-named rows visible near My themes after import: 6 (before: 5)
+theme_after_import screenshot: theme_after_import.png 264682 bytes sha256=7d7b2762d94776f733d64028ecbe96b1efa676a3faca5e68b645be64b5b58c18
+theme_imported_kb screenshot: theme_imported_kb.png 611232 bytes sha256=b66551a66f3b546b24268e9131c92ec2961b5660ee7b6615657b107dd5b3df57
+theme editor open (attempt 1)
+scroll_tap [Restore factory theme]: tapped at 540 2211 after 2 scroll(s)
+scroll_tap [^OK$]: tapped at 894 1369 after 0 scroll(s)
+factory theme restore attempted
+theme_factory_kb screenshot: theme_factory_kb.png 666789 bytes sha256=d6170fbd280569b9295929813c945734d2ed41617b1fd1d7d00e7244f497ee80
+diagnostics row tapped on pass 6
+DIAG_OPEN: 1
+--- diag lines (verbatim) ---
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+--- end diag lines ---
+VINTAGE_OK=1 RADIUS_OK=1 SQUARE_OK=1 EXPORT_OK=1 IMPORT_OK=1 SENTINEL_OK=1 SHOTS_OK=1
+VERDICT theme: PASS (vintage applied, radius 24dp + Square live edit, package export/import roundtrip, sentinel; visual adjudication from theme_*_kb.png screenshots)
+check layout starting (timeout 900s)
+
+=== CHECK layout (spike54) ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+chrome launch attempt 1/3: monkey LAUNCHER
+CHROME_FG: ok=1 foreground_package=com.android.chrome
+chrome ready after 1 pass(es)
+keyboard ready: InputMethod window frame [0 1436 1080 2400] after 0s
+keyboard settle: 3s after window shown (first-deploy/render margin)
+layout idle (zh) screenshot: layout_idle_zh.png 662104 bytes sha256=5258b23947aac9d380d3a4978ba08f2c47f24349a7fa1fdf7c969e14d60857ae
+schema toggle tapped at 869 2180 (spike51 bottom row: toggle centre x=805 per-mille; fresh install Chinese -> English)
+layout English screenshot: layout_english.png 664839 bytes sha256=5fe59de7e6f474e0be73c5a4bc0429c77999e1688643c8df60a8b047a4a29154
+toolbar expand tapped at 76 1498 (leftmost of 7 icons)
+layout grid screenshot: layout_grid.png 827371 bytes sha256=1dff252fb69f95e54b3fee84fbbc0e5a292e13f89eccc7390db727b5ed4e2511
+GRID_SCREEN_CHANGED=1 (grid screenshot differs from English idle)
+grid back tapped at 60 1498
+layout after-grid screenshot: layout_after_grid.png 664679 bytes sha256=f444b6dfdccfb9e1bdbb28d35bf1903d02806711a8f7e44eb938f86b4b3657bd
+FIELD_AFTER_TYPE: [hello world]
+backspace key center: 999 1999 (spike51 row geometry x=925 per-mille)
+FIELD_AFTER_FLICK (320px/120ms): [hello]
+FIELD_AFTER_DRAG (340px/1200ms): [Search or type web address]
+diagnostics row tapped on pass 1
+DIAG_OPEN: 1
+--- diag lines (verbatim) ---
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+12-31 16:50:00.251  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=5
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+12-31 16:50:05.351  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:05.354  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=6
+12-31 16:50:05.355  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:00.251  del gesture: host delete_word fired
+2026-12-31 16:50:00.252  del gesture: delete_word result=ok deleted=5
+2026-12-31 16:50:00.253  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:05.351  del gesture: host delete_word fired
+2026-12-31 16:50:05.355  del gesture: delete_word result=ok deleted=6
+2026-12-31 16:50:05.355  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+--- end diag lines ---
+SENTINEL_OK=1 SWIPEACTION_DELETE_WORD_DEFAULT=1 BAD_ACTION_SEEN=0 DELETE_OK=1 SHOTS_OK=1
+VERDICT layout: PASS (flow + evidence complete; visual adjudication from layout_*.png screenshots)
+check backspace starting (timeout 900s)
+
+=== CHECK backspace ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+chrome launch attempt 1/3: monkey LAUNCHER
+CHROME_FG: ok=1 foreground_package=com.android.chrome
+chrome ready after 1 pass(es)
+keyboard ready: InputMethod window frame [0 1436 1080 2400] after 0s
+keyboard settle: 3s after window shown (first-deploy/render margin)
+schema toggle tapped at 214 2180 (fresh install default = Chinese schema; one tap -> English)
+FIELD_AFTER_TYPE: [hello world]
+backspace key center: 997 1999
+FIELD_AFTER_FLICK (320px/120ms): [hello world]
+FIELD_AFTER_DRAG (340px/1200ms): [hello world]
+diagnostics row tapped on pass 1
+DIAG_OPEN: 1
+--- diag lines (verbatim) ---
+sentinel: 2026-12-31 16:33:28.412  ime service started: logging enabled version=3.32.153 (20270242)
+12-31 16:50:00.251  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=5
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+12-31 16:50:05.351  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:05.354  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=6
+12-31 16:50:05.355  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:00.251  del gesture: host delete_word fired
+2026-12-31 16:50:00.252  del gesture: delete_word result=ok deleted=5
+2026-12-31 16:50:00.253  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+2026-12-31 16:50:05.351  del gesture: host delete_word fired
+2026-12-31 16:50:05.355  del gesture: delete_word result=ok deleted=6
+2026-12-31 16:50:05.355  del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+--- end diag lines ---
+SENTINEL_OK=1 SWIPEACTION_DELETE_WORD_DEFAULT=1 BAD_ACTION_SEEN=0
+DELETE_OK=0
+VERDICT backspace: FAIL (field unchanged or wrong action resolved; see diag lines above)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

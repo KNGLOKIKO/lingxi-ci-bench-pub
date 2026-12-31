@@ -1,0 +1,6 @@
+12-31 16:50:00.251  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=5
+12-31 16:50:00.252  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=293 dx=-320 dy=0 durMs=121 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+12-31 16:50:05.351  3494  3494 I [main]  : del gesture: host delete_word fired
+12-31 16:50:05.354  3494  3494 I [main]  : del gesture: delete_word result=ok deleted=6
+12-31 16:50:05.355  3494  3494 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=338 dx=-340 dy=0 durMs=1207 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
