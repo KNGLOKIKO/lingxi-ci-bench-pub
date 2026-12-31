@@ -21,8 +21,8 @@ log "=== CHECK backspace ==="
 # Expected sentinel version is parameterised for reuse on newer packages:
 #   BENCH_EXPECT_VERSION="3.21.51"            (versionName only), or
 #   BENCH_EXPECT_VERSION="3.21.51 (20270140)" (full, as in the diag line)
-# Default preserves the spike49 behaviour exactly.
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.19.49 (20270138)}"
+# Default tracks the current bench package (spike153).
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.153 (20270242)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then

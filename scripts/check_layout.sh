@@ -39,7 +39,7 @@ source "$ROOT/scripts/lib.sh"
 
 log ""
 log "=== CHECK layout (spike54) ==="
-EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.24.54 (20270143)}"
+EXPECT_VERSION="${BENCH_EXPECT_VERSION:-3.32.153 (20270242)}"
 EXPECT_SENTINEL="logging enabled version=$EXPECT_VERSION"
 log "expected sentinel: $EXPECT_SENTINEL"
 if [ "${BENCH_SETUP_FAIL:-0}" = "1" ]; then
