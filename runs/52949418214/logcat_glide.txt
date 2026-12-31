@@ -1,0 +1,11 @@
+12-31 10:41:15.548  4315  4315 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=6 durMs=137 pathKw=16.18
+12-31 10:41:45.621  4315  4315 I [main]  : glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL visitedLen=1 pts=11 durMs=190 pathKw=2.26
+12-31 10:43:34.663  4315  4315 I [main]  : glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+12-31 10:43:52.147  4315  9072 I [glide-decode]: glide: lexicon loaded entries=10040 ms=10
+12-31 10:43:52.237  4315  4315 I [main]  : glide: established visitedLen=4 pts=5
+12-31 10:43:52.261  4315  9072 I [glide-decode]: glide: decoded visitedLen=4 pts=6 ms=3 candCount=8 candLens=5,4,4,4,4,4,4,3
+12-31 10:43:54.547  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:12.405  4315  4315 I [main]  : glide: established visitedLen=3 pts=3
+12-31 10:44:12.493  4315  9072 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=3 candCount=8 candLens=5,5,7,6,6,5,5,7
+12-31 10:44:14.098  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:14.457  4315  4315 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true

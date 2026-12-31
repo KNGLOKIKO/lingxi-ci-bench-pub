@@ -1,0 +1,462 @@
+=== lingxi-ci-bench ===
+run_id: 52949418214  checks: glide,swipe,engdict,fuzzy,typo,bench
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 0s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=23s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check glide starting (timeout 900s)
+
+=== CHECK glide (spike61 glide typing v1 + undo trim variant, shadow + live) ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+chrome FRE: tapped 'Use without an account'
+chrome FRE: tapped 'No thanks'
+chrome ready after 3 pass(es)
+glide_chrome_ready screenshot: glide_chrome_ready.png 1133157 bytes sha256=f642c31913e9a49b87dac6cf5f82e32145ac8c476ba917c4f153d1119bc96023
+chrome foreground (glide): ok=1 package=com.android.chrome
+keyboard ready (glide_initial): frame [0 1436 1080 2400] height=964 after 0s
+glide_keyboard_idle screenshot: glide_keyboard_idle.png 694857 bytes sha256=12e4ad423361e14293913517c15c91067d0d9dd4d8fb67d906111fb2ae440a6e
+key rows probe (glide_keyboard_idle): []
+FALLBACK key geometry: no usable KeyView rows in dump (IME window excluded, run #6) - using IME frame per-mille proportions
+tapped schema toggle to English at 869 2180 (per-mille 805,772)
+glide_english screenshot: glide_english.png 697758 bytes sha256=3113b5b0d03b365814512980aafab954a70ba0202bb8bf6d15cf8853bccd2b5f
+ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback
+clear_field (shadow_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+glide diag new line (shadow-motionevent): 12-31 10:41:15.548  4315  4315 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=6 durMs=137 pathKw=16.18
+SHADOW_ATTEMPT method=shadow-motionevent verdict=GLIDE visited=4 pts=6 durMs=137
+shadow attempt method=motionevent glide_lines_before=0 after=1 line: 12-31 10:41:15.548  4315  4315 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=6 durMs=137 pathKw=16.18
+glide_shadow screenshot: glide_shadow.png 694174 bytes sha256=3b4832883f72a4dfc7df2e4d324160e2d7b008e38ce0814aeb011f7285f4b1e1
+field raw (glide_field_after_shadow): [Search or type web address] bytes=26
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_shadow): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_SHADOW: [Search or type web address] (shadow must not consume; underlying key behaviour recorded, then cleared)
+clear_field (shadow_done): field now [Search or type web address]
+SHADOW_OK=1 INJECTION_METHOD=motionevent
+regression tap a try 1 at 108 1819
+glide_tap_a screenshot: glide_tap_a.png 756287 bytes sha256=f5f235319915fc79998f1896c5a4039539df3f53aaa4ad2be9a1da3c9bea18ae
+field raw (glide_field_tap_composing): [a] bytes=1
+REG_TAP try 1 composing field=[a] (candidate bar in glide_tap_a.png)
+tapped space to commit tap-a composition at 540 2180 (per-mille 500,772)
+field raw (glide_field_tap): [a ] bytes=2
+REG_TAP try 1 field_after_space=[a]
+REG_TAP tap_xy=[108 1819] field_after_space=[a] glide_lines 1->1 ok=1 (ok requires a-initial predictive commit a/am/an/as/at and no glide line)
+clear_field (reg_tap): field now [Search or type web address]
+regression swipe-up e attempt 1: 270,1639 -> 270,1499 180ms
+field raw (glide_field_swipe_up): [3] bytes=1
+REG_SWIPE_UP attempt 1 poll 1/3 field=[3]
+glide_swipe_up screenshot: glide_swipe_up.png 734584 bytes sha256=6571c75f9e6ae832d95050b5b3c5a9c7d4b9400085d3099a6eac15fc66ef3db1
+REG_SWIPE_UP field=[3] attempts=1 glide_lines 1->1 ok=1
+clear_field (reg_swipe_up): field now [Search or type web address]
+regression space swipe right: 540,2180 -> 760,2180 200ms
+glide_space_right screenshot: glide_space_right.png 693336 bytes sha256=92b12c7056bf5065d9519f161c48146cbcb59c21982ef8f0f3c1b0671d132fe7
+regression space swipe left: 540,2180 -> 320,2180 200ms
+glide_space_left screenshot: glide_space_left.png 718883 bytes sha256=6cfb055f1ab9bb3183b21067226efa2f754cfe9d058eb217a02d668edbbfa370
+tapped schema toggle back to English after space swipe at 869 2180 (per-mille 805,772)
+glide_space_restored screenshot: glide_space_restored.png 693785 bytes sha256=c2cd2488573c6fa183e97d55a25b3d28867c25c675d63340f54086818f3231be
+REG_SPACE glide_lines 1->1 ok=1 (schema faces in glide_space_*.png)
+clear_field (reg_space): field now [Search or type web address]
+field raw (glide_field_typed_seg1): [hello] bytes=5
+REG_BACKSPACE type try 1 segment1 field=[hello]
+tapped space key #1 commits hello (typed precondition) at 540 2180 (per-mille 500,772)
+REG_BACKSPACE type try 1 after-commit-space raw=[hello ]
+REG_BACKSPACE type try 1 separator already present (raw ends with space) - skipping separator space
+tapped space key commits world (typed precondition) at 540 2180 (per-mille 500,772)
+regression backspace typing try 1 method=adaptive-space-tap
+field raw (glide_field_typed): [hello world ] bytes=12
+poll_field (glide_field_typed) try 1/8 field=[hello world] expect=[hello world]
+REG_BACKSPACE_PRECONDITION=1 type_method=adaptive-space-tap typed_field=[hello world]
+regression backspace flick: 999,1999 -> 679,1999 120ms
+glide_backspace screenshot: glide_backspace.png 773405 bytes sha256=dc8a4f613af6c139b7a95221bc8e4e745d4fd2f29427b362f219c88dd821119a
+field raw (glide_field_backspace): [hello ] bytes=6
+poll_field (glide_field_backspace) try 1/6 field=[hello] expect=[hello]
+del gesture new line: 12-31 10:42:20.105  4315  4315 I [main]  : del gesture: host delete_word fired
+del gesture new line: 12-31 10:42:20.113  4315  4315 I [main]  : del gesture: delete_word result=ok deleted=6
+del gesture new line: 12-31 10:42:20.114  4315  4315 I [main]  : del gesture: end=up behavior=SWIPE_LEFT dispatch=SWIPE_LEFT peakPx=314 dx=-320 dy=0 durMs=132 lpFired=false unlocked=false repeatTicks=0 swipeTrig=true swipeAction=delete_word src=default code=67
+REG_BACKSPACE precondition=1 typed=[hello world] after_flick=[hello] glide_lines 1->1 ok=1 (ok requires precondition held and after=hello exactly)
+clear_field (reg_backspace): field now [Search or type web address]
+REG_OK=1 tap=1 swipe_up=1 space=1 backspace=1
+virtual keyboard page opened on pass 1
+VK_OPEN=1 subpage_backs=0 top_passes=0
+glide switch row found pass 5 checked=false
+glide_switch_before screenshot: glide_switch_before.png 206660 bytes sha256=d5c12dfebcfa668d8ea4948e27b66b6b596f54c1277e0e540a55bf36ec392631
+glide switch after tap checked=true
+glide_switch_after screenshot: glide_switch_after.png 235621 bytes sha256=eeae71fa1f01f8427265444a8a11cdf716b0f3bd97a08cdc5f56e0db588f35c1
+SWITCH_ON=1 SWITCH_TAPPED=1
+glide selftest row tapped pass 10
+glide_selftest screenshot: glide_selftest.png 245212 bytes sha256=eb8c918ba4ec664be2aa9d540800629be964c45f6dfbe5dc5260bd92c8f4e20f
+SELFTEST_TAPPED=1
+chrome foreground (glide_live): ok=1 package=com.android.chrome
+keyboard ready (glide_live): frame [0 1436 1080 2400] height=964 after 0s
+glide_live_keyboard screenshot: glide_live_keyboard.png 720998 bytes sha256=8e900d7ef6f4ba163bdeee4b201669e98530269ac4eb87cfc177246326184be6
+clear_field (live_start): field now [Search or type web address]
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+established line: 12-31 10:43:52.237  4315  4315 I [main]  : glide: established visitedLen=4 pts=5
+decoded line: 12-31 10:43:52.261  4315  9072 I [glide-decode]: glide: decoded visitedLen=4 pts=6 ms=3 candCount=8 candLens=5,4,4,4,4,4,4,3
+glide_candidates screenshot: glide_candidates.png 716689 bytes sha256=b95843136f2cd1b2239e0bee428c7262886e88b035a346ef20e64ecd8052c3d9
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+picked line: 12-31 10:43:54.547  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+glide_after_pick screenshot: glide_after_pick.png 783592 bytes sha256=6e25c4bd974ce765584f891ab69c59cea11e020009db5ff67ce59eb773f7e842
+field raw (glide_field_after_pick): [Hello] bytes=5
+FIELD_AFTER_PICK: [Hello] PICK_TRAILING_SPACE=0 (run #30: sentence-case Hello accepted; trailing space probed separately from raw bytes, record-only, does not block undo)
+field raw (glide_field_trailing_probe): [Hello] bytes=5
+PICK_TRAILING_SPACE_PROBE field_after_x=[Hello] PICK_TRAILING_SPACE=0 (record-only; spaced form proves trailing space, joined form leaves it unproven)
+glide_trailing_probe screenshot: glide_trailing_probe.png 778775 bytes sha256=f425c8a83d1a0f841d9f3c7b10a7181b7c24b0a71459d74914da2845d833a944
+LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0
+clear_field (undo_start_try1): field now [Search or type web address]
+inject glide word=world method=motionevent points=5 first=162,1639 last=324,1819
+undo attempt try1 decoded line: 12-31 10:44:12.493  4315  9072 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=3 candCount=8 candLens=5,5,7,6,6,5,5,7
+glide_undo_candidates_try1 screenshot: glide_undo_candidates_try1.png 736998 bytes sha256=9f8778667cb43f750a077f69e79b94db8dd8fe106e4591e24a0db250f7c0274f
+UNDO_BACKSPACE_XY attempt=try1 xy=999 1999 per-mille=925,585 (resolved pre-pick)
+GLIDE_PICK_XY rank=0 xy=86 1498 per-mille=80,65 (rank0 cell, see glide_candidates.png)
+UNDO_TIMING attempt=try1 pick_tap_to_backspace_tap_ms=451 (undo window 3000ms from pick commit; includes candidate tap round trip)
+--- glide picked/undo lines attempt try1 (verbatim) ---
+12-31 10:43:54.547  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:14.098  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:14.457  4315  4315 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end glide picked/undo lines attempt try1 ---
+undo line attempt try1: 12-31 10:44:14.457  4315  4315 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+UNDO_CLASSIFY attempt=try1 stripped_variant=1 (spike61 trimEnd variant fired)
+glide_after_undo_try1 screenshot: glide_after_undo_try1.png 695718 bytes sha256=4a70802f4ee562793737ef6b010d75b94f47b9f60a6e9dadf81a532058af07bf
+field raw (glide_field_after_undo_try1): [Search or type web address] bytes=26
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_bar focused=true bounds=[148,144][775,275] text=[Search or type web address]
+field nodes (glide_field_after_undo_try1): rid=com.android.chrome:id/url_action_container focused=false bounds=[807,136][1059,283] text=[]
+FIELD_AFTER_UNDO attempt=try1: [Search or type web address] (expect empty; candidate bar restored in glide_after_undo_try1.png; one-char delete = undo not armed or window missed, see UNDO_TIMING/UNDO_BACKSPACE_XY)
+UNDO_OK=1 DECODED_WORLD=1 UNDO_ATTEMPTS=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1
+glide password host page loaded (data: URL)
+glide password input geometry tap x=540 y=600
+keyboard ready (glide_pw): frame [0 1436 1080 2400] height=964 after 0s
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  glide-pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>GLHOST</h1><input type=password placeholder=GL_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+glide_pw screenshot: glide_pw.png 653722 bytes sha256=e6547d2f93f9e7a3c5667426b5837b9bd25c1237a1fb8f642b9d27bab6237cc8
+inject glide word=hello method=motionevent points=4 first=648,1819 last=918,1639
+PW_GLIDE_LINES before=6 after=6
+PW_COVERED=1 PW_ZERO=1
+chrome foreground (glide_restore): ok=1 package=com.android.chrome
+keyboard ready (glide_restore): frame [0 1436 1080 2400] height=964 after 0s
+tapped schema toggle back to Chinese at 869 2180 (per-mille 805,772)
+glide_restored_zh screenshot: glide_restored_zh.png 660840 bytes sha256=3fb0519ed2a7cb28bd4b8f5bc3ea73f464f0f7d1ece98086a63d7f0b1dc04875
+glide restore row found pass 30 checked=true
+glide restore after tap checked=false
+glide_restored_off screenshot: glide_restored_off.png 311032 bytes sha256=f960f3ae43bd974c264f6056891efb2461371ad4257ca1c85d1231dd13c3fcf8
+RESTORE_ZH=1 RESTORE_OFF=1 RESTORE_OK=1
+settings nav pass 1: Virtual keyboard subpage marker seen - pressing Back to root
+settings nav pass 2: settings root marker seen
+diagnostics row tapped on pass 6
+DIAG_OPEN=1
+--- diag glide lines (verbatim) ---
+sentinel: 2026-12-31 10:39:29.770  ime service started: logging enabled version=3.32.153 (20270242)
+12-31 10:41:15.548  4315  4315 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=6 durMs=137 pathKw=16.18
+12-31 10:41:45.621  4315  4315 I [main]  : glide: shadow end=up verdict=NOT_GLIDE reason=SWIPE_SYMBOL visitedLen=1 pts=11 durMs=190 pathKw=2.26
+12-31 10:43:34.663  4315  4315 I [main]  : glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+12-31 10:43:52.147  4315  9072 I [glide-decode]: glide: lexicon loaded entries=10040 ms=10
+12-31 10:43:52.237  4315  4315 I [main]  : glide: established visitedLen=4 pts=5
+12-31 10:43:52.261  4315  9072 I [glide-decode]: glide: decoded visitedLen=4 pts=6 ms=3 candCount=8 candLens=5,4,4,4,4,4,4,3
+12-31 10:43:54.547  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:12.405  4315  4315 I [main]  : glide: established visitedLen=3 pts=3
+12-31 10:44:12.493  4315  9072 I [glide-decode]: glide: decoded visitedLen=5 pts=6 ms=3 candCount=8 candLens=5,5,7,6,6,5,5,7
+12-31 10:44:14.098  4315  4315 I [main]  : glide: picked rank=0 len=5 case=LOWER ok=true
+12-31 10:44:14.457  4315  4315 I [main]  : glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+2026-12-31 10:43:34.664  glide: selftest entries=10040 lexicon=1 fixed=20 top1=20 top3=20 decode=1 sensitive=1 uriEmail=1
+2026-12-31 10:43:52.147  glide: lexicon loaded entries=10040 ms=10
+2026-12-31 10:43:52.238  glide: established visitedLen=4 pts=5
+2026-12-31 10:43:52.264  glide: decoded visitedLen=4 pts=6 ms=3 candCount=8 candLens=5,4,4,4,4,4,4,3
+2026-12-31 10:43:54.548  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-31 10:44:12.406  glide: established visitedLen=3 pts=3
+2026-12-31 10:44:12.494  glide: decoded visitedLen=5 pts=6 ms=3 candCount=8 candLens=5,5,7,6,6,5,5,7
+2026-12-31 10:44:14.099  glide: picked rank=0 len=5 case=LOWER ok=true
+2026-12-31 10:44:14.457  glide: undo whole-word len=5 armedLen=6 trailingStripped=true ok=true
+--- end diag glide lines ---
+GLIDE_FLAGS sentinel=1 kb=1 shadow=1 regress=1 selftest=1 live=1 pick=1 undo=1 pw_zero=1 privacy=1 restore=1
+KB_READY=1 ENGLISH_TAPPED=1 KEY_GEOMETRY=fallback INJECTION_METHOD=motionevent SHADOW_OK=1 REG_OK=1 REG_BACKSPACE_PRECONDITION=1 SWITCH_ON=1 SWITCH_TAPPED=1 LIVE_OK=1 DECODED_HELLO=1 PICK_OK=1 PICK_TRAILING_SPACE=0 DECODED_WORLD=1 UNDO_OK=1 UNDO_TRAILING_STRIPPED=0 UNDO_STRIPPED_VARIANT=1 LEXICON_OK=1 SENTINEL_OK=1 SHOTS_OK=1
+shadow line: 12-31 10:41:15.548  4315  4315 I [main]  : glide: shadow end=up verdict=GLIDE reason=GLIDE_ESTABLISHED visitedLen=4 pts=6 durMs=137 pathKw=16.18
+fail line: <none>
+VERDICT glide: PASS (shadow GLIDE not consumed, regressions clean, selftest lexicon/decode/sensitive, live established+decoded candCount>0, pick rank0 committed trailing_space=0, undo whole-word stripped_variant=1, pw_zero, privacy counts-only, restore zh+off; injection=motionevent geometry=fallback; note: pick-trailing-space-unproven)
+check swipe starting (timeout 900s)
+
+=== CHECK swipe (spike118 candidate swipemark) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (swipe_off pass 1)
+keyboard ready (swipe_off): frame=[0 1436 1080 2400] h=964
+swipe diag before selftest: 0
+settings row NOT found (swipe)
+SWIPE_SHOT swipe_run.png bytes=285005 sha256=e791fceadecc83aa429d803b4290f6e8b0c06e914545a215ecaded1222b64d19
+SWIPE_DIAG_DUMP begin (final)
+SWIPE_DIAG 2026-12-31 10:41:15.549  swipe: behavior=SWIPE_RIGHT src=none
+SWIPE_DIAG 2026-12-31 10:41:45.622  swipe: behavior=SWIPE_UP src=theme
+SWIPE_DIAG 2026-12-31 10:41:56.308  swipe: behavior=SWIPE_RIGHT src=theme
+SWIPE_DIAG 2026-12-31 10:41:58.139  swipe: behavior=SWIPE_LEFT src=theme
+SWIPE_DIAG 2026-12-31 10:42:20.105  swipe: behavior=SWIPE_LEFT src=default
+SWIPE_DIAG 2026-12-31 10:44:36.299  swipe: behavior=SWIPE_RIGHT src=none
+SWIPE_DIAG_DUMP end (final)
+SWIPE_FLAGS sentinel=1 kb=1 default_off=1 selftest=0 six=0 priority=0 guard=0 privacy=1
+VERDICT swipe: FAIL (see SWIPE_FLAGS and shots)
+check engdict starting (timeout 900s)
+
+=== CHECK engdict (spike132 english dict clean table) ===
+expected version: 3.32.153 (20270242)
+url bar tapped at 514 209
+keyboard ready (engdict_initial_1): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=33104 sha256=781534a4c324ed0321161feedf1f8e779b3b20fceb9182cbf6ed50f1eefb70fd
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=none (need img blue_n>=800+dark>=200, frame corroborates; run60)
+engdict kb frame ok but shot keyboardless (try 1), retapping url bar
+url bar retapped at 524 209
+keyboard ready (engdict_initial_2): frame=[0 1436 1080 2400] h=964
+ENGDICT_SHOT engdict_kbprobe.png bytes=637295 sha256=d7778c060e6761c7e3da2759fb014b3aa787fb1c462bd20f6905014008177cf4
+kb_locate engdict_kbprobe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+space swipe right to English schema
+ENGDICT_SHOT engdict_english_face.png bytes=637472 sha256=031078c0f18945f040b4f7c4b8d61de5cc2a508dda71b5254bebf7b1524bdda7
+clear_field before_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_hello.png bytes=664093 sha256=b074a6a514f4fb95cbcdd4fab16b19d2ae2d01dfa896bd80c8df89f275a08780
+COMMIT hello OK field=[hello]
+clear_field before_world: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_world.png bytes=673657 sha256=f9ffc3a6251861a0a058bdee5c19204e50e3ee73e0841829d0ac130828da7be1
+COMMIT world OK field=[world]
+clear_field before_computer: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_computer.png bytes=669635 sha256=8ef0fbc3960c0467eb65850409f294b3a1e01c4faa549449a9c5cce7e13ce3ee
+COMMIT computer OK field=[computer]
+clear_field before_email: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_email.png bytes=669966 sha256=fdb8efb56fab140ffd11d4b55b247a6df88f85e7618e24d8d8ab3fd2e1532359
+COMMIT email OK field=[email]
+space swipe left back to Chinese schema
+clear_field before_mixed_hello: field=[Search or type web address]
+ENGDICT_SHOT engdict_mixed_hello.png bytes=670962 sha256=dd8b08987afa85047656a702af89a89c95cbca313452a38c6f650a3bf01d987b
+mixed hello candidate shot taken (English present, not head: shot adjudication)
+clear_field before_the: field=[Search or type web address]
+ENGDICT_SHOT engdict_cand_the.png bytes=668805 sha256=b0078a369c99e4569e7ebd813b3276be56ecd0bfaa97432b20eb7db19669cd33
+PREFIX exact the OK field=[the] (candidate order on engdict_cand_the.png)
+clear_field before_nihao: field=[Search or type web address]
+MIXED nihao OK field=[你好]; Chinese schema restored
+privacy needle whole-word present in diag: hello
+privacy needle whole-word present in diag: world
+privacy needle whole-word present in diag: computer
+privacy needle whole-word present in diag: email
+ENGDICT_FLAGS sentinel=1 kb=1 commit=4/4 prefix=1 mixed=1 restore=1 privacy=0
+VERDICT engdict: FAIL (sentinel=1 commit=4/4 prefix=1 mixed=1 restore=1 privacy=0 - see shots)
+check fuzzy starting (timeout 900s)
+
+=== CHECK fuzzy (spike110 fuzzy-pinyin groups) ===
+expected version: 3.32.153 (20270242)
+defaults proven: legacy four on, rl off
+host page marker seen (fuzzy_on pass 1)
+keyboard ready (fuzzy_on): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_retro_on.png bytes=689741 sha256=0c89565a734436588d44a4d9f797873e2b15f39603b14259f7eeb0d56168e0ce
+FUZZY_SHOT fuzzy_exact.png bytes=691840 sha256=26fe516905126a032181d1918f096d4837cf2c0c0ce1a5265a260f3cdaa9bbaf
+fuzzy nav (retro_off pass 4): subpage marker=clipboard - Back to root (1/4)
+fuzzy nav (retro_off): settings top reached - searching downward
+virtual keyboard page NOT opened (retro_off)
+host page marker seen (fuzzy_off pass 1)
+keyboard ready (fuzzy_off): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_retro_off.png bytes=689570 sha256=058d0ff3c7d3e0c58368b1e1280d4628215b6c388b8f9cdcc560f61b67088522
+virtual keyboard page opened (rl_on nav pass 1)
+fuzzy switch row found (rl_on pass 6) checked=false want=true
+FUZZY_SHOT fuzzy_switch_rl_on_before.png bytes=322678 sha256=f3db1faff0dd73586f04851da7bc163a15b33085577f9c65b686f01d20f1a7ba
+fuzzy switch after tap (rl_on) checked=true want=true
+FUZZY_SHOT fuzzy_switch_rl_on_after.png bytes=323586 sha256=3319f32ac7197a2b2620427b1825b9f3f2c0b253cee1a48bb2e216293616aca9
+diag wait (rl_on_apply): fuzzy: apply commit_ok=1 baseline=2 timeout=60s
+diag proven (rl_on_apply): fuzzy: apply commit_ok=1
+probe wait (rl_on_probe): group=rl expect=1 hit=1 candidates>0 baseline=0 timeout=60s
+probe proven (rl_on_probe): group=rl expect=1 hit=1 candidates>0
+fuzzy switch row visible (retro_reon nav pass 1)
+fuzzy switch row found (retro_reon pass 1) checked=true want=true
+FUZZY_SHOT fuzzy_switch_retro_reon_before.png bytes=323525 sha256=4546165288f0611386161a4678a553b4fb2847d1b962c932c7be9c42367736b3
+fuzzy switch already true (retro_reon) - not tapping
+diag wait (retro_reon_apply): fuzzy: apply commit_ok=1 baseline=3 timeout=60s
+diag NOT proven (retro_reon_apply): fuzzy: apply commit_ok=1 after 60s count=3
+FUZZY_DIAG_DUMP begin (retro_reon_apply)
+FUZZY_DIAG 2026-12-31 10:42:37.315  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.317  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.319  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.321  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+FUZZY_DIAG 2026-12-31 10:42:37.641  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.649  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.664  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.668  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.672  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.678  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-31 10:42:38.359  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.365  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.369  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.374  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.377  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+FUZZY_DIAG 2026-12-31 10:42:38.411  fuzzy: apply stage=probed reason=switch exact=1 attempts=3 probeMs=1128
+FUZZY_DIAG 2026-12-31 10:42:38.412  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=1223 rules=8 hash=260273ba reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+FUZZY_DIAG 2026-12-31 10:42:38.414  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=switch-queued changed=0
+FUZZY_DIAG 2026-12-31 10:55:33.359  fuzzy: apply stage=written reason=switch rules=10 hash=d1f31089 groups=retroflex:1,nl:1,fh:1,nng:1,rl:1
+FUZZY_DIAG 2026-12-31 10:55:33.365  fuzzy: apply stage=callback reason=switch waitMs=3
+FUZZY_DIAG 2026-12-31 10:55:33.417  fuzzy: apply stage=updated reason=switch updateMs=49
+FUZZY_DIAG 2026-12-31 10:55:33.429  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.434  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.437  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.482  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.485  fuzzy: probe group=rl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.486  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+FUZZY_DIAG 2026-12-31 10:55:33.789  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.790  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.791  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.793  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.794  fuzzy: probe group=rl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.795  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-31 10:55:34.500  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.508  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.516  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.530  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.557  fuzzy: probe group=rl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.584  fuzzy: apply stage=probed reason=switch exact=1 attempts=3 probeMs=1140
+FUZZY_DIAG 2026-12-31 10:55:34.585  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=1227 rules=10 hash=d1f31089 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:1
+FUZZY_DIAG_DUMP end (retro_reon_apply)
+host page marker seen (fuzzy_pw pass 1)
+keyboard ready (fuzzy_pw): frame=[0 1436 1080 2400] h=964
+FUZZY_SHOT fuzzy_password.png bytes=653888 sha256=0c6eedc0b27d48fb8d98ceb894b30c4a2b19ecbc25a1ea8827ab0e97b5ad2714
+password fuzzy diag before=59 after=59
+FUZZY_DIAG_DUMP begin (final)
+FUZZY_DIAG 2026-12-31 10:42:37.315  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.317  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.319  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.321  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+FUZZY_DIAG 2026-12-31 10:42:37.641  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.649  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.664  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.668  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.672  fuzzy: probe group=rl expect=0 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:42:37.678  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-31 10:42:38.359  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.365  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.369  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.374  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:42:38.377  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+FUZZY_DIAG 2026-12-31 10:42:38.411  fuzzy: apply stage=probed reason=switch exact=1 attempts=3 probeMs=1128
+FUZZY_DIAG 2026-12-31 10:42:38.412  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=1223 rules=8 hash=260273ba reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+FUZZY_DIAG 2026-12-31 10:42:38.414  fuzzy: state groups=retroflex:1,nl:1,fh:1,nng:1,rl:0 hash=260273ba reason=switch-queued changed=0
+FUZZY_DIAG 2026-12-31 10:55:33.359  fuzzy: apply stage=written reason=switch rules=10 hash=d1f31089 groups=retroflex:1,nl:1,fh:1,nng:1,rl:1
+FUZZY_DIAG 2026-12-31 10:55:33.365  fuzzy: apply stage=callback reason=switch waitMs=3
+FUZZY_DIAG 2026-12-31 10:55:33.417  fuzzy: apply stage=updated reason=switch updateMs=49
+FUZZY_DIAG 2026-12-31 10:55:33.429  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.434  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.437  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.482  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.485  fuzzy: probe group=rl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.486  fuzzy: apply stage=probe_retry reason=switch attempt=1 waitMs=300
+FUZZY_DIAG 2026-12-31 10:55:33.789  fuzzy: probe group=retroflex expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.790  fuzzy: probe group=nl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.791  fuzzy: probe group=fh expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.793  fuzzy: probe group=nng expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.794  fuzzy: probe group=rl expect=1 hit=0 candidates=0
+FUZZY_DIAG 2026-12-31 10:55:33.795  fuzzy: apply stage=probe_retry reason=switch attempt=2 waitMs=600
+FUZZY_DIAG 2026-12-31 10:55:34.500  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.508  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.516  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.530  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.557  fuzzy: probe group=rl expect=1 hit=1 candidates=50
+FUZZY_DIAG 2026-12-31 10:55:34.584  fuzzy: apply stage=probed reason=switch exact=1 attempts=3 probeMs=1140
+FUZZY_DIAG 2026-12-31 10:55:34.585  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=1227 rules=10 hash=d1f31089 reason=switch groups=retroflex:1,nl:1,fh:1,nng:1,rl:1
+FUZZY_DIAG_DUMP end (final)
+FUZZY_FLAGS sentinel=1 kb=1 defaults=1 exact=1 off=0 rl=1 restore=0 pw_zero=1 privacy=1
+VERDICT fuzzy: FAIL (sentinel=1 kb=1 defaults=1 off=0 rl=1 restore=0 pw_zero=1 privacy=1 - see FUZZY_FLAGS and shots)
+check typo starting (timeout 900s)
+
+=== CHECK typo (spike111 typo tolerance probe) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (typo_off pass 1)
+keyboard ready (typo_off): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_default_off.png bytes=693087 sha256=5f58d181b71905129ee5acc0d6fec58bac9913cfb23bfc8175b36f9212bf324b
+default-off typo diag before=0 after=0
+typo switch row visible (typo_on nav pass 1)
+typo row center (typo_on pass 1): cy=1863 delta=663 - small swipe
+typo row centered (typo_on pass 2): cy=1315 band=[600,1800]
+typo switch row found (typo_on pass 1) checked=false want=true
+TYPO_SHOT typo_switch_typo_on_before.png bytes=290027 sha256=93b734b95e92ddbfddec1126e6588948a87b410a488cf90cf5138e1d3bb522a4
+typo row centered (typo_on_after pass 1): cy=1315 band=[600,1800]
+typo switch after tap (typo_on readback 1) checked=true want=true
+TYPO_SHOT typo_switch_typo_on_after.png bytes=291124 sha256=666f41a5cf4fd19223b1cba63b2ab540e091de4242cc23b94bfc427cee275ba7
+host page marker seen (typo_on pass 1)
+keyboard ready (typo_on): frame=[0 1436 1080 2400] h=964
+typo appended proven (adjacent): count=1 baseline=0
+TYPO_SHOT typo_nihap.png bytes=693327 sha256=ecf37585c09c0918f38aa5461cec67862131e1788835be1af76eb5902f963ff2
+typo appended proven (transposition): count=3 baseline=1
+TYPO_SHOT typo_xieixe.png bytes=693143 sha256=cc5138053651f912d330624670e8355901b69c9dc665d5d60a53ae5915fcdd98
+typo appended proven (missing): count=4 baseline=3
+TYPO_SHOT typo_niho.png bytes=690811 sha256=784c7173b8e5a29d7fa2a6dfcbfd3f893f42308862094213097787d135660ca8
+host page marker seen (typo_exact pass 1)
+keyboard ready (typo_exact): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_exact.png bytes=693551 sha256=b34d19f11187bd2c5f5bd820cb4582338382640a1335a814b50216a1a838e847
+exact typo probe diag before=4 after=4
+host page marker seen (typo_pw pass 1)
+keyboard ready (typo_pw): frame=[0 1436 1080 2400] h=964
+TYPO_SHOT typo_password.png bytes=653509 sha256=45d056b21574c9ee4bd689714f2e342ecb1920e06eea703b415bdb892e003526
+password typo diag before=4 after=4
+typo switch row visible (typo_restore nav pass 1)
+typo row centered (typo_restore pass 1): cy=1315 band=[600,1800]
+typo switch row found (typo_restore pass 1) checked=true want=false
+TYPO_SHOT typo_switch_typo_restore_before.png bytes=291787 sha256=65354ae84f2e884c32f2ff3cd6fbe91bae26c29019eb7d8ce4d58efba13893b6
+typo row centered (typo_restore_after pass 1): cy=1315 band=[600,1800]
+typo switch after tap (typo_restore readback 1) checked=false want=false
+TYPO_SHOT typo_switch_typo_restore_after.png bytes=290419 sha256=feb267a7c126b0e59a932f3b302f684533e21fd9f64c0cfa534d23bed43a7dfe
+TYPO_DIAG_DUMP begin (final)
+TYPO_DIAG 2026-12-31 10:57:40.736  typo: probe variants=6 appended=4 switchMs=18 maxVariantMs=4 suppressed=5 rawPreserved=1 pool=2 activate=2 restore=1
+TYPO_DIAG 2026-12-31 10:57:48.426  typo: probe variants=4 appended=4 switchMs=6 maxVariantMs=2 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-31 10:57:48.784  typo: probe variants=7 appended=4 switchMs=13 maxVariantMs=2 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG 2026-12-31 10:57:56.092  typo: probe variants=7 appended=4 switchMs=10 maxVariantMs=2 suppressed=5 rawPreserved=1 pool=2 activate=1 restore=1
+TYPO_DIAG_DUMP end (final)
+TYPO_FLAGS sentinel=1 kb=1 default_off=1 on=1 adjacent=1 transposition=1 missing=1 exact=1 pw_zero=1 restore=1 privacy=1
+VERDICT typo: PASS (default off zero, adjacent/transposition/missing appended>=1 rawPreserved, exact zero, password zero, privacy; shots for appended-candidate adjudication)
+check bench starting (timeout 900s)
+
+=== CHECK bench (spike118 candidate benchmark) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (bench_off pass 1)
+keyboard ready (bench_off): frame=[0 1436 1080 2400] h=964
+store diag before selftest: 0
+scene row centered (bench pass 1): cy=1276 band=[600,1800]
+settings row tapped (bench pass 5)
+BENCH_SHOT bench_row_bench.png bytes=264734 sha256=4ec90077de52b02d2e61f71a3fb873818a11bb55304416807f34778271bde244
+diag wait (bench): bench: run baseline=0 timeout=120s
+diag proven (bench): bench: run
+bench selftest line: 2026-12-31 10:59:14.024  bench: selftest metric=1 dataset=1 frozen=1 n=328
+bench run line: 2026-12-31 10:59:14.943  bench: run n=328 top1=634 top3=746 top5=786 gold_in=826 mrr5=691 hash=584522260993d328 ms=915 err=none
+bench parsed n=328 top1=634 gold_in=826 mrr5=691
+bench bucket lines: 6
+BENCH_SHOT bench_run.png bytes=264734 sha256=4ec90077de52b02d2e61f71a3fb873818a11bb55304416807f34778271bde244
+BENCH_DIAG_DUMP begin (final)
+BENCH_DIAG 2026-12-31 10:59:14.024  bench: selftest metric=1 dataset=1 frozen=1 n=328
+BENCH_DIAG 2026-12-31 10:59:14.940  bench: bucket name=full n=174 top1=701 top3=833 top5=873 gold_in=908 mrr5=765
+BENCH_DIAG 2026-12-31 10:59:14.941  bench: bucket name=short n=48 top1=187 top3=354 top5=479 gold_in=625 mrr5=287
+BENCH_DIAG 2026-12-31 10:59:14.941  bench: bucket name=fuzzy n=36 top1=777 top3=888 top5=888 gold_in=888 mrr5=824
+BENCH_DIAG 2026-12-31 10:59:14.941  bench: bucket name=long n=19 top1=894 top3=894 top5=894 gold_in=894 mrr5=894
+BENCH_DIAG 2026-12-31 10:59:14.942  bench: bucket name=proper n=31 top1=935 top3=1000 top5=1000 gold_in=1000 mrr5=967
+BENCH_DIAG 2026-12-31 10:59:14.942  bench: bucket name=mixed n=20 top1=150 top3=150 top5=150 gold_in=150 mrr5=150
+BENCH_DIAG 2026-12-31 10:59:14.943  bench: run n=328 top1=634 top3=746 top5=786 gold_in=826 mrr5=691 hash=584522260993d328 ms=915 err=none
+BENCH_DIAG_DUMP end (final)
+BENCH_FLAGS sentinel=1 kb=1 selftest=1 n=1 top1=1 gold_in=1 mrr5=1 buckets=1 hash=1 err_none=1 privacy=1
+VERDICT bench: PASS (frozen dataset run, Top1/gold_in/MRR permille, 6 buckets, hash, diag privacy)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
