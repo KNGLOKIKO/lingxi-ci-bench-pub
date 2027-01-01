@@ -191,16 +191,41 @@ settings_root_ok() { # $1 = dump basename (check_visual strict root)
   dump_has "$1" "Appearance" && dump_has "$1" "Keyboard style|Schemata|Candidates window"
 }
 
+# run112: check_store left the app on the Virtual keyboard
+# subpage (its self-test rows live there) and clear-top relaunch
+# does not pop that fragment. lib is_settings_home substring-
+# matched the subpage's own "User dictionary and clipboard
+# self-test" row, so settings_subpage_marker stayed empty, no
+# Back ever fired, and the search scrolled the subpage up 12
+# passes (cap) then down to its bottom and declared the home
+# rows absent. Guards mirror the run102/108-proven shape:
+# home evidence is anchored exact destination rows only (never
+# substring self-test rows); the Virtual keyboard subpage is
+# backed out of explicitly; marker backs are not limited to
+# the first passes but never fire while home rows are visible;
+# after any Back the search resets upward and relaunches if
+# Back left the app; the toward-top cap covers the full home
+# list and a bottom stall flips upward once instead of
+# declaring the row absent. Criteria elsewhere unchanged.
+settings_home_list_evidence() { # $1 dump file; 0 if home rows visible
+  $UI find-text "$1" "^Appearance$|^Keyboard style$|^Schemata$|^Candidates window$|^User dictionary$|^Profile$|^Advanced$|^Plugin store$|^Script plugins$|^About$|^\\u5019\\u9009\\u7a97\\u53e3$|^\\u5019\\u9078\\u8996\\u7a97$|^\\u7528\\u6237\\u8bcd\\u5178$|^\\u4f7f\\u7528\\u8005\\u8a5e\\u5178$|^\\u9ad8\\u7ea7$|^\\u9032\\u968e$|^\\u63d2\\u4ef6\\u5546\\u5e97$|^\\u811a\\u672c\\u63d2\\u4ef6$|^\\u8173\\u672c\\u63d2\\u4ef6$|^\\u5173\\u4e8e$|^\\u95dc\\u65bc$" >/dev/null 2>&1
+}
+
+# Bash dynamic scoping: assigns tap_home_row's locals.
+reset_home_search() {
+  dir="up"; top_passes=0; prev_hash=""; stalls=0; flipped=0
+}
+
 # Tap a settings-HOME row: clear-top relaunch, hide overlay,
 # search toward the top first then downward (run #37 order
 # independence), ANR cleared in-flow, launcher relaunched,
-# known-subpage backs only in the first passes.
+# known subpages backed out of (bounded, home-evidence guarded).
 tap_home_row() { # $1 = anchored regex, $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
   hide_overlay_reopen "$2"
-  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash="" stalls=0
-  for i in $(seq 1 40); do
+  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash="" stalls=0 flipped=0 fg
+  for i in $(seq 1 60); do
     dump_ui "revoke_home_${2}_$i"
     if anr_present "$EV/revoke_home_${2}_$i.xml"; then
       log "LAUNCHER_ANR (revoke home row $2 pass $i)"
@@ -233,6 +258,7 @@ tap_home_row() { # $1 = anchored regex, $2 = label
         backs=$((backs + 1))
         log "revoke home row ($2 pass $i): Keyboard style subpage - Back to root ($backs/4)"
         back_guarded "home_${2}_kbstyle" || true
+        reset_home_search
         continue
       fi
     fi
@@ -253,6 +279,7 @@ tap_home_row() { # $1 = anchored regex, $2 = label
           backs=$((backs + 1))
           log "revoke home row ($2 pass $i): Script plugins subpage - Back to root ($backs/4)"
           back_guarded "home_${2}_scriptplugins" || true
+          reset_home_search
           continue
         fi ;;
     esac
@@ -264,9 +291,32 @@ tap_home_row() { # $1 = anchored regex, $2 = label
           backs=$((backs + 1))
           log "revoke home row ($2 pass $i): Plugin store subpage - Back to root ($backs/4)"
           back_guarded "home_${2}_pluginstore" || true
+          reset_home_search
           continue
         fi ;;
     esac
+    # run112: Virtual keyboard subpage explicit back-out (see
+    # header note above settings_home_list_evidence). Title plus
+    # a VK-only row, and no anchored home row co-visible, so a
+    # home window that merely shows the "Virtual keyboard"
+    # destination row never backs. Targets here are home rows
+    # only (Script plugins / Plugin store), never VK rows.
+    if [ "$backs" -lt 4 ] && \
+       dump_has "revoke_home_${2}_$i" "^Virtual keyboard$|\\u865a\\u62df\\u952e\\u76d8|\\u865b\\u64ec\\u9375\\u76e4" && \
+       dump_has "revoke_home_${2}_$i" "Glide typing|Horizontal candidate style|Enable landscape mode|Vibrate on key press|Plugin store self-test|Sentence grammar \\(experimental\\)|Floating keyboard|Monet dynamic colour|JEV local strategist model" && \
+       ! settings_home_list_evidence "$EV/revoke_home_${2}_$i.xml"; then
+      backs=$((backs + 1))
+      log "revoke home row ($2 pass $i): Virtual keyboard subpage - Back to root ($backs/4)"
+      back_guarded "home_${2}_virtualkeyboard" || true
+      reset_home_search
+      fg="$(fg_package)"
+      if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+        log "revoke home row ($2): Back left settings (fg=$fg) - relaunching MainActivity"
+        adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+        sleep 3
+      fi
+      continue
+    fi
     if visible_tap "revoke_home_${2}_$i" "$1"; then
       log "revoke home row tapped ($2 pass $i dir=$dir)"; sleep 2; return 0
     fi
@@ -277,6 +327,7 @@ tap_home_row() { # $1 = anchored regex, $2 = label
       backs=$((backs + 1))
       log "revoke home row ($2 pass $i): About subpage - Back to root ($backs/4)"
       back_guarded "home_${2}_about" || true
+      reset_home_search
       continue
     fi
     # run67: launcher dump has no "All apps" text on this image;
@@ -287,26 +338,42 @@ tap_home_row() { # $1 = anchored regex, $2 = label
       sleep 3; continue
     fi
     marker="$(settings_subpage_marker "$EV/revoke_home_${2}_$i.xml")"
-    # run67: home list itself carries a Clipboard row; the lib
-    # marker false-positived on the home dump and Back exited
-    # the app. Never marker-back from a home-like dump.
-    if dump_has "revoke_home_${2}_$i" "Rimes with your keystrokes|Appearance|Keyboard style|Schemata"; then
-      marker=""
-    fi
-    if [ -n "$marker" ] && [ "$backs" -lt 4 ] && [ "$i" -le 2 ]; then
-      backs=$((backs + 1))
-      log "revoke home row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
-      back_guarded "home_${2}_subpage" || true
-      continue
+    # run67/run112: home list itself carries a Clipboard row;
+    # the lib marker can false-positive on a home dump and Back
+    # exits the app. Never marker-back while anchored home rows
+    # are visible; otherwise back at any pass (the old first-2-
+    # passes limit missed a subpage entered later), reset the
+    # search upward, and relaunch if Back left the app.
+    if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
+      if settings_home_list_evidence "$EV/revoke_home_${2}_$i.xml"; then
+        log "revoke home row ($2 pass $i): marker=$marker but home-list rows visible - not Back, searching on"
+      else
+        backs=$((backs + 1))
+        log "revoke home row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
+        back_guarded "home_${2}_subpage" || true
+        reset_home_search
+        fg="$(fg_package)"
+        if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+          log "revoke home row ($2): Back left settings (fg=$fg) - relaunching MainActivity"
+          adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+          sleep 3
+        fi
+        continue
+      fi
     fi
     hash="$(sha256sum "$EV/revoke_home_${2}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
     if [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then stalls=$((stalls + 1)); else stalls=0; fi
-    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ "$stalls" -ge 3 ]; }; }; then
+    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 24 ] || { [ "$top_passes" -ge 1 ] && [ "$stalls" -ge 3 ]; }; }; then
       dir="down"; prev_hash=""; stalls=0
       log "revoke home row ($2): top reached after $top_passes toward-top pass(es) - searching downward"
     elif [ "$dir" = "down" ] && [ "$stalls" -ge 3 ]; then
-      log "revoke home row ($2): bottom reached (dump unchanged x3) - row absent"
-      break
+      if [ "$flipped" = "0" ]; then
+        reset_home_search; flipped=1
+        log "revoke home row ($2): bottom reached (dump unchanged x3) - flipping upward once"
+      else
+        log "revoke home row ($2): bottom reached again (dump unchanged x3) - row absent"
+        break
+      fi
     fi
     prev_hash="$hash"
     if [ "$dir" = "up" ]; then
