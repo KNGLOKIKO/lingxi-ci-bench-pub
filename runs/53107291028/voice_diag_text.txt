@@ -1,0 +1,936 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=141 bulk=141 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=5 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:38:33.551  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=8 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.553  editor dump [onStartInputView]: pkg=com.google.android.permissioncontroller inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:33.562  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:33.567  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.910  asr: session cancel requested gen=1
+2027-01-01 07:38:33.911  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:33.929  editor dump [onStartInput]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.024  glass plate: plate source=bundled-asset (theme file missing) probe=false plate=BitmapDrawable
+2027-01-01 07:38:34.026  glass square painter: none found above keyboardView
+2027-01-01 07:38:34.029  glass ancestor backgrounds (reapply):
+  ConstraintLayout bg=TopRoundedDrawable bgOpacity=-3 alpha=1.0 opaque=true vis=0 layer=0 clipChildren=true clipOutline=true outline=InputView$topRoundedOutlineProvider$1 bounds=[0,0-1080,964]
+  InputView bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  FrameLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  LinearLayout bg=null bgOpacity=null alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=false outline= bounds=[0,0-1080,964]
+  DecorView bg=ColorDrawable bgOpacity=-2 alpha=1.0 opaque=false vis=0 layer=0 clipChildren=true clipOutline=true outline= bounds=[0,0-1080,964]
+  panel: glass=true radius=52px probe=false plate=TopRoundedDrawable decorBg=ColorDrawable barClip=true panelClip=true
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.032  editor dump [onStartInputView]: pkg=com.android.chrome inputType=0x80011 imeOptions=0x12000002 sel=0..0 hint=len=26 fieldId=2130774292
+2027-01-01 07:38:34.033  switch key: to=qwerty from=qwerty composing=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.041  switch key: already on qwerty (no-op)
+2027-01-01 07:38:34.042  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=window-shown-post rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:34.121  switch key: already on qwerty (no-op)
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:48.645  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:48.850  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:50.016  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS
+2027-01-01 07:39:22.095  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:37:14.571  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:14.572  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=9 icNull=false
+2027-01-01 07:37:38.235  onFinishInput [none]: editor session ended (pkg=com.lingxi.inputmethod fieldId=0 icNull=false)
+2027-01-01 07:37:38.237  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.374  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=10 icNull=false
+2027-01-01 07:37:38.378  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:38.379  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:44.098  onWindowShown [none]: gen=10 icNull=false
+2027-01-01 07:37:44.098  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=10 connHash=233570829
+2027-01-01 07:37:55.509  scriptclick: hop=bar plugin=voice item=voice.open dispatched
+2027-01-01 07:37:55.510  scriptclick: hop=registry plugin=voice found=true
+2027-01-01 07:37:55.512  asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+2027-01-01 07:37:55.513  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:05.552  asr: model download requested state=NOT_DOWNLOADED
+2027-01-01 07:38:05.552  asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+2027-01-01 07:38:22.991  asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+2027-01-01 07:38:22.992  asr: warmup requested
+2027-01-01 07:38:22.993  asr: bind voice process ok=true
+2027-01-01 07:38:23.130  stage: app-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.132  stage: voice-svc-create proc=com.lingxi.inputmethod:voice pid=9484
+2027-01-01 07:38:23.133  asr: voice process connected
+2027-01-01 07:38:24.924  asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+2027-01-01 07:38:24.929  asr: warmup done ms=1795
+2027-01-01 07:38:28.047  asr: permission requested via trampoline
+2027-01-01 07:38:28.810  asr: permission wait survives panel hide
+2027-01-01 07:38:28.813  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:28.819  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:28.820  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.171  asr: permission granted
+2027-01-01 07:38:33.241  asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+2027-01-01 07:38:33.253  scriptclick: hop=render shown=true container=VISIBLE
+2027-01-01 07:38:33.268  asr: session ready gen=1 bufferedFrames=0
+2027-01-01 07:38:33.552  onStartInputView [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=12 icNull=false
+2027-01-01 07:38:33.568  onWindowShown [none]: gen=12 icNull=false
+2027-01-01 07:38:33.569  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=12 connHash=35828097
+2027-01-01 07:38:33.909  asr: session cancelled gen=1 frames=6 partials=0
+2027-01-01 07:38:33.915  onWindowHidden [none]: pkg=com.google.android.permissioncontroller fieldId=0 icNull=false
+2027-01-01 07:38:33.916  onFinishInput [none]: editor session ended (pkg=com.google.android.permissioncontroller fieldId=0 icNull=false)
+2027-01-01 07:38:33.924  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.030  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=14 icNull=false
+2027-01-01 07:38:34.034  onWindowShown [none]: gen=14 icNull=false
+2027-01-01 07:38:34.035  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=14 connHash=7147533
+2027-01-01 07:38:34.086  window show request: before=false after=true inputStarted=true
+2027-01-01 07:38:48.639  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:38:50.015  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:38:50.016  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=16 icNull=false
+2027-01-01 07:38:57.024  asr: selftest entry state=READY
+2027-01-01 07:38:57.026  asr: selftest requested proc=:voice
+2027-01-01 07:38:57.328  asr: partial[1]=[这是]
+2027-01-01 07:38:57.387  asr: partial[2]=[这是第一种]
+2027-01-01 07:38:57.445  asr: partial[3]=[这是第一种， 第二]
+2027-01-01 07:38:57.504  asr: partial[4]=[这是第一种， 第二种叫]
+2027-01-01 07:38:57.618  asr: partial[5]=[这是第一种， 第二种叫呃]
+2027-01-01 07:38:57.681  asr: partial[6]=[这是第一种， 第二种叫呃与 always]
+2027-01-01 07:38:57.738  asr: partial[7]=[这是第一种， 第二种叫呃与 always， always]
+2027-01-01 07:38:57.881  asr: final=[这是第一种， 第二种叫呃与 always， always 什么意思啊] partials=7 audioMs=5100 decodeMs=845
+2027-01-01 07:38:57.883  asr: selftest PASS

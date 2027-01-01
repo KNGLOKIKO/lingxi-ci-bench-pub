@@ -1,0 +1,936 @@
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+←
+View JevLog (diagnostics)
+COPY LOG
+SHARE LOG FILE
+Tap Copy log — confirmation appears here
+CHECK CONNECTIVITY
+=== typing ===
+typing: touch=0 press=0 rel=0 comp=70 bulk=70 commit=1 rimeKeyPeakMs=2 rimeKeySlow=0 mainDriftPeakMs=1714 mainStalls=3 jevlogDropped=0
+
+=== last run ===
+sentinel: 2027-01-01 07:35:02.955  ime service started: logging enabled version=3.32.153 (20270242)
+ocr: (none)
+attribution: (none)
+guard: (none)
+terminal: (none)
+frame: (none)
+identity: (none)
+interrupted: (none)
+layout: (none)
+stage: 2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+hw: 2027-01-01 07:36:55.040  hw: panel close
+judge: (none)
+vision: (none)
+draft: (none)
+types: (none)
+dossier: (none)
+shards: (none)
+completeness: (none)
+tb: (none)
+
+=== glass corner ===
+sliderValue=20 density=2.625 radiusPx=52 slider.max=40
+
+=== jevstatus.txt ===
+2027-01-01 07:35:29.031  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.039  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.040  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.040  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.041  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.042  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.042  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.050  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.050  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.051  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.052  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.052  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.061  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.061  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.062  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.063  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.063  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.071  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.072  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.072  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.073  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.074  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.074  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.081  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.082  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.082  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.083  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.084  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.084  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.092  calc key: value=0xff08 modifiers=0 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.093  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.093  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:29.095  calc key: value=0xff08 modifiers=1073741824 armed=false active=false rawLenBefore=0
+2027-01-01 07:35:29.096  calc arm: rawLen=0 armed=false
+2027-01-01 07:35:29.096  calc key: value=0xff08 rawLenAfter=0 armed=false
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:45.917  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=true probe=false
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:54.700  pref keys checked: dialogs=3 nullDialogKeys=0 keylessActionRows=14
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.041  glass plate: blur=background plateOnly=false plateAlpha=0.38 keyAlpha=82 frost=12 blur=45 plateSource=bundled-asset windowHeight=964 keyboardHeight=964 floating=false panel=false probe=false
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false
+2027-01-01 07:36:55.183  editor dump [onStartInput]: pkg=com.lingxi.inputmethod inputType=0x0 imeOptions=0x0 sel=-1..-1 hint=null fieldId=0
+2027-01-01 07:36:55.235  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 136 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:36:55.374  glass blur: active=true available=true radiusPx=47 glass=true contentH=964 windowH=964 floating=false reason=layout rect=[0 1436 1080 2400] attrs=g81 x0 y0 w-1 h964
+2027-01-01 07:37:14.215  jevlog diag opened
+
+=== last_commit_diag.log ===
+2027-01-01 07:34:43.755  stage: registry-load-done proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.778  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:34:43.780  stage: inputview-built proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.783  onStartInputView [none] restarting=false pkg=null inputType=0x1 fieldId=-1 gen=9 icNull=false
+2027-01-01 07:34:43.783  stage: first-start-input proc=com.lingxi.inputmethod pid=4581
+2027-01-01 07:34:43.787  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:43.788  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:34:43.981  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:34:45.592  onWindowShown [none]: gen=9 icNull=false
+2027-01-01 07:34:45.592  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=9 connHash=153186262
+2027-01-01 07:35:02.914  stage: app-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.935  fuzzy: apply stage=written reason=startup rules=8 hash=260273ba groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:02.946  stage: ime-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:02.949  monet: listener registered=1 api=34
+2027-01-01 07:35:02.958  fuzzy: apply stage=callback reason=startup waitMs=24
+2027-01-01 07:35:03.113  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=1 icNull=false
+2027-01-01 07:35:03.749  fuzzy: apply stage=updated reason=startup updateMs=787
+2027-01-01 07:35:03.885  fuzzy: probe group=retroflex expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.893  fuzzy: probe group=nl expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.897  fuzzy: probe group=fh expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.900  fuzzy: probe group=nng expect=1 hit=1 candidates=50
+2027-01-01 07:35:03.902  fuzzy: probe group=rl expect=0 hit=0 candidates=27
+2027-01-01 07:35:03.903  fuzzy: apply stage=probed reason=startup exact=1 attempts=1 probeMs=152
+2027-01-01 07:35:03.903  fuzzy: apply commit_ok=1 rollback=0 timeout=0 ms=970 rules=8 hash=260273ba reason=startup groups=retroflex:1,nl:1,fh:1,nng:1,rl:0
+2027-01-01 07:35:07.563  onFinishInput [none]: editor session ended (pkg=com.google.android.apps.nexuslauncher fieldId=0 icNull=false)
+2027-01-01 07:35:07.565  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=2 icNull=false
+2027-01-01 07:35:11.364  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:11.368  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=3 icNull=false
+2027-01-01 07:35:14.718  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:14.718  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=4 icNull=false
+2027-01-01 07:35:20.772  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=0 icNull=false)
+2027-01-01 07:35:20.772  onStartInput [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:20.780  stage: inputview-create proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.783  stage: registry-load-begin proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.843  stage: registry-load-done proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:20.991  AUTO_CONTRAST key=comment_text_color from=#FF9BA1A9 bg=#FFD5DEEA to=#FF000000
+2027-01-01 07:35:21.004  stage: inputview-built proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.012  onStartInputView [none] restarting=false pkg=null inputType=0x80011 fieldId=2130774292 gen=5 icNull=false
+2027-01-01 07:35:21.013  stage: first-start-input proc=com.lingxi.inputmethod pid=7116
+2027-01-01 07:35:21.016  onWindowShown [none]: gen=5 icNull=false
+2027-01-01 07:35:21.016  screen commit slot [onWindowShown]: pending EMPTY (no pick waiting) gen=5 connHash=58921692
+2027-01-01 07:35:21.017  onStartInput [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.019  onStartInputView [none] restarting=true pkg=null inputType=0x80011 fieldId=2130774292 gen=6 icNull=false
+2027-01-01 07:35:21.252  AUTO_CONTRAST key=key_symbol_color from=#FF9BA1A9 bg=#FFEFF2F7 to=#FF000000
+2027-01-01 07:35:45.916  hw: panel open modelState=NOT_DOWNLOADED
+2027-01-01 07:35:51.260  hw: model state -> DOWNLOADING (resume from 0 B)
+2027-01-01 07:35:54.107  hw: download ok size=7001271 sha256 verified; model state -> READY
+2027-01-01 07:35:54.545  hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+2027-01-01 07:36:21.846  hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+2027-01-01 07:36:22.092  hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+2027-01-01 07:36:25.550  hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+2027-01-01 07:36:25.786  hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+2027-01-01 07:36:29.570  hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+2027-01-01 07:36:29.805  hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+2027-01-01 07:36:33.289  hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+2027-01-01 07:36:33.530  hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+2027-01-01 07:36:55.040  hw: panel close
+2027-01-01 07:36:55.042  onWindowHidden [none]: pkg=com.android.chrome fieldId=2130774292 icNull=false
+2027-01-01 07:36:55.182  onFinishInput [none]: editor session ended (pkg=com.android.chrome fieldId=2130774292 icNull=false)
+2027-01-01 07:36:55.182  onStartInput [none] restarting=false pkg=null inputType=0x0 fieldId=0 gen=8 icNull=false

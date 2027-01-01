@@ -1,0 +1,14 @@
+01-01 07:35:45.915  7116  7116 I [main]  : hw: panel open modelState=NOT_DOWNLOADED
+01-01 07:35:51.258  7116  7116 I [main]  : hw: model state -> DOWNLOADING (resume from 0 B)
+01-01 07:35:54.106  7116  7929 I [hw-model]: hw: download ok size=7001271 sha256 verified; model state -> READY
+01-01 07:35:54.460  7116  7929 W [hw-model]: hw: XNNPACK session load failed, retrying plain CPU
+01-01 07:35:54.544  7116  7929 I [hw-model]: hw: model loaded path=ochwpro-v1.onnx xnnpack=false fallbackAfter=[xnnpack: ai.onnxruntime.OrtException: Error code - ORT_RUNTIME_EXCEPTION - message: Non-zero status code returned while running Reshape node. Name:'/transformer/layers.0/self_attn/Reshape_13' Status Message: /onnxruntime_src/onnxruntime/core/providers/cpu/tensor/reshape_helper.h:47 onnxruntime::ReshapeHelper::ReshapeHelper(const TensorShape &, TensorShapeVector &, bool) input_shape_size == size was false. ]; model state READY
+01-01 07:36:21.845  7116  7116 I [main]  : hw: stroke end idx=1 pts=18 moves=16 hist=0 bbox=[388,96,691,96] durMs=1030 end=UP canvas=1080x415
+01-01 07:36:22.092  7116  7136 I [DefaultDispatcher-worker-1]: hw: infer done ms=45 seqLen=8 top1=一 top9=一丶军辉踪丫鹤得际 raw9=∨7、V\v`√r rerank=3 views=2 pts=18->8/16
+01-01 07:36:25.548  7116  7116 I [main]  : hw: stroke end idx=2 pts=18 moves=16 hist=0 bbox=[540,18,540,365] durMs=816 end=UP canvas=1080x415
+01-01 07:36:25.785  7116  7136 I [DefaultDispatcher-worker-1]: hw: infer done ms=34 seqLen=16 top1=十 top9=十艹+士寸厂撑小焊 raw9=+十→←t艹廾fT rerank=3 views=2 pts=36->16/32
+01-01 07:36:29.561  7116  7116 I [main]  : hw: stroke end idx=3 pts=18 moves=16 hist=0 bbox=[399,163,540,317] durMs=1161 end=UP canvas=1080x415
+01-01 07:36:29.804  7116  7136 I [DefaultDispatcher-worker-1]: hw: infer done ms=33 seqLen=24 top1=才 top9=才木戈女刃寸本术牙 raw9=才木戈女刃寸戋≠* rerank=3 views=2 pts=54->24/48
+01-01 07:36:33.288  7116  7116 I [main]  : hw: stroke end idx=4 pts=18 moves=16 hist=0 bbox=[540,163,680,317] durMs=840 end=UP canvas=1080x415
+01-01 07:36:33.529  7116  7136 I [DefaultDispatcher-worker-1]: hw: infer done ms=39 seqLen=32 top1=木 top9=木术本未末办述求示 raw9=木术本末未办杠述求 rerank=3 views=2 pts=72->32/63
+01-01 07:36:55.040  7116  7116 I [main]  : hw: panel close

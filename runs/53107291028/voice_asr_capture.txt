@@ -1,0 +1,18 @@
+01-01 07:37:13.169  8907  8907 I AccessibilityNodeInfoDumper: Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@6a229; boundsInParent: Rect(0, 0 - 996, 137); boundsInScreen: Rect(42, 2376 - 1038, 2337); boundsInWindow: Rect(42, 2376 - 1038, 2337); packageName: com.lingxi.inputmethod; className: android.widget.TextView; text: Downloads the offline voice model (about 129 MB) if needed, then decodes a sample clip in the :voice process; partial/final land in JevLog (asr: lines); error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: android:id/summary; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: true; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_NEXT_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_PREVIOUS_AT_MOVEMENT_GRANULARITY - null, AccessibilityAction: ACTION_SET_SELECTION - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+01-01 07:37:55.512  7116  7116 I [main]  : asr: entry greyed reason=model_not_ready state=NOT_DOWNLOADED
+01-01 07:38:05.551  7116  7116 I [main]  : asr: model download requested state=NOT_DOWNLOADED
+01-01 07:38:05.552  7116  7116 I [main]  : asr: model state -> DOWNLOADING id=x-asr-480ms-punct-int8 resumeFrom=0 B
+01-01 07:38:22.990  7116  9462 I [voice-model]: asr: download ok size=129256649 sha256 verified extracted; model state -> READY
+01-01 07:38:22.991  7116  9462 I [voice-model]: asr: warmup requested
+01-01 07:38:22.993  7116  9462 I [voice-model]: asr: bind voice process ok=true
+01-01 07:38:23.133  7116  7116 I [main]  : asr: voice process connected
+01-01 07:38:24.923  9484  9502 I [voice-engine]: asr: recognizer created model=x-asr-480ms-punct-int8 ms=1789
+01-01 07:38:24.929  9484  9502 I [voice-engine]: asr: warmup done ms=1795
+01-01 07:38:28.046  7116  7116 I [main]  : asr: permission requested via trampoline
+01-01 07:38:28.736  7116  7116 I [main]  : asr: permission wait survives panel hide
+01-01 07:38:33.167  7116  7116 I [main]  : asr: permission granted
+01-01 07:38:33.234  7116  7116 I [main]  : asr: capture started gen=1 mode=tap source=VOICE_RECOGNITION rate=16000
+01-01 07:38:33.260  9484  9502 I [voice-engine]: asr: session started gen=1 endpoint=true
+01-01 07:38:33.261  7116  7128 I [binder:7116_1]: asr: session ready gen=1 bufferedFrames=0
+01-01 07:38:33.908  7116  7116 I [main]  : asr: session cancel requested gen=1
+01-01 07:38:33.908  9484  9502 I [voice-engine]: asr: session cancelled gen=1 frames=6 partials=0
