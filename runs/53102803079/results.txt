@@ -1,0 +1,359 @@
+=== lingxi-ci-bench ===
+run_id: 53102803079  checks: translate,ocrver,polish
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=0
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=0 (run62 host change; Chrome gate retired after run61)
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check translate starting (timeout 900s)
+
+=== CHECK translate (spike100 local Bergamot strip) ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+screen 1080x2400
+ime process reset (translate_start): force-stop com.lingxi.inputmethod, re-selected com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService, fg=com.google.android.apps.nexuslauncher
+assert_default_ime (reset:translate_start): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+translate fixture launch attempt 1
+translate fixture marker seen (launch 1 pass 3)
+FIXTURE_OK=1 foreground=com.android.chrome
+TRANSLATE_SHOT translate_fixture_loaded.png bytes=150163 sha256=490e6494fcb2dc0f41e870e73a3d7ae72ada709dcff40c83b459cb054b6cde4f
+assert_default_ime (translate_before_fixture_tap): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+fixture input tap at 453,2280 (send-button row, try1)
+assert_default_ime (translate_kb:translate_kbprobe_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbprobe_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard ready (fixture try 1): pos=down top_est=1436
+schema toggle to English tapped at 869 2180
+assert_default_ime (translate_kb:translate_toolbar_fixture): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_toolbar_fixture: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+activate_strip (fixture try 1): tapping translate icon x=450 y=1495
+activate_strip (fixture): TB_SLOT visible=true delta proven: 2027-01-01 06:51:59.301  TB_SLOT visible=true mode=COMPACT heightDp=40
+TRANSLATE_SHOT translate_strip_idle.png bytes=816057 sha256=4fd3f1a95e171ccc29f68502600bc423334d47863db435cd785ceb9cd90b4397
+typed English sentence into fixture field, waiting model-missing state
+model-missing zh-en proven=1: 2027-01-01 06:52:03.596  [Translator] TB_LOCAL_MODEL pair=zh-en state=NOT_DOWNLOADED
+TB_REQ delta before download (want 0): 0
+TRANSLATE_SHOT translate_strip_download.png bytes=828348 sha256=c33424b50ea42d59579cb8ed82b5d8b8895e4e5bea861ae6bb22caf48f3ac958
+download-state screenshot taken (strip shows download copy - region adjudication)
+assert_default_ime (translate_kb:translate_strip_pretap_dl_a_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_a_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_a_1) x=594 y=1385 (toolbar_y=1495)
+zh-en download started (try 1)
+  download progress: 2027-01-01 06:52:11.162  [Translator] TB_LOCAL_DL pair=zh-en percent=50
+TB_LOCAL_DL_DONE proven after 10s: 2027-01-01 06:52:14.747  [Translator] TB_LOCAL_DL_DONE pair=zh-en sha=ok
+TB_LOCAL_MODEL ready line: 2027-01-01 06:52:14.747  [Translator] TB_LOCAL_MODEL pair=zh-en state=READY
+TRANSLATE_SHOT translate_strip_dl_done_a.png bytes=822745 sha256=840943f1012fe41b5cde8520076a83becb82635ac4443371261c41adcb1f4371
+warmup proven pair=zh-en after 2s: 2027-01-01 06:52:15.115  translate: stage=warmup-proven pair=zh-en loadMs=0
+stage lines: 2027-01-01 06:52:14.825  translate: stage=warmup-start pair=zh-en|2027-01-01 06:52:14.837  translate: stage=load-start pair=zh-en config=/data/user/0/com.lingxi.inputmethod/files/translate/zh-en/config.yml modelBytes=54557257|2027-01-01 06:52:14.960  translate: stage=load-done pair=zh-en loadMs=122|2027-01-01 06:52:14.962  translate: stage=warmup-proven pair=zh-en loadMs=122|2027-01-01 06:52:15.099  translate: stage=warmup-request pair=zh-en bound=true|2027-01-01 06:52:15.100  translate: stage=warmup-queued pair=zh-en|2027-01-01 06:52:15.100  translate: stage=warmup-start pair=zh-en|2027-01-01 06:52:15.115  translate: stage=warmup-proven pair=zh-en loadMs=0|2027-01-01 06:52:15.115  translate: stage=dispatch gen=1000000 pair=zh-en|2027-01-01 06:52:15.118  translate: stage=infer-queued gen=1000000 pair=zh-en|2027-01-01 06:52:15.118  translate: stage=infer-start pair=zh-en inLen=27|2027-01-01 06:52:15.480  translate: stage=infer-done pair=zh-en inferMs=360 outLen=27|
+TB_RESULT (phase_a) not seen within 120s
+capture_translate_stack (result-phase_a): :translate pid=7784
+first local result not ok (phase_a): none; editing source, warm retry
+TB_RESULT (phase_a_warm_retry) after 2s: 2027-01-01 06:54:25.484  [Translator] TB_RESULT gen=3 status=ok engine=local outLen=6 elapsedMs=457 attempts=1 budgetMs=18000 loadMs=0 inferMs=322
+TB_REQ local proven: 2027-01-01 06:54:25.028  [Translator] TB_REQ gen=3 engine=local sourceLen=6 composing=false sensitive=false hash=-1419822898 budgetMs=18000 cold=true loadBudgetMs=15000
+TRANSLATE_SHOT translate_strip_result_a.png bytes=821008 sha256=2d544cd49c946737ead3e2f9f19df67001ef49b511169820f6c586d71a2858ee
+stale bonus: TB_CANCEL reason=stale seen=0 (not a hard gate)
+TB_RESULT (phase_a_edit) after 2s: 2027-01-01 06:54:30.799  [Translator] TB_RESULT gen=5 status=ok engine=local outLen=12 elapsedMs=10 attempts=1 budgetMs=3000 loadMs=0 inferMs=8
+TRANSLATE_SHOT translate_strip_result.png bytes=823719 sha256=aa0299bf040b09dd44914eddd3554c6f2ffa896ca755e6c9c2a360f9d8894349
+assert_default_ime (translate_kb:translate_strip_pretap): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+commit tap try dy=0 at x=594 y=1385 (toolbar_y=1495)
+TB_COMMIT proven: 2027-01-01 06:54:40.318  [Translator] TB_COMMIT verified=true rangeLen=12 tap=true
+TRANSLATE_SHOT translate_after_commit.png bytes=825842 sha256=4d4acbfa72d627f9ff07490b6a1b8c5647bb1bdc395d9bb6c905d1f4f277ca27
+assert_default_ime (translate_kb:translate_strip_preswap_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_preswap_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang long-press swap try 1 at x=248 y=1385
+model-missing en-zh proven=1: 2027-01-01 06:54:51.931  [Translator] TB_LOCAL_MODEL pair=en-zh state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_b.png bytes=831676 sha256=ca279d67d53475c203a29b933f9b8e9fc37be9ecf81c9ba93f046ceeca03444f
+assert_default_ime (translate_kb:translate_strip_pretap_dl_b_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_b_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4742 blue_cx=1006 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_b_1) x=594 y=1385 (toolbar_y=1495)
+en-zh download started (try 1)
+  download progress: 2027-01-01 06:55:01.049  [Translator] TB_LOCAL_DL pair=en-zh percent=65
+TB_LOCAL_DL_DONE proven after 10s: 2027-01-01 06:55:04.175  [Translator] TB_LOCAL_DL_DONE pair=en-zh sha=ok
+TB_LOCAL_MODEL ready line: 2027-01-01 06:55:04.176  [Translator] TB_LOCAL_MODEL pair=en-zh state=READY
+warmup proven pair=en-zh after 2s: 2027-01-01 06:55:04.532  translate: stage=warmup-proven pair=en-zh loadMs=0
+stage lines: 2027-01-01 06:55:04.284  translate: stage=load-done pair=en-zh loadMs=107|2027-01-01 06:55:04.285  translate: stage=warmup-proven pair=en-zh loadMs=107|2027-01-01 06:55:04.286  translate: stage=warmup-proven pair=en-zh loadMs=0|2027-01-01 06:55:04.285  translate: stage=warmup-start pair=en-zh|2027-01-01 06:55:04.529  translate: stage=warmup-request pair=en-zh bound=true|2027-01-01 06:55:04.529  translate: stage=warmup-queued pair=en-zh|2027-01-01 06:55:04.529  translate: stage=warmup-start pair=en-zh|2027-01-01 06:55:04.530  translate: stage=dispatch gen=1000004 pair=en-zh|2027-01-01 06:55:04.530  translate: stage=infer-queued gen=1000004 pair=en-zh|2027-01-01 06:55:04.530  translate: stage=infer-start pair=en-zh inLen=12|2027-01-01 06:55:04.532  translate: stage=warmup-proven pair=en-zh loadMs=0|2027-01-01 06:55:04.821  translate: stage=infer-done pair=en-zh inferMs=290 outLen=6|
+TB_RESULT (phase_b) not seen within 120s
+capture_translate_stack (result-phase_b): :translate pid=7784
+first local result not ok (phase_b): 2027-01-01 06:54:30.799  [Translator] TB_RESULT gen=5 status=ok engine=local outLen=12 elapsedMs=10 attempts=1 budgetMs=3000 loadMs=0 inferMs=8; editing source, warm retry
+TB_RESULT (phase_b_warm_retry) after 2s: 2027-01-01 06:57:14.605  [Translator] TB_RESULT gen=8 status=ok engine=local outLen=4 elapsedMs=395 attempts=1 budgetMs=18000 loadMs=0 inferMs=288
+TRANSLATE_SHOT translate_strip_result_b.png bytes=822831 sha256=708a217dfb1250ebed1a07c501fb49fc8f406eac3a31f7f5d0f625f353239938
+schema toggle back to Chinese tapped at 869 2180 (phase C)
+TRANSLATE_SHOT translate_strip_han_c.png bytes=823902 sha256=fe341c2e8f36d501ca260f86888defc0a10f929fa8218f1956f58b5bbf7f7ae0
+assert_default_ime (translate_kb:translate_strip_prelang_pivot_c_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_prelang_pivot_c_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang label tap (pivot_c_1) x=248 y=1385
+model-missing en-ja proven=1: 2027-01-01 06:57:30.433  [Translator] TB_LOCAL_MODEL pair=en-ja state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_c.png bytes=834473 sha256=9718590ce1d0c4cf8e468be723afcfab578b202b63077e743aca51cb93406a62
+assert_default_ime (translate_kb:translate_strip_pretap_dl_c_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_c_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_c_1) x=594 y=1385 (toolbar_y=1495)
+en-ja download started (try 1)
+  download progress: 2027-01-01 06:57:38.905  [Translator] TB_LOCAL_DL pair=en-ja percent=65
+TB_LOCAL_DL_DONE proven after 10s: 2027-01-01 06:57:42.099  [Translator] TB_LOCAL_DL_DONE pair=en-ja sha=ok
+TB_LOCAL_MODEL ready line: 2027-01-01 06:57:42.099  [Translator] TB_LOCAL_MODEL pair=en-ja state=READY
+warmup proven pair=en-ja after 2s: 2027-01-01 06:57:42.642  translate: warmup done pair=en-ja loadMs=0
+stage lines: 2027-01-01 06:57:42.454  translate: stage=infer-queued gen=1000008 pair=zh-en|2027-01-01 06:57:42.455  translate: stage=load-start pair=zh-en config=/data/user/0/com.lingxi.inputmethod/files/translate/zh-en/config.yml modelBytes=54557257|2027-01-01 06:57:42.616  translate: stage=load-done pair=zh-en loadMs=160|2027-01-01 06:57:42.642  translate: stage=warmup-proven pair=zh-en loadMs=160|2027-01-01 06:57:42.642  translate: stage=warmup-start pair=en-ja|2027-01-01 06:57:42.643  translate: stage=warmup-proven pair=en-ja loadMs=0|2027-01-01 06:57:42.643  translate: stage=infer-start pair=zh-en inLen=4|2027-01-01 06:57:42.936  translate: stage=infer-done pair=zh-en inferMs=293 outLen=17|2027-01-01 06:57:42.937  translate: stage=dispatch gen=1000009 pair=en-ja|2027-01-01 06:57:42.938  translate: stage=infer-queued gen=1000009 pair=en-ja|2027-01-01 06:57:42.938  translate: stage=infer-start pair=en-ja inLen=17|2027-01-01 06:57:43.182  translate: stage=infer-done pair=en-ja inferMs=244 outLen=10|
+TB_RESULT (phase_c) not seen within 120s
+capture_translate_stack (result-phase_c): :translate pid=7784
+first local result not ok (phase_c): 2027-01-01 06:57:14.605  [Translator] TB_RESULT gen=8 status=ok engine=local outLen=4 elapsedMs=395 attempts=1 budgetMs=18000 loadMs=0 inferMs=288; editing source, warm retry
+TB_RESULT (phase_c_warm_retry) after 2s: 2027-01-01 06:59:54.405  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=721 attempts=1 budgetMs=36000 loadMs=0 inferMs=515
+TRANSLATE_SHOT translate_strip_result_c.png bytes=832667 sha256=9851cb9d963729d213cf07bdb4137ef99292e0cc8c486c22c00618ff63a7fe94
+assert_default_ime (translate_kb:translate_strip_prelang_pivot_d_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_prelang_pivot_d_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+lang label long-press swap (pivot_d_1) x=248 y=1385
+model-missing ja-en proven=1: 2027-01-01 06:59:59.859  [Translator] TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED
+TRANSLATE_SHOT translate_strip_download_d.png bytes=833446 sha256=eb423deae65be3f219c5c9fda502043439a3b9a6ae307b00fc52c1cae07ff3ee
+assert_default_ime (translate_kb:translate_strip_pretap_dl_d_1): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_strip_pretap_dl_d_1: frame=[0 1331 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+strip result tap (dl_d_1) x=594 y=1385 (toolbar_y=1495)
+ja-en download started (try 1)
+  download progress: 2027-01-01 07:00:08.854  [Translator] TB_LOCAL_DL pair=ja-en percent=60
+TB_LOCAL_DL_DONE proven after 10s: 2027-01-01 07:00:12.178  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+TB_LOCAL_MODEL ready line: 2027-01-01 07:00:12.179  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+warmup proven pair=ja-en after 2s: 2027-01-01 07:00:12.549  translate: stage=warmup-proven pair=en-zh loadMs=0
+stage lines: 2027-01-01 07:00:12.533  translate: stage=dispatch gen=1000012 pair=ja-en|2027-01-01 07:00:12.533  translate: stage=warmup-start pair=ja-en|2027-01-01 07:00:12.533  translate: stage=warmup-start pair=en-zh|2027-01-01 07:00:12.534  translate: stage=infer-queued gen=1000012 pair=ja-en|2027-01-01 07:00:12.535  translate: stage=infer-start pair=ja-en inLen=6|2027-01-01 07:00:12.549  translate: stage=warmup-proven pair=ja-en loadMs=0|2027-01-01 07:00:12.549  translate: stage=warmup-proven pair=en-zh loadMs=0|2027-01-01 07:00:12.823  translate: stage=infer-done pair=ja-en inferMs=288 outLen=12|2027-01-01 07:00:12.824  translate: stage=dispatch gen=1000013 pair=en-zh|2027-01-01 07:00:12.825  translate: stage=infer-queued gen=1000013 pair=en-zh|2027-01-01 07:00:12.825  translate: stage=infer-start pair=en-zh inLen=12|2027-01-01 07:00:13.091  translate: stage=infer-done pair=en-zh inferMs=265 outLen=20|
+TB_RESULT (phase_d) not seen within 120s
+capture_translate_stack (result-phase_d): :translate pid=7784
+first local result not ok (phase_d): 2027-01-01 06:59:54.405  [Translator] TB_RESULT gen=13 status=ok engine=pivot outLen=22 elapsedMs=721 attempts=1 budgetMs=36000 loadMs=0 inferMs=515; editing source, warm retry
+TB_RESULT (phase_d_warm_retry) after 2s: 2027-01-01 07:02:24.315  [Translator] TB_RESULT gen=16 status=ok engine=pivot outLen=19 elapsedMs=848 attempts=1 budgetMs=36000 loadMs=0 inferMs=553
+TRANSLATE_SHOT translate_strip_result_d.png bytes=831975 sha256=54047e2c43a0a46144f3b3eb185ce432cdef245ee87db32f9f56e2bdc5521e9b
+cloud fallback assertion: engine=cloud delta=0 (want 0, default off)
+password host page loaded (data: URL)
+password tap point 514 209 rejected (omnibox band y<=288), geometry tap instead
+password input geometry tap x=540 y=600
+assert_default_ime (translate_kb:translate_kbwait_password): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_kbwait_password: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard ready (password): pos=down top_est=1436
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>TBHOST</h1><input type=password placeholder=TB_PASS autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+TRANSLATE_SHOT translate_pw_focus_shot.png bytes=651558 sha256=2486e199378ab0a66a9286a92287441f470581c300da8e7530b6698f1dbae549
+password focus proven: focused EditText below omnibox, sentinel masked
+assert_default_ime (translate_kb:translate_pw_toolbar): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate translate_pw_toolbar: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+password: tapping translate icon x=450 y=1495
+password gate: TB_BLOCK delta proven=1 TB_REQ delta=0 (must be 0)
+TRANSLATE_SHOT translate_password.png bytes=651654 sha256=6d316e2d7c69e967f6d14854813c7fe162f37bf0c78080f20b5cc13096e5e229
+--- TB diag lines (verbatim tail) ---
+  2027-01-01 06:59:59.632  translate: model loaded pair=en-zh loadMs=97 resident=[en-ja, en-zh]
+  2027-01-01 06:59:59.632  translate: stage=warmup-proven pair=en-zh loadMs=97
+  2027-01-01 06:59:59.632  translate: warmup done pair=en-zh loadMs=97
+  2027-01-01 06:59:59.859  [Translator] TB_LOCAL_MODEL pair=ja-en state=NOT_DOWNLOADED
+  2027-01-01 07:00:04.784  translate: model state -> DOWNLOADING pair=ja-en size=38143661
+  2027-01-01 07:00:04.798  [Translator] TB_LOCAL_DL pair=ja-en percent=0
+  2027-01-01 07:00:05.606  [Translator] TB_LOCAL_DL pair=ja-en percent=5
+  2027-01-01 07:00:05.863  [Translator] TB_LOCAL_DL pair=ja-en percent=10
+  2027-01-01 07:00:06.681  [Translator] TB_LOCAL_DL pair=ja-en percent=15
+  2027-01-01 07:00:06.929  [Translator] TB_LOCAL_DL pair=ja-en percent=20
+  2027-01-01 07:00:07.177  [Translator] TB_LOCAL_DL pair=ja-en percent=25
+  2027-01-01 07:00:07.415  [Translator] TB_LOCAL_DL pair=ja-en percent=30
+  2027-01-01 07:00:07.659  [Translator] TB_LOCAL_DL pair=ja-en percent=35
+  2027-01-01 07:00:07.877  [Translator] TB_LOCAL_DL pair=ja-en percent=40
+  2027-01-01 07:00:08.111  [Translator] TB_LOCAL_DL pair=ja-en percent=45
+  2027-01-01 07:00:08.300  [Translator] TB_LOCAL_DL pair=ja-en percent=50
+  2027-01-01 07:00:08.610  [Translator] TB_LOCAL_DL pair=ja-en percent=55
+  2027-01-01 07:00:08.854  [Translator] TB_LOCAL_DL pair=ja-en percent=60
+  2027-01-01 07:00:09.129  [Translator] TB_LOCAL_DL pair=ja-en percent=65
+  2027-01-01 07:00:09.399  [Translator] TB_LOCAL_DL pair=ja-en percent=70
+  2027-01-01 07:00:09.617  [Translator] TB_LOCAL_DL pair=ja-en percent=75
+  2027-01-01 07:00:09.810  [Translator] TB_LOCAL_DL pair=ja-en percent=80
+  2027-01-01 07:00:10.062  [Translator] TB_LOCAL_DL pair=ja-en percent=85
+  2027-01-01 07:00:10.325  [Translator] TB_LOCAL_DL pair=ja-en percent=90
+  2027-01-01 07:00:10.548  [Translator] TB_LOCAL_DL pair=ja-en percent=95
+  2027-01-01 07:00:11.694  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+  2027-01-01 07:00:12.176  translate: download ok pair=ja-en sha256 verified; model state -> READY
+  2027-01-01 07:00:12.177  [Translator] TB_LOCAL_DL pair=ja-en percent=100
+  2027-01-01 07:00:12.177  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+  2027-01-01 07:00:12.178  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+  2027-01-01 07:00:12.178  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:00:12.178  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:00:12.179  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:00:12.178  [Translator] TB_LOCAL_DL_DONE pair=ja-en sha=ok
+  2027-01-01 07:00:12.180  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+  2027-01-01 07:00:12.179  [Translator] TB_LOCAL_MODEL pair=ja-en state=READY
+  2027-01-01 07:00:12.179  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:00:12.180  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:00:12.289  translate: stage=load-done pair=ja-en loadMs=108
+  2027-01-01 07:00:12.311  translate: evicted pair=en-ja resident=[en-zh, ja-en]
+  2027-01-01 07:00:12.312  translate: model loaded pair=ja-en loadMs=108 resident=[en-zh, ja-en]
+  2027-01-01 07:00:12.312  translate: stage=warmup-proven pair=ja-en loadMs=108
+  2027-01-01 07:00:12.312  translate: warmup done pair=ja-en loadMs=108
+  2027-01-01 07:00:12.314  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2027-01-01 07:00:12.312  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:00:12.313  translate: warmup done pair=ja-en loadMs=0
+  2027-01-01 07:00:12.532  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:00:12.532  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:00:12.532  translate: stage=warmup-request pair=en-zh bound=true
+  2027-01-01 07:00:12.533  [Translator] TB_REQ gen=15 engine=pivot sourceLen=6 composing=false sensitive=false hash=-2070342067 budgetMs=36000 cold=true loadBudgetMs=30000
+  2027-01-01 07:00:12.533  translate: stage=warmup-queued pair=en-zh
+  2027-01-01 07:00:12.533  translate: stage=dispatch gen=1000012 pair=ja-en
+  2027-01-01 07:00:12.533  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:00:12.533  translate: warmup done pair=ja-en loadMs=0
+  2027-01-01 07:00:12.533  translate: stage=warmup-start pair=en-zh
+  2027-01-01 07:00:12.534  translate: stage=infer-queued gen=1000012 pair=ja-en
+  2027-01-01 07:00:12.534  translate: warmup done pair=en-zh loadMs=0
+  2027-01-01 07:00:12.535  translate: stage=infer-start pair=ja-en inLen=6
+  2027-01-01 07:00:12.549  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2027-01-01 07:00:12.549  translate: stage=warmup-proven pair=en-zh loadMs=0
+  2027-01-01 07:00:12.823  translate: stage=infer-done pair=ja-en inferMs=288 outLen=12
+  2027-01-01 07:00:12.824  translate: done gen=1000012 pair=ja-en outLen=12 loadMs=0 inferMs=288
+  2027-01-01 07:00:12.824  translate: stage=dispatch gen=1000013 pair=en-zh
+  2027-01-01 07:00:12.825  translate: stage=infer-queued gen=1000013 pair=en-zh
+  2027-01-01 07:00:12.825  translate: stage=infer-start pair=en-zh inLen=12
+  2027-01-01 07:00:13.091  translate: stage=infer-done pair=en-zh inferMs=265 outLen=20
+  2027-01-01 07:00:13.091  translate: done gen=1000013 pair=en-zh outLen=20 loadMs=0 inferMs=265
+  2027-01-01 07:00:13.091  [Translator] TB_RESULT gen=15 status=ok engine=pivot outLen=20 elapsedMs=558 attempts=1 budgetMs=36000 loadMs=0 inferMs=553
+  2027-01-01 07:01:12.832  translate: idle release after 60s
+  2027-01-01 07:01:12.892  translate: engine released pairs=[ja-en, en-zh]
+  2027-01-01 07:02:23.466  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:02:23.466  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:02:23.466  translate: stage=warmup-request pair=en-zh bound=true
+  2027-01-01 07:02:23.467  translate: stage=warmup-queued pair=en-zh
+  2027-01-01 07:02:23.467  [Translator] TB_REQ gen=16 engine=pivot sourceLen=8 composing=false sensitive=false hash=-1027720371 budgetMs=36000 cold=true loadBudgetMs=30000
+  2027-01-01 07:02:23.467  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:02:23.468  translate: stage=dispatch gen=1000014 pair=ja-en
+  2027-01-01 07:02:23.468  translate: stage=load-start pair=ja-en config=/data/user/0/com.lingxi.inputmethod/files/translate/ja-en/config.yml modelBytes=54769762
+  2027-01-01 07:02:23.469  translate: stage=infer-queued gen=1000014 pair=ja-en
+  2027-01-01 07:02:23.630  translate: stage=load-done pair=ja-en loadMs=161
+  2027-01-01 07:02:23.630  translate: model loaded pair=ja-en loadMs=161 resident=[ja-en]
+  2027-01-01 07:02:23.631  translate: warmup done pair=ja-en loadMs=161
+  2027-01-01 07:02:23.632  translate: stage=warmup-proven pair=ja-en loadMs=161
+  2027-01-01 07:02:23.631  translate: stage=warmup-start pair=en-zh
+  2027-01-01 07:02:23.632  translate: stage=load-start pair=en-zh config=/data/user/0/com.lingxi.inputmethod/files/translate/en-zh/config.yml modelBytes=49914514
+  2027-01-01 07:02:23.756  translate: stage=load-done pair=en-zh loadMs=124
+  2027-01-01 07:02:23.757  translate: model loaded pair=en-zh loadMs=124 resident=[ja-en, en-zh]
+  2027-01-01 07:02:23.757  translate: stage=warmup-proven pair=en-zh loadMs=124
+  2027-01-01 07:02:23.757  translate: warmup done pair=en-zh loadMs=124
+  2027-01-01 07:02:23.757  translate: stage=infer-start pair=ja-en inLen=8
+  2027-01-01 07:02:24.045  translate: stage=infer-done pair=ja-en inferMs=287 outLen=16
+  2027-01-01 07:02:24.045  translate: done gen=1000014 pair=ja-en outLen=16 loadMs=0 inferMs=287
+  2027-01-01 07:02:24.046  translate: stage=dispatch gen=1000015 pair=en-zh
+  2027-01-01 07:02:24.046  translate: stage=infer-queued gen=1000015 pair=en-zh
+  2027-01-01 07:02:24.046  translate: stage=infer-start pair=en-zh inLen=16
+  2027-01-01 07:02:24.314  translate: stage=infer-done pair=en-zh inferMs=266 outLen=19
+  2027-01-01 07:02:24.314  translate: done gen=1000015 pair=en-zh outLen=19 loadMs=0 inferMs=266
+  2027-01-01 07:02:24.315  [Translator] TB_RESULT gen=16 status=ok engine=pivot outLen=19 elapsedMs=848 attempts=1 budgetMs=36000 loadMs=0 inferMs=553
+  2027-01-01 07:02:28.272  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:02:28.280  translate: stage=warmup-request pair=en-zh bound=true
+  2027-01-01 07:02:28.288  translate: stage=warmup-proven pair=en-zh loadMs=0
+  2027-01-01 07:02:28.285  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:02:28.285  translate: stage=warmup-queued pair=en-zh
+  2027-01-01 07:02:28.285  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:02:28.286  translate: warmup done pair=ja-en loadMs=0
+  2027-01-01 07:02:28.286  translate: stage=warmup-start pair=en-zh
+  2027-01-01 07:02:28.307  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2027-01-01 07:02:28.286  translate: warmup done pair=en-zh loadMs=0
+  2027-01-01 07:02:28.308  TB_SLOT visible=false mode=HIDDEN heightDp=0
+  2027-01-01 07:02:42.392  TB_SLOT visible=true mode=COMPACT heightDp=40
+  2027-01-01 07:02:42.393  translate: stage=warmup-request pair=ja-en bound=true
+  2027-01-01 07:02:42.393  translate: stage=warmup-queued pair=ja-en
+  2027-01-01 07:02:42.393  translate: stage=warmup-start pair=ja-en
+  2027-01-01 07:02:42.394  translate: warmup done pair=ja-en loadMs=0
+  2027-01-01 07:02:42.503  translate: stage=warmup-proven pair=ja-en loadMs=0
+  2027-01-01 07:02:42.744  TB_BLOCK reason=sensitive inputType=0xe1
+  2027-01-01 07:02:42.745  [Translator] TB_BLOCK reason=sensitive
+  2027-01-01 07:02:42.745  TB_SLOT visible=false mode=HIDDEN heightDp=0
+  2027-01-01 07:02:44.869  TB_BLOCK reason=sensitive inputType=0xe1
+  2027-01-01 07:02:44.870  [Translator] TB_BLOCK reason=sensitive
+cpu diag: 2027-01-01 06:52:14.822  translate: cpu cores=4 avx=true avx2=false ssse3=true sse41=true neon=false fp16=false dotprod=false
+stage segmentation ok=1 warmup_a=1 warmup_b=1
+TRANSLATE_FLAGS sentinel=1 fixture=1 kb=1 strip=1 req=1 result_ok=1 commit=1 commit_tried=1 stale=0 shot=1 pw_covered=1 pw_block=1 pw_req_delta=0 missing_a=1 dl_a=1 local_a=1 missing_b=1 dl_b=1 local_b=1 cloud_seen=0 loadinfer=1 warmup_a=1 warmup_b=1 stage=1 missing_c=1 dl_c=1 pivot_c=1 warmup_c=1 missing_d=1 dl_d=1 pivot_d=1 warmup_d=1
+VERDICT translate: PASS (sentinel + zh-en/en-zh TB_LOCAL_DL_DONE sha=ok + TB_RESULT status=ok engine=local both directions + en-ja/ja-en TB_LOCAL_DL_DONE sha=ok + TB_RESULT engine=pivot ZH->JA and JA->ZH + TB_COMMIT + password TB_BLOCK zero TB_REQ + zero engine=cloud + strip shot; stale_bonus=0)
+check ocrver starting (timeout 900s)
+
+=== CHECK ocrver (spike118 candidate ocrvermark) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (ocrver_off pass 1)
+keyboard ready (ocrver_off): frame=[0 1436 1080 2400] h=964
+ocrver diag before selftest: 0
+virtual keyboard page opened (ocrver nav pass 1)
+scene row center (ocrver pass 1): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver pass 2): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver pass 3): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver pass 4): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver pass 5): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver pass 6): cy=2215 delta=1015 - small ocrver
+scene row center (ocrver): still outside band after 6 ocrvers cy=2215
+settings row tapped (ocrver pass 12)
+OCRVER_SHOT ocrver_row_ocrver.png bytes=272921 sha256=5a7c45c28d8395b430249ea8547df7b5c893bcfb5ba67b50be0824c2e8a60b63
+diag wait (ocrver): ocrver: selftest baseline=0 timeout=60s
+diag proven (ocrver): ocrver: selftest
+ocrver selftest line: 2027-01-01 07:04:02.916  ocrver: selftest defaultV5=1 tiers=1 v5Thresh=1 v6Thresh=1 dictSizes=1 shaPinned=1 v6Bigger=1 rollbackKept=1 v5ready=0 v6ready=0
+OCRVER_SHOT ocrver_run.png bytes=272921 sha256=5a7c45c28d8395b430249ea8547df7b5c893bcfb5ba67b50be0824c2e8a60b63
+OCRVER_DIAG_DUMP begin (final)
+OCRVER_DIAG 2027-01-01 07:04:02.916  ocrver: selftest defaultV5=1 tiers=1 v5Thresh=1 v6Thresh=1 dictSizes=1 shaPinned=1 v6Bigger=1 rollbackKept=1 v5ready=0 v6ready=0
+OCRVER_DIAG_DUMP end (final)
+OCRVER_FLAGS sentinel=1 kb=1 default_off=1 selftest=1 tiers=1 thresh=1 rollback=1 privacy=1
+VERDICT ocrver: PASS (device filter, mode table, default off)
+check polish starting (timeout 900s)
+
+=== CHECK polish (spike105 AI polish gates, no-key bench) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (normal pass 1)
+keyboard ready (polish_normal): frame=[0 1436 1080 2400] h=964
+POLISH_SHOT polish_keyboard_idle.png bytes=662840 sha256=0497aaeca338a836cd82caa53d78265dee1ea7dbcbda02c5a2aec1198987d4e4
+kb_locate polish_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid polish normal try1 (attempt 1 measure 1)
+kb_locate polish_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid polish normal try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate polish_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid polish normal try1 attempt 1: blue key gone after tap (panel transition)
+polish panel opened (normal try1): diag polish: open delta proven
+POLISH_SHOT polish_panel.png bytes=693378 sha256=bb3eba51ea99819fc1275558e90e89cd4052357b7fc6a613a290155c55c36909
+POLISH_SHOT polish_panel_back.png bytes=662860 sha256=3ec17d4fd30575a92864c0c452ace303f13e822202c77f304171d98b4be3d046
+assert_default_ime (polish_kb:polish_panel_back): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate polish_panel_back: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard recovered (polish_back): frame=[0 1436 1080 2400] h=964 kb_visible=1
+host page marker seen (sensitive pass 1)
+keyboard ready (polish_password): frame=[0 1436 1080 2400] h=964
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[21,458][979,1117] centre=500,787 focused=true clickable=true rid= text=[••••••••]
+  pw-focus EDIT_NODE class=android.widget.EditText bounds=[221,144][807,275] centre=514,209 focused=false clickable=true rid=com.android.chrome:id/url_bar text=[data:text/html,<meta name=viewport content="width=device-width"><h1>POLISHHOST</h1><input type=password placeholder=POLISH_INPUT autofocus style="display:block;font-size:40px;width:92%;height:250px">]
+POLISH_SHOT polish_pw_focus_shot.png bytes=654434 sha256=e5c6f86bfaef5065d94f6cc36ac2bf3899c1bfb0be31b3782dccdf2cb7c7cd69
+password focus proven: focused EditText below omnibox, sentinel masked
+kb_locate polish_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+toolbar-y state A=1495 for toolbar grid polish sensitive try1 (attempt 1 measure 1)
+kb_locate polish_toolbar_probe: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+tapped toolbar grid polish sensitive try1 at 89 1495 (attempt 1, same-state recurrence, A=1495 B=none, x per-mille 83, fg=com.android.chrome)
+kb_locate polish_toolbar_probe_after: frame=[0 1436 1080 2400] frame_ok=1 img_ok=0 blue_n=0 blue_cx=0 blue_top=0 blue_bot=0 dark_n=0 pos=none kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+TOOLBAR_TAP_VERIFIED toolbar grid polish sensitive try1 attempt 1: blue key gone after tap (panel transition)
+polish panel opened (sensitive try1): diag polish: open delta proven
+POLISH_SHOT polish_panel_sensitive.png bytes=693536 sha256=50d5ec86ba8e37cf15e563fd40a0b64e44cfde4cb684cf93a717cb41defdac6c
+POLISH_SHOT polish_pw_back.png bytes=654388 sha256=5e6fd05ac0758d4dedabdf00cd95b01ff2b29a17adcf47d43740a80855c36004
+assert_default_ime (polish_kb:polish_pw_back): default=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService cur=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService expect=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+kb_locate polish_pw_back: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+keyboard recovered (polish_pw_back): frame=[0 1436 1080 2400] h=964 kb_visible=1
+diag polish lines:
+  2027-01-01 06:50:23.208  ime service started: logging enabled version=3.32.153 (20270242)
+  2027-01-01 06:51:30.196  ime service started: logging enabled version=3.32.153 (20270242)
+  2027-01-01 07:04:22.958  polish: open enabled=false consent=false hasKey=false sensitive=false host=apihub.agnes-ai.com
+  2027-01-01 07:04:53.103  polish: open enabled=false consent=false hasKey=false sensitive=true host=apihub.agnes-ai.com
+POLISH_FLAGS sentinel=1 kb=1 panel=1 back=1 open_off=1 pw_focus=1 pw_panel=1 open_sensitive=1 requests=0 captures=0
+VERDICT polish: PASS (default-off panel opens from grid cell + Back returns, password field sensitive=true, zero capture/request without consent+key; polish_panel shot for region adjudication; real cloud streaming/replace unproven on bench - no user key)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===

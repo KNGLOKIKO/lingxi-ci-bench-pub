@@ -1,0 +1,80 @@
+== label=result-phase_a pid=7784
+-- cpuinfo flags --
+flags		: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall
+-- top --
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3352780K used,   663324K free,     4836K buffers
+ Swap:  3012072K total,   299008K used,  2713064K free,  1630744K cached
+400%cpu   0%user   0%nice  20%sys 372%idle   0%iow   0%irq   0%sirq   8%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 117M  51M S  0.0   2.9   0:00.52 com.lingxi.inputmethod:translate
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3353032K used,   663072K free,     4860K buffers
+ Swap:  3012072K total,   299008K used,  2713064K free,  1630744K cached
+400%cpu   1%user   0%nice   9%sys 386%idle   0%iow   0%irq   0%sirq   4%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 117M  51M S  0.0   2.9   0:00.52 com.lingxi.inputmethod:translate
+-- thread stack (kill -3) --
+== label=result-phase_b pid=7784
+-- cpuinfo flags --
+flags		: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall
+-- top --
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3241980K used,   774124K free,     7180K buffers
+ Swap:  3012072K total,   281600K used,  2730472K free,  1439524K cached
+400%cpu   0%user   0%nice  20%sys 372%idle   0%iow   0%irq   0%sirq   8%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 111M  40M S  0.0   2.8   0:01.44 com.lingxi.inputmethod:translate
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3242044K used,   774060K free,     7180K buffers
+ Swap:  3012072K total,   281600K used,  2730472K free,  1439536K cached
+400%cpu   1%user   0%nice   7%sys 388%idle   0%iow   0%irq   0%sirq   4%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 111M  40M S  0.0   2.8   0:01.44 com.lingxi.inputmethod:translate
+-- thread stack (kill -3) --
+== label=result-phase_c pid=7784
+-- cpuinfo flags --
+flags		: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall
+-- top --
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3110720K used,   905384K free,     5592K buffers
+ Swap:  3012072K total,   307200K used,  2704872K free,  1380716K cached
+400%cpu   4%user   0%nice  20%sys 368%idle   0%iow   0%irq   0%sirq   8%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 114M  40M S  0.0   2.9   0:02.68 com.lingxi.inputmethod:translate
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  3110972K used,   905132K free,     5744K buffers
+ Swap:  3012072K total,   307200K used,  2704872K free,  1380708K cached
+400%cpu   1%user   0%nice   8%sys 387%idle   0%iow   0%irq   0%sirq   4%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 114M  40M S  0.0   2.9   0:02.68 com.lingxi.inputmethod:translate
+-- thread stack (kill -3) --
+== label=result-phase_d pid=7784
+-- cpuinfo flags --
+flags		: fpu de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx lm nopl cpuid tsc_known_freq pni pclmulqdq ssse3 cx16 sse4_1 sse4_2 x2apic popcnt aes xsave avx f16c hypervisor lahf_lm cmp_legacy abm 3dnowprefetch vmmcall
+-- top --
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  2984288K used,  1031816K free,     6440K buffers
+ Swap:  3012072K total,   202496K used,  2809576K free,  1442552K cached
+400%cpu   0%user   0%nice   8%sys 392%idle   0%iow   0%irq   0%sirq   0%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 116M  41M S  0.0   2.9   0:04.27 com.lingxi.inputmethod:translate
+
+
+
+Tasks: 1 total,   0 running,   1 sleeping,   0 stopped,   0 zombie
+  Mem:  4016104K total,  2984288K used,  1031816K free,     6448K buffers
+ Swap:  3012072K total,   202496K used,  2809576K free,  1442544K cached
+400%cpu   2%user   0%nice  10%sys 385%idle   0%iow   0%irq   0%sirq   3%host
+  PID USER         PR  NI VIRT  RES  SHR S[%CPU] %MEM     TIME+ ARGS
+ 7784 u0_a192      20   0  13G 116M  41M S  0.0   2.9   0:04.27 com.lingxi.inputmethod:translate
+-- thread stack (kill -3) --
