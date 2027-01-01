@@ -135,10 +135,27 @@ open_host_page() { # $1 = input type $2 = label
 MODEL_ROW_RE='^Sentence grammar model([ :：—-]|$)|^整句语法模型([ :：—-]|$)|^整句語法模型([ :：—-]|$)'
 SELFTEST_ROW_RE='^Sentence grammar self-test([ :：—-]|$)|^整句语法自测([ :：—-]|$)|^整句語法自測([ :：—-]|$)'
 
+# run108: same home-list misread as run102 swipe/fuzzy. Scrolling
+# the settings home toward the diagnostics rows showed a window
+# whose only marker text was the home list's own Clipboard row
+# (no home marker co-visible), settings_subpage_marker read it
+# as the clipboard subpage, Back exited settings to Chrome, and
+# the unchanged Chrome dump then read as "bottom reached - row
+# absent" (model row NOT located x4, self-test row likewise;
+# the product had armed metered confirm correctly twice).
+# Guards mirror the run102-proven shape: never Back while
+# home-list destination rows are visible; after a real Back
+# reset the search upward and relaunch if Back left the app;
+# a downward search that stalls at the bottom flips upward
+# once instead of declaring the row absent.
+settings_home_list_evidence() { # $1 dump file; 0 if home rows visible
+  $UI find-text "$1" "^Candidates window$|^User dictionary$|^Profile$|^Advanced$|^Plugin store$|^Script plugins$|^About$|^候选窗口$|^候選視窗$|^用户词典$|^使用者詞典$|^高级$|^進階$|^插件商店$|^脚本插件$|^腳本插件$|^关于$|^關於$" >/dev/null 2>&1
+}
+
 tap_settings_row() { # $1 = anchored title regex $2 = label
   adb shell am start --activity-clear-top -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
-  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash=""
+  local i marker backs=0 dir="up" top_passes=0 prev_hash="" hash="" fg flipped=0
   for i in $(seq 1 40); do
     dump_ui "grammar_settings_$2_$i"
     if anr_present "$EV/grammar_settings_$2_$i.xml"; then
@@ -152,17 +169,37 @@ tap_settings_row() { # $1 = anchored title regex $2 = label
     fi
     marker="$(settings_subpage_marker "$EV/grammar_settings_$2_$i.xml")"
     if [ -n "$marker" ] && [ "$backs" -lt 4 ]; then
-      backs=$((backs + 1))
-      log "settings row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
-      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+      if settings_home_list_evidence "$EV/grammar_settings_$2_$i.xml"; then
+        log "settings row ($2 pass $i): marker=$marker but home-list rows visible - not Back, searching on"
+      else
+        backs=$((backs + 1))
+        log "settings row ($2 pass $i): subpage marker=$marker - Back to root ($backs/4)"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+        dir="up"; top_passes=0; prev_hash=""
+        fg="$(fg_package)"
+        if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+          log "settings row ($2): Back left settings (fg=$fg) - relaunching MainActivity"
+          adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+          sleep 3
+        fi
+        continue
+      fi
     fi
     hash="$(sha256sum "$EV/grammar_settings_$2_$i.xml" 2>/dev/null | cut -d' ' -f1)"
-    if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
+    if [ "$dir" = "up" ] && [ "$flipped" = "1" ] && [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then
+      log "settings row ($2): top reached again after bottom flip (dump unchanged) - row absent"
+      break
+    elif [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
       dir="down"; prev_hash=""
       log "settings row ($2): top reached after $top_passes toward-top pass(es) - searching downward"
     elif [ "$dir" = "down" ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; then
-      log "settings row ($2): bottom reached (dump unchanged) - row absent"
-      break
+      if [ "$flipped" = "0" ]; then
+        flipped=1; dir="up"; top_passes=0; prev_hash=""
+        log "settings row ($2): bottom reached (dump unchanged) - flipping upward once"
+      else
+        log "settings row ($2): bottom reached again (dump unchanged) - row absent"
+        break
+      fi
     fi
     prev_hash="$hash"
     if [ "$dir" = "up" ]; then
@@ -209,7 +246,7 @@ PY
 # a warm install is never flipped the wrong way. Sets
 # GS_CHECKED_AFTER; diag lines adjudicate in the caller.
 set_grammar_switch() { # $1 = true/false $2 = label
-  local want="$1" label="$2" i marker dir="up" top_passes=0 prev_hash="" hash checked
+  local want="$1" label="$2" i marker dir="up" top_passes=0 prev_hash="" hash checked fg
   GS_CHECKED_AFTER="unknown"
   adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
   sleep 3
@@ -224,9 +261,21 @@ set_grammar_switch() { # $1 = true/false $2 = label
     fi
     marker="$(settings_subpage_marker "$EV/grammar_vk_nav_${label}_$i.xml")"
     if [ -n "$marker" ] && [ "$marker" != "virtual-keyboard" ] && [ "$backs" -lt 4 ]; then
-      backs=$((backs + 1))
-      log "grammar nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
-      adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2; continue
+      if settings_home_list_evidence "$EV/grammar_vk_nav_${label}_$i.xml"; then
+        log "grammar nav ($label pass $i): marker=$marker but home-list rows visible - not Back, searching upward"
+      else
+        backs=$((backs + 1))
+        log "grammar nav ($label pass $i): subpage marker=$marker - Back to root ($backs/4)"
+        adb shell input keyevent KEYCODE_BACK >/dev/null 2>&1; sleep 2
+        dir="up"; top_passes=0; prev_hash=""
+        fg="$(fg_package)"
+        if [ -n "$fg" ] && [ "$fg" != "$PKG" ]; then
+          log "grammar nav ($label): Back left settings (fg=$fg) - relaunching MainActivity"
+          adb shell am start -n "$PKG/com.osfans.trime.ui.main.MainActivity" >/dev/null 2>&1
+          sleep 3
+        fi
+        continue
+      fi
     fi
     hash="$(sha256sum "$EV/grammar_vk_nav_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
     if [ "$dir" = "up" ] && { [ "$top_passes" -ge 12 ] || { [ "$top_passes" -ge 1 ] && [ -n "$hash" ] && [ "$hash" = "$prev_hash" ]; }; }; then
@@ -242,8 +291,11 @@ set_grammar_switch() { # $1 = true/false $2 = label
   if [ "$vk_open" != "1" ]; then
     log "virtual keyboard page NOT opened ($label)"; return 1
   fi
-  # Grammar row is the last Keyboard row: scroll the subpage down.
-  for i in $(seq 1 25); do
+  # Grammar row is the last Keyboard row: search downward first,
+  # flip upward when the dump stops changing at the bottom (page
+  # resumed scrolled past the row; run102 fuzzy shape).
+  local rdir="down" rprev="" rhash
+  for i in $(seq 1 45); do
     dump_ui "grammar_vk_row_${label}_$i"
     if $UI find-text "$EV/grammar_vk_row_${label}_$i.xml" "Sentence grammar \(experimental\)|整句语法（实验）|整句語法（實驗）" >/dev/null 2>&1; then
       checked=$(grammar_switch_checked "grammar_vk_row_${label}_$i")
@@ -264,7 +316,16 @@ set_grammar_switch() { # $1 = true/false $2 = label
       fi
       log "grammar switch row tap failed ($label pass $i)"; return 1
     fi
-    scroll_settings_toward_bottom "$CX" "$SH"
+    rhash="$(sha256sum "$EV/grammar_vk_row_${label}_$i.xml" 2>/dev/null | cut -d' ' -f1)"
+    if [ "$rdir" = "down" ] && [ -n "$rhash" ] && [ "$rhash" = "$rprev" ]; then
+      rdir="up"; log "grammar row search ($label): page bottom reached - searching upward"
+    fi
+    rprev="$rhash"
+    if [ "$rdir" = "down" ]; then
+      scroll_settings_toward_bottom "$CX" "$SH"
+    else
+      scroll_settings_toward_top "$CX" "$SH"
+    fi
   done
   log "grammar switch row NOT found on virtual keyboard page ($label)"
   return 1
