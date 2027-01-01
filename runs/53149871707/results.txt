@@ -1,0 +1,143 @@
+=== lingxi-ci-bench ===
+run_id: 53149871707  checks: store,revoke
+device: sdk_gphone64_x86_64 api=34 abi=x86_64
+host /dev/kvm: present
+--- device provisioning ---
+device_provisioned=1 user_setup_complete=1 keyguard dismissed (best effort)
+--- install ---
+Performing Streamed Install
+Success
+package present: com.lingxi.inputmethod
+ime registration wait: 3s (ime_id: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService)
+ime manifest cross-check: extracted class matches aapt2-verified manifest service
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService: now enabled for user #0
+Input method com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService selected for user #0
+default_input_method: com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService (verify wait 0s)
+--- lingxi first-run wizard ---
+wizard: foreground before launch: com.google.android.apps.nexuslauncher
+LAUNCHER_ANR (pre-wizard): ANR dialog present before MainActivity launch
+LAUNCHER_ANR (pre_wizard): tapped Wait (1/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (2/3)
+LAUNCHER_ANR (pre_wizard): tapped Wait (3/3)
+LAUNCHER_ANR (pre_wizard): Wait did not clear it; tapped Close app
+LAUNCHER_ANR (pre_wizard): dialog cleared after 3 Wait tap(s)
+wizard: POST_NOTIFICATIONS pre-granted (best effort, run #32 hardening)
+wizard pass 1: tapped 'Use app-specific storage'
+wizard pass 2: tapped Next (resource-id next_button)
+wizard pass 3: tapped Next (resource-id next_button)
+wizard pass 4: tapped Next (resource-id next_button)
+wizard: settings home reached on pass 5
+wizard: done=1 elapsed=21s anr_seen=1
+deploy evidence: logcat_deploy.txt has 50 deploy lines; rime_dir_listing.txt saved
+--- bench readiness gate ---
+readiness gate: host=settings test-input overlay screen 1080x2400 criterion=overlay marker + kb_locate stable x2 same pos fg=com.lingxi.inputmethod budget=240s tries<=3 anr_seen=1 (run62 host change; Chrome gate retired after run61)
+readiness gate: ANR seen in wizard; waiting for launcher recovery (<=60s)
+dump_ui (gate_recovery): attempt 1 failed: ERROR: null root node returned by UiTestAutomationBridge.
+dump_ui (gate_recovery): ok on attempt 2 (UI hierchary dumped to: /sdcard/ci_dump.xml)
+readiness gate: recovery poll 1 fg=com.google.android.apps.nexuslauncher stable=1/2
+readiness gate: recovery poll 2 fg=com.google.android.apps.nexuslauncher stable=2/2
+consent pregrant (readiness_gate): appops PROJECT_MEDIA allow uid=[ok] cmd=[ok] (best effort; dialog approval still handled in-flow)
+readiness gate: IME re-asserted default_input_method=com.lingxi.inputmethod/com.osfans.trime.ime.core.TrimeInputMethodService
+readiness gate: settings home confirmed (pass 1 fg=com.lingxi.inputmethod)
+readiness gate try 1: tapped test-input keyboard icon at 898,204
+readiness gate: overlay marker seen (try 1 fg=settings)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+kb_locate gate_kbprobe_host1_1: frame=[0 1436 1080 2400] frame_ok=1 img_ok=1 blue_n=4668 blue_cx=1008 blue_top=2090 blue_bot=2248 dark_n=902 pos=down kb_top_est=1436 (need img blue_n>=800+dark>=200, frame corroborates; run60)
+readiness gate: keyboard stable over overlay (host1_1, pos=down frame=[0 1436 1080 2400] height=964px - image evidence decides, frame corroborates)
+BENCH_GATE: PASS overlay host keyboard kb_locate stable x2 pos=down frame=[0 1436 1080 2400] height=964px fg=com.lingxi.inputmethod; entering checks (Chrome left to checks that need it)
+check store starting (timeout 900s)
+
+=== CHECK store (spike117 plugin-store framework) ===
+expected version: 3.32.153 (20270242)
+host page marker seen (store_off pass 3)
+keyboard ready (store_off): frame=[0 1436 1080 2400] h=964
+store diag before selftest: 0
+virtual keyboard page opened (selftest nav pass 1)
+scene row centered (selftest pass 1): cy=1502 band=[600,1800]
+settings row tapped (selftest pass 14)
+STORE_SHOT store_row_selftest.png bytes=274787 sha256=a8ceed28b1fad64319d4ae72c63921126a955b8d5ae512393015313c3ae43ea2
+diag wait (selftest): store: selftest baseline=0 timeout=20s
+diag proven (selftest): store: selftest
+store selftest line: 2027-01-01 14:16:05.447  store: selftest schema1=1 schema2=1 hostver=1 licenseParse=1 defaultOff=1 grantToggle=1 domainDeny=1 ssrfDeny=1 sigOk=1 sigTamper=1 diff=1
+diag wait (install): store: install selftest baseline=0 timeout=20s
+diag proven (install): store: install selftest
+store install selftest line: 2027-01-01 14:16:05.477  store: install selftest parseNoLand=1 confirmDefaultOff=1 atomicSwitch=1 sigTamperReject=1 diffReconfirm=1 smokeRollback=1 downgradeReject=1 localDowngradeConfirm=1 tofuMismatch=1 legacyMigrate=1 licenseMissingStoreReject=1 licenseMissingLocalWarn=1 uninstallRetain=1 restoreOff=1
+diag wait (index): store: index selftest baseline=0 timeout=20s
+diag proven (index): store: index selftest
+store index selftest line: 2027-01-01 14:16:05.577  store: index selftest sigOk=1 sigTamper=1 kidUnknown=1 officialKeys=1 seqRollback=1 seqEqualOk=1 expired=1 etag304=1 etag200=1 subfileSha=1 entryMismatch=1 licenseMismatch=1 downloadSha=1 revokeBlock=1 revokeWarn=1 hostAllowlist=1 offlineFallback=1 restoreOff=1
+STORE_SHOT store_selftest.png bytes=274475 sha256=5599cac357656806d3e0d47af2657ae13984cc9a53f666e4cb945bb718b9aa9d
+STORE_DIAG_DUMP begin (final)
+STORE_DIAG 2027-01-01 14:16:05.447  store: selftest schema1=1 schema2=1 hostver=1 licenseParse=1 defaultOff=1 grantToggle=1 domainDeny=1 ssrfDeny=1 sigOk=1 sigTamper=1 diff=1
+STORE_DIAG 2027-01-01 14:16:05.448  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.450  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.453  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+STORE_DIAG 2027-01-01 14:16:05.454  store: install version=1.0.0 state=ENABLED result=atomic_switch
+STORE_DIAG 2027-01-01 14:16:05.458  store: install version=2.0.0 result=smoke_rollback
+STORE_DIAG 2027-01-01 14:16:05.460  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=1 grantedPerms=1 declaredDomains=1 grantedDomains=0 licenseDeclared=1 licenseFile=1
+STORE_DIAG 2027-01-01 14:16:05.460  store: install version=2.0.0 state=ENABLED result=atomic_switch
+STORE_DIAG 2027-01-01 14:16:05.464  store: install result=legacy_migrate count=1
+STORE_DIAG 2027-01-01 14:16:05.468  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=0 licenseFile=0
+STORE_DIAG 2027-01-01 14:16:05.469  store: install version=2.0.0 state=ENABLED result=atomic_switch
+STORE_DIAG 2027-01-01 14:16:05.471  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.473  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.474  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.476  store: install result=uninstall_retain
+STORE_DIAG 2027-01-01 14:16:05.477  store: install selftest parseNoLand=1 confirmDefaultOff=1 atomicSwitch=1 sigTamperReject=1 diffReconfirm=1 smokeRollback=1 downgradeReject=1 localDowngradeConfirm=1 tofuMismatch=1 legacyMigrate=1 licenseMissingStoreReject=1 licenseMissingLocalWarn=1 uninstallRetain=1 restoreOff=1
+STORE_DIAG 2027-01-01 14:16:05.573  store: index fetch result=degraded reason=NO_CACHE
+STORE_DIAG 2027-01-01 14:16:05.574  store: index fetch result=degraded reason=VERIFY_FAIL
+STORE_DIAG 2027-01-01 14:16:05.576  store: index fetch result=degraded reason=NETWORK
+STORE_DIAG 2027-01-01 14:16:05.577  store: index selftest sigOk=1 sigTamper=1 kidUnknown=1 officialKeys=1 seqRollback=1 seqEqualOk=1 expired=1 etag304=1 etag200=1 subfileSha=1 entryMismatch=1 licenseMismatch=1 downloadSha=1 revokeBlock=1 revokeWarn=1 hostAllowlist=1 offlineFallback=1 restoreOff=1
+STORE_DIAG_DUMP end (final)
+INSTALL_FLAGS parse_no_land=1 confirm_default_off=1 sig_tamper_reject=1 downgrade_reject=1 local_downgrade_confirm=1 diff_reconfirm=1 atomic_switch=1 smoke_rollback=1 legacy_migrate=1 uninstall_retain=1 tofu_mismatch=1 privacy=1 restore_off=1
+INDEX_FLAGS index_sig_ok=1 index_sig_tamper=1 index_kid_unknown=1 seq_rollback=1 seq_equal_ok=1 index_expired=1 etag_304=1 etag_200=1 subfile_sha_mismatch=1 entry_manifest_mismatch=1 download_sha_mismatch=1 revoke_block=1 revoke_warn=1 host_allowlist=1 offline_fallback=1 official_keys=1 privacy=1 restore_off=1
+LICENSE_FLAGS license_missing_store_reject=1 license_missing_local_warn=1 license_mismatch=1 privacy=1
+STORE_FLAGS sentinel=1 kb=1 schema1_old_pkg=1 schema2_parse=1 default_off=1 grant_toggle=1 domain_deny=1 ssrf_deny=1 hostver_gate=1 sig_ok=1 sig_tamper=1 diff_nonempty=1 privacy=1
+VERDICT store: PASS (framework + install + index v1, diag privacy)
+check revoke starting (timeout 900s)
+
+=== CHECK revoke (store revocation drill) ===
+expected sentinel: logging enabled version=3.32.153 (20270242)
+screen 1080x2400
+live index: seq/revocations/actions = 6 0 
+PHASE=recovery
+SENTINEL_OK=1 (diag pinned section, 3.32.153 (20270242))
+drill-disable zip downloaded sha256=92f0ac98cb41901231b08185684e83bbfdeb4142078f9da645d1efc79ccd6f7e
+revoke home row (script_plugins): top reached after 12 toward-top pass(es) - searching downward
+revoke home row (script_plugins): bottom reached (dump unchanged x3) - row absent
+revoke home row NOT found (script_plugins)
+IMPORT_OK=0
+BEFORE_OK=0
+revoke home row (plugin_store): top reached after 12 toward-top pass(es) - searching downward
+revoke home row (plugin_store): bottom reached (dump unchanged x3) - row absent
+revoke home row NOT found (plugin_store)
+STORE_SEQ_OK=0
+revoke home row (script_plugins_after): top reached after 12 toward-top pass(es) - searching downward
+revoke home row (script_plugins_after): bottom reached (dump unchanged x3) - row absent
+revoke home row NOT found (script_plugins_after)
+REC_STORE_OK=0 REC_MANAGE_OK=0
+settings scrolled back to top (revoke_exit, 12 toward-top swipes)
+REVOKE_DIAG 2027-01-01 14:16:05.447  store: selftest schema1=1 schema2=1 hostver=1 licenseParse=1 defaultOff=1 grantToggle=1 domainDeny=1 ssrfDeny=1 sigOk=1 sigTamper=1 diff=1
+REVOKE_DIAG 2027-01-01 14:16:05.448  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.450  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.453  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=1 licenseFile=1
+REVOKE_DIAG 2027-01-01 14:16:05.454  store: install version=1.0.0 state=ENABLED result=atomic_switch
+REVOKE_DIAG 2027-01-01 14:16:05.458  store: install version=2.0.0 result=smoke_rollback
+REVOKE_DIAG 2027-01-01 14:16:05.460  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=1 grantedPerms=1 declaredDomains=1 grantedDomains=0 licenseDeclared=1 licenseFile=1
+REVOKE_DIAG 2027-01-01 14:16:05.460  store: install version=2.0.0 state=ENABLED result=atomic_switch
+REVOKE_DIAG 2027-01-01 14:16:05.464  store: install result=legacy_migrate count=1
+REVOKE_DIAG 2027-01-01 14:16:05.468  store: import schema=2 tier=LOCAL_UNVERIFIED declaredPerms=0 grantedPerms=0 declaredDomains=0 grantedDomains=0 licenseDeclared=0 licenseFile=0
+REVOKE_DIAG 2027-01-01 14:16:05.469  store: install version=2.0.0 state=ENABLED result=atomic_switch
+REVOKE_DIAG 2027-01-01 14:16:05.471  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.473  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.474  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.476  store: install result=uninstall_retain
+REVOKE_DIAG 2027-01-01 14:16:05.477  store: install selftest parseNoLand=1 confirmDefaultOff=1 atomicSwitch=1 sigTamperReject=1 diffReconfirm=1 smokeRollback=1 downgradeReject=1 localDowngradeConfirm=1 tofuMismatch=1 legacyMigrate=1 licenseMissingStoreReject=1 licenseMissingLocalWarn=1 uninstallRetain=1 restoreOff=1
+REVOKE_DIAG 2027-01-01 14:16:05.573  store: index fetch result=degraded reason=NO_CACHE
+REVOKE_DIAG 2027-01-01 14:16:05.574  store: index fetch result=degraded reason=VERIFY_FAIL
+REVOKE_DIAG 2027-01-01 14:16:05.576  store: index fetch result=degraded reason=NETWORK
+REVOKE_DIAG 2027-01-01 14:16:05.577  store: index selftest sigOk=1 sigTamper=1 kidUnknown=1 officialKeys=1 seqRollback=1 seqEqualOk=1 expired=1 etag304=1 etag200=1 subfileSha=1 entryMismatch=1 licenseMismatch=1 downloadSha=1 revokeBlock=1 revokeWarn=1 hostAllowlist=1 offlineFallback=1 restoreOff=1
+REVOKE_FLAGS phase=recovery sentinel=1 import=0 before_enabled=0 store_seq=0 warn_row=0 warn_button=0 block_row=0 block_button=0 block_tap_no_detail=0 disable_row=0 disable_button=0 warn_install=0 warn_manage=0 disable_manage=0 switch_locked=0 diag_revoke=0 privacy=1
+REVOKE_RECOVERY_FLAGS phase=recovery sentinel=1 import=0 before_enabled=0 store_seq=0 rec_store=0 rec_manage=0 privacy=1
+VERDICT revoke: FAIL (phase=recovery; see REVOKE_FLAGS and revoke_*.png)
+logcat split: logcat_ime.txt / logcat_anr.txt / logcat_sentinel.txt / logcat_deploy.txt + tail-3000 logcat.txt
+=== bench done ===
