@@ -51,14 +51,15 @@ im_frame() { # $1 = quiet (suppress log, for polling)
   echo "$IMFRAME"
 }
 
-# Frame-proportion key centers, calibrated run #6: screenshot
-# kb_before_type.png (1080x2400) measured centers backspace (998,2000),
-# 中/英 (215,2180), space ~(592,2180); dumpsys IME frame that run was
-# (0,1436,1080,2400). Per-mille of frame: backspace (924,585),
-# schema_toggle (199,772), space (548,772) - reproduces the measured (±1px floor)
-# centers on that frame. The old toolbar/key-area model put
-# backspace ~93px and 中/英 ~117px too low (中/英 tap fell off the key,
-# schema never switched in run #6).
+# Frame-proportion key centers. Backspace/space keep the run #6
+# calibration (per-mille of frame: backspace (924,585), space (548,772)).
+# schema_toggle moved with the spike51 bottom row: the toggle now sits
+# right of space, per-mille (805,772) - same value check_layout.sh uses
+# (run #105 layout segment proved delete_word on this bottom row). The
+# old run #6 value (199,772) lands on the 123 key on the current bottom
+# row and switches to the numeric layout instead (run #106: tap at
+# 214,2180 hit 123, gestures then fell on the % key, field unchanged -
+# bench coordinate staleness, not a product failure).
 frame_key() { # $1 = backspace|schema_toggle|space
   local fr x1 y1 x2 y2 w h kx ky
   fr=$(im_frame) || return 1
@@ -67,7 +68,7 @@ frame_key() { # $1 = backspace|schema_toggle|space
   w=$((x2 - x1)); h=$((y2 - y1))
   case "$1" in
     backspace)     kx=$((x1 + w * 924 / 1000)); ky=$((y1 + h * 585 / 1000)) ;;
-    schema_toggle) kx=$((x1 + w * 199 / 1000)); ky=$((y1 + h * 772 / 1000)) ;;
+    schema_toggle) kx=$((x1 + w * 805 / 1000)); ky=$((y1 + h * 772 / 1000)) ;;
     space)         kx=$((x1 + w * 548 / 1000)); ky=$((y1 + h * 772 / 1000)) ;;
     *) return 1 ;;
   esac
