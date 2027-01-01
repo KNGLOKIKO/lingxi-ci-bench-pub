@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 # Check: store revocation true drill (prep 2026-12-24, plan:
 # store-revocation-drill-plan-2026-12-24.md). Phase is detected
-# from the LIVE signed index, so the same check is dispatched
-# twice per drill round: once while a drill sequence (2, then
-# 4 on re-run; three drill entries revoked
-# warn/block-install/disable) is published, once after the
-# following recovery sequence (3, then 5; phrases only, no
-# revocations).
+# from the LIVE signed index by revocation content, not by a
+# fixed sequence list: drill while the three drill entries are
+# revoked (warn/block-install/disable; sequences 2, then 4 on
+# re-run), recovery/steady while the index carries zero
+# revocations at any sequence (recovery 3/5, steady renewals
+# 6+; phrases only). Any other revocation set stays unknown
+# and FAILs, so a real unexpected revocation is never waved
+# through as recovery.
 # Drill phase, fresh emulator: local-import the drill-disable
 # package through the real SAF picker BEFORE opening the store
 # page (store-page open is the only revocation trigger;
@@ -586,11 +588,14 @@ print(root.get("sequence"), len(revs),
 PYEOF
 )
 log "live index: seq/revocations/actions = ${PHASE_LINE:-fetch-failed}"
-case "$PHASE_LINE" in
-  "2 3 block-install,disable,warn"|"4 3 block-install,disable,warn")
-    PHASE="drill"; LIVE_SEQ=${PHASE_LINE%% *} ;;
-  "3 0 "*|"5 0 "*) PHASE="recovery"; LIVE_SEQ=${PHASE_LINE%% *} ;;
-esac
+LIVE_SEQ=${PHASE_LINE%% *}
+case "$LIVE_SEQ" in ''|*[!0-9]*) LIVE_SEQ="?" ;; esac
+if [ "$LIVE_SEQ" != "?" ]; then
+  case "$PHASE_LINE" in
+    *" 3 block-install,disable,warn") PHASE="drill" ;;
+    *" 0 "*) PHASE="recovery" ;;
+  esac
+fi
 log "PHASE=$PHASE"
 PHASE_OK=0; [ "$PHASE" != "unknown" ] && PHASE_OK=1
 
@@ -747,7 +752,7 @@ if [ "$PHASE_OK" = "1" ]; then
     [ "$WARN_MANAGE_OK" -ge 11 ] && WARN_MANAGE_OK=1 || WARN_MANAGE_OK=0
     log "DISABLE_MANAGE_OK=$DISABLE_MANAGE_OK WARN_MANAGE_OK=$WARN_MANAGE_OK SWITCH_LOCK_OK=$SWITCH_LOCK_OK"
   else
-    # ---------- Recovery phase (sequence 3/5, no revocations) ----------
+    # ---------- Recovery/steady phase (zero revocations) ----------
     if union_has "$EV/revoke_store_union.txt" "\u5feb\u6377\u77ed\u8bed" 2>/dev/null && \
        ! union_has "$EV/revoke_store_union.txt" "Revocation drill|Revoked" 2>/dev/null; then
       REC_STORE_OK=1
