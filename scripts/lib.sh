@@ -94,7 +94,14 @@ is_settings_home() { # $1 = dump file; 0 if settings home
   if $UI find-text "$dump" "Step [0-9]" >/dev/null 2>&1; then
     return 1
   fi
-  $UI find-text "$dump" "Appearance|Keyboard style|Color scheme editor|Keys & gestures|Schemata|User dictionary|Candidates window|外观|按键与手势|智能|View JevLog|JevLog" >/dev/null 2>&1
+  # Anchored exact rows only (run #112 lesson): unanchored substrings
+  # false-positive on subpages - the Virtual keyboard subpage carries
+  # "User dictionary and clipboard self-test" and "Keyboard style"
+  # style rows, which read as settings home and suppressed the
+  # subpage Back in settings_subpage_marker. Same anchored list as
+  # check_revoke settings_home_list_evidence (run #113 proven) plus
+  # exact home-only rows. Chinese via \u escapes keeps file ASCII.
+  $UI find-text "$dump" "^Appearance$|^Keyboard style$|^Color scheme editor$|^Keys & gestures$|^Schemata$|^Candidates window$|^User dictionary$|^Profile$|^Advanced$|^Plugin store$|^Script plugins$|^About$|^View JevLog \\(diagnostics\\)$|^\\u5916\\u89c2$|^\\u6309\\u952e\\u4e0e\\u624b\\u52bf$|^\\u5019\\u9009\\u7a97\\u53e3$|^\\u5019\\u9078\\u8996\\u7a97$|^\\u7528\\u6237\\u8bcd\\u5178$|^\\u4f7f\\u7528\\u8005\\u8a5e\\u5178$|^\\u9ad8\\u7ea7$|^\\u9032\\u968e$|^\\u63d2\\u4ef6\\u5546\\u5e97$|^\\u811a\\u672c\\u63d2\\u4ef6$|^\\u8173\\u672c\\u63d2\\u4ef6$|^\\u5173\\u4e8e$|^\\u95dc\\u65bc$" >/dev/null 2>&1
 }
 
 # Settings-subpage detection (run #35): the first-run wizard walk
