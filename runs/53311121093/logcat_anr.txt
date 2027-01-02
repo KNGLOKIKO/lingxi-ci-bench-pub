@@ -1,0 +1,28 @@
+01-02 14:33:57.467     0     0 I init    : Encryption policy of /data/anr set to 098e746ac54869ad30a0b9e02cb792fd v2 modes 1/4 flags 0x2
+01-02 14:34:16.267   546   835 D WifiScanRequestProxy: Sending scan available broadcast: true
+01-02 14:34:16.267   546   835 I WifiScanRequestProxy: Scanning is enabled
+01-02 14:34:16.267   546   835 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+01-02 14:34:17.378   913   913 V WifiManager: registerScanResultsCallback: callback=com.android.systemui.statusbar.connectivity.NetworkControllerImpl$5@59ed04d, executor=androidx.mediarouter.media.MediaRoute2Provider$$ExternalSyntheticLambda0@a45702
+01-02 14:34:18.328  1114  1384 D AdapterProperties: BT_PROPERTY_LOCAL_LE_FEATURES: update from BT controller mNumOfAdvertisementInstancesSupported = 16 mRpaOffloadSupported = false mNumOfOffloadedIrkSupported = 16 mNumOfOffloadedScanFilterSupported = 16 mOffloadedScanResultStorageBytes= 0 mIsActivityAndEnergyReporting = false mVersSupported = 262 mTotNumOfTrackableAdv = 16 mIsExtendedScanSupported = false mIsDebugLogSupported = false mIsLe2MPhySupported = true mIsLeCodedPhySupported = true mIsLeExtendedAdvertisingSupported = true mIsLePeriodicAdvertisingSupported = true mLeMaximumAdvertisingDataLength = 512 mDynamicAudioBufferSizeSupportedCodecsGroup1 = 0 mDynamicAudioBufferSizeSupportedCodecsGroup2 = 0 mIsLePeriodicAdvertisingSyncTransferSenderSupported = true mIsLeConnectedIsochronousStreamCentralSupported = true mIsLeIsochronousBroadcasterSupported = true mIsLePeriodicAdvertisingSyncTransferRecipientSupported = true mIsOffloadedTransportDiscoveryDataScanSupported = false
+01-02 14:34:19.124   546   835 D WifiScanRequestProxy: Sending scan available broadcast: true
+01-02 14:34:19.124   546   835 I WifiScanRequestProxy: Scanning is enabled
+01-02 14:34:19.124   546   835 I WifiScanRequestProxy: Scanning for hidden networks is enabled
+01-02 14:34:26.693  2597  2784 I DialerCanRecord: com.android.dialer.callrecording.impl.canrecord.CanRecord.canRecordCall:76 Call recording is disabled in the current country
+01-02 14:34:29.842   546   651 I WindowManager: ANR in ActivityRecord{2b9102a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}.  Reason: Input dispatching timed out (Application does not have a focused window)
+01-02 14:34:29.936   546  3280 I ActivityManager: Dumping to /data/anr/anr_2027-01-02-14-34-29-934
+01-02 14:34:30.020   546  3279 D ActivityManager: created ANR temporary file:/data/anr/temp_anr_964573070198468191.txt
+01-02 14:34:30.020   546  3279 I ActivityManager: Collecting stacks for pid 1185 into temporary file temp_anr_964573070198468191.txt
+01-02 14:34:36.533   546  3280 E ActivityManager: ANR in com.google.android.apps.nexuslauncher (com.google.android.apps.nexuslauncher/.NexusLauncherActivity)
+01-02 14:34:36.533   546  3280 E ActivityManager:     6% 3290/AnrAuxiliaryTas: 2% user + 4% kernel
+01-02 14:34:36.619   546  3280 D ActivityManager: Completed ANR of com.google.android.apps.nexuslauncher in 6776ms, latency 1ms
+01-02 14:34:36.624   546  3792 I DropBoxManagerService: add tag=system_app_anr isTagEnabled=true flags=0x6
+01-02 14:34:52.794  1773  2484 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+01-02 14:34:52.925  1773  2484 I AiAiEcho: Settings changed for uri: content://settings/secure/dropbox:data_app_anr
+01-02 14:35:10.112   546  2365 W ScanResultUtil: Empty or null ScanResult list
+01-02 14:35:10.112   546  2365 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+01-02 14:35:10.128   546  2410 W ScanResultUtil: Empty or null ScanResult list
+01-02 14:35:10.128   546  2410 W WifiService: Attempt to retrieve WifiConfiguration with invalid scanResult List
+01-02 14:35:10.128   546  2543 W ScanResultUtil: Empty or null ScanResult list
+01-02 14:35:10.129   546  2543 E WifiService: Attempt to retrieve passpoint with invalid scanResult List
+01-02 14:35:10.129   546  2543 W ScanResultUtil: Empty or null ScanResult list
+01-02 14:35:10.129   546  2543 W WifiService: Attempt to retrieve OsuProviders with invalid scanResult List
